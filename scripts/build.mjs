@@ -1,0 +1,367 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const SITE_DIR = path.join(ROOT, 'site');
+const DESIGN_DIR = path.join(ROOT, 'design');
+const DIST_DIR = path.join(ROOT, 'dist');
+const BASE_URL = (process.env.SITE_URL || 'https://mica-pgp33-study-hub.pages.dev').replace(/\/$/, '');
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function slugify(s) {
+  return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function copyDir(src, dst) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, entry.name);
+    const d = path.join(dst, entry.name);
+    if (entry.isDirectory()) copyDir(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+
+function stripNoScript(html) {
+  return html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+}
+
+function buildPageHtml(template, { title, description, canonicalPath, jsonLd, bodyHtml, coursesMetaInline, prerenderTag = '', railHtml = '' }) {
+  const canonical = `${BASE_URL}${canonicalPath}`;
+  let out = template;
+  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  out = out.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`);
+  out = out.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(canonical)}">`);
+  out = out.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
+  out = out.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`);
+  out = out.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(canonical)}">`);
+  out = out.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`);
+  out = out.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(description)}">`);
+  out = out.replace(
+    /<script type="application\/ld\+json" id="jsonld-schema">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json" id="jsonld-schema">\n${JSON.stringify(jsonLd, null, 2)}\n  </script>`
+  );
+  out = out.replace(
+    /<div id="app-root">[\s\S]*?<\/div>\s*<footer/,
+    `<div id="app-root"${prerenderTag ? ` data-prerender="${prerenderTag}"` : ''}>\n${stripNoScript(bodyHtml)}\n      </div>\n      <footer`
+  );
+  if (coursesMetaInline) {
+    out = out.replace('</body>', `<script id="boot-courses" type="application/json">${coursesMetaInline}</script>\n</body>`);
+  }
+  if (railHtml) {
+    out = out.replace('<!-- Populated dynamically -->', railHtml);
+  }
+  return out;
+}
+
+function buildSearchIndex(coursesMeta, subjectsById) {
+  const entries = [];
+  for (const c of coursesMeta.courses) {
+    const sub = subjectsById[c.id];
+    (sub.topics || []).forEach(t => {
+      entries.push({
+        id: `concept-${sub.id}-${t.id}`,
+        subjectId: sub.id,
+        subjectCode: c.code,
+        category: 'concepts',
+        view: 'topic',
+        topicId: t.id,
+        subtab: 'concept',
+        title: `${t.code} ${t.title}`,
+        breadcrumb: `${c.code} › ${t.title} › Concept`,
+        text: `${t.subtitle} ${t.subtabs.concept.feynmanHook} ${(t.subtabs.concept.sections || []).map(s => s.heading + ' ' + (s.body || '')).join(' ')}`,
+        targetSel: '#topic-stage'
+      });
+    });
+    (sub.startHere?.masterFormulas || []).forEach((f, idx) => {
+      entries.push({
+        id: `formula-${sub.id}-${idx}`,
+        subjectId: sub.id,
+        subjectCode: c.code,
+        category: 'formulas',
+        view: 'start-here',
+        topicId: null,
+        subtab: 'concept',
+        title: f.name,
+        breadcrumb: `${c.code} › Master Formula Sheet › ${f.group}`,
+        text: `${f.formula} ${f.symbols} ${f.when}`,
+        targetSel: `#formula-row-${idx}`
+      });
+    });
+    (sub.practiceCases || []).forEach(pc => {
+      entries.push({
+        id: `case-${sub.id}-${pc.id}`,
+        subjectId: sub.id,
+        subjectCode: c.code,
+        category: 'cases',
+        view: 'cases',
+        topicId: pc.topicId,
+        subtab: 'practice',
+        title: pc.title,
+        breadcrumb: `${c.code} › Practice Cases › ${pc.tag}`,
+        text: `${pc.prompt} ${pc.thesis} ${(pc.working || []).join(' ')}`,
+        targetSel: `#case-${pc.id}`
+      });
+    });
+    (sub.glossary || []).forEach(g => {
+      entries.push({
+        id: `glossary-${sub.id}-${g.term}`,
+        subjectId: sub.id,
+        subjectCode: c.code,
+        category: 'glossary',
+        view: 'glossary',
+        topicId: g.topicId,
+        subtab: 'concept',
+        title: `${g.term} — ${g.fullForm}`,
+        breadcrumb: `${c.code} › Glossary A–Z`,
+        text: `${g.definition} ${g.formula || ''}`,
+        targetSel: `#glossary-${slugify(g.term)}`
+      });
+    });
+  }
+  return entries;
+}
+
+function renderSubjectPreHtml(c, sub) {
+  const sh = sub.startHere || {};
+  return `
+    <div class="content-container">
+      <div class="topic-header">
+        <span class="badge">${esc(sub.code)} · Study Guide</span>
+        <h1>${esc(sub.title)}</h1>
+        <p class="topic-subtitle">${esc(sub.subtitle)}</p>
+      </div>
+      <section class="section-card">
+        <h2>Topics & Modules</h2>
+        <ul>
+          ${(sub.topics || []).map(t => `<li><a href="/${esc(sub.id)}/${esc(t.id)}/">${esc(t.code)} ${esc(t.title)}</a> — ${esc(t.subtitle)}</li>`).join('')}
+        </ul>
+      </section>
+      <section class="section-card">
+        <h2>Master Formula & Framework Sheet</h2>
+        <ul>
+          ${(sh.masterFormulas || []).map(f => `<li><strong>${esc(f.name)}:</strong> <code>${esc(f.formula)}</code> — ${esc(f.symbols)}</li>`).join('')}
+        </ul>
+      </section>
+      <section class="section-card">
+        <h2>Last-Hour Exam Checklist</h2>
+        <ul>${(sh.lastHourSheet || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+      </section>
+    </div>`;
+}
+
+function renderTopicPreHtml(c, sub, t) {
+  const con = t.subtabs?.concept || {};
+  const met = t.subtabs?.method || {};
+  const exs = t.subtabs?.examples || [];
+  return `
+    <div class="content-container">
+      <header class="topic-header">
+        <span class="badge">${esc(sub.code)} · Topic ${esc(t.code)}</span>
+        <h1>${esc(t.title)}</h1>
+        <p class="topic-subtitle">${esc(t.subtitle)}</p>
+      </header>
+      <div class="feynman-callout"><p>${esc(con.feynmanHook)}</p></div>
+      ${(con.sections || []).map(s => `
+        <section class="section-card">
+          <h2>${esc(s.heading)}</h2>
+          ${s.body ? `<p>${esc(s.body)}</p>` : ''}
+          ${s.bullets ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+        </section>
+      `).join('')}
+      <section class="section-card">
+        <h2>Step-by-Step Method</h2>
+        <ol>${(met.steps || []).map(st => `<li>${esc(st)}</li>`).join('')}</ol>
+      </section>
+      ${exs.map(ex => `
+        <section class="section-card">
+          <h3>${esc(ex.title)}</h3>
+          <p>${esc(ex.problem)}</p>
+          <p><strong>Key Insight:</strong> ${esc(ex.insight)}</p>
+        </section>
+      `).join('')}
+      <p><a href="/${esc(sub.id)}/">← Back to ${esc(c.code)} Overview</a></p>
+    </div>`;
+}
+
+// Execute Build
+fs.rmSync(DIST_DIR, { recursive: true, force: true });
+fs.mkdirSync(DIST_DIR, { recursive: true });
+
+// Copy static files
+copyDir(path.join(SITE_DIR, 'assets'), path.join(DIST_DIR, 'assets'));
+copyDir(path.join(SITE_DIR, 'content'), path.join(DIST_DIR, 'content'));
+copyDir(DESIGN_DIR, path.join(DIST_DIR, 'design'));
+for (const f of ['styles.css', 'app.js', 'diagrams.js', 'calculators.js']) {
+  fs.copyFileSync(path.join(SITE_DIR, f), path.join(DIST_DIR, f));
+}
+
+const template = fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf-8');
+const coursesMeta = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'content', 'courses.json'), 'utf-8'));
+const coursesMetaInline = JSON.stringify(coursesMeta).replace(/<\/script>/gi, '<\\/script>');
+const subjectsById = {};
+for (const c of coursesMeta.courses) {
+  subjectsById[c.id] = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'content', `${c.id}.json`), 'utf-8'));
+}
+
+// Search index
+const searchIndex = buildSearchIndex(coursesMeta, subjectsById);
+fs.writeFileSync(path.join(DIST_DIR, 'search-index.json'), JSON.stringify(searchIndex), 'utf-8');
+
+const urls = ['/'];
+const rootRailHtml = `
+      <div class="rail-progress-box">
+        <div class="rail-progress-meta"><span>Term II Phase 1</span><span class="mono">${coursesMeta.courses.length} Courses</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Term II courses ready" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" style="width:20%"></div>
+        </div>
+      </div>
+      <div class="rail-section-label">Subjects</div>
+      ${coursesMeta.courses.map(c => `<a class="rail-item" href="/${esc(c.id)}/" style="text-decoration:none"><span><span class="rail-code">${esc(c.code)}</span> ${esc(c.shortTitle)}</span></a>`).join('')}
+`;
+
+// Root index.html (Hub + OSCM entry)
+const rootBody = `
+  <div class="content-container">
+    <section class="hub-hero">
+      <div>
+        <span class="hero-kicker">MICA PGP33 · Term II Phase 1</span>
+        <h1>First-Principles Exam Field Guides</h1>
+        <p>${esc(coursesMeta.tagline)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" class="pill-btn pill-btn-primary" id="hub-open-oscm">Open OSCM Guide →</button>
+          <button type="button" class="pill-btn pill-btn-secondary" id="hub-open-search">Search All Subjects (/)</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <picture><source srcset="/assets/hero.webp" type="image/webp"><img src="/assets/hero.png" alt="Geometric knowledge graph and supply chain hub illustration" width="600" height="338" fetchpriority="high" loading="eager"></picture>
+      </div>
+    </section>
+    <section aria-label="Courses">
+      <div class="course-grid">
+        ${coursesMeta.courses.map(c => `
+          <article class="course-card">
+            <div>
+              <div class="course-card-head">
+                <picture><source srcset="/${esc(c.icon.replace(/\.png$/i, '.webp'))}" type="image/webp"><img src="/${esc(c.icon)}" alt="${esc(c.code)} subject emblem" class="course-card-icon" width="52" height="52" loading="lazy"></picture>
+                <div>
+                  <span class="badge ${c.status === 'ready' ? 'badge-ready' : 'badge-preview'}">${esc(c.statusLabel)}</span>
+                  <h2 style="margin:6px 0 0;font-size:1.1rem"><a href="/${esc(c.id)}/" style="color:inherit;text-decoration:none">${esc(c.code)} — ${esc(c.title)}</a></h2>
+                </div>
+              </div>
+              <p style="color:var(--ink-secondary);font-size:0.9rem">${esc(c.summary)}</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle)">
+              <span class="mono" style="font-size:0.75rem;color:var(--ink-muted)">${c.stats.topics} Topics · ${c.stats.cases} Cases</span>
+              <button type="button" class="pill-btn pill-btn-primary" data-enter-course="${esc(c.id)}">Enter →</button>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+  </div>`;
+
+fs.writeFileSync(
+  path.join(DIST_DIR, 'index.html'),
+  buildPageHtml(template, {
+    title: 'MICA PGP33 Study Hub — Term II End-Semester Field Guide',
+    description: coursesMeta.tagline,
+    canonicalPath: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: coursesMeta.program,
+      description: coursesMeta.tagline,
+      url: `${BASE_URL}/`,
+      hasPart: coursesMeta.courses.map(c => ({
+        '@type': 'Course',
+        name: `${c.code}: ${c.title}`,
+        description: c.summary,
+        provider: { '@type': 'EducationalOrganization', name: 'MICA PGP33 Study Hub' },
+        url: `${BASE_URL}/${c.id}/`
+      }))
+    },
+    bodyHtml: rootBody,
+    coursesMetaInline,
+    prerenderTag: 'hub',
+    railHtml: rootRailHtml
+  }),
+  'utf-8'
+);
+
+// Per-subject & per-topic static pre-rendered pages
+for (const c of coursesMeta.courses) {
+  const sub = subjectsById[c.id];
+  const subPath = `/${c.id}/`;
+  urls.push(subPath);
+  const subDir = path.join(DIST_DIR, c.id);
+  fs.mkdirSync(subDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(subDir, 'index.html'),
+    buildPageHtml(template, {
+      title: `${c.code}: ${c.title} — MICA PGP33 Study Hub`,
+      description: c.summary,
+      canonicalPath: subPath,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: `${c.code}: ${c.title}`,
+        description: c.summary,
+        provider: { '@type': 'EducationalOrganization', name: 'MICA PGP33 Study Hub' },
+        url: `${BASE_URL}${subPath}`
+      },
+      bodyHtml: renderSubjectPreHtml(c, sub),
+      coursesMetaInline
+    }),
+    'utf-8'
+  );
+
+  for (const t of (sub.topics || [])) {
+    const tPath = `/${c.id}/${t.id}/`;
+    urls.push(tPath);
+    const tDir = path.join(subDir, t.id);
+    fs.mkdirSync(tDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(tDir, 'index.html'),
+      buildPageHtml(template, {
+        title: `${t.code} ${t.title} (${c.code}) — MICA PGP33 Study Hub`,
+        description: t.subtitle,
+        canonicalPath: tPath,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: `${c.code} ${t.code}: ${t.title}`,
+          description: t.subtitle,
+          isPartOf: { '@type': 'Course', name: `${c.code}: ${c.title}`, url: `${BASE_URL}${subPath}` },
+          url: `${BASE_URL}${tPath}`
+        },
+        bodyHtml: renderTopicPreHtml(c, sub, t),
+        coursesMetaInline
+      }),
+      'utf-8'
+    );
+  }
+}
+
+// robots.txt & sitemap.xml
+fs.writeFileSync(
+  path.join(DIST_DIR, 'robots.txt'),
+  `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}/sitemap.xml\n`,
+  'utf-8'
+);
+
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${BASE_URL}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>\n`;
+fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemap, 'utf-8');
+
+console.log(`Build complete: ${urls.length} pre-rendered routes, ${searchIndex.length} search entries in dist/`);

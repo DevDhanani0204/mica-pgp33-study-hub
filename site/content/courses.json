@@ -16,9 +16,9 @@
       "summary": "End-to-end field guide covering Supply Chain Fit, Bullwhip Coordination, Forecasting, S&OP, EOQ, Safety Stock & Risk Pooling, Transport Mode Selection, CPM/PERT, Theory of Constraints, Sequencing, Service Operations, Reverse Logistics, and ESG.",
       "stats": {
         "topics": 10,
-        "formulas": 24,
+        "formulas": 20,
         "cases": 16,
-        "quizzes": 22,
+        "quizzes": 24,
         "videos": 4
       }
     },
@@ -28,8 +28,8 @@
       "title": "How Businesses Create Value",
       "shortTitle": "HBCV",
       "faculty": "MICA PGP33 Faculty",
-      "status": "upcoming",
-      "statusLabel": "Slot Ready \u00b7 Awaiting Material",
+      "status": "preview",
+      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
       "icon": "assets/subject-hbcv.png",
       "accent": "#188038",
       "summary": "Value creation logic, unit economics, competitive advantage, business models, and stakeholder value capture. Ready for notes, slides, and case extraction.",
@@ -40,10 +40,10 @@
         "Capital Allocation & Strategic Trade-offs"
       ],
       "stats": {
-        "topics": 0,
-        "formulas": 0,
-        "cases": 0,
-        "quizzes": 0,
+        "topics": 1,
+        "formulas": 4,
+        "cases": 1,
+        "quizzes": 2,
         "videos": 0
       }
     },
@@ -53,8 +53,8 @@
       "title": "Semiotics",
       "shortTitle": "Semiotics",
       "faculty": "MICA PGP33 Faculty",
-      "status": "upcoming",
-      "statusLabel": "Slot Ready \u00b7 Awaiting Material",
+      "status": "preview",
+      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
       "icon": "assets/subject-semiotics.png",
       "accent": "#7c3aed",
       "summary": "Signs, signifiers, cultural codes, mythologies, and decoding brand & consumer meaning systems. Ready for readings, ads, and visual case extraction.",
@@ -65,10 +65,10 @@
         "Applied Brand & Advertising Decoding"
       ],
       "stats": {
-        "topics": 0,
-        "formulas": 0,
-        "cases": 0,
-        "quizzes": 0,
+        "topics": 1,
+        "formulas": 4,
+        "cases": 1,
+        "quizzes": 2,
         "videos": 0
       }
     },
@@ -78,8 +78,8 @@
       "title": "Fundamentals of Product Consumer Behavior: Consumer Behavior & Marketing Decisions",
       "shortTitle": "CBMD",
       "faculty": "MICA PGP33 Faculty",
-      "status": "upcoming",
-      "statusLabel": "Slot Ready \u00b7 Awaiting Material",
+      "status": "preview",
+      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
       "icon": "assets/subject-cbmd.png",
       "accent": "#d97706",
       "summary": "Perception, motivation, attitude formation, heuristics, decision journeys, and translating behavioral insights into marketing decisions.",
@@ -90,10 +90,10 @@
         "Social Influence & Cultural Consumption"
       ],
       "stats": {
-        "topics": 0,
-        "formulas": 0,
-        "cases": 0,
-        "quizzes": 0,
+        "topics": 1,
+        "formulas": 4,
+        "cases": 1,
+        "quizzes": 2,
         "videos": 0
       }
     },
@@ -103,8 +103,8 @@
       "title": "Strategic Communication & Storytelling with Data",
       "shortTitle": "SCSD",
       "faculty": "MICA PGP33 Faculty",
-      "status": "upcoming",
-      "statusLabel": "Slot Ready \u00b7 Awaiting Material",
+      "status": "preview",
+      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
       "icon": "assets/subject-scsd.png",
       "accent": "#0891b2",
       "summary": "Turning analytical findings into clear, persuasive executive narratives, visual hierarchies, and audience-calibrated strategic communication.",
@@ -115,10 +115,10 @@
         "Persuasion, Bias Mitigation & Deck Craft"
       ],
       "stats": {
-        "topics": 0,
-        "formulas": 0,
-        "cases": 0,
-        "quizzes": 0,
+        "topics": 1,
+        "formulas": 4,
+        "cases": 1,
+        "quizzes": 2,
         "videos": 0
       }
     }

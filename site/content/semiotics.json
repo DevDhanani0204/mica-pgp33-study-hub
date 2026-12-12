@@ -2,13 +2,174 @@
   "id": "semiotics",
   "code": "SEMIOTICS",
   "title": "Semiotics",
-  "status": "upcoming",
-  "summary": "Signs, signifiers, cultural codes, mythologies, and decoding brand & consumer meaning systems. Ready for readings, ads, and visual case extraction.",
-  "plannedModules": [
-    "Saussure & Peirce: Signifier, Signified, Icon/Index/Symbol",
-    "Denotation, Connotation & Barthesian Myth",
-    "Cultural Codes: Residual, Dominant & Emergent",
-    "Applied Brand & Advertising Decoding"
+  "subtitle": "Signifiers, cultural codes, Barthesian myths, and decoding brand meaning (Orientation Preview)",
+  "status": "preview",
+  "previewNotice": "Orientation shell pre-built around core Semiotic frameworks (Saussure, Peirce, Barthes, RDE cultural codes). Drop your Semiotics decks/ads anytime to populate full modules.",
+  "sourcesSummary": [
+    "MICA PGP33 Term II Phase 1 Syllabus Slot \u2014 Orientation Preview"
   ],
-  "message": "This subject slot is pre-wired into the Study Hub navigation, global search, and layout shell. Drop your course folder or playlist anytime to populate all 4 pedagogical sub-tabs, animated visuals, and practice cases."
+  "startHere": {
+    "decisionTree": [
+      {
+        "id": "semiotics-dt-1",
+        "signal": "Structuring a foundational case or framework analysis for this course",
+        "method": "Signifier, Signified & RDE Cultural Codes",
+        "topicId": "semiotics-codes",
+        "keyFormula": "Sign = Signifier (Form) + Signified (Concept)"
+      }
+    ],
+    "masterFormulas": [
+      {
+        "group": "Structural Semiotics",
+        "name": "Saussurean Sign Equation",
+        "formula": "Sign = Signifier (Form) + Signified (Concept)",
+        "symbols": "Arbitrary cultural link between sensory cue and mental meaning",
+        "when": "Breaking down any ad, pack, or UI artifact",
+        "calcId": null
+      }
+    ],
+    "lastHourSheet": [
+      "1. This SEMIOTICS slot is pre-wired for your Term 2 slides, cases, and recordings.",
+      "2. Always open case answers with a crisp 1-line Thesis before detailing frameworks.",
+      "3. Pair named frameworks with specific case evidence and managerial trade-offs."
+    ],
+    "errataTraps": [
+      {
+        "trap": "Pure theory summary without case application",
+        "why": "Listing textbook definitions without linking to numbers or context",
+        "rule": "Tie every framework bullet directly to facts and decisions in the prompt."
+      }
+    ],
+    "youtubeSessions": []
+  },
+  "modules": [
+    {
+      "id": "semiotics-m1",
+      "title": "Module 1 \u00b7 Orientation & Core Lens",
+      "topicIds": [
+        "semiotics-codes"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "semiotics-codes",
+      "moduleId": "semiotics-m1",
+      "code": "1.1",
+      "title": "Signifier, Signified & RDE Cultural Codes",
+      "subtitle": "Decoding denotation, connotation, myth, and Residual\u2013Dominant\u2013Emergent brand shifts",
+      "sources": [
+        "Orientation Preview"
+      ],
+      "examWeight": "Core Foundation",
+      "visualId": "anim-semiotics",
+      "subtabs": {
+        "concept": {
+          "feynmanHook": "An ad never sells just colored sugar water or metal on wheels\u2014it sells a cultural story. Semiotics is the microscope that separates *what you literally see* (Signifier / Denotation) from *what society teaches it means* (Signified / Connotation & Myth).",
+          "sections": [
+            {
+              "heading": "1. Saussure & Peirce Foundations",
+              "body": "Saussure splits the **Sign** into **Signifier** (the physical form: word, color, camera angle) and **Signified** (the mental concept triggered). Peirce classifies signs into **Icon** (resembles object, e.g., photo), **Index** (causal link, e.g., smoke \u2192 fire), and **Symbol** (culturally learned convention, e.g., luxury serif typography)."
+            },
+            {
+              "heading": "2. Barthes (Denotation \u2192 Connotation \u2192 Myth) & RDE Codes",
+              "body": "Roland Barthes shows how literal **Denotation** becomes ideological **Connotation** and naturalizes into cultural **Myth**. Brands stay relevant by tracking **RDE (Residual, Dominant, Emergent)** cultural codes\u2014moving away from fading tropes toward emergent consumer meanings."
+            }
+          ]
+        },
+        "method": {
+          "steps": [
+            "Step 1 \u2014 Inventory Signifiers: List visual, verbal, sonic, and spatial cues objectively before interpreting.",
+            "Step 2 \u2014 Map Denotation vs Connotation: Connect each cue to its culturally learned signified.",
+            "Step 3 \u2014 Classify Cultural Codes (RDE): Identify whether the brand relies on Residual nostalgia, Dominant mainstream cues, or Emergent challenger codes."
+          ],
+          "examLayout": "Signifier inventory table \u2192 Peirce Icon/Index/Symbol classification \u2192 Denotation/Connotation/Myth escalation \u2192 RDE strategic brand recommendation."
+        },
+        "examples": [
+          {
+            "title": "Worked Orientation Example \u2014 SEMIOTICS",
+            "problem": "A heritage tea brand switches from ornate brass-kettle imagery and matriarchal kitchen voiceovers to minimalist monochrome pouches and cold-brew focus visuals. Decode the semiotic shift.",
+            "steps": [
+              "Residual Code: Brass kettle + warm amber lighting = traditional domestic duty and nostalgia.",
+              "Emergent Code: Monochrome matte packaging + minimalist typography = third-wave specialty craft, mindfulness, and urban autonomy."
+            ],
+            "insight": "The packaging redesign swaps a Residual patriarchal-kitchen myth for an Emergent specialty-ritual code without changing the tea leaf itself."
+          }
+        ],
+        "practiceCaseIds": [
+          "sem-case-1"
+        ],
+        "quizIds": [
+          "semiotics-q1"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Signifier",
+      "fullForm": "Material Sign Form (Saussure)",
+      "definition": "The perceptible sound, image, color, typography, or object that points to a mental concept.",
+      "formula": "Sign = Signifier + Signified",
+      "topicId": "semiotics-codes"
+    },
+    {
+      "term": "RDE Codes",
+      "fullForm": "Residual, Dominant, Emergent Codes",
+      "definition": "Raymond Williams' cultural dynamic framework classifying fading, mainstream, and rising cultural meanings.",
+      "formula": null,
+      "topicId": "semiotics-codes"
+    }
+  ],
+  "calculators": [],
+  "flashcards": [
+    {
+      "id": "semiotics-fc1",
+      "module": "SEMIOTICS",
+      "front": "Core principle of Signifier, Signified & RDE Cultural Codes?",
+      "back": "An ad never sells just colored sugar water or metal on wheels\u2014it sells a cultural story. Semiotics is the microscope that separates *what you literally see* (Signifier / Denotation) from *what society teaches it means* (Signified / Connotation & Myth)."
+    }
+  ],
+  "practiceCases": [
+    {
+      "id": "sem-case-1",
+      "tag": "Semiotics Preview \u00b7 Decoding Case",
+      "topicId": "semiotics-codes",
+      "title": "Modernizing a Legacy Wellness Brand Without Losing Authenticity",
+      "prompt": "An Ayurvedic skincare brand wants to attract Gen-Z urban buyers without alienating loyal family buyers. Should it erase all botanical/heritage signifiers or recode them? Diagnose via RDE.",
+      "thesis": "Preserve core Indexical authenticity cues (raw botanical textures) while shifting visual Signifiers from Residual cluttered gold-scroll motifs to Emergent clinical-minimalist transparency.",
+      "working": [
+        "Pure erasure risks breaking brand trust (loss of Indexical proof of origin).",
+        "Blending Dominant/Emergent minimalist typography with authentic botanical macros bridges heritage efficacy and modern self-care."
+      ],
+      "interpretation": "Effective semiotic repositioning recodes the Signifier while safeguarding the credible core Signified.",
+      "rubric": {
+        "fullCredit": [
+          "Separates Signifier vs Signified cleanly",
+          "Uses Residual\u2013Dominant\u2013Emergent classification",
+          "Proposes concrete visual/verbal recoding"
+        ],
+        "trap": [
+          "Writing subjective ad criticism without naming semiotic tools"
+        ]
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "semiotics-q1",
+      "topicId": "semiotics-codes",
+      "type": "mcq",
+      "question": "In SEMIOTICS (Signifier, Signified & RDE Cultural Codes), what earns top Examiner's Eye marks?",
+      "options": [
+        "Listing definitions without connecting to the business decision",
+        "Leading with a 1-line thesis, applying the core framework systematically, and quantifying trade-offs",
+        "Skipping assumptions and qualitative risks",
+        "Writing a chronological data dump"
+      ],
+      "answer": 1,
+      "hint": "Think like an MBA examiner: clarity, framework fit, and decision logic.",
+      "explanation": "Leading with an unambiguous thesis backed by structured framework analysis and trade-offs consistently earns full credit."
+    }
+  ]
 }

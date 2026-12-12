@@ -954,7 +954,7 @@
       "visualId": "anim-transport",
       "subtabs": {
         "concept": {
-          "feynmanHook": "Why would a company ever pay $360/unit for Air freight when Sea freight costs only $90/unit? Because slow shipping creates two hidden inventory expenses: (1) **Pipeline (In-Transit) Stock** \u2014 if terms are **Ex-Works**, you already own the goods sitting on that ship for 4 weeks, tying up cash every single day; and (2) **Safety Stock** \u2014 longer lead times require bigger safety buffers ($\\propto \\sqrt{L}$). For high-value goods, saving 3 weeks of capital tied up in ocean containers easily beats the expensive airfare!",
+          "feynmanHook": "Why would any manager pay $360/unit for Air freight when Sea freight costs just $90/unit? Slow transit triggers two hidden carrying expenses: (1) Pipeline (In-Transit) Inventory \u2014 under Ex-Works terms, you already own goods sitting on the ocean for 4 weeks, locking up working capital daily; and (2) Safety Stock \u2014 longer lead times amplify uncertainty buffers (proportional to \u221aL). For high-value items, freeing weeks of locked cash beats the air-freight surcharge.",
           "sections": [
             {
               "heading": "1. The 5 Cost Buckets of Mode Selection",
@@ -2516,5 +2516,6 @@
       "hint": "Scope 1 = direct fuel burned; Scope 2 = purchased energy; Scope 3 = upstream/downstream chain.",
       "explanation": "Purchased electricity, steam, heating, or cooling generated off-site are Scope 2 indirect emissions."
     }
-  ]
+  ],
+  "status": "ready"
 }

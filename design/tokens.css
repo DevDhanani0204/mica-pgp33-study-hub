@@ -1,0 +1,151 @@
+/* ==========================================================================
+   MICA PGP33 Study Hub — Unified Design Tokens (Delta 1)
+   Primary DNA: Google Antigravity (surfaces, hairlines, pill chrome, glows)
+   Pedagogical UX: Brilliant.org (left rail, segmented progress, quiz states)
+   Reading & Explainers: Distill.pub (70ch measure, breakout playgrounds, popovers)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Reading Measure & Layout Rhythm (Distill + Antigravity + Brilliant) */
+  --measure-prose: 68ch;
+  --measure-playground: 1080px;
+  --rail-width: 296px;
+  --nav-height: 58px;
+
+  /* Radii (Antigravity scale) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+
+  /* Light Mode Palette (Primary — Antigravity #fff / #f8f9fc / #121317 + #3279f9) */
+  --bg-canvas: #ffffff;
+  --bg-surface: #f8f9fc;
+  --bg-surface-high: #eff2f7;
+  --bg-surface-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-inverse: #121317;
+
+  --ink-primary: #121317;
+  --ink-secondary: #45474d;
+  --ink-muted: #5e626c;
+  --ink-inverse: #ffffff;
+
+  --border-hairline: rgba(33, 34, 38, 0.12);
+  --border-subtle: rgba(33, 34, 38, 0.07);
+  --border-strong: rgba(33, 34, 38, 0.24);
+
+  /* Brand & Focus Accents */
+  --accent-primary: #1d5fd6;        /* >= 4.5:1 AA contrast on white & #f8f9fc */
+  --accent-bright: #3279f9;
+  --accent-soft: rgba(50, 121, 249, 0.10);
+  --accent-border: rgba(50, 121, 249, 0.32);
+  --focus-ring: #3279f9;
+
+  /* Ambient Radial Glows & Dot Grid (Antigravity) */
+  --dot-color: rgba(33, 34, 38, 0.12);
+  --glow-primary: rgba(50, 121, 249, 0.10);
+  --glow-alt: rgba(24, 128, 56, 0.07);
+
+  /* Pedagogical Feedback States (Brilliant.org) */
+  --feedback-neutral-bg: #f3f4fc;
+  --feedback-neutral-border: rgba(50, 121, 249, 0.22);
+  --feedback-success-bg: #ecf8f0;
+  --feedback-success-border: rgba(24, 128, 56, 0.35);
+  --feedback-success-ink: #11642b;
+  --feedback-error-bg: #fdf1f2;
+  --feedback-error-border: rgba(197, 34, 31, 0.34);
+  --feedback-error-ink: #a51b18;
+  --feedback-retry-bg: #fef7e6;
+  --feedback-retry-ink: #925400;
+
+  /* Diagram / Chart Series Palette */
+  --chart-blue: #2563eb;
+  --chart-emerald: #15803d;
+  --chart-amber: #d97706;
+  --chart-rose: #dc2626;
+  --chart-violet: #7c3aed;
+  --chart-grid: rgba(33, 34, 38, 0.09);
+
+  /* Elevation */
+  --shadow-popover: 0 14px 36px -4px rgba(18, 19, 23, 0.16), 0 4px 12px -2px rgba(18, 19, 23, 0.07);
+  --shadow-card: 0 1px 2px rgba(18, 19, 23, 0.05), 0 8px 24px -10px rgba(18, 19, 23, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #121317;
+  --bg-surface: #181a20;
+  --bg-surface-high: #21242c;
+  --bg-surface-elevated: #1c1e25;
+  --bg-glass: rgba(18, 19, 23, 0.84);
+  --bg-inverse: #f8f9fc;
+
+  --ink-primary: #f1f3f8;
+  --ink-secondary: #b7bfd0;
+  --ink-muted: #939bb0;
+  --ink-inverse: #121317;
+
+  --border-hairline: rgba(230, 234, 240, 0.13);
+  --border-subtle: rgba(230, 234, 240, 0.07);
+  --border-strong: rgba(230, 234, 240, 0.28);
+
+  --accent-primary: #8ab4f8;
+  --accent-bright: #669df6;
+  --accent-soft: rgba(138, 180, 248, 0.14);
+  --accent-border: rgba(138, 180, 248, 0.36);
+  --focus-ring: #8ab4f8;
+
+  --dot-color: rgba(230, 234, 240, 0.12);
+  --glow-primary: rgba(102, 157, 246, 0.14);
+  --glow-alt: rgba(52, 168, 83, 0.10);
+
+  --feedback-neutral-bg: #1e2230;
+  --feedback-neutral-border: rgba(138, 180, 248, 0.28);
+  --feedback-success-bg: rgba(24, 128, 56, 0.18);
+  --feedback-success-border: rgba(109, 213, 140, 0.38);
+  --feedback-success-ink: #81e6a0;
+  --feedback-error-bg: rgba(217, 48, 37, 0.17);
+  --feedback-error-border: rgba(242, 139, 130, 0.38);
+  --feedback-error-ink: #f6aea8;
+  --feedback-retry-bg: rgba(217, 119, 6, 0.18);
+  --feedback-retry-ink: #fcd34d;
+
+  --chart-blue: #7ab3ff;
+  --chart-emerald: #4ade80;
+  --chart-amber: #fbbf24;
+  --chart-rose: #f87171;
+  --chart-violet: #c084fc;
+  --chart-grid: rgba(230, 234, 240, 0.11);
+
+  --shadow-popover: 0 18px 42px -4px rgba(0, 0, 0, 0.55), 0 4px 14px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px -10px rgba(0, 0, 0, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+}

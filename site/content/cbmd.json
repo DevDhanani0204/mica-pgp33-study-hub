@@ -1,14 +1,174 @@
 {
   "id": "cbmd",
   "code": "CBMD",
-  "title": "Fundamentals of Product Consumer Behavior: Consumer Behavior & Marketing Decisions",
-  "status": "upcoming",
-  "summary": "Perception, motivation, attitude formation, heuristics, decision journeys, and translating behavioral insights into marketing decisions.",
-  "plannedModules": [
-    "Perception, Attention & Memory",
-    "Motivation, Involvement & Attitudes",
-    "Heuristics, Biases & Decision-Making",
-    "Social Influence & Cultural Consumption"
+  "title": "Consumer Behavior & Marketing Decisions",
+  "subtitle": "Perception, attitude formation, heuristics, and decision journeys (Orientation Preview)",
+  "status": "preview",
+  "previewNotice": "Orientation shell pre-built around core Consumer Behavior & Behavioral Economics frameworks. Drop your CBMD slides/cases anytime to expand.",
+  "sourcesSummary": [
+    "MICA PGP33 Term II Phase 1 Syllabus Slot \u2014 Orientation Preview"
   ],
-  "message": "This subject slot is pre-wired into the Study Hub navigation, global search, and layout shell. Drop your course folder or playlist anytime to populate all 4 pedagogical sub-tabs, animated visuals, and practice cases."
+  "startHere": {
+    "decisionTree": [
+      {
+        "id": "cbmd-dt-1",
+        "signal": "Structuring a foundational case or framework analysis for this course",
+        "method": "Elaboration Likelihood, Heuristics & Choice Architecture",
+        "topicId": "cbmd-decisions",
+        "keyFormula": "A_o = \u03a3 (b_i \u00d7 e_i)"
+      }
+    ],
+    "masterFormulas": [
+      {
+        "group": "Attitude Modeling",
+        "name": "Fishbein Multi-Attribute Attitude",
+        "formula": "A_o = \u03a3 (b_i \u00d7 e_i)",
+        "symbols": "b_i = belief strength on attribute i; e_i = evaluation/importance of attribute i",
+        "when": "Diagnosing which product belief or importance weight to shift",
+        "calcId": null
+      }
+    ],
+    "lastHourSheet": [
+      "1. This CBMD slot is pre-wired for your Term 2 slides, cases, and recordings.",
+      "2. Always open case answers with a crisp 1-line Thesis before detailing frameworks.",
+      "3. Pair named frameworks with specific case evidence and managerial trade-offs."
+    ],
+    "errataTraps": [
+      {
+        "trap": "Pure theory summary without case application",
+        "why": "Listing textbook definitions without linking to numbers or context",
+        "rule": "Tie every framework bullet directly to facts and decisions in the prompt."
+      }
+    ],
+    "youtubeSessions": []
+  },
+  "modules": [
+    {
+      "id": "cbmd-m1",
+      "title": "Module 1 \u00b7 Orientation & Core Lens",
+      "topicIds": [
+        "cbmd-decisions"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "cbmd-decisions",
+      "moduleId": "cbmd-m1",
+      "code": "1.1",
+      "title": "Elaboration Likelihood, Heuristics & Choice Architecture",
+      "subtitle": "Mapping high- vs low-involvement processing and System 1/System 2 marketing levers",
+      "sources": [
+        "Orientation Preview"
+      ],
+      "examWeight": "Core Foundation",
+      "visualId": "anim-cbmd",
+      "subtabs": {
+        "concept": {
+          "feynmanHook": "People rarely calculate weighted utility tables before grabbing toothpaste\u2014nor do they buy a \u20b915 lakh car on pure impulse. **CBMD** predicts *which* mental pathway a buyer uses (Central vs Peripheral; System 1 vs System 2) so marketers design the right cues at the right moment.",
+          "sections": [
+            {
+              "heading": "1. Elaboration Likelihood Model (ELM)",
+              "body": "When **Motivation + Ability** are high (high-involvement tech/finance), consumers take the **Central Route**\u2014evaluating hard specs and arguments. When motivation or time is low, they take the **Peripheral Route**\u2014relying on celebrity cues, packaging aesthetics, or social proof."
+            },
+            {
+              "heading": "2. Heuristics & Prospect Theory",
+              "body": "Buyers rely on mental shortcuts\u2014**Anchoring** (decoy pricing), **Availability**, **Social Proof**, and **Loss Aversion** (losses loom roughly twice as large as equivalent gains)\u2014shaping promotion framing and default architecture."
+            }
+          ]
+        },
+        "method": {
+          "steps": [
+            "Step 1 \u2014 Diagnose Involvement & Risk: Functional, financial, and social risk level.",
+            "Step 2 \u2014 Map Processing Route: Central analytical arguments vs Peripheral heuristic cues.",
+            "Step 3 \u2014 Design Behavioral Intervention: Frame gains/losses, anchor tiers cleanly, and remove friction at purchase."
+          ],
+          "examLayout": "Classify buyer involvement \u2192 map ELM route + active heuristics/biases \u2192 recommend concrete product, messaging, or pricing architecture."
+        },
+        "examples": [
+          {
+            "title": "Worked Orientation Example \u2014 CBMD",
+            "problem": "A fintech app sees drop-offs on a 3-tier retirement plan page where users pick the cheapest plan or abandon. How can decoy/framing architecture improve conversion?",
+            "steps": [
+              "Loss-aversion framing highlights 'retirement shortfall avoided' rather than abstract yield %.",
+              "Clear middle-tier recommended anchor reduces choice overload (Hick's Law / Paradox of Choice)."
+            ],
+            "insight": "Simplifying comparisons and anchoring a middle default turns System 1 hesitation into confident selection."
+          }
+        ],
+        "practiceCaseIds": [
+          "cbmd-case-1"
+        ],
+        "quizIds": [
+          "cbmd-q1"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ELM",
+      "fullForm": "Elaboration Likelihood Model",
+      "definition": "Persuasion model distinguishing Central (deep argument scrutiny) vs Peripheral (heuristic cue) processing routes.",
+      "formula": null,
+      "topicId": "cbmd-decisions"
+    },
+    {
+      "term": "Loss Aversion",
+      "fullForm": "Kahneman & Tversky Prospect Theory",
+      "definition": "Cognitive bias where the psychological pain of a loss feels roughly twice as intense as the pleasure of an equal gain.",
+      "formula": null,
+      "topicId": "cbmd-decisions"
+    }
+  ],
+  "calculators": [],
+  "flashcards": [
+    {
+      "id": "cbmd-fc1",
+      "module": "CBMD",
+      "front": "Core principle of Elaboration Likelihood, Heuristics & Choice Architecture?",
+      "back": "People rarely calculate weighted utility tables before grabbing toothpaste\u2014nor do they buy a \u20b915 lakh car on pure impulse. **CBMD** predicts *which* mental pathway a buyer uses (Central vs Peripheral; System 1 vs System 2) so marketers design the right cues at the right moment."
+    }
+  ],
+  "practiceCases": [
+    {
+      "id": "cbmd-case-1",
+      "tag": "CBMD Preview \u00b7 Behavioral Case",
+      "topicId": "cbmd-decisions",
+      "title": "Bridging the Say\u2013Do Gap in Sustainable Apparel",
+      "prompt": "Surveyed shoppers claim they value eco-friendly clothing, yet convert <4% when priced 15% higher. Diagnose using Attitude\u2013Behavior gap and design a marketing decision fix.",
+      "thesis": "Close the intention\u2013behavior gap by reducing cognitive/price friction and tying eco-credentials to immediate personal utility (durability, fit, social signaling) rather than abstract guilt.",
+      "working": [
+        "Social desirability inflates survey intent, while present bias and price anchoring dominate at checkout.",
+        "Pair Peripheral visual trust badges + durability guarantees (Central proof) + default eco-packaging opt-in."
+      ],
+      "interpretation": "Behavior changes when immediate personal rewards and low friction align with values.",
+      "rubric": {
+        "fullCredit": [
+          "Diagnoses attitude-behavior gap via ELM / Present Bias / Fishbein",
+          "Designs concrete checkout/messaging nudges"
+        ],
+        "trap": [
+          "Assuming higher environmental education alone will overcome price sensitivity"
+        ]
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "cbmd-q1",
+      "topicId": "cbmd-decisions",
+      "type": "mcq",
+      "question": "In CBMD (Elaboration Likelihood, Heuristics & Choice Architecture), what earns top Examiner's Eye marks?",
+      "options": [
+        "Listing definitions without connecting to the business decision",
+        "Leading with a 1-line thesis, applying the core framework systematically, and quantifying trade-offs",
+        "Skipping assumptions and qualitative risks",
+        "Writing a chronological data dump"
+      ],
+      "answer": 1,
+      "hint": "Think like an MBA examiner: clarity, framework fit, and decision logic.",
+      "explanation": "Leading with an unambiguous thesis backed by structured framework analysis and trade-offs consistently earns full credit."
+    }
+  ]
 }
