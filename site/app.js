@@ -3,6 +3,7 @@
    ========================================================================== */
 
 (function () {
+  const BASE_PATH = (window.__BASE_PATH__ || '').replace(/\/$/, '');
   const BASE_URL = 'https://mica-pgp33-study-hub.pages.dev';
 
   const state = {
@@ -68,11 +69,12 @@
   }
 
   function renderPicture(pngPath, alt, className = '', eager = false, w = '', h = '') {
-    const clean = pngPath.startsWith('/') ? pngPath : '/' + pngPath;
-    const webp = clean.replace(/\.png$/i, '.webp');
+    const clean = (pngPath.startsWith('/') ? pngPath : '/' + pngPath);
+    const fullPng = BASE_PATH + clean;
+    const webp = fullPng.replace(/\.png$/i, '.webp');
     const dims = (w && h) ? ` width="${w}" height="${h}"` : '';
     const fetchAttr = eager ? ' fetchpriority="high" loading="eager"' : ' loading="lazy"';
-    return `<picture><source srcset="${esc(webp)}" type="image/webp"><img src="${esc(clean)}" alt="${esc(alt)}" class="${esc(className)}"${dims}${fetchAttr}></picture>`;
+    return `<picture><source srcset="${esc(webp)}" type="image/webp"><img src="${esc(fullPng)}" alt="${esc(alt)}" class="${esc(className)}"${dims}${fetchAttr}></picture>`;
   }
 
   function saveProgress() {
@@ -107,7 +109,7 @@
 
   async function ensureSubject(slug) {
     if (!state.subjects[slug]) {
-      state.subjects[slug] = await loadJson(`/content/${slug}.json`);
+      state.subjects[slug] = await loadJson(`${BASE_PATH}/content/${slug}.json`);
     }
     return state.subjects[slug];
   }
@@ -115,7 +117,7 @@
   async function loadAllSubjectsForSearch() {
     if (state.searchIndex.length > 0) return;
     try {
-      const prebuilt = await loadJson('/search-index.json');
+      const prebuilt = await loadJson(`${BASE_PATH}/search-index.json`);
       if (Array.isArray(prebuilt) && prebuilt.length > 0) {
         state.searchIndex = prebuilt;
         return;
@@ -219,7 +221,9 @@
       }
     }
     // Check pre-rendered path fallback (/oscm/strategy-fit/)
-    const segs = window.location.pathname.split('/').filter(Boolean);
+    let pathname = window.location.pathname;
+    if (BASE_PATH && pathname.startsWith(BASE_PATH)) pathname = pathname.slice(BASE_PATH.length) || '/';
+    const segs = pathname.split('/').filter(Boolean);
     if (segs.length >= 1) {
       const match = state.coursesMeta.courses.find(c => c.id === segs[0]);
       if (match) {
@@ -1203,7 +1207,7 @@
       try { state.coursesMeta = JSON.parse(bootEl.textContent); } catch (_) {}
     }
     if (!state.coursesMeta) {
-      state.coursesMeta = await loadJson('/content/courses.json');
+      state.coursesMeta = await loadJson(`${BASE_PATH}/content/courses.json`);
     }
     parseRoute();
     await render();

@@ -5,6 +5,7 @@ const ROOT = process.cwd();
 const SITE_DIR = path.join(ROOT, 'site');
 const DESIGN_DIR = path.join(ROOT, 'design');
 const DIST_DIR = path.join(ROOT, 'dist');
+const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const BASE_URL = (process.env.SITE_URL || 'https://mica-pgp33-study-hub.pages.dev').replace(/\/$/, '');
 
 function esc(str) {
@@ -42,8 +43,10 @@ function buildPageHtml(template, { title, description, canonicalPath, jsonLd, bo
   out = out.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
   out = out.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`);
   out = out.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(canonical)}">`);
+  out = out.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(BASE_URL + '/assets/hero.png')}">`);
   out = out.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`);
   out = out.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(description)}">`);
+  out = out.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${esc(BASE_URL + '/assets/hero.png')}">`);
   out = out.replace(
     /<script type="application\/ld\+json" id="jsonld-schema">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="jsonld-schema">\n${JSON.stringify(jsonLd, null, 2)}\n  </script>`
@@ -53,10 +56,13 @@ function buildPageHtml(template, { title, description, canonicalPath, jsonLd, bo
     `<div id="app-root"${prerenderTag ? ` data-prerender="${prerenderTag}"` : ''}>\n${stripNoScript(bodyHtml)}\n      </div>\n      <footer`
   );
   if (coursesMetaInline) {
-    out = out.replace('</body>', `<script id="boot-courses" type="application/json">${coursesMetaInline}</script>\n</body>`);
+    out = out.replace('</body>', `<script id="boot-courses" type="application/json">${coursesMetaInline}</script>\n<script>window.__BASE_PATH__=${JSON.stringify(BASE_PATH)};</script>\n</body>`);
   }
   if (railHtml) {
     out = out.replace('<!-- Populated dynamically -->', railHtml);
+  }
+  if (BASE_PATH) {
+    out = out.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${BASE_PATH}/`);
   }
   return out;
 }
