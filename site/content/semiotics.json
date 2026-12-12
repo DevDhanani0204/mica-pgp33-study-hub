@@ -1,0 +1,14 @@
+{
+  "id": "semiotics",
+  "code": "SEMIOTICS",
+  "title": "Semiotics",
+  "status": "upcoming",
+  "summary": "Signs, signifiers, cultural codes, mythologies, and decoding brand & consumer meaning systems. Ready for readings, ads, and visual case extraction.",
+  "plannedModules": [
+    "Saussure & Peirce: Signifier, Signified, Icon/Index/Symbol",
+    "Denotation, Connotation & Barthesian Myth",
+    "Cultural Codes: Residual, Dominant & Emergent",
+    "Applied Brand & Advertising Decoding"
+  ],
+  "message": "This subject slot is pre-wired into the Study Hub navigation, global search, and layout shell. Drop your course folder or playlist anytime to populate all 4 pedagogical sub-tabs, animated visuals, and practice cases."
+}

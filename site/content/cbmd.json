@@ -1,0 +1,14 @@
+{
+  "id": "cbmd",
+  "code": "CBMD",
+  "title": "Fundamentals of Product Consumer Behavior: Consumer Behavior & Marketing Decisions",
+  "status": "upcoming",
+  "summary": "Perception, motivation, attitude formation, heuristics, decision journeys, and translating behavioral insights into marketing decisions.",
+  "plannedModules": [
+    "Perception, Attention & Memory",
+    "Motivation, Involvement & Attitudes",
+    "Heuristics, Biases & Decision-Making",
+    "Social Influence & Cultural Consumption"
+  ],
+  "message": "This subject slot is pre-wired into the Study Hub navigation, global search, and layout shell. Drop your course folder or playlist anytime to populate all 4 pedagogical sub-tabs, animated visuals, and practice cases."
+}
