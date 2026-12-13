@@ -88,14 +88,14 @@
   }
   function renderStart() { return `<article class="page start">${HB.start.html}</article>`; }
   function renderCases() {
-    let h = `<article class="page"><div class="phead"><div class="src">All class and seminar cases</div><h1>Case Lab</h1><p class="lede">Every case from the sessions and seminars, solved the way the end-term marks it: verdict first, working with units, what it means, and what the examiner is looking for. Press <b>Play the case</b> to step through the working with the arrow keys.</p></div><div class="col">`;
+    let h = `<article class="page"><div class="phead"><div class="src">All class and seminar cases</div><h1>Case Lab</h1><p class="lede">Every case from the sessions and seminars, solved the way the end-term marks it: verdict first, working with units, what it means, and what the examiner is looking for. Press <b>Watch the solution</b> on any case: it plays by itself with narration, highlights the exhibit numbers in use and writes out the working.</p></div><div class="col">`;
     HB.caseOrder.forEach(group => {
       h += `<h2 id="cl-${slug(group.title)}">${esc(group.title)}</h2>`;
       group.ids.forEach(id => { h += `<div data-case="${id}"></div>`; });
     });
     return h + '</div></article>';
   }
-  function renderLab() { return `<article class="page"><div class="phead"><div class="src">Every formula in the course, with live calculators</div><h1>Formula Lab</h1><p class="lede">Change any input and the working rewrites itself. Each calculator shows the formula, the substitution and the decision rule, in the order you should write them in the paper.</p></div><div class="body"><div class="col">${HB.lab}</div><aside class="margin"><div class="note key"><h5>The one test</h5><p style="margin:0">Value is created when the return on the capital used beats the cost of that capital: <b>ROIC &gt; WACC</b>, or <b>economic profit &gt; 0</b>.</p></div></aside></div></article>`; }
+  function renderLab() { return `<article class="page"><div class="phead"><div class="src">Every formula in the course, with live calculators</div><h1>Formula Lab</h1><p class="lede">Change any input and the working updates. Each calculator shows the formula, the substitution and the decision rule, in the order you should write them in the paper.</p></div><div class="body"><div class="col">${HB.lab}</div><aside class="margin"><div class="note key"><h5>The test for value creation</h5><p style="margin:0">Value is created when the return on the capital used beats the cost of that capital: <b>ROIC &gt; WACC</b>, or <b>economic profit &gt; 0</b>.</p></div></aside></div></article>`; }
   function renderGlossary() {
     const g = HB.glossary.slice().sort((a, b) => a.k.localeCompare(b.k));
     let h = `<article class="page"><div class="phead"><div class="src">${g.length} terms</div><h1>Glossary A to Z</h1><p class="lede">Every term is linked wherever it appears in the guide. Select a dotted term anywhere to see this card in place.</p></div><div class="col"><div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th><th>Formula</th></tr></thead><tbody>`;
@@ -111,13 +111,25 @@
 
   /* ---------- case rendering ---------- */
   function exhibitTable(ex, ei) {
-    let h = `<div class="exh"><b>${ex.t}</b><div class="tw"><table data-ex="${ei}"><thead><tr>${ex.head.map((c, i) => `<th class="${i ? 'n' : ''}">${c}</th>`).join('')}</tr></thead><tbody>`;
+    let h = `<div class="exh"><b>${ex.t}</b>${ex.note ? `<div class="exn">${ex.note}</div>` : ''}<div class="tw"><table data-ex="${ei}"><thead><tr>${ex.head.map((c, i) => `<th class="${i ? 'n' : ''}">${c}</th>`).join('')}</tr></thead><tbody>`;
     ex.rows.forEach((r, ri) => { h += `<tr>${r.map((c, ci) => `<td class="${ci ? 'n' : ''}" data-rc="${ri}-${ci}">${c}</td>`).join('')}</tr>`; });
     return h + '</tbody></table></div></div>';
   }
   HB.exhibitTable = exhibitTable;
+  // Paragraphs in a brief that introduce "Exhibit N" are moved next to that exhibit's first table
+  function placeExhibitNotes(c) {
+    if (c._placed || !c.brief || !c.ex) return; c._placed = true;
+    const d = document.createElement('div'); d.innerHTML = c.brief;
+    [...d.children].forEach(el => {
+      const m = el.textContent.trim().match(/^Exhibit\s+([0-9]+[A-Z]?)\b/i); if (!m) return;
+      const ex = c.ex.find(x => new RegExp('^Exhibit\\s+' + m[1] + '\\b', 'i').test(x.t.replace(/<[^>]+>/g, '')));
+      if (!ex) return; ex.note = (ex.note || '') + el.outerHTML; el.remove();
+    });
+    c.brief = d.innerHTML;
+  }
   function renderCase(c) {
-    let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div>${c.theatre ? `<button class="play" data-theatre="${c.id}" aria-label="Play the case ${esc(c.title.replace(/<[^>]+>/g, ''))} step by step"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play the case</button>` : ''}</div><div class="case-b">${c.brief || ''}`;
+    placeExhibitNotes(c);
+    let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div><button class="play" data-video="${c.id}" aria-label="Watch the solution to ${esc(c.title.replace(/<[^>]+>/g, ''))}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the solution <small>${fmtT(HB.videoLength(c))}</small></button></div><div class="sv" id="sv-${c.id}" hidden></div><div class="case-b">${c.brief || ''}`;
     (c.ex || []).forEach((ex, i) => { h += exhibitTable(ex, i); });
     (c.qs || []).forEach((q, i) => {
       const sid = `sol-${c.id}-${i}`;
@@ -345,38 +357,78 @@
     const d = say(h, 'a'); const last = log.lastElementChild; last._res = res;
   }
 
-  /* ---------- Case Theatre ---------- */
-  const th = $('#theatre'); let TH = null;
-  function openTheatre(id) {
-    const c = HB.cases[id]; if (!c || !c.theatre) return;
-    TH = { c, i: -1, lamp: true };
-    th.innerHTML = `<div class="th-top"><span class="rec"><i></i>CASE THEATRE</span><b>${c.title}</b><span class="sp"></span><button data-th="lamp" aria-pressed="true">Torch on (T)</button><button data-th="close">Close (Esc)</button></div>
-      <div class="th-stage"><div class="th-panel th-ex"><h4>Exhibits</h4>${(c.ex || []).map(exhibitTable).join('')}</div><div class="th-panel th-work"><h4>Working, as you would write it</h4><div class="lines"></div></div><div class="torch"></div></div>
-      <div class="th-cap"><p aria-live="polite">Press → or Space to start. Each step lights the numbers it uses.</p><div class="ctrls"><button data-th="prev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-th="next" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button data-th="restart" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button></div><div class="th-prog"><i style="width:0"></i></div></div>`;
-    th.hidden = false; th.classList.add('lamp'); document.body.style.overflow = 'hidden';
-    $('[data-th="next"]', th).focus();
+  /* ---------- Solution video: plays the whole case by itself ---------- */
+  const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  function videoSteps(c) {
+    if (c.theatre) return c.theatre.map((s, i) => ({ ...s, ch: s.l && s.l[0] && s.l[0][1] === 'h' ? plain(s.l[0][0]) : null }));
+    // build from the written solution: question → working (in chunks) → verdict
+    const steps = [];
+    (c.qs || []).forEach((q, qi) => {
+      steps.push({ ch: 'Q' + (qi + 1), cap: plain(q.q), l: [['Question ' + (qi + 1), 'h']] });
+      const lines = (q.work || '').split('\n').map(x => x.replace(/\s+$/, '')).filter(Boolean);
+      for (let i = 0; i < lines.length; i += 3) steps.push({ cap: i === 0 ? 'Here is the working, line by line.' : 'Continuing the working.', l: lines.slice(i, i + 3).map(x => [x]) });
+      steps.push({ cap: plain(q.thesis), l: [[plain(q.thesis), q.neg ? 'x' : 'v']] });
+    });
+    return steps;
   }
-  function closeTheatre() { th.hidden = true; th.innerHTML = ''; document.body.style.overflow = ''; TH = null; }
-  function thStep(d) {
-    if (!TH) return; const steps = TH.c.theatre; const ni = Math.max(-1, Math.min(steps.length - 1, TH.i + d)); if (ni === TH.i && d) return;
-    TH.i = ni; const lines = $('.th-work .lines', th); lines.innerHTML = '';
-    $$('.th-ex td, .th-ex th', th).forEach(x => x.classList.remove('lit'));
-    $$('.th-ex .exh', th).forEach(x => x.classList.remove('dim'));
-    steps.slice(0, TH.i + 1).forEach((s, k) => (s.l || []).forEach(L => { const p = document.createElement('div'); p.className = 'line ' + (L[1] || ''); p.innerHTML = L[0]; lines.appendChild(p); if (k < TH.i) p.classList.add('in'); else requestAnimationFrame(() => setTimeout(() => p.classList.add('in'), 120 * Array.prototype.indexOf.call(lines.children, p) % 900)); }));
-    const s = steps[TH.i];
-    $('.th-cap p', th).innerHTML = s ? s.cap : 'Press → or Space to start. Each step lights the numbers it uses.';
-    $('.th-prog i', th).style.width = ((TH.i + 1) / steps.length * 100) + '%';
-    const stage = $('.th-stage', th); let first = null;
-    if (s && s.lit) {
-      const exUsed = new Set(s.lit.map(x => x[0]));
-      $$('.th-ex .exh', th).forEach((x, k) => { if (!exUsed.has(k)) x.classList.add('dim'); });
-      s.lit.forEach(([e, r, cc]) => { const cell = $(`.th-ex table[data-ex="${e}"] td[data-rc="${r}-${cc}"]`, th); if (cell) { cell.classList.add('lit'); first = first || cell; } });
+  const secsFor = s => Math.max(3.6, plain(s.cap || '').split(' ').length * 0.42 + (s.l ? s.l.length * 0.5 : 0));
+  const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  HB.videoLength = c => videoSteps(c).reduce((a, s) => a + secsFor(s), 0);
+  let liveVideo = null;
+  function pickVoice() { const v = (window.speechSynthesis && speechSynthesis.getVoices()) || []; return v.find(x => /en-IN/i.test(x.lang)) || v.find(x => /Google UK English Female|Samantha|Daniel|Google US English/.test(x.name)) || v.find(x => /^en/i.test(x.lang)) || null; }
+  function mountVideo(host, c) {
+    if (liveVideo && liveVideo.host !== host) liveVideo.stop();
+    const steps = videoSteps(c); const durs = steps.map(secsFor); const total = durs.reduce((a, b) => a + b, 0);
+    const starts = durs.map((d, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+    const chapters = steps.map((s, i) => s.ch ? { i, label: s.ch } : null).filter(Boolean);
+    host.hidden = false;
+    host.innerHTML = `<div class="sv-stage"><div class="sv-ex"><div class="sv-label">Exhibit in use</div><div class="sv-exbody"></div></div><div class="sv-work"><div class="sv-label">Working, as you would write it</div><div class="sv-lines"></div></div></div>
+      <p class="sv-cap" aria-live="polite"></p>
+      <div class="sv-bar"><button class="sv-pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3"/></svg></button>
+      <div class="sv-track"><input type="range" min="0" max="1000" value="0" aria-label="Video timeline"><div class="sv-ticks">${chapters.map(ch => `<i style="left:${starts[ch.i] / total * 100}%"></i>`).join('')}</div></div>
+      <span class="sv-time">0:00 / ${fmtT(total)}</span>
+      <button class="sv-snd" aria-pressed="true" aria-label="Narration on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <select class="sv-speed" aria-label="Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+      <button class="sv-fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      ${chapters.length ? `<div class="sv-chaps">${chapters.map(ch => `<button data-i="${ch.i}">${esc(ch.label)}</button>`).join('')}</div>` : ''}`;
+    const $h = s => host.querySelector(s);
+    const st = { t: 0, k: -1, playing: false, speed: 1, voice: store.get('voice', true), raf: 0, last: 0 };
+    $h('.sv-snd').setAttribute('aria-pressed', st.voice); host.classList.toggle('mute', !st.voice);
+    const exTables = (c.ex || []).map((ex, i) => exhibitTable(ex, i));
+    function showStep(k, fromSeek) {
+      st.k = k; const s = steps[k];
+      const lines = $h('.sv-lines'); lines.innerHTML = '';
+      steps.slice(0, k + 1).forEach((ss, j) => (ss.l || []).forEach(L => { const d = document.createElement('div'); d.className = 'sv-line ' + (L[1] || ''); d.innerHTML = L[0]; if (j < k || fromSeek) d.classList.add('in'); lines.appendChild(d); }));
+      const fresh = $$('.sv-line:not(.in)', lines); fresh.forEach((d, i) => setTimeout(() => d.classList.add('in'), 180 + i * 420 / st.speed));
+      lines.scrollTop = lines.scrollHeight;
+      // exhibit: show only the tables this step uses (or the first one)
+      const used = s.lit ? [...new Set(s.lit.map(x => x[0]))] : null;
+      const body = $h('.sv-exbody'); const want = (used || (exTables.length ? [Math.min(exTables.length - 1, used ? used[0] : 0)] : [])).join(',');
+      if (!exTables.length) { body.innerHTML = `<div class="sv-q">${esc(plain(c.title))}</div>`; }
+      else if (body.dataset.show !== want || !used) { body.dataset.show = want; body.innerHTML = want.split(',').filter(Boolean).map(i => exTables[+i]).join(''); }
+      $$('td.lit', body).forEach(x => x.classList.remove('lit'));
+      (s.lit || []).forEach(([e, r, cc]) => { const cell = body.querySelector(`table[data-ex="${e}"] td[data-rc="${r}-${cc}"]`); if (cell) { cell.classList.add('lit'); cell.scrollIntoView({ block: 'nearest' }); } });
+      $h('.sv-cap').innerHTML = s.cap;
+      $$('.sv-chaps button', host).forEach(b => b.classList.toggle('on', +b.dataset.i <= k && !chapters.some(ch => ch.i > +b.dataset.i && ch.i <= k)));
+      if (st.voice && st.playing && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(plain(s.cap).replace(/₹/g, 'rupees ').replace(/£/g, 'pounds ').replace(/ Cr\b/g, ' crore')); const v = pickVoice(); if (v) u.voice = v; u.rate = Math.min(1.6, .98 * st.speed); speechSynthesis.speak(u); }
     }
-    const target = first || lines.lastElementChild;
-    if (target) {
-      target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      setTimeout(() => { const sr = stage.getBoundingClientRect(), r = target.getBoundingClientRect(); stage.style.setProperty('--tx', (r.left + r.width / 2 - sr.left) + 'px'); stage.style.setProperty('--ty', (r.top + r.height / 2 - sr.top) + 'px'); $('.torch', th).style.background = `radial-gradient(circle 210px at ${r.left + r.width / 2 - sr.left}px ${r.top + r.height / 2 - sr.top}px, transparent 0, transparent 50%, rgba(5,8,7,.62) 100%)`; }, 260);
-    }
+    function stepAt(t) { let k = 0; for (let i = 0; i < starts.length; i++) if (t >= starts[i]) k = i; return k; }
+    function ui() { $h('input[type=range]').value = Math.round(st.t / total * 1000); $h('.sv-time').textContent = fmtT(st.t) + ' / ' + fmtT(total); host.style.setProperty('--p', (st.t / total * 100) + '%'); }
+    function tick(now) { if (!st.playing) return; const dt = (now - st.last) / 1000 * st.speed; st.last = now; st.t = Math.min(total, st.t + dt); const k = stepAt(st.t); if (k !== st.k) showStep(k); ui(); if (st.t >= total) { pause(); host.classList.add('ended'); return; } st.raf = requestAnimationFrame(tick); }
+    function play() { if (st.t >= total) { st.t = 0; st.k = -1; } host.classList.remove('ended'); st.playing = true; st.last = performance.now(); $h('.sv-pp').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3"/></svg>'; $h('.sv-pp').setAttribute('aria-label', 'Pause'); const k = stepAt(st.t); if (k !== st.k) showStep(k); else if (st.voice) showStep(k, true); st.raf = requestAnimationFrame(tick); }
+    function pause() { st.playing = false; cancelAnimationFrame(st.raf); try { speechSynthesis.cancel(); } catch (e) { } $h('.sv-pp').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" style="fill:currentColor;stroke:none"/></svg>'; $h('.sv-pp').setAttribute('aria-label', 'Play'); }
+    function seek(t) { st.t = Math.max(0, Math.min(total - .01, t)); const k = stepAt(st.t); showStep(k, true); ui(); if (st.playing) { st.last = performance.now(); } }
+    $h('.sv-pp').onclick = () => st.playing ? pause() : play();
+    $h('input[type=range]').oninput = e => { seek(e.target.value / 1000 * total); };
+    $h('.sv-speed').onchange = e => { st.speed = +e.target.value; };
+    $h('.sv-snd').onclick = () => { st.voice = !st.voice; store.set('voice', st.voice); $h('.sv-snd').setAttribute('aria-pressed', st.voice); $h('.sv-snd').setAttribute('aria-label', st.voice ? 'Narration on' : 'Narration off'); host.classList.toggle('mute', !st.voice); if (!st.voice) try { speechSynthesis.cancel(); } catch (e) { } };
+    $h('.sv-fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else host.requestFullscreen && host.requestFullscreen(); };
+    host.querySelectorAll('.sv-chaps button').forEach(b => b.onclick = () => { seek(starts[+b.dataset.i]); if (!st.playing) play(); });
+    host.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); st.playing ? pause() : play(); } if (e.key === 'ArrowRight') seek(st.t + 5); if (e.key === 'ArrowLeft') seek(st.t - 5); };
+    host.tabIndex = -1;
+    liveVideo = { host, stop() { pause(); } };
+    showStep(0, true); ui(); play(); host.focus({ preventScroll: true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause();
   }
 
   /* ---------- events ---------- */
@@ -387,8 +439,7 @@
     const rv = e.target.closest('.reveal'); if (rv) { const s = document.getElementById(rv.getAttribute('aria-controls')); const open = rv.getAttribute('aria-expanded') !== 'true'; rv.setAttribute('aria-expanded', open); rv.textContent = open ? 'Hide solution' : 'Show solution'; s.hidden = !open; if (open) linkTerms(s.parentNode); return; }
     const term = e.target.closest('.term'); if (term) { e.preventDefault(); if (popFor === term) closePop(); else openPop(term); return; }
     if (!e.target.closest('.pop')) closePop();
-    const pl = e.target.closest('[data-theatre]'); if (pl) { openTheatre(pl.dataset.theatre); return; }
-    const tb = e.target.closest('[data-th]'); if (tb) { const k = tb.dataset.th; if (k === 'close') closeTheatre(); if (k === 'next') thStep(1); if (k === 'prev') thStep(-1); if (k === 'restart') { TH.i = -1; thStep(0); } if (k === 'lamp') { th.classList.toggle('lamp'); tb.setAttribute('aria-pressed', th.classList.contains('lamp')); tb.textContent = th.classList.contains('lamp') ? 'Torch on (T)' : 'Torch off (T)'; } return; }
+    const pl = e.target.closest('[data-video]'); if (pl) { const id = pl.dataset.video; const host = document.getElementById('sv-' + id); if (!host.hidden && liveVideo && liveVideo.host === host) { liveVideo.stop(); host.hidden = true; host.innerHTML = ''; pl.firstChild.nextSibling.nodeValue = 'Watch the solution '; return; } mountVideo(host, HB.cases[id]); pl.firstChild.nextSibling.nodeValue = 'Close the video '; host.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const res = e.target.closest('.ask-log [data-res]'); if (res) { e.preventDefault(); const r = res.closest('.a')._res[+res.dataset.res]; if (r.anchor) sessionStorage.setItem('hbcv-anchor', r.anchor); HB.go(r.href); return; }
     const chip = e.target.closest('.ask-chips button'); if (chip) { answer(chip.dataset.q); return; }
     const li = e.target.closest('.pal-results li[data-i]'); if (li) { openResult(palList[+li.dataset.i]); return; }
@@ -396,7 +447,6 @@
     if (e.target === pal) closePal();
   });
   document.addEventListener('keydown', e => {
-    if (TH && !th.hidden) { if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); thStep(1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); thStep(-1); } else if (e.key === 'Escape') closeTheatre(); else if (e.key.toLowerCase() === 't') $('[data-th="lamp"]', th).click(); return; }
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
     if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openPal(); return; }
     if (!pal.hidden) {
@@ -409,14 +459,17 @@
   });
   palIn.addEventListener('input', drawPal);
   $('#searchBtn').onclick = openPal;
-  $('#themeBtn').onclick = () => { const d = document.documentElement; const nt = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = nt; store.set('theme', nt); try { localStorage.setItem('hbcv-theme', nt); } catch (e) { } window.dispatchEvent(new Event('hbcv-theme')); };
+  const THEMES = { light: 'Paper', dark: 'Night', slate: 'Slate' };
+  const labelTheme = () => { const t = document.documentElement.dataset.theme || 'light'; $('#themeBtn').setAttribute('aria-label', `Theme: ${THEMES[t]}. Switch theme`); $('#themeBtn').title = `Theme: ${THEMES[t]} (click for ${THEMES[{ light: 'dark', dark: 'slate', slate: 'light' }[t]]})`; };
+  $('#themeBtn').onclick = () => { const d = document.documentElement; const nt = { light: 'dark', dark: 'slate', slate: 'light' }[d.dataset.theme || 'light']; d.dataset.theme = nt; try { localStorage.setItem('hbcv-theme', nt); } catch (e) { } labelTheme(); HB.toast('Theme: ' + THEMES[nt]); window.dispatchEvent(new Event('hbcv-theme')); };
+  labelTheme();
   $('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
   $('#scrim').onclick = () => document.body.classList.remove('nav-open');
   $('#askFab').onclick = () => { ask.hidden = false; $('#askFab').hidden = true; if (!log.children.length) say(`Ask about any concept or case, or type numbers to run a calculator:<pre>roic 40 400 10%\nep 40 400 10%\nltv 1200 24 12000\nnpv 10% -100 30 40 50\nirr -100 30 40 50\nev 70% 10 -10\nmoic 60 240 5\ntsr 400 520 40</pre>`, 'a'); $('#askInput').focus(); };
   $('#askClose').onclick = () => { ask.hidden = true; $('#askFab').hidden = false; $('#askFab').focus(); };
   $('#askChips').innerHTML = ['Why can growth destroy value?', 'ep 40 400 10%', 'What is capital turns?', 'Build vs buy', 'marginal ROIC'].map(q => `<button data-q="${esc(q)}">${esc(q)}</button>`).join('');
   $('#askForm').onsubmit = e => { e.preventDefault(); const v = $('#askInput').value.trim(); if (v) { answer(v); $('#askInput').value = ''; } };
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { if (liveVideo) liveVideo.stop(); route(); });
   window.addEventListener('resize', () => closePop());
   window.addEventListener('scroll', () => { if (!pop.hidden && popFor) { const r = popFor.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) closePop(); } }, { passive: true });
 

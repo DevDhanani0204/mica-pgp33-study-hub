@@ -43,30 +43,30 @@ HB.start.html = `
 <section class="hero">
   <div>
     <h1><span class="strike">Profit</span> is not value.</h1>
-    <p class="sub">A business creates value only when it earns more on its capital than that capital costs. Every session of HBCV is a different way of testing that one idea, and so is every case in the paper.</p>
+    <p class="sub">A business creates value only when it earns more on its capital than that capital costs. Every HBCV session applies this test to a different decision, and the end-term cases do the same.</p>
     <div class="cta"><a class="btn" href="#/t/value">Start with topic 1</a><a class="btn ghost" href="#/cases">Open the Case Lab</a></div>
   </div>
   <div class="engine" id="engine"></div>
 </section>
 
 <h2 id="paper">What the paper expects</h2>
-<p>The end-term is <b>100 marks of cases</b>. It comes in one of two shapes, and the same method works for both:</p>
+<p>The end-term is <b>100 marks of cases</b>, set in one of two formats. The same answer method works for both:</p>
 <div class="grid2">
   <div class="card"><h4>2 cases × 50 marks</h4><p>Long, integrated cases like NexaGroup, Kaveri or AlphaCare. Expect four or five parts per case: diagnose where value is made, calculate, compare options, recommend, and give a plan with risks and KPIs.</p></div>
   <div class="card"><h4>4 cases × 25 marks</h4><p>Shorter cases like RetailCo, LearnFast, ServeQuick or NovaBite, each built around one or two tools. Expect two or three parts: calculate, interpret, recommend.</p></div>
 </div>
-<p>The course outline says the end-term asks you to <b>apply concepts and calculations to an unfamiliar business problem, compare alternatives, and recommend by calculating value and implementation risk</b> (CO1–CO3). In practice that means: numbers decide, but the marks go to the judgement you build on them.</p>
+<p>The course outline says the end-term asks you to <b>apply concepts and calculations to an unfamiliar business problem, compare alternatives, and recommend by calculating value and implementation risk</b> (CO1–CO3). In practice: show the calculations, then use them to compare the options and make a recommendation, with the risks stated.</p>
 <div class="callout brass"><b>How to split your effort by marks</b>Spend time in proportion to marks: a 50-mark case gets half your time, a 25-mark case a quarter. Inside a case, read the whole thing once before calculating; most parts reuse the same NOPAT and capital figures.</div>
 
-<h2 id="layout">Laying out a case answer for full credit</h2>
-<p>Use the same six blocks every time. Examiners mark method, so show it even when the final number is obvious.</p>
+<h2 id="layout">How to lay out a case answer</h2>
+<p>Use the same six parts for every question. Method carries marks, so show it even when the final number is obvious.</p>
 <ol class="steps">
-<li><b>Verdict first.</b> One or two lines that answer the question asked: "Prioritise Option B; it creates the most economic profit (£10.5m) and fits existing capabilities." A marker should know your answer before reading your working.</li>
-<li><b>Diagnose.</b> Where is value being created or destroyed today? ROIC vs WACC by business, margin vs capital turns, where the profit pool sits. Name the lever that matters.</li>
+<li><b>Answer first.</b> One or two lines that answer the question asked, for example: "Prioritise Option B; it creates the most economic profit (£10.5m) and fits existing capabilities." The examiner should see your answer before your working.</li>
+<li><b>Diagnose.</b> Where is value created or destroyed today? ROIC vs WACC by business, margin vs capital turns, where the profit pool sits. Name the lever that matters most.</li>
 <li><b>Calculate.</b> Formula in words, then substitution, then the result with units (£m, ₹ Cr, %, months). Put several options in one table. Use incremental figures for any new investment.</li>
-<li><b>Compare and decide.</b> Rank options on the measure that fits the question (EP or NPV for value, ROIC for efficiency, payback for risk). Say why that measure, and where the measures disagree, which one wins and why.</li>
+<li><b>Compare and decide.</b> Rank the options on the measure that fits the question (EP or NPV for value, ROIC for efficiency, payback for risk). Say why you chose that measure, and if the measures disagree, which one you follow and why.</li>
 <li><b>Risks and assumptions.</b> The two or three assumptions that would flip the answer (occupancy, adoption rate, churn, cannibalisation, exit multiple), with the break-even value where you can compute it.</li>
-<li><b>Plan and KPIs.</b> Sequencing (quick wins vs structural), owners, and two or three KPIs that trace to margin or capital turns, so the board can see within 12 months whether it is working.</li>
+<li><b>Plan and KPIs.</b> Sequencing (quick wins vs structural changes), owners, and two or three KPIs linked to margin or capital turns, so the board can check progress within 12 months.</li>
 </ol>
 <div class="layout">Q2 (12 marks)  VERDICT: Reject the AI layer for now; keep Phase 1.
 Diagnose: Phase 1 earns 36.3% on £1.2m (WACC 12%) → creates value.
@@ -86,8 +86,8 @@ KPI:      Automation rate, cost per contact, escalation rate, CSAT.</div>
 <tr><td><b>CO4</b> Build and defend a three-year value-creation plan</td><td>Chosen initiatives with reasons, FY0 → FY3 revenue, EBIT, IC, ROIC, EP, EV; what you will stop doing; KPIs and owners. (Mainly in the viva, but the 50-mark case can ask for it.)</td></tr>
 </tbody></table></div>
 
-<h2 id="finder">Which tool fits the question?</h2>
-<p>Open the branch that matches the case. Each leaf opens the topic.</p>
+<h2 id="finder">Which method fits the question?</h2>
+<p>Open the branch that matches the question. Each answer links to its topic.</p>
 <details class="tree" open><summary>Is the business (or a division) creating value at all?</summary>
   <div class="leaf">NOPAT → ROIC → compare with WACC → economic profit. Split ROIC into margin × capital turns to find the lever. <a href="#/t/value">Topic 1</a> · <a href="#/t/advantage">Topic 4</a></div>
   <details><summary>Several companies or divisions, different sizes or WACCs?</summary><div class="leaf">Rank by EP, not ROIC: EP = spread × capital. Then check TSR and multiples for what the market expects. <a href="#/t/measure">Topic 13</a></div></details>
@@ -104,7 +104,7 @@ KPI:      Automation rate, cost per contact, escalation rate, CSAT.</div>
 <details class="tree"><summary>Where should an industry or value chain be entered?</summary>
   <div class="leaf">Market size → profit pool by segment → Five Forces explain why → barriers to entry. <a href="#/t/industry">Topic 3</a></div>
 </details>
-<details class="tree"><summary>Margins have collapsed: what do we cut?</summary>
+<details class="tree"><summary>Margins have fallen sharply: which costs should change?</summary>
   <div class="leaf">Good vs bad costs; cost drivers by category; quick wins vs structural; protect what differentiates; KPIs to track. <a href="#/t/cost">Topic 8</a></div>
 </details>
 <details class="tree"><summary>Build, buy, partner or franchise? A deal or an acquisition price?</summary>
@@ -117,34 +117,34 @@ KPI:      Automation rate, cost per contact, escalation rate, CSAT.</div>
 <details class="tree"><summary>Uncertain bets: new products, disruption, pilots?</summary>
   <div class="leaf">Expected value, break-even probability, scenarios (downside first), staged EV and option value, 70/20/10 portfolio. <a href="#/t/innovation">Topic 12</a></div>
 </details>
-<details class="tree"><summary>A group with several businesses and limited capital: what's the plan?</summary>
+<details class="tree"><summary>A group with several businesses and limited capital: what should the three-year plan be?</summary>
   <div class="leaf">Divisional ROIC and EP, share of capital vs share of EBIT, rank growth by incremental EP, add margin and capital levers, roll up FY3 ROIC/EP/EV, split EV gain into better business vs re-rating. <a href="#/t/ceo">Topic 14</a></div>
 </details>
 
 <h2 id="formulas">Formula sheet</h2>
-<p>Every formula used in the course. Live versions are in the <a href="#/lab">Formula Lab</a>.</p>
+<p>Every formula used in the course. Calculators for each are in the <a href="#/lab">Formula Lab</a>.</p>
 <div class="tw"><table><thead><tr><th>Measure</th><th>Formula</th><th>When to use it</th></tr></thead><tbody>
 ${HB.formulas.map(f => `<tr id="fs-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48)}"><td><b>${f[0]}</b></td><td><code>${f[1]}</code></td><td>${f[2]}</td></tr>`).join('')}
 </tbody></table></div>
 
 <h2 id="lasthour">Last-hour sheet</h2>
 <div class="grid2">
-<div class="card"><h4>The one test</h4><p>ROIC &gt; WACC creates value. EP &gt; 0 says how much. Revenue and profit growth say nothing on their own.</p></div>
-<div class="card"><h4>Only two levers</h4><p>ROIC = margin × capital turns. Every initiative works through one of them, or through growth at ROIC above WACC.</p></div>
-<div class="card"><h4>Judge the increment</h4><p>New money is judged on its own ROIC. A great average can hide a value-destroying project (RetailCo expansion 5.76%, ServeQuick Phase 2 7.4%).</p></div>
-<div class="card"><h4>EP beats ROIC for ranking</h4><p>EP = spread × capital. PharmaNova (24% on ₹3,000 Cr) creates more than DataFlow (40% on ₹750 Cr).</p></div>
-<div class="card"><h4>Unit economics</h4><p>Contribution, then CAC, LTV, LTV/CAC, payback. Retention and price usually beat more acquisition spend.</p></div>
-<div class="card"><h4>Revenue max ≠ profit max</h4><p>Raising price loses volume; it still adds profit if volume falls by less than −Δp ÷ (CM% + Δp).</p></div>
-<div class="card"><h4>NPV for choosing</h4><p>For mutually exclusive options, the highest NPV wins. IRR and payback are checks on efficiency and risk.</p></div>
-<div class="card"><h4>PE gains have three sources</h4><p>Better EBITDA, a higher multiple, paying down debt. Only the first is a better business.</p></div>
-<div class="card"><h4>Pay for synergies, not hope</h4><p>Max premium = PV(synergies) − integration costs. Cost synergies are surer than revenue synergies.</p></div>
-<div class="card"><h4>Stage uncertain bets</h4><p>Negative EV at full commitment can turn positive when a pilot buys information. Option value = staged EV − full EV.</p></div>
-<div class="card"><h4>Releasing capital is value</h4><p>₹1 of capital released saves WACC on it each year. Selling a sub-WACC unit can raise EP even at a book loss.</p></div>
-<div class="card"><h4>Always end with KPIs</h4><p>Two or three, each traced to margin or capital turns, with an owner and a 12-month target.</p></div>
+<div class="card"><h4>Test for value creation</h4><p>ROIC &gt; WACC means value is created; EP &gt; 0 measures how much. Revenue or profit growth alone does not show value creation.</p></div>
+<div class="card"><h4>Two levers of ROIC</h4><p>ROIC = NOPAT margin × capital turns. Every initiative works through one of them, or through growth at ROIC above WACC.</p></div>
+<div class="card"><h4>Judge new investment on its own return</h4><p>Use incremental ROIC for new money. A good average can hide a project below WACC (RetailCo expansion 5.76%, ServeQuick Phase 2 7.4%).</p></div>
+<div class="card"><h4>Rank companies by EP, not ROIC</h4><p>EP = spread × capital. PharmaNova (24% on ₹3,000 Cr) creates more than DataFlow (40% on ₹750 Cr).</p></div>
+<div class="card"><h4>Unit economics order</h4><p>Contribution, then CAC, LTV, LTV/CAC and payback. In the LearnFast case, retention and price created more value than extra acquisition spend.</p></div>
+<div class="card"><h4>Revenue-maximising vs profit-maximising price</h4><p>A price rise loses volume but still adds contribution if volume falls by less than −Δp ÷ (CM% + Δp).</p></div>
+<div class="card"><h4>Choosing between options</h4><p>For mutually exclusive options, choose the highest NPV. Use IRR and payback as checks on efficiency and risk.</p></div>
+<div class="card"><h4>Sources of a PE return</h4><p>Higher EBITDA, a higher exit multiple and debt repayment. Only the first reflects a better business.</p></div>
+<div class="card"><h4>Acquisition price and synergies</h4><p>Maximum premium = PV(synergies) − integration costs. Cost synergies are more reliable than revenue synergies.</p></div>
+<div class="card"><h4>Staging uncertain investments</h4><p>A bet with negative EV at full commitment can have positive EV when a pilot comes first. Option value = staged EV − full EV.</p></div>
+<div class="card"><h4>Releasing capital</h4><p>Each ₹1 of capital released saves the WACC charge on it every year. Selling a unit earning below WACC can raise EP even at a book loss.</p></div>
+<div class="card"><h4>Finish with KPIs</h4><p>Two or three KPIs, each linked to margin or capital turns, with an owner and a 12-month target.</p></div>
 </div>
 
-<h2 id="errata">Errors and ambiguities found in the class material</h2>
-<p>Every number in this guide was recomputed in code. These are the places where the class files are wrong, inconsistent, or need an assumption stated in the exam.</p>
+<h2 id="errata">Errors and ambiguities in the class material</h2>
+<p>Every number in this guide was recomputed. These are the places where the class files are wrong or inconsistent, or where you need to state an assumption in the exam.</p>
 <div class="tw"><table><thead><tr><th>Where</th><th>What the material says</th><th>What is correct / what to write</th></tr></thead><tbody>
 <tr><td>Session 14 deck, slide 16 (Discussion Q2)</td><td>"InfraCore: ROIC equals WACC."</td><td>InfraCore ROIC = 640 ÷ 8,000 = 8% vs WACC 10%: EP −₹160 Cr. The company with ROIC = WACC is <b>SwiftRetail</b> (180 ÷ 1,500 = 12% = 12%, EP 0), as the case document says.</td></tr>
 <tr><td>Session 11 Brewster case vs Session 11/12 workbook</td><td>Purchase price £65m "(10.8× EBITDA)" but the synergy sheet shows BeanCraft FY2025 EBITDA £7.6m.</td><td>10.8× implies EBITDA of £6.0m; on £7.6m the price is 8.6×. State which EBITDA you use. This guide uses the workbook's £7.6m and flags the gap.</td></tr>
@@ -158,14 +158,14 @@ ${HB.formulas.map(f => `<tr id="fs-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '
 <tr><td>Course outline vs decks</td><td>Outline: S6 Pricing, S7 Capital allocation, S8 Growth, S9 Cost, S10 Build/buy/partner, S11 Digital, S12 M&amp;A, S13 Customer value, S14 Innovation, S15 Measuring, S16 CEO.</td><td>Decks as taught: S7 Growth, S8 Cost, S9 Deals &amp; PE, S10 AlphaCare (build/buy/franchise), S11 Brewster (build vs buy, M&amp;A), S12 Digital, S13 Innovation, S14 Measuring, S15–16 CEO challenge. No decks were shared for S6, S10, S11; those topics are built from the case files.</td></tr>
 </tbody></table></div>
 
-<h2 id="map">The course on one page</h2>
+<h2 id="map">Topic map</h2>
 <div class="mapgrid" id="topicMap">${''}</div>
 <h2 id="how">How to use this guide</h2>
 <ol class="steps">
-<li><b>Read the Concept tab, then try to explain it aloud.</b> Every term with a dotted underline opens a definition card with the formula and a link to its topic.</li>
-<li><b>Learn the method in tab (b),</b> including the answer layout for that type of question.</li>
-<li><b>Solve the class cases in tab (c) before opening the solution.</b> Press <b>Play the case</b> to watch the working build up with the numbers lit on the exhibits.</li>
-<li><b>Do the practice in tab (d)</b> and the quick check. Mark the topic learned when you can do the practice without looking.</li>
+<li><b>Read the Concept tab, then explain it aloud without looking.</b> Any term with a dotted underline opens a definition card with its formula and a link to its topic.</li>
+<li><b>Learn the steps in tab (b),</b> including the answer layout for that type of question.</li>
+<li><b>Solve the class cases in tab (c) before opening the solution.</b> Then press <b>Watch the solution</b>: a narrated video plays the full working, highlighting the exhibit numbers as it uses them.</li>
+<li><b>Do the practice in tab (d)</b> and the quick check. Mark the topic learned when you can solve the practice without help.</li>
 <li>Press <kbd>Ctrl</kbd> <kbd>K</kbd> (or <kbd>/</kbd>) anywhere to search; use <b>Ask the guide</b> to run any formula with your own numbers.</li>
 </ol>
 <div class="foot">Prepared for PGP-33 from the HBCV course outline, session decks, case files and seminar workbooks (Section A &amp; B). Concepts are explained in original words; case data is used for study.</div>
