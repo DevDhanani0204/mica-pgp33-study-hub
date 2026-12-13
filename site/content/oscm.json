@@ -88,161 +88,1759 @@
       {
         "group": "Inventory & EOQ",
         "name": "Average Cycle Inventory",
-        "formula": "I_avg = (I_max + I_min) / 2 = Q / 2",
-        "symbols": "Q = order lot size (units); valid when demand depletes stock linearly to 0",
-        "when": "Sawtooth replenishment cycle without safety stock",
+        "source": "Session 8 · EOQ Basis",
+        "formula": "I_avg = Q / 2",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sub",
+              "I",
+              "avg"
+            ]
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "t",
+              1,
+              "Q"
+            ],
+            "2"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "I_avg",
+            "symAst": [
+              "sub",
+              "I",
+              "avg"
+            ],
+            "role": "Output",
+            "desc": "Average units sitting in warehouse inventory over one order cycle."
+          },
+          {
+            "sym": "Q",
+            "symAst": "Q",
+            "role": "Order Quantity",
+            "desc": "Fixed lot size received each order (assumes steady demand depleting down to zero)."
+          }
+        ],
+        "symbols": "I_avg = average inventory held; Q = order quantity (units)",
+        "when": "Sawtooth demand cycle with zero safety stock",
         "calcId": "calc-eoq"
       },
       {
         "group": "Inventory & EOQ",
         "name": "Annual Carrying (Holding) Cost",
-        "formula": "HC = I_avg × C × i",
-        "symbols": "I_avg = average units held; C = unit cost (₹/$); i = annual holding rate as decimal (e.g., 0.20, NOT 20)",
-        "when": "Opportunity cost of capital + storage/insurance/spoilage",
+        "source": "OSCM Extra Class · Carrying Cost",
+        "formula": "HC = (Q / 2) × C × i",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "HC"
+          ],
+          " = ",
+          [
+            "paren",
+            [
+              "frac",
+              [
+                "t",
+                1,
+                "Q"
+              ],
+              "2"
+            ]
+          ],
+          " × ",
+          [
+            "t",
+            2,
+            "C"
+          ],
+          " × ",
+          [
+            "t",
+            3,
+            "i"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "HC",
+            "symAst": "HC",
+            "role": "Output",
+            "desc": "Total annual cost to finance and store cycle inventory (₹ or $ per year)."
+          },
+          {
+            "sym": "Q",
+            "symAst": "Q",
+            "role": "Lot Size",
+            "desc": "Order size; half of Q is held on average across the year."
+          },
+          {
+            "sym": "C",
+            "symAst": "C",
+            "role": "Unit Cost",
+            "desc": "Purchase or landed manufacturing cost of one unit."
+          },
+          {
+            "sym": "i",
+            "symAst": "i",
+            "role": "Holding Rate",
+            "desc": "Annual carrying percentage as a decimal (use 0.20 for 20%, never 20!)."
+          }
+        ],
+        "symbols": "HC = annual carrying cost; H = i × C = annual cost to hold 1 unit",
+        "when": "Computing storage + capital opportunity cost in inventory and logistics trade-offs",
         "calcId": "calc-eoq"
       },
       {
         "group": "Inventory & EOQ",
         "name": "Economic Order Quantity (EOQ)",
-        "formula": "Q* = √(2 · D · S / (i · C))",
-        "symbols": "D = annual demand (units/yr); S = fixed cost per order; H = i·C = annual holding cost per unit",
-        "when": "Constant demand, fixed order cost, balancing ordering vs holding cost",
+        "source": "Session 8 · Practice Q1",
+        "formula": "Q* = √( (2 × D × S) / (i × C) )",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sup",
+              "Q",
+              "*"
+            ]
+          ],
+          " = ",
+          [
+            "sqrt",
+            [
+              "frac",
+              [
+                "row",
+                "2 × ",
+                [
+                  "t",
+                  1,
+                  "D"
+                ],
+                " × ",
+                [
+                  "t",
+                  2,
+                  "S"
+                ]
+              ],
+              [
+                "row",
+                [
+                  "t",
+                  3,
+                  "i"
+                ],
+                " × ",
+                [
+                  "t",
+                  4,
+                  "C"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "Q*",
+            "symAst": [
+              "sup",
+              "Q",
+              "*"
+            ],
+            "role": "Optimal Order",
+            "desc": "Cost-minimizing lot size where annual ordering cost exactly equals carrying cost."
+          },
+          {
+            "sym": "D",
+            "symAst": "D",
+            "role": "Annual Demand",
+            "desc": "Total units demanded over one full year."
+          },
+          {
+            "sym": "S",
+            "symAst": "S",
+            "role": "Setup / Order Cost",
+            "desc": "Fixed administrative, PO, or setup cost incurred every time an order is placed."
+          },
+          {
+            "sym": "i",
+            "symAst": "i",
+            "role": "Holding %",
+            "desc": "Annual carrying rate in decimal form (so i × C = H, unit holding cost/year)."
+          },
+          {
+            "sym": "C",
+            "symAst": "C",
+            "role": "Unit Cost",
+            "desc": "Purchase cost per unit; check Practice Q1 trap of using H directly vs i × C."
+          }
+        ],
+        "symbols": "D = annual demand; S = cost/order; H = i × C = holding cost/unit/yr",
+        "when": "Finding optimal order quantity when demand is steady and fixed order cost trades off against carrying cost",
         "calcId": "calc-eoq"
       },
       {
         "group": "Inventory & EOQ",
         "name": "Annual Ordering Cost",
+        "source": "Session 8 · Inventory",
         "formula": "OC = (D / Q) × S",
-        "symbols": "D/Q = number of replenishment orders per year; at Q*, OC = HC",
-        "when": "Computing total annual inventory cost",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "OC"
+          ],
+          " = ",
+          [
+            "paren",
+            [
+              "frac",
+              [
+                "t",
+                1,
+                "D"
+              ],
+              [
+                "t",
+                2,
+                "Q"
+              ]
+            ]
+          ],
+          " × ",
+          [
+            "t",
+            3,
+            "S"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "OC",
+            "symAst": "OC",
+            "role": "Output",
+            "desc": "Total annual spend on placing replenishment orders."
+          },
+          {
+            "sym": "D",
+            "symAst": "D",
+            "role": "Annual Demand",
+            "desc": "Total yearly demand divided by Q gives orders per year."
+          },
+          {
+            "sym": "Q",
+            "symAst": "Q",
+            "role": "Lot Size",
+            "desc": "Number of units ordered per batch (at Q*, OC equals HC)."
+          },
+          {
+            "sym": "S",
+            "symAst": "S",
+            "role": "Order Cost",
+            "desc": "Fixed cost paid per replenishment order."
+          }
+        ],
+        "symbols": "D/Q = orders per year; S = fixed cost per order",
+        "when": "Comparing Total Cost across candidate order quantities or quantity discounts",
         "calcId": "calc-eoq"
       },
       {
         "group": "Safety Stock & Pooling",
-        "name": "Lead-Time Demand Mean & Std Dev",
-        "formula": "μ_L = D_period × L ; σ_L = σ_period × √L",
-        "symbols": "D_period = mean demand per day/week; σ_period = std dev per period; L = lead time in same periods",
-        "when": "Independent daily/weekly normal demand over lead time L",
+        "name": "Safety Stock & Lead-Time Std Dev",
+        "source": "Sessions 12–14 · YouTube Session 2",
+        "formula": "SS = z × σ_d × √L",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "SS"
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            "z"
+          ],
+          " × ",
+          [
+            "t",
+            2,
+            [
+              "sub",
+              "σ",
+              "d"
+            ]
+          ],
+          " × ",
+          [
+            "sqrt",
+            [
+              "t",
+              3,
+              "L"
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "SS",
+            "symAst": "SS",
+            "role": "Buffer Units",
+            "desc": "Extra buffer inventory held purely to absorb unexpected demand spikes during replenishment."
+          },
+          {
+            "sym": "z",
+            "symAst": "z",
+            "role": "Service Z-Score",
+            "desc": "Standard normal quantile for target Cycle Service Level (e.g., 1.645 for 95%, 2.33 for 99%)."
+          },
+          {
+            "sym": "σ_d",
+            "symAst": [
+              "sub",
+              "σ",
+              "d"
+            ],
+            "role": "Period Std Dev",
+            "desc": "Standard deviation of demand per day or per week (must match L's time unit!)."
+          },
+          {
+            "sym": "L",
+            "symAst": "L",
+            "role": "Lead Time",
+            "desc": "Replenishment lead time; because independent variances add, std dev scales by √L."
+          }
+        ],
+        "symbols": "σ_L = σ_d × √L; ROP = (D_d × L) + SS",
+        "when": "Sizing buffer stock and Reorder Point under uncertain demand during lead time",
         "calcId": "calc-safety"
       },
       {
         "group": "Safety Stock & Pooling",
-        "name": "Safety Stock & Reorder Point",
-        "formula": "SS = z × σ_L = z × σ_period × √L ; ROP = μ_L + SS",
-        "symbols": "z = standard normal quantile for target Cycle Service Level (e.g., 1.645 for 95%, 2.00 for 97.7%, 2.33 for 99%)",
-        "when": "Determining buffer stock and when to trigger an order",
+        "name": "Reorder Point (ROP)",
+        "source": "Sessions 12–14",
+        "formula": "ROP = (D_d × L) + SS",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "ROP"
+          ],
+          " = ",
+          [
+            "paren",
+            [
+              "row",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "D",
+                  "d"
+                ]
+              ],
+              " × ",
+              [
+                "t",
+                2,
+                "L"
+              ]
+            ]
+          ],
+          " + ",
+          [
+            "t",
+            3,
+            "SS"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "ROP",
+            "symAst": "ROP",
+            "role": "Trigger Level",
+            "desc": "Inventory position at which a new replenishment order must be triggered."
+          },
+          {
+            "sym": "D_d",
+            "symAst": [
+              "sub",
+              "D",
+              "d"
+            ],
+            "role": "Avg Demand/Period",
+            "desc": "Expected demand per day (or week), matching the time unit of lead time L."
+          },
+          {
+            "sym": "L",
+            "symAst": "L",
+            "role": "Lead Time",
+            "desc": "Days or weeks between placing an order and receiving stock (D_d × L = μ_L)."
+          },
+          {
+            "sym": "SS",
+            "symAst": "SS",
+            "role": "Safety Stock",
+            "desc": "Buffer cushion protecting against demand exceeding mean μ_L during delivery."
+          }
+        ],
+        "symbols": "μ_L = D_d × L = mean lead-time demand",
+        "when": "Deciding the exact stock level that triggers the next order",
         "calcId": "calc-safety"
       },
       {
         "group": "Safety Stock & Pooling",
-        "name": "Cycle Service Level from Stockouts",
-        "formula": "CSL = 1 − (Acceptable Stockouts per Year / Orders per Year)",
-        "symbols": "Orders/yr = D / Q",
-        "when": "Converting '1 stockout per year' into target CSL & z-score",
+        "name": "Target Cycle Service Level (CSL)",
+        "source": "Sessions 12–14",
+        "formula": "CSL = 1 − (Stockouts / Orders)",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "CSL"
+          ],
+          " = 1 − ",
+          [
+            "frac",
+            [
+              "t",
+              1,
+              "Acceptable Stockouts / yr"
+            ],
+            [
+              "t",
+              2,
+              "Orders / yr"
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "CSL",
+            "symAst": "CSL",
+            "role": "Probability Target",
+            "desc": "Probability of zero stockout during a replenishment cycle; looked up on Z-table."
+          },
+          {
+            "sym": "Stockouts/yr",
+            "symAst": "Stockouts",
+            "role": "Allowed Misses",
+            "desc": "Maximum acceptable stockout events per year (e.g., 1 per year)."
+          },
+          {
+            "sym": "Orders/yr",
+            "symAst": "Orders",
+            "role": "Cycles/Year",
+            "desc": "Annual demand D divided by lot size Q (more orders/yr → fewer risks per cycle!)."
+          }
+        ],
+        "symbols": "Orders/yr = D / Q; Right-tail CSL = 0.5000 + Z-table Area(0 to z)",
+        "when": "Converting 'at most 1 stockout per year' into a Z-score from the MICA Z-table",
         "calcId": "calc-safety"
       },
       {
         "group": "Safety Stock & Pooling",
-        "name": "Risk Pooling (n identical independent regions → 1 central)",
-        "formula": "σ_central = √n × σ_regional ; SS_central = SS_total_decentralized / √n",
-        "symbols": "n = number of pooled locations (e.g., n = 4 cuts total safety stock by half, 50%)",
-        "when": "Evaluating 4 regional warehouses vs 1 central warehouse",
+        "name": "Centralized Risk Pooling Rule",
+        "source": "Session 14 · Video 5 · Practice Q4",
+        "formula": "SS_central = SS_decentralized / √n",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sub",
+              "SS",
+              "central"
+            ]
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "t",
+              1,
+              [
+                "sub",
+                "SS",
+                "total decent"
+              ]
+            ],
+            [
+              "sqrt",
+              [
+                "t",
+                2,
+                "n"
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "SS_central",
+            "symAst": [
+              "sub",
+              "SS",
+              "central"
+            ],
+            "role": "Pooled Buffer",
+            "desc": "Safety stock needed when combining n identical independent regions into 1 central hub."
+          },
+          {
+            "sym": "SS_decent",
+            "symAst": [
+              "sub",
+              "SS",
+              "total decent"
+            ],
+            "role": "Baseline Sum",
+            "desc": "Combined safety stock across all separate regional warehouses before pooling."
+          },
+          {
+            "sym": "n",
+            "symAst": "n",
+            "role": "Regions Pooled",
+            "desc": "Number of independent locations merged (n = 4 cuts total safety stock by √4 = 2×, saving 50%)."
+          }
+        ],
+        "symbols": "Assumes independent regional demands; positive correlation shrinks pooling gains",
+        "when": "Evaluating 4 regional warehouses vs 1 centralized warehouse (Square-Root Law)",
         "calcId": "calc-pooling"
       },
       {
         "group": "Transport & Pipeline",
         "name": "Pipeline (In-Transit) Inventory",
-        "formula": "I_pipeline = D_daily × L_days = (Q × L) / Cycle_Time",
-        "symbols": "Include ONLY when buyer owns goods in transit (e.g., Ex-Works terms!)",
-        "when": "Comparing Rail vs Road or Sea vs Air transport modes",
+        "source": "Session 11 · YouTube Session 2 · Practice Q7",
+        "formula": "I_pipe = (Q × L) / Cycle_Time",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sub",
+              "I",
+              "pipe"
+            ]
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            [
+              "sub",
+              "D",
+              "d"
+            ]
+          ],
+          " × ",
+          [
+            "t",
+            2,
+            "L"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "row",
+              [
+                "t",
+                3,
+                "Q"
+              ],
+              " × ",
+              [
+                "t",
+                2,
+                "L"
+              ]
+            ],
+            "Cycle Time"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "I_pipe",
+            "symAst": [
+              "sub",
+              "I",
+              "pipe"
+            ],
+            "role": "Rolling Stock",
+            "desc": "Average number of units locked inside trucks, trains, or ships in transit."
+          },
+          {
+            "sym": "D_d",
+            "symAst": [
+              "sub",
+              "D",
+              "d"
+            ],
+            "role": "Daily Demand",
+            "desc": "Average units sold/used per day across the operating year."
+          },
+          {
+            "sym": "L",
+            "symAst": "L",
+            "role": "Transit Days",
+            "desc": "Transit duration in days; include ONLY when buyer owns goods in transit (e.g., Ex-Works!)."
+          },
+          {
+            "sym": "Q",
+            "symAst": "Q",
+            "role": "Shipment Size",
+            "desc": "Units shipped per dispatch; Q × L divided by cycle length gives exact same rolling stock."
+          }
+        ],
+        "symbols": "Under Delivered/CIF terms, supplier bears transit inventory instead of buyer",
+        "when": "Comparing slow cheap rail/sea vs fast expensive truck/air transport",
         "calcId": "calc-transport"
       },
       {
         "group": "Transport & Pipeline",
         "name": "Total Relevant Logistics Cost",
-        "formula": "TC = [(Q/2) + I_pipeline + SS]·(i·C) + (D/Q)·S + (D · Freight_per_unit)",
-        "symbols": "Freight_per_unit = (weight_per_unit × rate_per_lb) or per-unit quote",
-        "when": "Selecting optimal mode of transport",
+        "source": "Practice Q7 · Rail vs Truck",
+        "formula": "TC = (Q/2 + I_pipe) × H + (D/Q) × S + D × Freight",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "TC"
+          ],
+          " = ",
+          [
+            "paren",
+            [
+              "row",
+              [
+                "frac",
+                [
+                  "t",
+                  1,
+                  "Q"
+                ],
+                "2"
+              ],
+              " + ",
+              [
+                "t",
+                2,
+                [
+                  "sub",
+                  "I",
+                  "pipe"
+                ]
+              ]
+            ]
+          ],
+          " · ",
+          [
+            "t",
+            3,
+            "H"
+          ],
+          " + ",
+          [
+            "frac",
+            [
+              "t",
+              4,
+              "D"
+            ],
+            [
+              "t",
+              1,
+              "Q"
+            ]
+          ],
+          " · S + ",
+          [
+            "t",
+            4,
+            "D"
+          ],
+          " · ",
+          [
+            "t",
+            5,
+            "Freight"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "TC",
+            "symAst": "TC",
+            "role": "Total Cost",
+            "desc": "Combined yearly holding, transit-capital, ordering, and freight spend for a mode."
+          },
+          {
+            "sym": "Q",
+            "symAst": "Q",
+            "role": "Shipment Lot",
+            "desc": "Larger vehicle minimums (Rail) raise Q/2 warehouse holding cost."
+          },
+          {
+            "sym": "I_pipe",
+            "symAst": [
+              "sub",
+              "I",
+              "pipe"
+            ],
+            "role": "In-Transit Stock",
+            "desc": "Slower modes keep capital tied up longer on the road/rail."
+          },
+          {
+            "sym": "H",
+            "symAst": "H",
+            "role": "Unit Holding",
+            "desc": "Annual carrying cost per unit (i × Unit Value C)."
+          },
+          {
+            "sym": "D",
+            "symAst": "D",
+            "role": "Annual Volume",
+            "desc": "Total annual units shipped across the network."
+          },
+          {
+            "sym": "Freight",
+            "symAst": "Freight",
+            "role": "Rate / Unit",
+            "desc": "Shipping fee per unit = unit weight (lbs/kg) × carrier rate per lb/kg."
+          }
+        ],
+        "symbols": "Add Safety Stock SS × H if demand uncertainty differs across modes",
+        "when": "Full trade-off table in transport mode selection cases",
         "calcId": "calc-transport"
       },
       {
         "group": "Forecasting",
-        "name": "Simple Exponential Smoothing",
-        "formula": "F_t = F_t-1 + α(A_t-1 − F_t-1)",
-        "symbols": "α ∈ [0, 1] = smoothing constant; A_t-1 = prior actual; F_t-1 = prior forecast",
-        "when": "Short-term level forecasting reacting to recent error",
+        "name": "Simple Exponential Smoothing (SES)",
+        "source": "RMG Session 7 & 8 · Forecasting",
+        "formula": "F_t = F_{t−1} + α (A_{t−1} − F_{t−1})",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sub",
+              "F",
+              "t"
+            ]
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            [
+              "sub",
+              "F",
+              "t−1"
+            ]
+          ],
+          " + ",
+          [
+            "t",
+            2,
+            "α"
+          ],
+          " ",
+          [
+            "paren",
+            [
+              "row",
+              [
+                "t",
+                3,
+                [
+                  "sub",
+                  "A",
+                  "t−1"
+                ]
+              ],
+              " − ",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "F",
+                  "t−1"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "F_t",
+            "symAst": [
+              "sub",
+              "F",
+              "t"
+            ],
+            "role": "New Forecast",
+            "desc": "Forecast for period t computed by nudging the prior forecast toward recent reality."
+          },
+          {
+            "sym": "F_{t−1}",
+            "symAst": [
+              "sub",
+              "F",
+              "t−1"
+            ],
+            "role": "Old Forecast",
+            "desc": "Forecast that was predicted for last period (t − 1)."
+          },
+          {
+            "sym": "α",
+            "symAst": "α",
+            "role": "Smoothing Weight",
+            "desc": "Responsiveness factor between 0 and 1 (high α chases recent swings; low α smooths noise)."
+          },
+          {
+            "sym": "A_{t−1}",
+            "symAst": [
+              "sub",
+              "A",
+              "t−1"
+            ],
+            "role": "Prior Actual",
+            "desc": "Observed actual demand in period (t − 1); (A − F) is the prior forecast error."
+          }
+        ],
+        "symbols": "Equivalent form: F_t = α·A_{t−1} + (1−α)·F_{t−1}",
+        "when": "Updating short-term forecasts step-by-step using last period's actual vs forecast",
         "calcId": "calc-forecast"
       },
       {
         "group": "Forecasting",
-        "name": "Forecast Accuracy Metrics",
-        "formula": "MAD = Σ|e_t|/n ; MSE = Σe_t²/(n−1) [or /n] ; MAPE = (100/n)Σ|e_t|/A_t",
-        "symbols": "e_t = A_t − F_t (Actual − Forecast). Note RMG slides divide MSE by (n−1); Excel uses n.",
-        "when": "Evaluating forecast bias and error magnitude",
+        "name": "Mean Squared Error (MSE · RMG Convention)",
+        "source": "RMG Session 7 & 8 · Error Accuracy",
+        "formula": "MSE = Σ (A_t − F_t)² / (n − 1)",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "MSE"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "row",
+              "Σ ",
+              [
+                "sup",
+                [
+                  "t",
+                  1,
+                  [
+                    "paren",
+                    [
+                      "row",
+                      [
+                        "sub",
+                        "A",
+                        "t"
+                      ],
+                      " − ",
+                      [
+                        "sub",
+                        "F",
+                        "t"
+                      ]
+                    ]
+                  ]
+                ],
+                "2"
+              ]
+            ],
+            [
+              "row",
+              [
+                "t",
+                2,
+                "n"
+              ],
+              " − 1"
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "MSE",
+            "symAst": "MSE",
+            "role": "Squared Error",
+            "desc": "Penalizes large forecast misses heavily because each error is squared before averaging."
+          },
+          {
+            "sym": "(A_t − F_t)²",
+            "symAst": [
+              "sup",
+              [
+                "paren",
+                [
+                  "row",
+                  [
+                    "sub",
+                    "A",
+                    "t"
+                  ],
+                  " − ",
+                  [
+                    "sub",
+                    "F",
+                    "t"
+                  ]
+                ]
+              ],
+              "2"
+            ],
+            "role": "Squared Miss",
+            "desc": "Error e_t = Actual − Forecast, squared so positives & negatives never cancel."
+          },
+          {
+            "sym": "n",
+            "symAst": "n",
+            "role": "Periods Scored",
+            "desc": "Number of forecast periods evaluated (RMG slides divide by n − 1; standard Excel uses n)."
+          }
+        ],
+        "symbols": "MAD = Σ|e_t| / n ; MAPE = (100 / n) × Σ(|e_t| / A_t)",
+        "when": "Comparing forecasting models when large stockout/overstock errors carry quadratic penalty",
+        "calcId": "calc-forecast"
+      },
+      {
+        "group": "Forecasting",
+        "name": "MAD & MAPE Accuracy Metrics",
+        "source": "RMG Session 7 & 8 · Forecasting",
+        "formula": "MAD = Σ|e_t| / n  |  MAPE = (100 / n) × Σ(|e_t| / A_t)",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "MAD"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "row",
+              "Σ |",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "e",
+                  "t"
+                ]
+              ],
+              "|"
+            ],
+            [
+              "t",
+              2,
+              "n"
+            ]
+          ],
+          "   ·   ",
+          [
+            "t",
+            3,
+            "MAPE"
+          ],
+          " = ",
+          [
+            "frac",
+            "100",
+            [
+              "t",
+              2,
+              "n"
+            ]
+          ],
+          " × Σ ",
+          [
+            "frac",
+            [
+              "row",
+              "|",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "e",
+                  "t"
+                ]
+              ],
+              "|"
+            ],
+            [
+              "t",
+              4,
+              [
+                "sub",
+                "A",
+                "t"
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "MAD",
+            "symAst": "MAD",
+            "role": "Avg Unit Miss",
+            "desc": "Average absolute miss in physical units (easy to interpret and link to std dev ≈ 1.25·MAD)."
+          },
+          {
+            "sym": "e_t",
+            "symAst": [
+              "sub",
+              "e",
+              "t"
+            ],
+            "role": "Forecast Error",
+            "desc": "Difference between Actual demand A_t and Forecast F_t in period t."
+          },
+          {
+            "sym": "n",
+            "symAst": "n",
+            "role": "Sample Size",
+            "desc": "Total count of periods included in the error check."
+          },
+          {
+            "sym": "MAPE",
+            "symAst": "MAPE",
+            "role": "Percent Error",
+            "desc": "Scale-free average % miss allowing accuracy comparisons across high- and low-volume SKUs."
+          },
+          {
+            "sym": "A_t",
+            "symAst": [
+              "sub",
+              "A",
+              "t"
+            ],
+            "role": "Actual Demand",
+            "desc": "Actual demand denominator in period t (MAPE fails if A_t = 0)."
+          }
+        ],
+        "symbols": "e_t = A_t − F_t",
+        "when": "Measuring average unit error (MAD) or percentage error across different SKUs (MAPE)",
         "calcId": "calc-forecast"
       },
       {
         "group": "Aggregate Planning",
-        "name": "Inventory Balance Equation",
-        "formula": "Inv_end(t) = Inv_begin(t) + Production(t) − Demand(t)",
-        "symbols": "If Inv_end(t) < 0, a backlog/shortage of |Inv_end(t)| occurs",
-        "when": "Level, Chase, and Mixed S&OP tables",
+        "name": "S&OP Period Inventory Balance",
+        "source": "RMG Session 9 & 10 · Practice Q3",
+        "formula": "Inv_end = Inv_begin + Production − Demand",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sub",
+              "Inv",
+              "end"
+            ]
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            [
+              "sub",
+              "Inv",
+              "begin"
+            ]
+          ],
+          " + ",
+          [
+            "t",
+            2,
+            "Production"
+          ],
+          " − ",
+          [
+            "t",
+            3,
+            "Demand"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "Inv_end",
+            "symAst": [
+              "sub",
+              "Inv",
+              "end"
+            ],
+            "role": "Ending Stock",
+            "desc": "Units left in warehouse at month-end; carries directly into next month's Inv_begin. If negative, backlog cost applies!"
+          },
+          {
+            "sym": "Inv_begin",
+            "symAst": [
+              "sub",
+              "Inv",
+              "begin"
+            ],
+            "role": "Opening Stock",
+            "desc": "Starting inventory carried forward from prior period's ending balance."
+          },
+          {
+            "sym": "Production",
+            "symAst": "Production",
+            "role": "Output Made",
+            "desc": "Units produced during the period (regular workforce + any overtime or subcontracting)."
+          },
+          {
+            "sym": "Demand",
+            "symAst": "Demand",
+            "desc": "Customer demand forecast that must be served in that month."
+          }
+        ],
+        "symbols": "If Inv_end < 0, shortage units = |Inv_end|; positive Inv_end incurs holding cost",
+        "when": "Building month-by-month Level, Chase, and Mixed aggregate planning tables",
         "calcId": "calc-aggplan"
       },
       {
         "group": "Aggregate Planning",
-        "name": "Workforce & Hours Conversion",
-        "formula": "Workers_req = Ceiling((Demand × Hours_per_unit) / (Working_days × Hours_per_shift))",
-        "symbols": "Or Demand / Units_per_worker_per_period",
-        "when": "Sizing Chase vs Level workforce headcount",
+        "name": "Workforce Headcount Required",
+        "source": "RMG Session 9 & 10 · S&OP",
+        "formula": "Workers = ⌈ (Demand × Hours/unit) / (Days × Hours/shift) ⌉",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "Workers"
+          ],
+          " = ",
+          [
+            "ceil",
+            [
+              "frac",
+              [
+                "row",
+                [
+                  "t",
+                  1,
+                  "Demand"
+                ],
+                " × ",
+                [
+                  "t",
+                  2,
+                  "Hrs/unit"
+                ]
+              ],
+              [
+                "row",
+                [
+                  "t",
+                  3,
+                  "Work Days"
+                ],
+                " × ",
+                [
+                  "t",
+                  4,
+                  "Hrs/shift"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "Workers",
+            "symAst": "Workers",
+            "role": "Headcount",
+            "desc": "Minimum whole number of full-time operators needed (ceiling bracket rounds up!)."
+          },
+          {
+            "sym": "Demand",
+            "symAst": "Demand",
+            "role": "Monthly Volume",
+            "desc": "Units required to be built in the planning period."
+          },
+          {
+            "sym": "Hrs/unit",
+            "symAst": "Hrs/unit",
+            "role": "Labor Standard",
+            "desc": "Direct labor hours spent producing one unit."
+          },
+          {
+            "sym": "Work Days",
+            "symAst": "Work Days",
+            "role": "Calendar Days",
+            "desc": "Available working days in that month (e.g., 20 or 22 days)."
+          },
+          {
+            "sym": "Hrs/shift",
+            "symAst": "Hrs/shift",
+            "role": "Shift Length",
+            "desc": "Regular working hours per worker per day (typically 8 hrs)."
+          }
+        ],
+        "symbols": "Denominator = regular hours available per worker in the period",
+        "when": "Calculating exact headcount hiring/firing under Chase vs Level plans",
         "calcId": "calc-aggplan"
       },
       {
-        "group": "Project Management",
-        "name": "CPM Forward & Backward Pass",
-        "formula": "EF = ES + D ; ES_merge = max(EF_preds) ; LS = LF − D ; LF_burst = min(LS_succs)",
-        "symbols": "Slack = LS − ES = LF − EF. Critical Path = activities with Slack = 0",
-        "when": "Deterministic project network scheduling",
+        "group": "Project Management (CPM)",
+        "name": "CPM Forward, Backward & Slack",
+        "source": "YouTube 1.1 PERT · Practice Q2",
+        "formula": "EF = ES + D  |  LS = LF − D  |  Slack = LS − ES",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "EF"
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            "ES"
+          ],
+          " + ",
+          [
+            "t",
+            2,
+            "D"
+          ],
+          "   ·   ",
+          [
+            "t",
+            3,
+            "Slack"
+          ],
+          " = ",
+          [
+            "t",
+            4,
+            "LS"
+          ],
+          " − ",
+          [
+            "t",
+            1,
+            "ES"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "EF",
+            "symAst": "EF",
+            "role": "Early Finish",
+            "desc": "Earliest time an activity can finish. At a merge node, next ES = max(predecessor EFs)."
+          },
+          {
+            "sym": "ES",
+            "symAst": "ES",
+            "role": "Early Start",
+            "desc": "Earliest possible start once all upstream predecessors have finished."
+          },
+          {
+            "sym": "D",
+            "symAst": "D",
+            "role": "Duration",
+            "desc": "Deterministic activity duration (days or weeks)."
+          },
+          {
+            "sym": "Slack",
+            "symAst": "Slack",
+            "role": "Float Time",
+            "desc": "Allowable delay without delaying the project deadline; Critical Path has Slack = 0."
+          },
+          {
+            "sym": "LS",
+            "symAst": "LS",
+            "role": "Late Start",
+            "desc": "LF − D; at a backward burst node, LF = min(successor LS values)."
+          }
+        ],
+        "symbols": "Slack = LS − ES = LF − EF",
+        "when": "Solving every CPM network table & identifying the Critical Path",
         "calcId": "calc-pert"
       },
       {
-        "group": "Project Management",
-        "name": "PERT Beta Mean & Variance",
-        "formula": "T_E = (a + 4m + b) / 6 ; σ² = ((b − a) / 6)²",
-        "symbols": "a = optimistic, m = most likely, b = pessimistic (must satisfy a ≤ m ≤ b)",
-        "when": "Uncertain activity durations",
+        "group": "Project Management (PERT)",
+        "name": "PERT Expected Duration",
+        "source": "YouTube 1.2 PERT · Practice Q6",
+        "formula": "T_E = (a + 4m + b) / 6",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sub",
+              "T",
+              "E"
+            ]
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "row",
+              [
+                "t",
+                1,
+                "a"
+              ],
+              " + 4",
+              [
+                "t",
+                2,
+                "m"
+              ],
+              " + ",
+              [
+                "t",
+                3,
+                "b"
+              ]
+            ],
+            "6"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "T_E",
+            "symAst": [
+              "sub",
+              "T",
+              "E"
+            ],
+            "role": "Expected Time",
+            "desc": "Beta-weighted mean duration giving 4× weight to the Most Likely estimate."
+          },
+          {
+            "sym": "a",
+            "symAst": "a",
+            "role": "Optimistic",
+            "desc": "Shortest possible activity time if everything goes smoothly (a ≤ m ≤ b)."
+          },
+          {
+            "sym": "m",
+            "symAst": "m",
+            "role": "Most Likely",
+            "desc": "Normal, realistic modal estimate under usual working conditions."
+          },
+          {
+            "sym": "b",
+            "symAst": "b",
+            "role": "Pessimistic",
+            "desc": "Worst-case duration if major delays hit."
+          }
+        ],
+        "symbols": "Use T_E as the activity duration in CPM forward/backward pass",
+        "when": "Three-point uncertain activity times (a, m, b) in PERT questions",
         "calcId": "calc-pert"
       },
       {
-        "group": "Project Management",
-        "name": "PERT Project Std Dev & Probability",
-        "formula": "σ_CP = √(Σ_i∈CP σ_i²) ; Z = (T_target − T_CP) / σ_CP",
-        "symbols": "Sum variances of CRITICAL PATH activities ONLY; Due Date = T_CP + z · σ_CP",
-        "when": "Probability of finishing before/after deadline T_target",
+        "group": "Project Management (PERT)",
+        "name": "PERT Activity Variance",
+        "source": "YouTube 1.2 PERT · Practice Q6",
+        "formula": "σ² = ((b − a) / 6)²",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            [
+              "sup",
+              "σ",
+              "2"
+            ]
+          ],
+          " = ",
+          [
+            "sup",
+            [
+              "paren",
+              [
+                "frac",
+                [
+                  "row",
+                  [
+                    "t",
+                    1,
+                    "b"
+                  ],
+                  " − ",
+                  [
+                    "t",
+                    2,
+                    "a"
+                  ]
+                ],
+                "6"
+              ]
+            ],
+            "2"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "σ²",
+            "symAst": [
+              "sup",
+              "σ",
+              "2"
+            ],
+            "role": "Variance",
+            "desc": "Activity variance; note only Critical Path activities' variances are summed!"
+          },
+          {
+            "sym": "b",
+            "symAst": "b",
+            "role": "Pessimistic",
+            "desc": "Upper extreme duration minus Optimistic a covers ~6 standard deviations."
+          },
+          {
+            "sym": "a",
+            "symAst": "a",
+            "role": "Optimistic",
+            "desc": "Lower extreme duration; standard deviation σ = (b − a) / 6, squared to get σ²."
+          }
+        ],
+        "symbols": "σ = (b − a) / 6 ; Variance = σ² (never sum σ directly!)",
+        "when": "Quantifying schedule risk of each activity along the Critical Path",
         "calcId": "calc-pert"
       },
       {
-        "group": "Process, TOC & Sequencing",
-        "name": "Capacity, Cycle Time & Takt Time",
-        "formula": "Cap = Available Time / Run Time ; Takt = Available Time / Customer Demand",
-        "symbols": "Process Capacity = min(Stage Capacities); Cycle Time = slowest stage's time",
-        "when": "Line balancing & identifying the bottleneck",
+        "group": "Project Management (PERT)",
+        "name": "PERT Project Std Dev & Deadline Z-Score",
+        "source": "YouTube 1.2 PERT · Practice Q6",
+        "formula": "Z = (T_target − T_CP) / √(Σ σ_CP²)",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "Z"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "row",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "T",
+                  "target"
+                ]
+              ],
+              " − ",
+              [
+                "t",
+                2,
+                [
+                  "sub",
+                  "T",
+                  "CP"
+                ]
+              ]
+            ],
+            [
+              "sqrt",
+              [
+                "row",
+                "Σ ",
+                [
+                  "t",
+                  3,
+                  [
+                    "sup",
+                    [
+                      "sub",
+                      "σ",
+                      "CP"
+                    ],
+                    "2"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "Z",
+            "symAst": "Z",
+            "role": "Normal Score",
+            "desc": "Number of project std deviations between expected finish T_CP and deadline T_target."
+          },
+          {
+            "sym": "T_target",
+            "symAst": [
+              "sub",
+              "T",
+              "target"
+            ],
+            "role": "Deadline",
+            "desc": "Contract due date or target completion duration asked in the question."
+          },
+          {
+            "sym": "T_CP",
+            "symAst": [
+              "sub",
+              "T",
+              "CP"
+            ],
+            "role": "Expected Finish",
+            "desc": "Sum of T_E along the Critical Path (50% probability completion duration)."
+          },
+          {
+            "sym": "σ_CP²",
+            "symAst": [
+              "sup",
+              [
+                "sub",
+                "σ",
+                "CP"
+              ],
+              "2"
+            ],
+            "role": "Critical Variances",
+            "desc": "Sum variances of CRITICAL PATH tasks ONLY, then take √(sum) in denominator."
+          }
+        ],
+        "symbols": "Due date for target probability = T_CP + z × σ_CP",
+        "when": "Computing probability of meeting a deadline or quoting a 95% confident due date",
+        "calcId": "calc-pert"
+      },
+      {
+        "group": "TOC & Process Capacity",
+        "name": "Takt Time & Bottleneck Capacity",
+        "source": "RMG Session 13 · Practice Q8",
+        "formula": "Takt = Available Time / Customer Demand",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "Takt"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "t",
+              1,
+              "Available Time"
+            ],
+            [
+              "t",
+              2,
+              "Customer Demand"
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "Takt",
+            "symAst": "Takt",
+            "role": "Demand Pace",
+            "desc": "Maximum allowed time per unit to keep up with demand. If Cycle Time > Takt, line fails demand!"
+          },
+          {
+            "sym": "Available Time",
+            "symAst": "Avail Time",
+            "role": "Shift Minutes",
+            "desc": "Net operating minutes available per day/shift."
+          },
+          {
+            "sym": "Demand",
+            "symAst": "Demand",
+            "role": "Units Demanded",
+            "desc": "Customer orders arriving per day/shift."
+          }
+        ],
+        "symbols": "Stage Capacity = Available Time / Run Time ; Bottleneck = min(Stage Capacities)",
+        "when": "TOC line balancing & kitchen/assembly bottleneck problems",
         "calcId": "calc-sequencing"
       },
       {
-        "group": "Process, TOC & Sequencing",
-        "name": "Job Sequencing Rules",
-        "formula": "CR = Due Date / Processing Time ; Slack = Due Date − Processing Time",
-        "symbols": "SPT minimizes avg flow time; EDD minimizes max lateness; CR prioritizes lowest ratio (<1 means already behind)",
-        "when": "Sequencing waiting jobs at a single machine/workshop",
+        "group": "Scheduling",
+        "name": "Critical Ratio (CR) & Slack Rules",
+        "source": "Seminar Session 6 · Practice Q5",
+        "formula": "CR = Time Remaining / Work Remaining",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "CR"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "t",
+              1,
+              "Due Date"
+            ],
+            [
+              "t",
+              2,
+              "Processing Time"
+            ]
+          ],
+          "   ·   ",
+          [
+            "t",
+            3,
+            "Slack"
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            "Due Date"
+          ],
+          " − ",
+          [
+            "t",
+            2,
+            "Processing Time"
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "CR",
+            "symAst": "CR",
+            "role": "Urgency Ratio",
+            "desc": "Lowest CR runs first! CR < 1 means job is already behind schedule; CR = 1 means zero cushion."
+          },
+          {
+            "sym": "Due Date",
+            "symAst": "Due Date",
+            "role": "Time Left",
+            "desc": "Promised delivery date minus today (Days Remaining until due date)."
+          },
+          {
+            "sym": "Proc Time",
+            "symAst": "Proc Time",
+            "role": "Work Left",
+            "desc": "Remaining machine/service processing days needed to complete the job."
+          },
+          {
+            "sym": "Slack",
+            "symAst": "Slack",
+            "role": "Schedule Buffer",
+            "desc": "Absolute buffer days left; Seminar 6 counts Tardiness = max(0, Finish − Due Date)."
+          }
+        ],
+        "symbols": "SPT minimizes Avg Flow Time; EDD minimizes Max Lateness; CR balances urgency & size",
+        "when": "Dispatching waiting jobs on a constrained single resource",
         "calcId": "calc-sequencing"
       },
       {
         "group": "Reverse Logistics",
-        "name": "Net Recovery Value",
-        "formula": "NRV = Expected Resale Revenue − Σ(Reverse Transport + Inspection + Repair + Repackaging)",
-        "symbols": "Choose disposition route (Restock, Repair, Refurbish, Remanufacture, Recycle, Dispose) with highest positive NRV",
-        "when": "Returns triage & closed-loop economics",
+        "name": "Net Recovery Value (NRV)",
+        "source": "RMG Session 14 · Reverse Logistics",
+        "formula": "NRV = Resale Revenue − Σ(Reverse Logistics Costs)",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "NRV"
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            "Resale Revenue"
+          ],
+          " − ",
+          [
+            "paren",
+            [
+              "row",
+              [
+                "t",
+                2,
+                "Transport"
+              ],
+              " + ",
+              [
+                "t",
+                3,
+                "Inspect + Repair + Repack"
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "NRV",
+            "symAst": "NRV",
+            "role": "Net Value",
+            "desc": "Choose the disposition path (Restock, Repair, Refurbish, Remanufacture, Recycle, Dispose) with highest positive NRV."
+          },
+          {
+            "sym": "Resale",
+            "symAst": "Resale",
+            "role": "Recovery Revenue",
+            "desc": "Expected secondary-market or open-box selling price."
+          },
+          {
+            "sym": "Transport",
+            "symAst": "Transport",
+            "role": "Inbound Return",
+            "desc": "Freight cost to bring the returned item back to triage facility."
+          },
+          {
+            "sym": "Process Cost",
+            "symAst": "Inspect+Repair",
+            "role": "Rework Spend",
+            "desc": "Testing, parts replacement, repackaging, and warranty allowance."
+          }
+        ],
+        "symbols": "Restock if Grade A NRV highest; recycle/scrap if all recovery paths negative",
+        "when": "Returns disposition decision tables in closed-loop supply chains",
         "calcId": null
       }
     ],

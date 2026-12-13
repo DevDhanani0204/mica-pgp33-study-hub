@@ -156,6 +156,13 @@ function buildSearchIndex(coursesMeta, subjectsById) {
   return entries;
 }
 
+function fmtPreMath(str) {
+  return esc(str)
+    .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+    .replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9−-]+)/g, '$1<sub>$2</sub>')
+    .replace(/\^(\*|[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+}
+
 function renderSubjectPreHtml(c, sub) {
   const sh = sub.startHere || {};
   return `
@@ -174,7 +181,7 @@ function renderSubjectPreHtml(c, sub) {
       <section class="section-card">
         <h2>Master Formula & Framework Sheet</h2>
         <ul>
-          ${(sh.masterFormulas || []).map(f => `<li><strong>${esc(f.name)}:</strong> <code>${esc(f.formula)}</code> — ${esc(f.symbols)}</li>`).join('')}
+          ${(sh.masterFormulas || []).map(f => `<li><strong>${esc(f.name)}:</strong> <code>${fmtPreMath(f.formula)}</code> — ${esc((f.terms || []).map(t => `${t.sym}: ${t.desc}`).join('; ') || f.symbols)}</li>`).join('')}
         </ul>
       </section>
       <section class="section-card">

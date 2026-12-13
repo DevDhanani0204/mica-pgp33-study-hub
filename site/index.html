@@ -27,8 +27,9 @@
     (function () {
       try {
         var saved = localStorage.getItem('pgp33_theme');
+        var valid = ['light', 'dark', 'emerald', 'sage'].indexOf(saved) >= 0 ? saved : null;
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        document.documentElement.setAttribute('data-theme', valid || (prefersDark ? 'dark' : 'light'));
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -81,10 +82,12 @@
           <span class="hide-sm">Ask Guide</span>
         </button>
 
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark theme" aria-pressed="false">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
+        <div class="theme-switcher" role="group" aria-label="Select theme">
+          <button type="button" class="theme-chip" data-set-theme="light" aria-label="Light theme" title="Light theme"><span class="theme-dot theme-dot-light" aria-hidden="true"></span><span class="theme-lbl">Light</span></button>
+          <button type="button" class="theme-chip" data-set-theme="dark" aria-label="Dark theme" title="Dark theme"><span class="theme-dot theme-dot-dark" aria-hidden="true"></span><span class="theme-lbl">Dark</span></button>
+          <button type="button" class="theme-chip" data-set-theme="emerald" aria-label="Emerald green theme" title="Emerald green dark theme"><span class="theme-dot theme-dot-emerald" aria-hidden="true"></span><span class="theme-lbl">Emerald</span></button>
+          <button type="button" class="theme-chip" data-set-theme="sage" aria-label="Sage botanical green light theme" title="Sage green light theme"><span class="theme-dot theme-dot-sage" aria-hidden="true"></span><span class="theme-lbl">Sage</span></button>
+        </div>
       </div>
     </div>
   </header>
@@ -141,6 +144,41 @@
         </div>
       </div>
       <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Formula Anatomy Interactive Glow Modal -->
+  <div id="formula-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="formula-modal-title" hidden>
+    <div class="modal-card anatomy-modal-card">
+      <div class="anatomy-head">
+        <div>
+          <span class="micro-label" id="formula-modal-group" style="margin-bottom:2px">Formula Anatomy</span>
+          <h2 id="formula-modal-title" style="margin:0;font-size:1.15rem"></h2>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button type="button" id="formula-prev" class="pill-btn pill-btn-ghost" aria-label="Previous formula">← Prev</button>
+          <button type="button" id="formula-next" class="pill-btn pill-btn-ghost" aria-label="Next formula">Next →</button>
+          <button type="button" id="formula-open-calc" class="pill-btn pill-btn-accent" hidden>Calculator →</button>
+          <button type="button" id="formula-close" class="icon-btn icon-btn-sm" aria-label="Close formula inspector">✕</button>
+        </div>
+      </div>
+      <div class="anatomy-body">
+        <div class="anatomy-stage" id="anatomy-stage">
+          <svg class="anatomy-svg" id="anatomy-svg" aria-hidden="true"></svg>
+          <div class="anatomy-row anatomy-row-top" id="anatomy-top"></div>
+          <div class="anatomy-center-wrap">
+            <div class="anatomy-center" id="anatomy-center" tabindex="0" aria-label="Interactive centered formula"></div>
+          </div>
+          <div class="anatomy-row anatomy-row-bottom" id="anatomy-bottom"></div>
+        </div>
+        <div class="anatomy-meta-footer">
+          <div>
+            <span class="micro-label" style="margin-bottom:2px">When to use on the exam</span>
+            <p id="formula-modal-when" style="margin:0;font-size:0.9rem;color:var(--ink-secondary)"></p>
+          </div>
+          <span class="badge" id="formula-modal-source">Course Material Verified</span>
+        </div>
+      </div>
     </div>
   </div>
 

@@ -61,11 +61,52 @@
          .replace(/\\cdot/g, '·')
          .replace(/\\times/g, '×')
          .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
-         .replace(/\^\*/g, '<sup>*</sup>');
+         .replace(/\b([IFATeσμDQCSZ])_(t−1|t-1|avg|max|min|pipe|central|decent|end|begin|target|CP|d|L|E|t|i|0|1)\b/g, '$1<sub>$2</sub>')
+         .replace(/\^([2*n])/g, '<sup>$1</sup>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
     s = s.replace(/`([^`]+)`/g, '<code class="mono">$1</code>');
     return s;
+  }
+
+  const TERM_COLORS = ['var(--term-c0)', 'var(--term-c1)', 'var(--term-c2)', 'var(--term-c3)', 'var(--term-c4)', 'var(--term-c5)'];
+
+  function renderMathText(str) {
+    return esc(str)
+      .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+      .replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9−-]+)/g, '$1<sub>$2</sub>')
+      .replace(/\^(\*|[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+  }
+
+  function renderMathAst(node, interactive = false) {
+    if (node == null) return '';
+    if (typeof node === 'string' || typeof node === 'number') return renderMathText(String(node));
+    if (!Array.isArray(node)) return '';
+    const [op, ...args] = node;
+    if (op === 'row') return args.map(c => renderMathAst(c, interactive)).join('');
+    if (op === 'sub') return `<span>${renderMathAst(args[0], interactive)}<sub>${renderMathAst(args[1], interactive)}</sub></span>`;
+    if (op === 'sup') return `<span>${renderMathAst(args[0], interactive)}<sup>${renderMathAst(args[1], interactive)}</sup></span>`;
+    if (op === 'paren') return `<span class="m-op">(</span>${renderMathAst(args[0], interactive)}<span class="m-op">)</span>`;
+    if (op === 'ceil') return `<span class="m-ceil"><span class="m-br">⌈</span><span>${renderMathAst(args[0], interactive)}</span><span class="m-br">⌉</span></span>`;
+    if (op === 'sqrt') return `<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand">${renderMathAst(args[0], interactive)}</span></span>`;
+    if (op === 'frac') {
+      return `<span class="m-frac"><span class="m-num">${renderMathAst(args[0], interactive)}</span><span class="m-bar"></span><span class="m-den">${renderMathAst(args[1], interactive)}</span></span>`;
+    }
+    if (op === 't') {
+      const idx = Number(args[0]) || 0;
+      const col = TERM_COLORS[idx % TERM_COLORS.length];
+      const inner = renderMathAst(args[1], interactive);
+      if (interactive) {
+        return `<button type="button" class="m-term" data-term-idx="${idx}" style="--tcol:${col}">${inner}</button>`;
+      }
+      return `<span class="m-var" style="color:${col};font-weight:700">${inner}</span>`;
+    }
+    return args.map(c => renderMathAst(c, interactive)).join('');
+  }
+
+  function renderFormulaHtml(f, interactive = false) {
+    if (f?.mathAst) return `<span class="math-expr">${renderMathAst(f.mathAst, interactive)}</span>`;
+    return `<span class="math-expr">${renderMathText(f?.formula || '')}</span>`;
   }
 
   function renderPicture(pngPath, alt, className = '', eager = false, w = '', h = '') {
@@ -84,18 +125,20 @@
     } catch (_) {}
   }
 
-  // ---------------- Theme ----------------
+  // ---------------- Theme (4 Smooth Modes: light, dark, emerald, sage) ----------------
   function initTheme() {
-    const btn = $('#theme-toggle');
+    const btns = $$('[data-set-theme]');
     function sync() {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      btn.setAttribute('aria-pressed', String(dark));
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === cur)));
     }
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('pgp33_theme', next); } catch (_) {}
-      sync();
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        const next = b.dataset.setTheme;
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('pgp33_theme', next); } catch (_) {}
+        sync();
+      });
     });
     sync();
   }
@@ -526,22 +569,47 @@
         </section>
 
         <section class="section-card">
-          <span class="micro-label">Master Formula Sheet</span>
-          <h2>All Formulas, Plain-English Symbols & Usage Triggers</h2>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Group</th><th>Formula</th><th>Symbols & Units</th><th>When to Use</th></tr></thead>
-              <tbody>
-                ${(sh.masterFormulas || []).map((f, idx) => `
-                  <tr id="formula-row-${idx}">
-                    <td><span class="badge">${esc(f.group)}</span><br><strong>${esc(f.name)}</strong></td>
-                    <td class="mono" style="font-weight:600;color:var(--accent-primary)">${esc(f.formula)}</td>
-                    <td style="font-size:0.84rem">${esc(f.symbols)}</td>
-                    <td style="font-size:0.84rem">${esc(f.when)} ${f.calcId ? `<br><button type="button" class="pill-btn pill-btn-ghost" data-open-calc="${f.calcId}">Try in Formula Lab →</button>` : ''}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <span class="micro-label" style="margin-bottom:2px">Master Formula Sheet · Interactive Anatomy</span>
+              <h2 style="margin:0">Course Formulas & Term Breakdown</h2>
+            </div>
+            <span style="font-size:0.84rem;color:var(--ink-muted)">Click any formula to inspect glowing term connections around it</span>
+          </div>
+          <div class="formula-card-grid">
+            ${(sh.masterFormulas || []).map((f, idx) => {
+              const termsList = (f.terms && f.terms.length)
+                ? f.terms.map((t, ti) => `
+                  <div class="formula-term-row">
+                    <span class="term-sym-badge" style="--tcol:${TERM_COLORS[ti % TERM_COLORS.length]}">${t.symAst ? renderMathAst(t.symAst, false) : renderMathText(t.sym)}</span>
+                    <span style="color:var(--ink-secondary)"><strong>${esc(t.role)}:</strong> ${esc(t.desc)}</span>
+                  </div>
+                `).join('')
+                : `<div style="font-size:0.84rem;color:var(--ink-secondary)">${formatProse(f.symbols || f.when)}</div>`;
+              return `
+                <article class="formula-card" id="formula-row-${idx}">
+                  <div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+                      <span class="badge">${esc(f.group)}</span>
+                      ${f.source ? `<span class="badge" style="opacity:0.85">${esc(f.source)}</span>` : ''}
+                    </div>
+                    <h3 style="margin:0;font-size:1.05rem">${esc(f.name)}</h3>
+                    <button type="button" class="formula-box-trigger" data-open-formula="${idx}" aria-label="Open interactive anatomy for ${esc(f.name)}">
+                      ${renderFormulaHtml(f, false)}
+                      <span style="display:block;margin-top:8px;font-size:0.74rem;font-weight:600;color:var(--accent-primary)">Open Glowing Term Map ✦</span>
+                    </button>
+                    <p style="font-size:0.82rem;color:var(--ink-muted);margin:10px 0 0"><strong>When to use:</strong> ${esc(f.when)}</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                      <button type="button" class="pill-btn pill-btn-accent" data-open-formula="${idx}">Inspect Formula ✦</button>
+                      ${f.calcId ? `<button type="button" class="pill-btn pill-btn-ghost" data-open-calc="${f.calcId}">Try Calculator →</button>` : ''}
+                    </div>
+                  </div>
+                  <div class="formula-terms-side" aria-label="Explanation of formula terms">
+                    <span class="micro-label" style="margin-bottom:2px">Term Explanations</span>
+                    ${termsList}
+                  </div>
+                </article>`;
+            }).join('')}
           </div>
         </section>
 
@@ -601,6 +669,7 @@
     $$('[data-strip-topic]', root).forEach(b => { b.onclick = () => navigate({ view: 'topic', topicId: b.dataset.stripTopic, subtab: 'concept' }); });
     $$('[data-dt-topic]', root).forEach(b => { b.onclick = () => navigate({ view: 'topic', topicId: b.dataset.dtTopic, subtab: 'concept' }); });
     $$('[data-open-calc]', root).forEach(b => { b.onclick = () => navigate({ view: 'formula-lab' }, `#${b.dataset.openCalc}`); });
+    $$('[data-open-formula]', root).forEach(b => { b.onclick = () => openFormulaModal(sub, Number(b.dataset.openFormula)); });
   }
 
   function renderTopic(root, sub, topic) {
@@ -1395,6 +1464,149 @@
     });
   }
 
+  // ---------------- Formula Anatomy Modal (Centered Formula + Glowing SVG Connectors) ----------------
+  let activeFormulaCtx = { sub: null, idx: 0 };
+  let anatomyResizeObs = null;
+
+  function drawAnatomyLines(litTermIdx = null) {
+    const stage = $('#anatomy-stage');
+    const svg = $('#anatomy-svg');
+    if (!stage || !svg) return;
+    const sr = stage.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;
+
+    const defs = `<defs>
+      <filter id="anatomy-glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>`;
+    const paths = [];
+    const cards = $$('.anatomy-card', stage);
+
+    cards.forEach(card => {
+      const tIdx = Number(card.dataset.termIdx);
+      const col = TERM_COLORS[tIdx % TERM_COLORS.length];
+      const termBtn = $(`#anatomy-center .m-term[data-term-idx="${tIdx}"]`, stage);
+      if (!termBtn) return;
+
+      const cr = card.getBoundingClientRect();
+      const tr = termBtn.getBoundingClientRect();
+      const isTop = Boolean(card.closest('#anatomy-top'));
+
+      const x1 = tr.left + tr.width / 2 - sr.left;
+      const y1 = (isTop ? tr.top : tr.bottom) - sr.top;
+      const x2 = cr.left + cr.width / 2 - sr.left;
+      const y2 = (isTop ? cr.bottom : cr.top) - sr.top;
+      const dy = Math.abs(y2 - y1) * 0.55;
+      const c1y = isTop ? y1 - dy : y1 + dy;
+      const c2y = isTop ? y2 + dy : y2 - dy;
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${c1y.toFixed(1)}, ${x2.toFixed(1)} ${c2y.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+
+      const isActive = litTermIdx === null || litTermIdx === tIdx;
+      const haloOp = litTermIdx === tIdx ? 0.65 : isActive ? 0.28 : 0.08;
+      const coreOp = litTermIdx === tIdx ? 1.0 : isActive ? 0.82 : 0.18;
+      const coreW = litTermIdx === tIdx ? 3 : 2;
+
+      paths.push(`<path class="anatomy-glow-path" d="${d}" stroke="${col}" stroke-width="6" opacity="${haloOp}" filter="url(#anatomy-glow)"/>`);
+      paths.push(`<path class="anatomy-glow-path" d="${d}" stroke="${col}" stroke-width="${coreW}" opacity="${coreOp}"/>`);
+      paths.push(`<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="${litTermIdx === tIdx ? 5 : 3.5}" fill="${col}" opacity="${coreOp}" filter="url(#anatomy-glow)"/>`);
+      paths.push(`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${litTermIdx === tIdx ? 4.5 : 3}" fill="${col}" opacity="${coreOp}"/>`);
+    });
+
+    svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+    svg.innerHTML = defs + paths.join('');
+  }
+
+  function highlightAnatomyTerm(tIdx) {
+    const stage = $('#anatomy-stage');
+    if (!stage) return;
+    $$('.m-term, .anatomy-card', stage).forEach(el => {
+      el.classList.toggle('is-lit', tIdx !== null && Number(el.dataset.termIdx) === tIdx);
+    });
+    drawAnatomyLines(tIdx);
+  }
+
+  function openFormulaModal(sub, idx) {
+    const list = sub?.startHere?.masterFormulas || [];
+    if (!list.length) return;
+    const safeIdx = ((idx % list.length) + list.length) % list.length;
+    activeFormulaCtx = { sub, idx: safeIdx };
+    const f = list[safeIdx];
+    state.lastFocusEl = document.activeElement;
+
+    $('#formula-modal-group').textContent = `${sub.code} · ${f.group}`;
+    $('#formula-modal-title').textContent = f.name;
+    $('#formula-modal-when').textContent = f.when || '';
+    $('#formula-modal-source').textContent = f.source || 'Course Material Verified';
+
+    const calcBtn = $('#formula-open-calc');
+    if (f.calcId) {
+      calcBtn.hidden = false;
+      calcBtn.onclick = () => { closeFormulaModal(); navigate({ view: 'formula-lab' }, `#${f.calcId}`); };
+    } else {
+      calcBtn.hidden = true;
+    }
+
+    const centerEl = $('#anatomy-center');
+    centerEl.innerHTML = renderFormulaHtml(f, true);
+
+    const terms = (f.terms && f.terms.length) ? f.terms : [{ sym: f.name, role: 'Definition', desc: f.symbols || f.when }];
+    // Sort terms left-to-right by their anchor X position in #anatomy-center so glow lines never cross
+    const measured = terms.map((t, i) => {
+      const btn = $(`.m-term[data-term-idx="${i}"]`, centerEl);
+      const x = btn ? btn.getBoundingClientRect().left : i * 100;
+      return { t, i, x };
+    }).sort((a, b) => a.x - b.x);
+
+    const topItems = [];
+    const bottomItems = [];
+    measured.forEach((item, orderIdx) => {
+      if (orderIdx % 2 === 0) topItems.push(item);
+      else bottomItems.push(item);
+    });
+
+    const renderCallout = ({ t, i }) => `
+      <button type="button" class="anatomy-card" data-term-idx="${i}" style="--tcol:${TERM_COLORS[i % TERM_COLORS.length]}">
+        <div class="anatomy-card-sym">
+          <span>${t.symAst ? renderMathAst(t.symAst, false) : renderMathText(t.sym)}</span>
+          <span class="anatomy-card-role">· ${esc(t.role)}</span>
+        </div>
+        <p class="anatomy-card-desc">${esc(t.desc)}</p>
+      </button>`;
+
+    $('#anatomy-top').innerHTML = topItems.map(renderCallout).join('');
+    $('#anatomy-bottom').innerHTML = bottomItems.map(renderCallout).join('');
+
+    const stage = $('#anatomy-stage');
+    $$('.m-term, .anatomy-card', stage).forEach(el => {
+      const tid = Number(el.dataset.termIdx);
+      el.onmouseenter = () => highlightAnatomyTerm(tid);
+      el.onmouseleave = () => highlightAnatomyTerm(null);
+      el.onfocus = () => highlightAnatomyTerm(tid);
+      el.onblur = () => highlightAnatomyTerm(null);
+      el.onclick = () => highlightAnatomyTerm(tid);
+    });
+
+    $('#formula-modal').hidden = false;
+    $('#formula-close').focus();
+
+    if (anatomyResizeObs) anatomyResizeObs.disconnect();
+    if (window.ResizeObserver) {
+      anatomyResizeObs = new ResizeObserver(() => drawAnatomyLines(null));
+      anatomyResizeObs.observe(stage);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => drawAnatomyLines(null)));
+  }
+
+  function closeFormulaModal() {
+    const m = $('#formula-modal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    if (anatomyResizeObs) { anatomyResizeObs.disconnect(); anatomyResizeObs = null; }
+    if (state.lastFocusEl && document.contains(state.lastFocusEl)) state.lastFocusEl.focus();
+  }
+
   // ---------------- Mobile Rail Drawer ----------------
   function openMobileRail() {
     $('#topic-rail').classList.add('open');
@@ -1428,6 +1640,10 @@
     $('#search-trigger').onclick = openSearchModal;
     $('#search-close').onclick = closeSearchModal;
     $('#search-modal').onclick = (e) => { if (e.target.id === 'search-modal') closeSearchModal(); };
+    $('#formula-close').onclick = closeFormulaModal;
+    $('#formula-modal').onclick = (e) => { if (e.target.id === 'formula-modal') closeFormulaModal(); };
+    $('#formula-prev').onclick = () => openFormulaModal(activeFormulaCtx.sub, activeFormulaCtx.idx - 1);
+    $('#formula-next').onclick = () => openFormulaModal(activeFormulaCtx.sub, activeFormulaCtx.idx + 1);
     $('#search-input').addEventListener('input', runSearch);
     $$('[data-search-scope]').forEach(b => {
       b.onclick = () => {
@@ -1474,6 +1690,7 @@
         e.preventDefault();
         openSearchModal();
       } else if (e.key === 'Escape') {
+        closeFormulaModal();
         closeSearchModal();
         closePopover();
         closeMobileRail();
