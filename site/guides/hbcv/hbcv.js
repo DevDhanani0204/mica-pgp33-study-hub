@@ -398,5 +398,16 @@
   window.addEventListener('resize', () => closePop());
   window.addEventListener('scroll', () => { if (!pop.hidden && popFor) { const r = popFor.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) closePop(); } }, { passive: true });
 
+  /* subject switcher: reads the hub's course list so it stays in sync */
+  (function subjects() {
+    const fallback = [{ id: 'oscm', code: 'OSCM' }, { id: 'hbcv', code: 'HBCV', guideUrl: '/hbcv/' }, { id: 'semiotics', code: 'Semiotics' }, { id: 'cbmd', code: 'CBMD' }, { id: 'scsd', code: 'SCSD' }];
+    const draw = list => {
+      const html = list.map(c => { const here = c.id === 'hbcv'; const href = here ? '#/start' : (c.guideUrl ? '..' + c.guideUrl : '../#' + c.id); return `<a href="${href}"${here ? ' aria-current="page"' : ''}>${esc(c.shortTitle || c.code)}</a>`; }).join('');
+      $('#subjPills').innerHTML = html; $('#subjMenu').innerHTML = `<a href="../#hub">All subjects (hub home)</a>` + html;
+    };
+    draw(fallback);
+    fetch('../content/courses.json').then(r => r.ok ? r.json() : null).then(d => { if (d && d.courses) draw(d.courses); }).catch(() => { });
+    document.addEventListener('click', e => { const m = $('.subj-menu'); if (m && m.open && !e.target.closest('.subj-menu')) m.open = false; });
+  })();
   buildTermRe(); buildRail(); buildIndex(); route();
 })();
