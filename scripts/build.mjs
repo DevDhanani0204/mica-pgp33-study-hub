@@ -560,4 +560,15 @@ ${urls.map(u => `  <url><loc>${BASE_URL}${u}</loc><lastmod>${today}</lastmod></u
 </urlset>\n`;
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemap, 'utf-8');
 
+
+// Stand-alone subject guides (site/guides/<id>/) replace the generated pages for that subject
+const GUIDES_DIR = path.join(SITE_DIR, 'guides');
+if (fs.existsSync(GUIDES_DIR)) {
+  for (const g of fs.readdirSync(GUIDES_DIR)) {
+    const dst = path.join(DIST_DIR, g);
+    fs.rmSync(dst, { recursive: true, force: true });
+    copyDir(path.join(GUIDES_DIR, g), dst);
+  }
+}
+
 console.log(`Build complete: ${urls.length} pre-rendered routes, ${searchIndex.length} search entries in dist/`);

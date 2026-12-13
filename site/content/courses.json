@@ -27,25 +27,20 @@
       "code": "HBCV",
       "title": "How Businesses Create Value",
       "shortTitle": "HBCV",
-      "faculty": "MICA PGP33 Faculty",
-      "status": "preview",
-      "statusLabel": "Syllabus Shell · Ready for Slides",
+      "faculty": "Prof. Adwait Mardikar & Prof. Rakshit Midha",
+      "status": "ready",
+      "statusLabel": "Complete · Exam Ready",
       "icon": "assets/subject-hbcv.png",
       "accent": "#188038",
-      "summary": "Value creation logic, unit economics, competitive advantage, business models, and stakeholder value capture. Ready for notes, slides, and case extraction.",
-      "plannedModules": [
-        "Value Creation vs Value Capture",
-        "Business Model Mechanics & Unit Economics",
-        "Competitive Positioning & Moats",
-        "Capital Allocation & Strategic Trade-offs"
-      ],
+      "summary": "Value Desk: all 16 sessions from first principles (ROIC, economic profit, business models, profit pools, unit economics, pricing, growth, cost, PE deals, build vs buy, digital, innovation, measuring value, CEO plan) with 20 class and seminar cases solved in exam format, a step-through Case Theatre, live calculators and an errata table.",
       "stats": {
-        "topics": 1,
-        "formulas": 4,
-        "cases": 1,
-        "quizzes": 2,
+        "topics": 14,
+        "formulas": 37,
+        "cases": 20,
+        "quizzes": 45,
         "videos": 0
-      }
+      },
+      "guideUrl": "/hbcv/"
     },
     {
       "id": "semiotics",

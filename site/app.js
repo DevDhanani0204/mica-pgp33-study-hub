@@ -342,6 +342,7 @@
       if (parts[0] === 'hub') { state.currentView = 'hub'; return; }
       const validSub = state.coursesMeta.courses.find(c => c.id === parts[0]);
       if (validSub) {
+        if (validSub.guideUrl) { window.location.assign(BASE_PATH + validSub.guideUrl); return; }
         state.currentSubject = validSub.id;
         const p1 = parts[1] || 'start-here';
         if (['start-here', 'sessions-9-16', 'formula-lab', 'glossary', 'flashcards', 'cases', 'quiz', 'mock-exam', 'supplements'].includes(p1)) {
@@ -362,6 +363,7 @@
     if (segs.length >= 1) {
       const match = state.coursesMeta.courses.find(c => c.id === segs[0]);
       if (match) {
+        if (match.guideUrl) { window.location.assign(BASE_PATH + match.guideUrl); return; }
         state.currentSubject = match.id;
         if (segs[1] && ['sessions-9-16', 'supplements', 'mock-exam'].includes(segs[1])) {
           state.currentView = segs[1];
