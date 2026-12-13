@@ -164,7 +164,7 @@ ${HB.formulas.map(f => `<tr id="fs-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '
 <ol class="steps">
 <li><b>Read the Concept tab, then try to explain it aloud.</b> Every term with a dotted underline opens a definition card with the formula and a link to its topic.</li>
 <li><b>Learn the method in tab (b),</b> including the answer layout for that type of question.</li>
-<li><b>Solve the class cases in tab (c) before opening the solution.</b> Press <b>Play the case</b> to watch the working build up with the numbers lit on the exhibits.</li>
+<li><b>Solve the class cases in tab (c) before opening the solution.</b> Then press <b>Watch the solution</b>: a narrated video plays the full working, highlighting the exhibit numbers as it uses them.</li>
 <li><b>Do the practice in tab (d)</b> and the quick check. Mark the topic learned when you can do the practice without looking.</li>
 <li>Press <kbd>Ctrl</kbd> <kbd>K</kbd> (or <kbd>/</kbd>) anywhere to search; use <b>Ask the guide</b> to run any formula with your own numbers.</li>
 </ol>

@@ -45,7 +45,7 @@ EP             40−40=0      24−12=12
 Why: QuickShop turns capital 2.08× vs 1.25×.
 Expansion: ΔROIC 5.76% &lt; 10% → ΔEP −£21.2m → reject.</div>
 <div data-calc="ep"></div><div data-calc="inc"></div>`,
-      worked: `<p>Solve before you open each solution. Press <b>Play the case</b> to step through it with the exhibit cells lit.</p><div data-case="s1"></div>`,
+      worked: `<p>Solve before you open each solution. Then press <b>Watch the solution</b> for a narrated walk-through.</p><div data-case="s1"></div>`,
       practice: `<div data-case="p_value"></div>`
     } });
   Q.push({ t: 'value', q: 'A company has EBIT ₹100 Cr, tax 25%, invested capital ₹500 Cr, WACC 12%. Its economic profit is:', o: ['₹15 Cr', '₹40 Cr', '₹75 Cr', '−₹5 Cr'], a: '0', e: 'NOPAT = 100 × 0.75 = 75; capital charge = 500 × 12% = 60; EP = 75 − 60 = ₹15 Cr.' },

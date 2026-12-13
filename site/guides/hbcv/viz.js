@@ -20,19 +20,27 @@
     const n = cfg.caps.length; let k = 0, t = 1, playing = false, speed = 1, raf = 0, timer = 0;
     el.className = 'viz'; el.setAttribute('role', 'figure'); el.setAttribute('aria-label', cfg.title);
     el.innerHTML = `<div class="viz-h"><b>${cfg.title}</b><span>${cfg.tag || 'animated · step through'}</span></div><div class="viz-scroll"><svg class="stage" viewBox="0 0 ${cfg.w} ${cfg.h}" role="img" aria-label="${cfg.title}"></svg></div><div class="viz-cap" aria-live="polite"></div>
-    <div class="viz-ctl"><button class="pp" aria-label="Play">${ICON.play}<span>Play</span></button><button data-a="prev" aria-label="Step back">${ICON.prev}</button><button data-a="next" aria-label="Step forward">${ICON.next}</button><button data-a="reset" aria-label="Replay from the start">${ICON.reset}</button><select aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><span class="dots">${cfg.caps.map(() => '<i></i>').join('')}</span></div>`;
-    const svg = el.querySelector('svg'), cap = el.querySelector('.viz-cap'), pp = el.querySelector('.pp'), dots = el.querySelectorAll('.dots i');
+    <div class="viz-ctl"><button class="pp" aria-label="Play">${ICON.play}<span>Play</span></button><button data-a="prev" aria-label="Step back">${ICON.prev}</button><button data-a="next" aria-label="Step forward">${ICON.next}</button><button data-a="reset" aria-label="Replay from the start">${ICON.reset}</button><button data-a="snd" class="snd" aria-pressed="true" aria-label="Narration"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button><select aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><span class="dots">${cfg.caps.map(() => '<i></i>').join('')}</span></div>`;
+    const svg = el.querySelector('svg.stage'), cap = el.querySelector('.viz-cap'), pp = el.querySelector('.pp'), dots = el.querySelectorAll('.dots i'), snd = el.querySelector('[data-a=snd]');
     function paint() { svg.innerHTML = cfg.draw(k, ease(t)); cap.innerHTML = `<b>Step ${k + 1} of ${n}.</b> ${cfg.caps[k]}`; dots.forEach((d, i) => d.classList.toggle('on', i === k)); }
     function anim() { cancelAnimationFrame(raf); if (RM) { t = 1; paint(); return; } t = 0; const t0 = performance.now(), dur = (cfg.dur || 900) / speed; const f = now => { t = Math.min(1, (now - t0) / dur); paint(); if (t < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
     function go(i) { k = Math.max(0, Math.min(n - 1, i)); anim(); }
-    function tick() { clearTimeout(timer); if (!playing) return; timer = setTimeout(() => { if (k < n - 1) { go(k + 1); tick(); } else { setPlay(false); } }, (cfg.hold || 2600) / speed); }
-    function setPlay(on) { playing = on; pp.innerHTML = on ? ICON.pause + '<span>Pause</span>' : ICON.play + '<span>Play</span>'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); if (on) { if (k === n - 1) go(0); tick(); } else clearTimeout(timer); }
-    pp.onclick = () => setPlay(!playing);
+    const voiceOn = () => { try { return JSON.parse(localStorage.getItem('hbcv-voice') ?? 'true'); } catch (e) { return true; } };
+    function say(text, done) {
+      if (!voiceOn() || !window.speechSynthesis || !userStarted) { done(); return; }
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, '').replace(/₹/g, 'rupees ').replace(/£/g, 'pounds ').replace(/ Cr\b/g, ' crore')); const vs = speechSynthesis.getVoices(); const v = vs.find(x => /en-IN/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.rate = Math.min(1.6, .98 * speed); let fired = false; const fin = () => { if (!fired) { fired = true; done(); } }; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); setTimeout(fin, 20000); } catch (e) { done(); }
+    }
+    let userStarted = false;
+    function tick() { clearTimeout(timer); if (!playing) return; const myK = k; let spoke = false, waited = false; const next = () => { if (!playing || k !== myK || !(spoke && waited)) return; if (k < n - 1) { go(k + 1); tick(); } else { setPlay(false); } };
+      say(cfg.caps[k], () => { spoke = true; next(); }); timer = setTimeout(() => { waited = true; next(); }, (cfg.hold || 2600) / speed); }
+    function setPlay(on) { playing = on; pp.innerHTML = on ? ICON.pause + '<span>Pause</span>' : ICON.play + '<span>Play</span>'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); if (on) { if (k === n - 1) go(0); tick(); } else { clearTimeout(timer); try { if (userStarted) speechSynthesis.cancel(); } catch (e) { } } }
+    snd.onclick = () => { const v = !voiceOn(); try { localStorage.setItem('hbcv-voice', JSON.stringify(v)); } catch (e) { } snd.setAttribute('aria-pressed', v); if (!v) try { speechSynthesis.cancel(); } catch (e) { } };
+    pp.onclick = () => { userStarted = true; setPlay(!playing); };
     el.querySelector('[data-a=prev]').onclick = () => { setPlay(false); go(k - 1); };
     el.querySelector('[data-a=next]').onclick = () => { setPlay(false); go(k + 1); };
-    el.querySelector('[data-a=reset]').onclick = () => { setPlay(false); go(0); };
+    el.querySelector('[data-a=reset]').onclick = () => { userStarted = true; go(0); setPlay(true); };
     el.querySelector('select').onchange = e => { speed = +e.target.value; };
-    t = 1; paint();
+    t = 1; paint(); try { snd.setAttribute('aria-pressed', JSON.parse(localStorage.getItem('hbcv-voice') ?? 'true')); } catch (e) { }
     // autoplay once when scrolled into view (not under reduced motion)
     if (!RM && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); go(0); setPlay(true); } }, { threshold: .55 }); io.observe(el); }
     window.addEventListener('hbcv-theme', paint);
