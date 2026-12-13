@@ -69,7 +69,7 @@ function buildPageHtml(template, { title, description, canonicalPath, jsonLd, bo
     out = out.replace('<!-- Populated dynamically -->', railHtml);
   }
   out = out
-    .replace(/(href|src)="(\/design\/tokens\.css|\/styles\.css|\/diagrams\.js|\/calculators\.js|\/app\.js)"/g, `$1="$2?v=${BUILD_V}"`);
+    .replace(/(href|src)="(\/design\/tokens\.css|\/styles\.css|\/sci-calc\.css|\/diagrams\.js|\/calculators\.js|\/sci-calc\.js|\/app\.js)"/g, `$1="$2?v=${BUILD_V}"`);
   if (BASE_PATH) {
     out = out.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${BASE_PATH}/`);
   }
@@ -318,7 +318,7 @@ fs.mkdirSync(DIST_DIR, { recursive: true });
 copyDir(path.join(SITE_DIR, 'assets'), path.join(DIST_DIR, 'assets'));
 copyDir(path.join(SITE_DIR, 'content'), path.join(DIST_DIR, 'content'));
 copyDir(DESIGN_DIR, path.join(DIST_DIR, 'design'));
-for (const f of ['styles.css', 'app.js', 'diagrams.js', 'calculators.js']) {
+for (const f of ['styles.css', 'app.js', 'diagrams.js', 'calculators.js', 'sci-calc.css', 'sci-calc.js']) {
   fs.copyFileSync(path.join(SITE_DIR, f), path.join(DIST_DIR, f));
 }
 
@@ -569,6 +569,12 @@ if (fs.existsSync(GUIDES_DIR)) {
     const dst = path.join(DIST_DIR, g);
     fs.rmSync(dst, { recursive: true, force: true });
     copyDir(path.join(GUIDES_DIR, g), dst);
+    const guideHtml = path.join(dst, 'index.html');
+    if (fs.existsSync(guideHtml)) {
+      let gh = fs.readFileSync(guideHtml, 'utf-8');
+      gh = gh.replace(/(href|src)="(\.\.\/sci-calc\.css|\.\.\/sci-calc\.js)"/g, `$1="$2?v=${BUILD_V}"`);
+      fs.writeFileSync(guideHtml, gh, 'utf-8');
+    }
   }
 }
 

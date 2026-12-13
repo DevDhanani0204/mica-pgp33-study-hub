@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hbcv.css">
+<link rel="stylesheet" href="../sci-calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"How Businesses Create Value","courseCode":"HBCV","description":"How businesses create, capture and sustain value: ROIC, economic profit, unit economics, pricing, capital allocation, M&A, digital, innovation and value-creation planning.","provider":{"@type":"CollegeOrUniversity","name":"MICA"},"educationalLevel":"Postgraduate"}</script>
 <script>try{var t=localStorage.getItem('hbcv-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
@@ -41,6 +42,7 @@
         <details class="subj-menu"><summary>Subjects</summary><div id="subjMenu"></div></details></nav>
       <div class="crumb" id="crumb" aria-live="polite"></div>
       <button class="search-trigger" id="searchBtn" aria-label="Search the guide (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search concepts, formulas, cases</span><kbd>Ctrl K</kbd></button>
+      <button type="button" class="scicalc-topbar-btn" id="calc-trigger" aria-label="Open Scientific Calculator (Alt+C)" title="Open fx-991EX Scientific Calculator (Alt+C)"><svg width="15" height="15" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h4M16 19h.01"/></svg><span class="calc-lbl">Sci Calc</span></button>
       <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><path class="sun" d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></button>
     </header>
     <main id="main" tabindex="-1"></main>
@@ -83,6 +85,7 @@
 <script src="content/cases2.js"></script>
 <script src="content/cases3.js"></script>
 <script src="viz.js"></script>
+<script src="../sci-calc.js" defer></script>
 <script src="hbcv.js"></script>
 </body>
 </html>

@@ -1721,12 +1721,25 @@
       ? items.map(it => ({ it, sc: fuzzyScore(q, it) })).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 24)
       : items.slice(0, 14).map(it => ({ it, sc: 1 }));
 
-    if (!ranked.length) {
+    const sci = window.StudySciCalc;
+    const mathVal = sci ? sci.looksLikeMath(q) : null;
+    const showCalcHit = sci && sci.matchesSearch(q);
+    const calcHitHtml = showCalcHit ? `
+      <button type="button" class="search-hit" id="search-open-scicalc" data-scicalc-expr="${mathVal ? esc(q.trim()) : ''}">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
+          <span class="badge badge-ready">ALL SUBJECTS · TOOL</span>
+          <span class="micro-label" style="margin:0">${mathVal ? `Instant Result = ${esc(mathVal)}` : 'Casio fx-991EX ClassWiz'}</span>
+        </div>
+        <div style="font-weight:700">${mathVal ? `Evaluate "${esc(q.trim())}" = ${esc(mathVal)} in Scientific Calculator` : 'Scientific Calculator (SHIFT · ALPHA · S⇔D · SOLVE · ∫ · d/dx)'}</div>
+        <div style="font-size:0.84rem;color:var(--ink-secondary)">Full dual-layer SHIFT (gold) &amp; ALPHA (red) scientific keypad, fractions, memory registers (A–F, X, Y, M), and normal distribution.</div>
+      </button>` : '';
+
+    if (!ranked.length && !showCalcHit) {
       box.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted)">No matches found. Try switching to <strong>All Subjects</strong> or <a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">search the web ↗</a>.</div>`;
       return;
     }
 
-    box.innerHTML = ranked.map(({ it }) => `
+    box.innerHTML = calcHitHtml + ranked.map(({ it }) => `
       <button type="button" class="search-hit" data-hit-id="${esc(it.id)}">
         <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
           <span class="badge">${esc(it.subjectCode)}</span>
@@ -1736,6 +1749,15 @@
         <div style="font-size:0.84rem;color:var(--ink-secondary)">${highlightSnippet(it.text, q)}</div>
       </button>
     `).join('');
+
+    const calcBtn = $('#search-open-scicalc', box);
+    if (calcBtn) {
+      calcBtn.onclick = () => {
+        const expr = calcBtn.dataset.scicalcExpr || '';
+        closeSearchModal();
+        window.StudySciCalc?.open(expr);
+      };
+    }
 
     $$('[data-hit-id]', box).forEach(btn => {
       btn.onclick = () => {

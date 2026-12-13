@@ -279,13 +279,35 @@
   function closePal() { pal.hidden = true; }
   function drawPal() {
     const q = palIn.value.trim();
-    palList = q ? search(q, palF) : [];
+    const sci = window.StudySciCalc;
+    const mathVal = sci ? sci.looksLikeMath(q) : null;
+    const calcItem = (sci && sci.matchesSearch(q)) ? [{
+      isCalc: true,
+      expr: mathVal ? q : '',
+      type: 'tool',
+      title: mathVal ? `Evaluate "${q}" = ${mathVal} in Scientific Calculator` : 'Scientific Calculator (fx-991EX · SHIFT / ALPHA / S⇔D)',
+      path: mathVal ? `Instant Eval · = ${mathVal}` : 'Global Tool · Available Anywhere (Alt+C)',
+      text: 'Dual-layer SHIFT & ALPHA scientific keypad, fractions, logarithms, memory A–F/X/Y/M, SOLVE, and definite integration.'
+    }] : [];
+    const hits = q ? search(q, palF) : [];
+    palList = q ? calcItem.concat(hits) : calcItem;
     palSel = 0;
-    if (!q) { palRes.innerHTML = `<li class="empty">Start typing. Examples: <b>economic profit</b>, <b>payback</b>, <b>synergy</b>, <b>ServeQuick</b>, <b>Five Forces</b>.</li>`; return; }
+    if (!q) {
+      palRes.innerHTML = (calcItem.length ? `<li role="option" aria-selected="true" data-i="0"><div class="rt"><span class="tag g">Tool</span>${esc(calcItem[0].title)}</div><div class="rp">${esc(calcItem[0].path)}</div><div class="rs">${esc(calcItem[0].text)}</div></li>` : '')
+        + `<li class="empty">Start typing. Examples: <b>economic profit</b>, <b>payback</b>, <b>synergy</b>, <b>calculator</b>, or any math expression.</li>`;
+      return;
+    }
     if (!palList.length) { palRes.innerHTML = `<li class="empty">Nothing matches “${esc(q)}”. Try a shorter word, or <a href="https://www.google.com/search?q=${encodeURIComponent(q + ' explained')}" target="_blank" rel="noopener">search the web ↗</a>.</li>`; return; }
-    palRes.innerHTML = palList.map((r, i) => `<li role="option" aria-selected="${i === 0}" data-i="${i}"><div class="rt"><span class="tag ${TYPE[r.type][1]}">${TYPE[r.type][0]}</span>${esc(r.title)}</div><div class="rp">${esc(r.path)}</div><div class="rs">${snippet(r.text, q)}</div></li>`).join('');
+    palRes.innerHTML = palList.map((r, i) => r.isCalc
+      ? `<li role="option" aria-selected="${i === 0}" data-i="${i}"><div class="rt"><span class="tag g">Tool</span>${esc(r.title)}</div><div class="rp">${esc(r.path)}</div><div class="rs">${esc(r.text)}</div></li>`
+      : `<li role="option" aria-selected="${i === 0}" data-i="${i}"><div class="rt"><span class="tag ${TYPE[r.type][1]}">${TYPE[r.type][0]}</span>${esc(r.title)}</div><div class="rp">${esc(r.path)}</div><div class="rs">${snippet(r.text, q)}</div></li>`).join('');
   }
-  function openResult(r) { closePal(); if (r.anchor) sessionStorage.setItem('hbcv-anchor', r.anchor); HB.go(r.href); }
+  function openResult(r) {
+    closePal();
+    if (r.isCalc) { window.StudySciCalc?.open(r.expr || ''); return; }
+    if (r.anchor) sessionStorage.setItem('hbcv-anchor', r.anchor);
+    HB.go(r.href);
+  }
   HB.search = search;
 
   /* ---------- ask the guide ---------- */
