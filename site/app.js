@@ -394,6 +394,8 @@
 
   async function navigate(opts, scrollSel = null) {
     if (window.StudyDiagrams?.stopAll) window.StudyDiagrams.stopAll();
+    const guideCourse = opts.subject && (state.coursesMeta?.courses || []).find(c => c.id === opts.subject && c.guideUrl);
+    if (guideCourse) { window.location.assign(BASE_PATH + guideCourse.guideUrl); return; }
     if (opts.subject) state.currentSubject = opts.subject;
     if (opts.view) state.currentView = opts.view;
     if ('topicId' in opts) state.currentTopicId = opts.topicId;
