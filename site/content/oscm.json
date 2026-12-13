@@ -2706,7 +2706,7 @@
               "bullets": [
                 "**Expected Time (Beta 1:4:1):** `T_E = (a + 4m + b)/(6)` (note `a ≤ m ≤ b`).",
                 "**Activity Variance:** `σ^2 = ((b - a)/(6))^2`.",
-                "**Critical Path Variance:** `σ_CP^2 = Σ_i ∈ CP σ_i^2`, so `σ_CP = √(σ_CP)^2` (ONLY sum activities on the critical path!).",
+                "**Critical Path Variance:** `σ_CP^2 = Σ_i ∈ CP σ_i^2`, so `σ_CP = √(Σ σ_CP^2)` (ONLY sum activities on the critical path!).",
                 "**Probability Questions:** Draw the bell curve centered at `T_CP`! Convert target `T` via `Z = (T - T_CP)/(σ_CP)` and use the `0 to z` normal table carefully."
               ]
             },
@@ -2996,49 +2996,79 @@
       "fullForm": "Economic Order Quantity",
       "definition": "The optimal replenishment lot size that minimizes the sum of annual ordering costs and annual inventory holding costs.",
       "formula": "Q* = √(2DS / (iC))",
-      "topicId": "eoq-carrying"
+      "topicId": "eoq-carrying",
+      "aliases": [
+        "Economic Order Quantity"
+      ]
     },
     {
       "term": "Safety Stock",
       "fullForm": "Safety Inventory (SS)",
       "definition": "Extra buffer inventory held beyond expected lead-time demand to absorb demand or lead-time variability and prevent stockouts.",
       "formula": "SS = z × σ_d × √L",
-      "topicId": "safety-stock-pooling"
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "SS",
+        "Buffer Stock",
+        "Buffer"
+      ]
     },
     {
       "term": "Cycle Service Level",
       "fullForm": "CSL",
       "definition": "Probability that all customer demand during a replenishment cycle is met without a stockout (determined by the normal z-score).",
       "formula": "CSL = 1 − (Stockouts/yr ÷ Orders/yr)",
-      "topicId": "safety-stock-pooling"
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "CSL",
+        "Service Level"
+      ]
     },
     {
       "term": "Reorder Point",
       "fullForm": "ROP (R)",
       "definition": "The inventory position threshold at which a new replenishment order must be triggered so stock arrives before depletion.",
       "formula": "ROP = μ_L + SS",
-      "topicId": "safety-stock-pooling"
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "ROP"
+      ]
     },
     {
       "term": "Risk Pooling",
       "fullForm": "Inventory Centralization Effect",
       "definition": "Aggregating demand across multiple locations into one central hub so positive and negative forecast errors offset each other, lowering total safety stock.",
       "formula": "SS_central = SS_decentralized / √n",
-      "topicId": "safety-stock-pooling"
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "Pooling",
+        "Centralization",
+        "Centralized",
+        "Decentralized"
+      ]
     },
     {
       "term": "Ex-Works",
       "fullForm": "EXW Shipping Terms",
       "definition": "Delivery term where the buyer takes ownership at the seller's factory gate—meaning the buyer finances and must count Pipeline (In-Transit) Inventory.",
       "formula": "I_pipeline = D_daily × L_days",
-      "topicId": "transport-network"
+      "topicId": "transport-network",
+      "aliases": [
+        "Ex Works",
+        "FOB Origin"
+      ]
     },
     {
       "term": "Pipeline Inventory",
       "fullForm": "In-Transit Stock",
       "definition": "Goods currently moving between supplier and warehouse; proportional to daily demand multiplied by transit lead time.",
       "formula": "I_pipe = (D × L) / 365",
-      "topicId": "transport-network"
+      "topicId": "transport-network",
+      "aliases": [
+        "Transit Inventory",
+        "In-Transit Stock",
+        "I_pipe"
+      ]
     },
     {
       "term": "Double Marginalization",
@@ -3143,49 +3173,72 @@
       "fullForm": "Zero-Storage Hub Transfer",
       "definition": "Logistics design where inbound supplier trucks unload at a central hub and immediately transfer sorted shipments onto outbound market trucks without warehousing.",
       "formula": null,
-      "topicId": "transport-network"
+      "topicId": "transport-network",
+      "aliases": [
+        "Cross-Dock",
+        "Cross Dock"
+      ]
     },
     {
       "term": "Milk Run",
       "fullForm": "Multi-Stop Consolidation Route",
       "definition": "Single truck route picking up from multiple suppliers or delivering to multiple customers sequentially to raise load utilization and enable frequent replenishment.",
       "formula": null,
-      "topicId": "transport-network"
+      "topicId": "transport-network",
+      "aliases": [
+        "Milk Runs"
+      ]
     },
     {
       "term": "CPM",
       "fullForm": "Critical Path Method",
       "definition": "Deterministic network scheduling method using forward and backward passes to determine minimum project duration, activity slack, and the critical path.",
       "formula": "Slack = LS − ES = LF − EF",
-      "topicId": "project-cpm-pert"
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Critical Path Method"
+      ]
     },
     {
       "term": "PERT",
       "fullForm": "Program Evaluation & Review Technique",
       "definition": "Probabilistic scheduling technique using Optimistic (a), Most Likely (m), and Pessimistic (b) time estimates to compute completion probabilities.",
       "formula": "T_E = (a+4m+b)/6 ; σ² = ((b−a)/6)²",
-      "topicId": "project-cpm-pert"
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Program Evaluation and Review Technique"
+      ]
     },
     {
       "term": "Critical Path",
       "fullForm": "Zero-Slack Longest Path",
       "definition": "The longest duration sequence of dependent activities from start to finish; any delay on this path delays the entire project.",
       "formula": "Sum of durations where Slack = 0",
-      "topicId": "project-cpm-pert"
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "CP"
+      ]
     },
     {
       "term": "Slack",
       "fullForm": "Activity Float / Total Slack",
       "definition": "Maximum time an activity can be delayed without delaying the overall project completion date.",
       "formula": "Slack = LS − ES = LF − EF",
-      "topicId": "project-cpm-pert"
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Float",
+        "Total Slack"
+      ]
     },
     {
       "term": "Crashing",
       "fullForm": "Resource-Added Compression",
       "definition": "Shortening critical-path activities by adding overtime, extra crews, or equipment at higher direct cost.",
       "formula": null,
-      "topicId": "project-cpm-pert"
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Crash Cost"
+      ]
     },
     {
       "term": "Fast-Tracking",
@@ -3199,21 +3252,32 @@
       "fullForm": "TOC (Eliyahu Goldratt)",
       "definition": "Management philosophy stating that every system is limited by at least one constraint; global throughput improves only when the constraint is exploited and elevated.",
       "formula": "5 Steps: Identify → Exploit → Subordinate → Elevate → Repeat",
-      "topicId": "toc-sequencing"
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "TOC",
+        "5 Focusing Steps"
+      ]
     },
     {
       "term": "Bottleneck",
       "fullForm": "System Capacity Constraint",
       "definition": "The process step with the lowest capacity (longest cycle time), capping the maximum sustainable output of the entire system.",
       "formula": "System Cap = min(Stage Capacities)",
-      "topicId": "toc-sequencing"
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "Bottlenecks",
+        "Constraint"
+      ]
     },
     {
       "term": "Drum-Buffer-Rope",
       "fullForm": "DBR Scheduling",
       "definition": "TOC execution mechanism: the bottleneck (Drum) sets the pace, a buffer protects it from starvation, and the Rope restricts upstream work release.",
       "formula": null,
-      "topicId": "toc-sequencing"
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "DBR"
+      ]
     },
     {
       "term": "Takt Time",
@@ -3227,21 +3291,30 @@
       "fullForm": "Shortest Processing Time",
       "definition": "Dispatching heuristic ordering jobs from shortest to longest processing time; provably minimizes average completion time and WIP.",
       "formula": null,
-      "topicId": "toc-sequencing"
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "Shortest Processing Time"
+      ]
     },
     {
       "term": "EDD",
       "fullForm": "Earliest Due Date",
       "definition": "Sequencing rule prioritizing jobs with the earliest promised customer deadline; minimizes maximum job lateness.",
       "formula": null,
-      "topicId": "toc-sequencing"
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "Earliest Due Date"
+      ]
     },
     {
       "term": "Critical Ratio",
       "fullForm": "CR Sequencing Rule",
       "definition": "Ratio of remaining time until due date divided by processing time; lowest CR goes first (CR < 1 signals a job already behind schedule).",
       "formula": "CR = Due Date / Processing Time",
-      "topicId": "toc-sequencing"
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "CR"
+      ]
     },
     {
       "term": "IHIP",
@@ -3255,35 +3328,53 @@
       "fullForm": "Strategy–System–Employees–Customer",
       "definition": "Diagnostic model showing that a credible service promise requires aligned back-end systems, empowered employees, and clear customer participation.",
       "formula": null,
-      "topicId": "services-reverse-esg"
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Service Delivery"
+      ]
     },
     {
       "term": "Reverse Logistics",
       "fullForm": "Returns & Value Recovery Flow",
       "definition": "Planning and controlling backward product flows from customers to inspection, sorting, disposition, repair, refurbishment, remanufacturing, or disposal.",
       "formula": "NRV = Resale − Σ(Recovery Costs)",
-      "topicId": "services-reverse-esg"
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Returns"
+      ]
     },
     {
       "term": "Remanufacturing",
       "fullForm": "Spec-Level Rebuild",
       "definition": "Extensive disassembly and component replacement/reconditioning to restore a used product to defined OEM-equivalent performance standards (broader than Repair or Refurbishment).",
       "formula": null,
-      "topicId": "services-reverse-esg"
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Refurbish",
+        "Remanufacture"
+      ]
     },
     {
       "term": "Scope 1, 2 & 3",
       "fullForm": "GHG Emissions Accounting Scopes",
       "definition": "Scope 1: direct owned/fleet emissions; Scope 2: indirect from purchased electricity/steam; Scope 3: all other upstream supplier and downstream use/end-of-life emissions.",
       "formula": null,
-      "topicId": "services-reverse-esg"
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Scope 1",
+        "Scope 2",
+        "Scope 3"
+      ]
     },
     {
       "term": "TCO",
       "fullForm": "Total Cost of Ownership",
       "definition": "Full lifecycle financial evaluation spanning upfront capex, operating costs, material/energy savings, disposal, and compliance risk rather than unit purchase price alone.",
       "formula": null,
-      "topicId": "services-reverse-esg"
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Total Cost of Ownership"
+      ]
     },
     {
       "term": "Circular Economy",
@@ -3291,6 +3382,289 @@
       "definition": "Shift from linear Take-Make-Use-Dispose toward designing for durability, reuse, repair, remanufacturing, and recycling to keep materials in productive circulation.",
       "formula": null,
       "topicId": "services-reverse-esg"
+    },
+    {
+      "term": "Functional",
+      "fullForm": "Functional Products (Fisher 1997)",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Functional Product",
+        "Functional Products"
+      ],
+      "definition": "Everyday staples with predictable demand, long lifecycles, thin profit margins (5–20%), and low forecast error—best paired with an Efficient supply chain."
+    },
+    {
+      "term": "Innovative",
+      "fullForm": "Innovative Products (Fisher 1997)",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Innovative Product",
+        "Innovative Products"
+      ],
+      "definition": "High-margin (20–60%), short-lifecycle, trend-driven items with volatile demand and heavy end-of-season markdown risk—must be matched with a Responsive supply chain."
+    },
+    {
+      "term": "Efficient",
+      "fullForm": "Physically Efficient Supply Chain",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Efficient Supply Chain",
+        "Efficiency"
+      ],
+      "definition": "Supply chain tuned to supply predictable demand at minimum cost via high plant utilization, minimal buffer stock, and low-cost suppliers."
+    },
+    {
+      "term": "Responsive",
+      "fullForm": "Market-Responsive Supply Chain",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Responsive Supply Chain",
+        "Responsiveness"
+      ],
+      "definition": "Supply chain built around speed and flexibility (buffer capacity, strategic safety stock, modular postponement) so erratic demand is met before markdowns hit."
+    },
+    {
+      "term": "Strategic Mismatch",
+      "fullForm": "Fisher Strategy–Product Mismatch",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Mismatch"
+      ],
+      "definition": "Pairing an Innovative product with a slow Efficient chain causes crippling stockouts and forced markdowns; pairing a Functional staple with a costly Responsive chain kills margins."
+    },
+    {
+      "term": "Postponement",
+      "fullForm": "Delayed Product Differentiation",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Delayed Differentiation"
+      ],
+      "definition": "Keeping inventory in a generic, standardized semi-finished form at a decoupling hub as long as possible before customizing final SKU/packaging after orders arrive."
+    },
+    {
+      "term": "POS sharing",
+      "fullForm": "Point-of-Sale Demand Visibility",
+      "topicId": "coordination-bullwhip",
+      "aliases": [
+        "POS",
+        "Point-of-Sale",
+        "POS data"
+      ],
+      "definition": "Sharing live retail checkout scan data directly with upstream suppliers so replenishment reacts to real consumer buying rather than distorted wholesaler orders."
+    },
+    {
+      "term": "EDLP",
+      "fullForm": "Everyday Low Pricing",
+      "topicId": "coordination-bullwhip",
+      "aliases": [
+        "Everyday Low Pricing"
+      ],
+      "definition": "Eliminating erratic temporary wholesale trade promotions so retailers stop forward-buying spikes, stabilizing factory schedules."
+    },
+    {
+      "term": "SKU rationalization",
+      "fullForm": "SKU Complexity Reduction",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "SKU complexity"
+      ],
+      "definition": "Trimming low-volume product variants so remaining core items enjoy steadier pooled demand and lower inventory overhead."
+    },
+    {
+      "term": "Order Batching",
+      "fullForm": "Bullwhip Cause · Batch Ordering",
+      "topicId": "coordination-bullwhip",
+      "aliases": [
+        "Batch ordering",
+        "Batching"
+      ],
+      "definition": "Combining multiple days of steady retail demand into infrequent monthly or FTL truckload spikes, manufacturing artificial swings for upstream suppliers."
+    },
+    {
+      "term": "Shortage Gaming",
+      "fullForm": "Bullwhip Cause · Rationing & Phantom Orders",
+      "topicId": "coordination-bullwhip",
+      "aliases": [
+        "Rationing",
+        "Gaming"
+      ],
+      "definition": "When supply tightens and manufacturers allocate pro-rata, buyers deliberately inflate orders to snag extra units—then cancel orders once capacity catches up."
+    },
+    {
+      "term": "Holding Cost",
+      "fullForm": "Annual Inventory Carrying Cost",
+      "topicId": "eoq-carrying",
+      "aliases": [
+        "Carrying Cost",
+        "Unit Holding Cost"
+      ],
+      "definition": "Total annual expense to finance and store one unit of inventory (capital opportunity cost + warehousing + insurance + shrinkage/spoilage), equal to i × C.",
+      "formula": "HC = (Q / 2) × i × C"
+    },
+    {
+      "term": "Ordering Cost",
+      "fullForm": "Fixed Setup / Replenishment Cost (S)",
+      "topicId": "eoq-carrying",
+      "aliases": [
+        "Setup Cost"
+      ],
+      "definition": "Fixed administrative, PO-processing, receiving, or machine changeover cost incurred each time an order or batch is triggered—independent of batch size Q.",
+      "formula": "OC = (D / Q) × S"
+    },
+    {
+      "term": "Lead Time",
+      "fullForm": "Replenishment / Delivery Duration (L)",
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "Delivery Lead Time",
+        "Transit Time"
+      ],
+      "definition": "Elapsed time between triggering an order and receiving usable stock; demand uncertainty scales with the square root of lead time (√L)."
+    },
+    {
+      "term": "Normal Distribution",
+      "fullForm": "Bell Curve & Z-Table Probabilities",
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "Z-table",
+        "Z-score",
+        "0 to z"
+      ],
+      "definition": "Symmetric bell curve used to convert target Cycle Service Levels or PERT project deadlines into standard normal z-values; MICA tables report Area from 0 to z."
+    },
+    {
+      "term": "Square-Root Law",
+      "fullForm": "Risk Pooling Scaling Law (√n)",
+      "topicId": "safety-stock-pooling",
+      "aliases": [
+        "Root-N Law",
+        "√n"
+      ],
+      "definition": "Merging n identical, independent warehouses into 1 central facility reduces total combined safety stock by factor 1/√n (e.g., n = 4 halves safety stock).",
+      "formula": "SS_central = SS_decent / √n"
+    },
+    {
+      "term": "Overtime",
+      "fullForm": "S&OP Peak Capacity Lever",
+      "topicId": "sop-aggregate",
+      "aliases": [
+        "OT"
+      ],
+      "definition": "Paying existing trained workers a wage premium (typically 1.5×–2×) during peak months to boost output temporarily without hiring/layoff churn."
+    },
+    {
+      "term": "Subcontracting",
+      "fullForm": "External Contract Production",
+      "topicId": "sop-aggregate",
+      "aliases": [
+        "Outsourcing"
+      ],
+      "definition": "Hiring an outside vendor to supply peak-month or non-core units; avoids fixed capital expansion at the expense of higher unit cost and tighter quality checks."
+    },
+    {
+      "term": "WBS",
+      "fullForm": "Work Breakdown Structure",
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Work Breakdown Structure",
+        "Work Packages"
+      ],
+      "definition": "Hierarchical 100%-rule decomposition of total project scope into discrete, assignable, estimable Work Packages."
+    },
+    {
+      "term": "Groupthink",
+      "fullForm": "Team Consensus Bias (RMG Session 12)",
+      "topicId": "project-cpm-pert",
+      "definition": "Psychological pressure inside cohesive project teams to suppress dissent for harmony—countered by a rotating Devil's Advocate and Nominal Group Technique."
+    },
+    {
+      "term": "NGT",
+      "fullForm": "Nominal Group Technique",
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Nominal Group Technique",
+        "Devil's Advocate"
+      ],
+      "definition": "Structured silent idea generation followed by round-robin sharing and private ranking to ensure junior or quiet voices aren't drowned out."
+    },
+    {
+      "term": "Resource Leveling",
+      "fullForm": "Schedule Smoothing Within Slack",
+      "topicId": "project-cpm-pert",
+      "aliases": [
+        "Resource Reallocation"
+      ],
+      "definition": "Shifting non-critical tasks inside their available float/slack so daily worker/machine peaks flatten out without extending the final deadline."
+    },
+    {
+      "term": "Tardiness",
+      "fullForm": "Positive Job Delay Metric",
+      "topicId": "toc-sequencing",
+      "aliases": [
+        "Lateness"
+      ],
+      "definition": "How many days past its promised due date a job finishes: max(0, Finish Time − Due Date). Under Seminar 6 rules, early finishes count as 0 (never negative credit)."
+    },
+    {
+      "term": "Balking",
+      "fullForm": "Queue Entry Refusal (RMG Session 15)",
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Reneging"
+      ],
+      "definition": "Balking occurs when an arriving customer sees a long line and leaves before joining; Reneging happens when a customer joins, waits impatiently, and abandons mid-queue."
+    },
+    {
+      "term": "Serpentine Queue",
+      "fullForm": "Single-Channel Multi-Server Queue",
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Waiting Lines",
+        "Queue Discipline"
+      ],
+      "definition": "One shared waiting line feeding multiple parallel service counters (like airport check-in)—guarantees strict first-come fairness so nobody gets trapped behind a slow customer."
+    },
+    {
+      "term": "Perishability",
+      "fullForm": "IHIP Service Perishability",
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Inseparability",
+        "Heterogeneity",
+        "Intangibility"
+      ],
+      "definition": "Services cannot be inventoried ahead of time: an empty hotel room or airline seat tonight loses its revenue forever, elevating demand management & capacity planning."
+    },
+    {
+      "term": "Net Recovery Value",
+      "fullForm": "Reverse Logistics Disposition Criterion (NRV)",
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "NRV"
+      ],
+      "definition": "Expected secondary resale revenue minus inbound return transport, testing, repair, and repackaging costs; whichever disposition path has the highest positive NRV wins.",
+      "formula": "NRV = Resale − (Transport + Inspect + Repair + Repack)"
+    },
+    {
+      "term": "Forecast Error",
+      "fullForm": "Period Residual (e_t = A_t − F_t)",
+      "topicId": "forecasting",
+      "aliases": [
+        "Forecast Bias",
+        "Smoothing Constant"
+      ],
+      "definition": "Actual demand minus Forecast for period t; positive errors mean under-forecasting (stockout risk) while persistent one-sided errors show directional bias."
+    },
+    {
+      "term": "Inventory Balance",
+      "fullForm": "S&OP Period Flow Identity",
+      "topicId": "sop-aggregate",
+      "aliases": [
+        "Ending Inventory",
+        "Opening Inventory"
+      ],
+      "definition": "Ending stock equals Opening stock plus Production minus Demand. Negative balances indicate unmet demand (backlog/shortage).",
+      "formula": "Inv_end = Inv_begin + Production − Demand"
     }
   ],
   "calculators": [
@@ -3480,409 +3854,388 @@
   "practiceCases": [
     {
       "id": "case-q1",
-      "tag": "Practice Paper · Section A Q1",
+      "tag": "Sample Q1 · Section A (10 Marks)",
       "topicId": "eoq-carrying",
-      "title": "Packaged-Food Packaging Component EOQ (10 Marks)",
+      "title": "Packaged-Food Packaging Component EOQ",
       "prompt": "A packaged-food company consumes 30,000 units of a packaging component annually. The cost of placing an order is ₹750 and the annual inventory holding cost is ₹18 per unit.\n(a) Calculate the Economic Order Quantity (EOQ). (6 marks)\n(b) Calculate the annual ordering cost and annual holding cost at EOQ. (4 marks)",
-      "thesis": "Order 1,581 units (~19 times/year) to minimize annual inventory cost at ₹28,460 (₹14,230 ordering + ₹14,230 holding).",
+      "thesis": "The company should order 1,581 units per batch (roughly 19 orders a year), which brings annual ordering and holding costs into balance at ₹14,230 each for a minimum total inventory cost of ₹28,460 per year.",
       "working": [
-        "Given: Annual demand D = 30,000 units/year; Ordering cost S = ₹750/order; Holding cost H = ₹18/unit/year (already in ₹, do NOT multiply by C again).",
-        "(a) EOQ = √(2 × D × S / H) = √(2 × 30,000 × 750 / 18) = √(45,000,000 / 18) = √2,500,000 = 1,581.14 ≈ 1,581 units.",
-        "(b) Number of orders/yr = 30,000 / 1,581.14 = 18.974 orders. Annual Ordering Cost = 18.974 × 750 = ₹14,230.25.",
-        "Annual Holding Cost = (1,581.14 / 2) × 18 = 790.57 × 18 = ₹14,230.25. (If using rounded Q = 1,581: OC = ₹14,231.49, HC = ₹14,229.00, Total = ₹28,460.49)."
+        "First, note the inputs given cleanly: annual demand D = 30,000 units, fixed ordering cost S = ₹750 per order, and annual holding cost H = ₹18 per unit per year. (Notice ₹18 is already expressed in rupees per unit rather than a percentage, so we do not multiply it by a unit price again.)",
+        "(a) Plugging into EOQ: Q* = √( (2 × 30,000 × 750) / 18 ) = √(45,000,000 / 18) = √2,500,000 = 1,581.14 units, so about 1,581 units per order.",
+        "(b) At this optimal lot size, the company places 30,000 / 1,581.14 = 18.974 orders a year, costing 18.974 × ₹750 = ₹14,230.25 in annual ordering expense.",
+        "Meanwhile, average cycle inventory held is 1,581.14 / 2 = 790.57 units, giving an annual holding cost of 790.57 × ₹18 = ₹14,230.25. (Even if rounded to Q = 1,581 whole units on the shop floor, OC = ₹14,231.49 and HC = ₹14,229.00, keeping total cost at ₹28,460.49.)"
       ],
-      "interpretation": "Because Ordering Cost equals Holding Cost at the exact EOQ, the company reaches the flat bottom of the total cost curve—buying roughly every 19 days (365 / 18.97). Small rounding to 1,600 units barely changes total cost.",
+      "interpretation": "In practical terms, ordering roughly 1,600 units every 19 days hits the sweet spot where paying to process purchase orders exactly matches the cost of tying up cash and shelf space in packaging boxes.",
       "rubric": {
         "fullCredit": [
-          "States exact formula √(2DS/H)",
-          "Recognizes H = ₹18 is already per-unit annual holding cost",
-          "Shows OC = HC symmetry (~₹14,230 each)",
-          "Includes units (units/order, ₹/year)"
+          "Uses H = ₹18 directly without multiplying twice",
+          "Demonstrates Ordering Cost equals Holding Cost (~₹14,230 each)",
+          "Includes clear units (units/order, ₹/year)"
         ],
         "trap": [
-          "Dividing ₹18 by 100 or multiplying by a guessed price",
-          "Rounding Q prematurely to 1,500 before showing 1,581.14",
-          "Omitting units or forgetting to show both OC and HC"
+          "Treating ₹18 as 18% holding rate",
+          "Rounding Q too early to 1,500 before showing 1,581.14"
         ]
       }
     },
     {
       "id": "case-q2",
-      "tag": "Practice Paper · Section A Q2",
+      "tag": "Sample Q2 · Section A (10 Marks)",
       "topicId": "project-cpm-pert",
-      "title": "Production Line Installation Network & Critical Path (10 Marks)",
-      "prompt": "Activities & durations (days): A(–, 4), B(A, 6), C(A, 3), D(B, 5), E(B & C, 4), F(C, 7), G(D & E, 3), H(F & G, 2).\n(a) Draw the project network diagram. (2 marks)\n(b) Identify the critical path. (4 marks)\n(c) Calculate the minimum time required to complete the project. (4 marks)",
-      "thesis": "Minimum project completion time is 20 days along the Critical Path A → B → D → G → H.",
+      "title": "Production Line Installation Network & Critical Path",
+      "prompt": "A company is planning the installation of a new production line:\n• A (Pred: –, 4d) | B (Pred: A, 6d) | C (Pred: A, 3d) | D (Pred: B, 5d)\n• E (Pred: B & C, 4d) | F (Pred: C, 7d) | G (Pred: D & E, 3d) | H (Pred: F & G, 2d)\n(a) Draw the project network diagram. (2 marks)\n(b) Identify the critical path. (4 marks)\n(c) Calculate the minimum time required to complete the project. (4 marks)",
+      "thesis": "The installation finishes in a minimum of 20 days, governed by the Critical Path A → B → D → G → H, where every task has zero scheduling buffer.",
       "working": [
-        "Forward Pass (ES | D | EF): A(0|4|4); B(4|6|10); C(4|3|7); D(10|5|15); E merges B(10) & C(7) → ES = max(10, 7) = 10 → E(10|4|14); F(7|7|14); G merges D(15) & E(14) → ES = max(15, 14) = 15 → G(15|3|18); H merges F(14) & G(18) → ES = max(14, 18) = 18 → H(18|2|20).",
-        "Backward Pass (LS | D | LF): H(18|2|20); G(15|3|18); F leads only to H (LS=18) → LF = 18, LS = 18 − 7 = 11 → F(11|7|18); D(10|5|15); E(11|4|15); B bursts to D(LS=10) & E(LS=11) → LF = min(10, 11) = 10 → B(4|6|10); C bursts to E(LS=11) & F(LS=11) → LF = 11 → C(8|3|11); A bursts to B(LS=4) & C(LS=8) → LF = min(4, 8) = 4 → A(0|4|4).",
-        "Total Slack (LS − ES): A=0, B=0, C=4, D=0, E=1, F=4, G=0, H=0.",
-        "Critical Path = A → B → D → G → H (4 + 6 + 5 + 3 + 2 = 20 days)."
+        "(a) Sketch an Activity-on-Node (AON) network starting at A (days 0–4), branching simultaneously into B and C, feeding D/E/F, merging into G and finally H.",
+        "(b) Running the Forward Pass (taking the largest finish time whenever branches merge): A finishes Day 4; B finishes Day 10; C finishes Day 7; D finishes Day 15. Task E waits for both B(10) and C(7), so it starts Day 10 and finishes Day 14. Task F follows C to finish Day 14. Task G waits for D(15) and E(14), starting Day 15 and finishing Day 18. Finally H waits for F(14) and G(18), starting Day 18 and completing the project on Day 20.",
+        "(c) Running the Backward Pass (taking the smallest Late Start whenever paths branch out): H runs Days 18–20; G runs 15–18; F runs 11–18 (4 days slack); D runs 10–15; E runs 11–15 (1 day slack). Because B feeds D(10) and E(11), B must finish by Day 10 (running Days 4–10). Task C must finish by Day 11 (4 days slack), bringing A to Days 0–4.",
+        "Every activity with zero slack (A, B, D, G, H) sits on the Critical Path: A → B → D → G → H = 4 + 6 + 5 + 3 + 2 = 20 days."
       ],
-      "interpretation": "Activities E (slack 1 day) and C, F (slack 4 days) have scheduling flexibility, whereas any 1-day slip in A, B, D, G, or H delays commissioning past Day 20.",
+      "interpretation": "In day-to-day execution, management only needs close daily oversight on A, B, D, G, and H—a 1-day slip in E barely absorbs its single day of float, whereas Tasks C and F carry 4 comfortable days of slack.",
       "rubric": {
         "fullCredit": [
-          "Uses 4-corner AON node boxes cleanly",
-          "Handles merge nodes E, G, H with MAX on forward pass",
-          "Handles burst nodes A, B, C with MIN on backward pass",
-          "Lists slack for every activity and proves A-B-D-G-H = 20 days"
+          "Shows Forward max at merges (E, G, H) and Backward min at bursts (A, B, C)",
+          "Clearly lists Slack values for all 8 activities",
+          "Concludes 20 days on A→B→D→G→H"
         ],
         "trap": [
-          "Taking 7 instead of 10 as ES of E (forgetting B takes 10)",
-          "Using EF of F (14) instead of 18 as LF of F during backward pass",
-          "Claiming path A-B-E-G-H (19 days) is critical"
+          "Confusing path A→C→E→G→H or taking MIN instead of MAX during Forward Pass"
         ]
       }
     },
     {
       "id": "case-q3",
-      "tag": "Practice Paper · Section A Q3",
+      "tag": "Sample Q3 · Section A (10 Marks)",
       "topicId": "sop-aggregate",
-      "title": "Home-Appliance Aggregate Plan: Chase vs Level (10 Marks)",
-      "prompt": "Monthly demand: July = 200, August = 260, September = 180. Productivity = 20 units/worker/month. Starting workforce = 9 workers. Evaluate Chase vs Level (fixed 11 workers across all 3 months). Hiring = ₹2,800/worker; Layoff = ₹2,200/worker; Holding = ₹90/unit/month on ending inventory; Opening inventory = 0.",
-      "thesis": "Chase costs ₹20,000 with zero stockouts; the 11-worker Level plan incurs ₹9,200 direct cost (₹5,600 hiring + ₹3,600 holding) BUT suffers a 20-unit backlog/shortage in August—making Chase (or Level at 12 workers / OT) safer unless backlogging is free.",
+      "title": "Home-Appliance Aggregate Plan: Chase vs Level",
+      "prompt": "Monthly demand forecast: July = 200 units, August = 260 units, September = 180 units.\nEach worker makes 20 units/month; starting staff = 9 workers; opening inventory = 0. Hiring cost = ₹2,800/worker; Lay-off cost = ₹2,200/worker; Inventory holding = ₹90/unit/month.\n(a) Calculate Chase strategy costs. (b) Evaluate a Level strategy with 11 fixed workers. (c) Compare and recommend.",
+      "thesis": "A pure Chase strategy costs ₹20,000 with zero stockouts, while the 11-worker Level plan spends ₹9,200 directly in hiring and storage yet runs 20 units short in August—so Chase is safer unless backlog is permitted, or better yet, 12 Level workers covers all demand for ₹17,400.",
       "working": [
-        "(a) Chase Strategy (starting 9 workers): July needs 200/20 = 10 workers → Hire 1 (₹2,800). August needs 260/20 = 13 workers → Hire 3 (₹8,400). September needs 180/20 = 9 workers → Lay off 4 (₹8,800). Zero ending inventory each month. Total Chase Cost = 2,800 + 8,400 + 8,800 = ₹20,000.",
-        "(b) Level Strategy (11 workers = 220 units/month): Upfront hire = 11 − 9 = 2 workers = ₹5,600. July: 0 + 220 − 200 = +20 ending inv (Holding = 20×90 = ₹1,800). August: 20 + 220 − 260 = −20 (Shortage/Backlog of 20 units! Ending physical inv = 0 → ₹0 holding). September (assuming backlog filled): −20 + 220 − 180 = +20 ending inv (Holding = 20×90 = ₹1,800).",
-        "Total explicit Level cost = ₹5,600 hiring + ₹3,600 holding = ₹9,200 (plus unpriced August 20-unit backlog!). *(Note: if September ignores backlog, Sep ending = 40 → holding ₹3,600, total ₹11,000—still leaving August unmet!)*"
+        "(a) Under the Chase plan, we adjust staffing each month to match exact demand starting from 9 workers: July needs 200 / 20 = 10 workers (hire 1 for ₹2,800). August needs 260 / 20 = 13 workers (hire 3 more for ₹8,400). September drops to 180 / 20 = 9 workers (lay off 4 for ₹8,800). Zero inventory stays in storage, so total Chase cost is ₹2,800 + ₹8,400 + ₹8,800 = ₹20,000.",
+        "(b) Under the 11-worker Level plan, we hire 2 workers upfront (₹5,600) so the factory produces a steady 220 units per month. July ends with 0 + 220 − 200 = 20 units on hand (₹1,800 holding cost). In August, 20 opening stock plus 220 output gives 240 units against 260 demand—leaving a 20-unit backlog/shortage (zero physical inventory in the warehouse).",
+        "In September, assuming the 20-unit August backlog is cleared first, 220 output meets 180 fresh demand plus the 20-unit backlog, leaving 20 units on hand (₹1,800 holding). Explicit Level cost comes to ₹5,600 hiring + ₹3,600 holding = ₹9,200, plus an unpriced 20-unit August customer delay.",
+        "(c) Recommendation: Do not adopt 11 Level workers blindly because a 20-unit stockout in peak season risks lost sales. If late deliveries are unacceptable and overtime isn't available, choose Chase (₹20,000); better still, check 12 Level workers (₹8,400 hiring + ₹9,000 holding across Jul–Sep = ₹17,400) or 11 workers + 20 August overtime units, which avoids stockouts while beating Chase."
       ],
-      "interpretation": "Classic aggregate-planning feasibility trap! Total 3-month capacity (660) exceeds total demand (640), yet an 11-worker Level plan cannot cover August's 260-unit peak without carrying a 20-unit backlog. Recommend Chase (₹20,000) if stockouts lose customers, OR keep 11 workers + 20 units of overtime/subcontracting in August, OR hire 12 workers (cost ₹8,400 hire + ₹90×[40+0+60] = ₹17,400 with zero stockout!).",
+      "interpretation": "This classic S&OP problem tests whether you spot a hidden negative ending balance under a flat workforce before recommending the apparently cheaper plan.",
       "rubric": {
         "fullCredit": [
-          "Computes exact monthly headcount changes in Chase (₹20,000)",
-          "Catches the −20 August shortage under 11-worker Level plan!",
-          "Distinguishes explicit hiring+holding (₹9,200) from unpriced stockout risk",
-          "Recommends practical fix (overtime in Aug or 12 workers at ₹17,400)"
+          "Shows full month-by-month inventory balance row",
+          "Flags the −20 August shortage cleanly",
+          "Recommends Chase or explains 12-worker / OT improvement"
         ],
         "trap": [
-          "Blindly writing August Ending Inventory = 0 without flagging the 20-unit deficit",
-          "Forgetting the upfront hire of 2 workers (9 → 11) costing ₹5,600",
-          "Using Average Inventory instead of Ending Inventory as specified"
+          "Charging ₹9,200 as 'cheaper than ₹20,000' while failing to notice the 20-unit August stockout"
         ]
       }
     },
     {
       "id": "case-q4",
-      "tag": "Practice Paper · Section A Q4",
+      "tag": "Sample Q4 · Section A (10 Marks)",
       "topicId": "safety-stock-pooling",
-      "title": "Online Retailer: 4 Regional Warehouses vs 1 Central Hub (10 Marks)",
-      "prompt": "Weekly demand at EACH of 4 regional warehouses = 900 units, σ = 250 units/week. Product cost = ₹800, annual holding rate = 22%, CSL = 95% (z = 1.645), Supplier lead time L = 3 weeks. Operating 4 regional warehouses costs ₹12,00,000/yr more than 1 central warehouse. Outbound delivery cost is ₹35/unit (4 regional) vs ₹43/unit (1 central). Recommend the network design.",
-      "thesis": "Keep the 4 Regional Warehouses! Centralizing saves ₹14.51L in facility + safety stock costs, but raises annual outbound delivery costs by ₹14.98L—making 4 Regional Warehouses cheaper by ₹46,868/year AND delivering faster to customers.",
+      "title": "Online Retailer: 4 Regional Warehouses vs 1 Central Hub",
+      "prompt": "Each of 4 regional warehouses faces demand of 900 units/week (SD = 250 units/week, lead time = 3 weeks). Unit cost = ₹800, annual holding rate = 22%, required service = 95% (z = 1.645). Operating 4 regional warehouses costs ₹12,00,000 more/yr than 1 central hub, while outbound delivery is ₹35/unit regionally vs ₹43/unit centrally. Recommend the network design.",
+      "thesis": "The retailer should keep all 4 Regional Warehouses. Even though centralizing saves ₹14,50,732 in warehouse rent and safety-stock capital, the extra ₹8 per unit in national shipping across 1,87,200 units adds ₹14,97,600—meaning centralizing actually loses ₹46,868 a year while slowing delivery.",
       "working": [
-        "Annual unit holding cost H = 800 × 0.22 = ₹176/unit/year. Total annual demand across 4 regions = 4 × 900 × 52 = 1,87,200 units/year.",
-        "4 Regional Warehouses Safety Stock: Per WH = 1.645 × 250 × √3 = 712.31 units → Total across 4 WH = 4 × 712.31 = 2,849.22 units. Annual SS Holding Cost = 2,849.22 × 176 = ₹5,01,463.",
-        "1 Central Warehouse Safety Stock (Risk Pooling): σ_central = √4 × 250 = 500/wk → SS_central = 1.645 × 500 × √3 = 1,424.61 units. Annual SS Holding Cost = 1,424.61 × 176 = ₹2,50,732.",
-        "Centralization Annual Savings: Safety stock savings (₹2,50,732) + Fixed facility savings (₹12,00,000) = ₹14,50,732/yr.",
-        "Centralization Annual Delivery Penalty: (₹43 − ₹35) × 1,87,200 = ₹8 × 1,87,200 = ₹14,97,600/yr.",
-        "Net Effect of Centralizing = +₹14,50,732 savings − ₹14,97,600 delivery penalty = −₹46,868/yr (4 Regional wins!)."
+        "First calculate the unit holding cost and total yearly volume: annual carrying cost per unit H = ₹800 × 0.22 = ₹176. Across 4 regions over 52 weeks, total annual demand is 4 × 900 × 52 = 1,87,200 units.",
+        "With 4 Regional Warehouses, each site holds Safety Stock = 1.645 × 250 × √3 = 712.31 units, or 4 × 712.31 = 2,849.22 units combined across the country (costing 2,849.22 × ₹176 = ₹5,01,463/year).",
+        "With 1 Central Hub (Risk Pooling), independent regional variances combine so σ_central = √4 × 250 = 500 units/week, cutting total buffer exactly in half to 1.645 × 500 × √3 = 1,424.61 units (costing ₹2,50,732/year).",
+        "Now compare all yearly cash flows of switching to 1 Central Hub: it saves ₹2,50,732 in holding cost plus ₹12,00,000 in fixed warehouse overhead (₹14,50,732 total savings), but adds (₹43 − ₹35) × 1,87,200 = ₹14,97,600 in extra outbound parcel freight. Net impact = ₹14,50,732 − ₹14,97,600 = −₹46,868 per year."
       ],
-      "interpretation": "Even though risk pooling slashes safety stock in half (saving ₹2.51L) and eliminates 3 warehouse rents (₹12L), shipping 1.87 lakh units long-haul adds ₹14.98L in freight—tipping the economics back toward regional warehouses (plus faster local delivery).",
+      "interpretation": "Risk pooling dramatically trims safety stock, yet high-volume national fulfillment still tips toward regional depots when last-mile parcel surcharges (₹8/unit) outweigh inventory savings—and keeps local delivery speeds faster too.",
       "rubric": {
         "fullCredit": [
-          "Applies √3 lead-time factor and √4 pooling factor accurately",
-          "Converts weekly demand to 52-week annual volume (1,87,200)",
-          "Balances all 3 buckets: SS Holding, Fixed Facility, Outbound Delivery",
-          "Notes regional design also improves delivery speed"
+          "Uses √4 pooling factor correctly (50% SS cut)",
+          "Evaluates 1,87,200 total annual units × ₹8 transport penalty",
+          "Totals fixed + SS savings vs delivery penalty cleanly"
         ],
         "trap": [
-          "Adding 4 regional std devs linearly (4×250 = 1,000) instead of √4×250 = 500",
-          "Forgetting to multiply regional SS by 4",
-          "Using 50 weeks instead of 52 weeks without stating assumption"
+          "Forgetting the 52-week demand multiplier when calculating ₹8 × D delivery difference"
         ]
       }
     },
     {
       "id": "case-q5",
-      "tag": "Practice Paper · Section A Q5",
+      "tag": "Sample Q5 · Section A (10 Marks)",
       "topicId": "toc-sequencing",
-      "title": "Workshop Job Sequencing: Critical Ratio vs SPT (10 Marks)",
-      "prompt": "Six jobs at t = 0: A(p=3, d=7), B(6, 20), C(2, 5), D(5, 13), E(4, 16), F(3, 22).\n(a) Calculate total absolute lateness using Critical Ratio (CR). (5 marks)\n(b) Calculate total absolute lateness using Shortest Processing Time (SPT). (5 marks)",
-      "thesis": "Critical Ratio (CR) achieves 5 days total tardiness (lateness), outperforming Shortest Processing Time (SPT, 7 days total tardiness) by prioritizing urgent Job D early.",
+      "title": "Workshop Job Sequencing: Critical Ratio vs SPT",
+      "prompt": "Six jobs wait at a workshop ready at time 0:\n• A (3d, due Day 7) | B (6d, due Day 20) | C (2d, due Day 5) | D (5d, due Day 13) | E (4d, due Day 16) | F (3d, due Day 22)\nCompare total lateness under (a) Critical Ratio (CR) and (b) Shortest Processing Time (SPT).",
+      "thesis": "The Critical Ratio (CR) rule delivers the better schedule with 5 total days of lateness, compared to 7 total days under Shortest Processing Time (SPT), because CR pulls urgent Job D forward instead of letting long jobs stall it.",
       "working": [
-        "(a) Critical Ratios (CR = Due Date / Processing Time): A = 7/3 = 2.33, C = 5/2 = 2.50, D = 13/5 = 2.60, B = 20/6 = 3.33, E = 16/4 = 4.00, F = 22/3 = 7.33.",
-        "CR Sequence (ascending CR): A → C → D → B → E → F. Cumulative Finish Times & Lateness [max(0, Finish − Due)]: A finishes Day 3 (due 7 → 0), C finishes Day 5 (due 5 → 0), D finishes Day 10 (due 13 → 0), B finishes Day 16 (due 20 → 0), E finishes Day 20 (due 16 → 4 days late), F finishes Day 23 (due 22 → 1 day late). Total CR Tardiness = 0 + 0 + 0 + 0 + 4 + 1 = 5 days.",
-        "(b) SPT Sequence (ascending Processing Time: C=2, A=3, F=3, E=4, D=5, B=6): C finishes Day 2 (due 5 → 0), A finishes Day 5 (due 7 → 0), F finishes Day 8 (due 22 → 0), E finishes Day 12 (due 16 → 0), D finishes Day 17 (due 13 → 4 days late), B finishes Day 23 (due 20 → 3 days late). Total SPT Tardiness = 0 + 0 + 0 + 0 + 4 + 3 = 7 days (tie-breaking A before F gives identical total tardiness of 7 days)."
+        "(a) Under Critical Ratio (CR = Time Remaining / Processing Time, smallest runs first): A = 7/3 = 2.33, C = 5/2 = 2.50, D = 13/5 = 2.60, B = 20/6 = 3.33, E = 16/4 = 4.00, F = 22/3 = 7.33.",
+        "So CR runs A → C → D → B → E → F. Tracking completion dates: A finishes Day 3 (due 7, 0 late), C finishes Day 5 (due 5, 0 late), D finishes Day 10 (due 13, 0 late), B finishes Day 16 (due 20, 0 late), E finishes Day 20 (due 16, 4 days late), and F finishes Day 23 (due 22, 1 day late). Total CR tardiness = 4 + 1 = 5 days.",
+        "(b) Under SPT (shortest processing time first): the workshop runs C(2) → A(3) → F(3) → E(4) → D(5) → B(6). Finish dates are C Day 2 (0 late), A Day 5 (0 late), F Day 8 (0 late), E Day 12 (0 late), D finishes Day 17 (due 13 → 4 days late), and B finishes Day 23 (due 20 → 3 days late). Total SPT tardiness = 4 + 3 = 7 days (swapping A and F gives the exact same 7 days)."
       ],
-      "interpretation": "Note the phrasing 'total absolute lateness' in Practice Q5: under class Seminar 6 convention (tardiness = max(0, Finish − Due)), CR achieves 5 days vs SPT's 7 days because CR pulls urgent D ahead of low-urgency F! (If signed |Finish − Due| including earliness were used, state your formula explicitly).",
+      "interpretation": "SPT minimizes how quickly the average job clears the shop floor, which often means rushing easy, low-urgency work like Job F (due Day 22) ahead of urgent Job D—creating extra missed deadlines in customer service.",
       "rubric": {
         "fullCredit": [
-          "Shows CR = Due / Processing for all 6 jobs",
-          "Builds full table [Sequence | p | d | Finish | Lateness]",
-          "Handles A/F tie clearly in SPT",
-          "Compares 5 days (CR) vs 7 days (SPT)"
+          "Computes exact CR ratios (2.33, 2.50, 2.60, 3.33, 4.00, 7.33)",
+          "Treats early finishes as 0 tardiness per Seminar 6",
+          "Reaches CR = 5 days vs SPT = 7 days"
         ],
         "trap": [
-          "Confusing CR order (sorting descending instead of ascending)",
-          "Forgetting cumulative finish times (using p_i instead of C_i)",
-          "Sorting D(2.60) ahead of C(2.50)"
+          "Subtracting negative 'earliness' against late days"
         ]
       }
     },
     {
       "id": "case-q6",
-      "tag": "Practice Paper · Section A Q6",
+      "tag": "Sample Q6 · Section A (10 Marks)",
       "topicId": "project-cpm-pert",
-      "title": "NPD PERT Network & Completion Probabilities (10 Marks)",
-      "prompt": "Estimates (a, m, b): A(–: 2,5,8), B(A: 4,6,14), C(A: 3,6,9), D(B: 8,11,14), E(C: 6,9,12), F(D,E: 3,6,9), G(F: 2,5,8).\nCalculate (a) Expected duration, (b) Completion time at 95% probability, (c) Probability project will NOT be completed within 40 days.",
-      "thesis": "Expected duration is 34 days along Critical Path A → B → D → F → G (σ_CP = 2.60 days); 95% confidence deadline is 38.28 days, and P(exceeding 40 days) is only 1.06%.",
+      "title": "NPD PERT Network & Completion Probabilities",
+      "prompt": "NPD activities (Optimistic a, Most Likely m, Pessimistic b in days):\n• A(–: 2,5,8) | B(A: 4,6,14) | C(A: 3,6,9) | D(B: 8,11,14) | E(C: 6,9,12) | F(D,E: 3,6,9) | G(F: 2,5,8)\nFind (a) expected project duration, (b) 95% confidence completion deadline, and (c) probability of not finishing within 40 days.",
+      "thesis": "The project is expected to finish in 34 days along the Critical Path A → B → D → F → G (standard deviation 2.60 days). Promising a 95% reliable deadline requires 38.28 days, and there is only about a 1.06% risk of running past Day 40.",
       "working": [
-        "Expected Times T_E = (a+4m+b)/6: A=5, B=(4+24+14)/6=7, C=6, D=11, E=9, F=6, G=5.",
-        "Variances σ² = ((b−a)/6)²: A=1.00, B=(10/6)²=2.778, C=1.00, D=1.00, E=1.00, F=1.00, G=1.00.",
-        "(a) Two paths: A-B-D-F-G = 5+7+11+6+5 = 34 days (Critical Path!); A-C-E-F-G = 5+6+9+6+5 = 31 days (3 days slack on C-E).",
-        "Critical Path Variance = 1 + 2.778 + 1 + 1 + 1 = 6.778 → σ_CP = √6.778 = 2.603 days.",
-        "(b) 95% confidence (z = 1.645): T_95 = 34 + 1.645(2.603) = 34 + 4.28 = 38.28 days.",
-        "(c) P(X > 40): z = (40 − 34) / 2.603 = +2.305. From 0-to-z table, Area(0..2.31) = 0.4896 (exact 0.4894) → P(not completed within 40 days) = 0.5000 − 0.4894 = 0.0106 (1.06%)."
+        "First find each task's expected time T_E = (a + 4m + b) / 6 and variance σ² = ((b − a) / 6)²: A = 5d (σ² = 1), B = (4+24+14)/6 = 7d (σ² = (10/6)² = 2.778), C = 6d (1), D = 11d (1), E = 9d (1), F = 6d (1), G = 5d (1).",
+        "(a) Tracing the two paths: A–B–D–F–G sums to 5 + 7 + 11 + 6 + 5 = 34 days, whereas A–C–E–F–G sums to 5 + 6 + 9 + 6 + 5 = 31 days. Hence Critical Path duration T_CP = 34 days.",
+        "Summing variances along the Critical Path only: σ_CP² = 1 + 2.778 + 1 + 1 + 1 = 6.778, giving project standard deviation σ_CP = √6.778 = 2.603 days.",
+        "(b) For a 95% probability due date (z = 1.645 from the Z-table): Deadline = 34 + 1.645 × 2.603 = 38.28 days.",
+        "(c) To find the chance of exceeding 40 days: Z = (40 − 34) / 2.603 = +2.305. Looking up 2.31 on the 0-to-z normal table gives 0.4896 (or 0.4894 interpolated), leaving right-tail risk P(> 40) = 0.5000 − 0.4894 = 0.0106, or 1.06%."
       ],
-      "interpretation": "Because 40 days sits 2.30 standard deviations above the 34-day mean, the chance of missing a 40-day launch is ~1%. Note how B's skewed pessimism (4, 6, 14) drives over 40% of total schedule variance!",
+      "interpretation": "Task B has a wide pessimistic tail (14 days vs 4 optimistic), single-handedly contributing over 40% of the project's variance—making B the top priority for risk mitigation even though D is longer on paper.",
       "rubric": {
         "fullCredit": [
-          "Computes B's T_E = 7 (skewed above m=6) and σ² = 2.78",
-          "Sums variances on A-B-D-F-G only (not C and E)",
-          "Uses 0.50 − Area(0..z) for right tail above 40 days"
+          "Sums σ² ONLY across Critical Path A-B-D-F-G",
+          "Does not include C or E variances",
+          "Uses Z = +2.305 right tail cleanly for P(>40) = ~1.06%"
         ],
         "trap": [
-          "Taking m=6 for B instead of (4+24+14)/6 = 7",
-          "Summing all 7 variances (8.78 instead of 6.78)",
-          "Reporting 48.94% or 98.94% instead of 1.06% for P(X > 40)"
+          "Adding standard deviations instead of variances, or including non-critical C & E variances"
         ]
       }
     },
     {
       "id": "case-q7",
-      "tag": "Practice Paper · Section A Q7",
+      "tag": "Sample Q7 · Section A (10 Marks)",
       "topicId": "transport-network",
-      "title": "Rail vs Road Transport Selection with Derived EOQ (10 Marks)",
-      "prompt": "Annual demand D = 4,800 units, fixed cost per order S = $180, ex-works unit cost C = $120, holding rate i = 20%, weight = 80 lbs/unit. Rail: L = 9 days, $3.25/lb. Road: L = 6 days, $4.00/lb.\n(a) Calculate relevant annual cost of Rail vs Road.\n(b) Calculate EOQ.",
-      "thesis": "Order EOQ = 268.3 units (~18 times/year) and choose Rail ($1,257,280/yr), saving $287,053/year over Road ($1,544,333/yr).",
+      "title": "Rail vs Road Transport Selection with Derived EOQ",
+      "prompt": "Annual demand = 4,800 units; fixed order cost = $180/order; ex-works unit cost = $120; holding rate = 20%/yr; weight = 80 lbs/unit.\n• Rail: Lead time = 9 days, Freight = $3.25/lb | Road: Lead time = 6 days, Freight = $4.00/lb.\nCompute (a) total relevant annual cost of Rail vs Road and (b) optimal order quantity EOQ.",
+      "thesis": "The warehouse should order 268 units at a time (~18 times a year) and ship by Rail ($1,257,281/year total), saving $287,053 per year compared to Road ($1,544,334/year).",
       "working": [
-        "(b) First derive EOQ (since lot size Q is not given!): H = 0.20 × $120 = $24/unit/yr. EOQ = √(2 × 4,800 × 180 / 24) = √72,000 = 268.33 units (≈ 268 units; 17.89 orders/yr).",
-        "(a) Relevant Cost Components (note 'Ex-works' → include Pipeline Inventory!):",
-        "Shared Cycle Holding = (268.33/2) × $24 = $3,220. Shared Ordering = (4,800/268.33) × $180 = $3,220.",
-        "Rail: Pipeline Inv = (4,800 × 9/365) = 118.36 units × $24 = $2,841. Freight = 4,800 × 80 × $3.25 = $1,248,000. Total Rail Cost = 3,220 + 3,220 + 2,841 + 1,248,000 = $1,257,281.",
-        "Road: Pipeline Inv = (4,800 × 6/365) = 78.90 units × $24 = $1,894. Freight = 4,800 × 80 × $4.00 = $1,536,000. Total Road Cost = 3,220 + 3,220 + 1,894 + 1,536,000 = $1,544,334."
+        "(b) Derive EOQ first because no fixed lot size Q was specified: annual holding cost per unit H = 0.20 × $120 = $24. Using EOQ, Q* = √( (2 × 4,800 × 180) / 24 ) = √72,000 = 268.33 units per order (~17.89 orders/year).",
+        "(a) Because the goods are priced Ex-Works (meaning we own the inventory while it sits on the train or truck), we include four annual cost items: Ordering Cost, Warehouse Cycle Holding, Pipeline In-Transit Holding, and Direct Freight.",
+        "Shared Warehouse Cycle & Ordering Costs (same for both modes at Q* = 268.33): Cycle Holding = (268.33 / 2) × $24 = $3,220/yr; Ordering Cost = (4,800 / 268.33) × $180 = $3,220/yr.",
+        "Rail Totals: Pipeline inventory = 4,800 × (9 / 365) = 118.36 units × $24 = $2,841/yr. Direct freight = 4,800 units × 80 lbs × $3.25/lb = $1,248,000/yr. Total Rail Cost = $3,220 + $3,220 + $2,841 + $1,248,000 = $1,257,281/yr.",
+        "Road Totals: Pipeline inventory = 4,800 × (6 / 365) = 78.90 units × $24 = $1,894/yr. Direct freight = 4,800 × 80 × $4.00 = $1,536,000/yr. Total Road Cost = $3,220 + $3,220 + $1,894 + $1,536,000 = $1,544,334/yr."
       ],
-      "interpretation": "Remember Prof. Joshi's Session 2 guidance: when Q is omitted, compute Q* via EOQ! Notice Road saves only $947/yr in pipeline carrying cost (3 fewer transit days on $120 goods), while costing $288,000/yr more in freight—making Rail the decisive winner.",
+      "interpretation": "Because the item is heavy (80 lbs) relative to a moderate $120 value, the $0.75/lb freight discount on Rail saves $288,000/yr—far outweighing the $947 extra interest on 3 additional days of transit inventory.",
       "rubric": {
         "fullCredit": [
-          "Derives Q* = 268.33 via EOQ without getting stuck",
-          "Includes Pipeline Inventory explicitly because of 'ex-works' wording",
-          "Converts $3.25/lb × 80 lbs = $260/unit and $4.00/lb × 80 lbs = $320/unit",
-          "Shows OC ≈ HC = $3,220"
+          "Derives Q* = 268.33 units from EOQ first",
+          "Includes Pipeline Inventory explicitly under Ex-Works",
+          "Multiplies 4,800 × 80 lbs × $/lb correctly"
         ],
         "trap": [
-          "Assuming data is missing because Q is unstated",
-          "Using 20 instead of 0.20 for holding rate",
-          "Forgetting to multiply $/lb by 80 lbs/unit"
+          "Omitting pipeline inventory or failing to convert $/lb into $/unit"
         ]
       }
     },
     {
       "id": "case-q8",
-      "tag": "Practice Paper · Section A Q8",
+      "tag": "Sample Q8 · Section A (10 Marks)",
       "topicId": "toc-sequencing",
-      "title": "Food-Processing Line Bottleneck & TOC Shifting Constraint (10 Marks)",
-      "prompt": "Three sequential stages: Preparation (120 units/hr), Cooking (75 units/hr), Packing (100 units/hr).\n(a) Identify bottleneck & max throughput.\n(b) If Preparation rises to 150/hr, what happens?\n(c) If Cooking improves to 110/hr, find new constraint & throughput.\n(d) Explain how TOC guides improvement priorities.",
-      "thesis": "Cooking is the initial bottleneck (75 units/hr); expanding Preparation to 150/hr leaves output stuck at 75/hr, whereas lifting Cooking to 110/hr shifts the bottleneck to Packing and lifts line output to 100/hr.",
+      "title": "Food-Processing Line Bottleneck & Shifting Constraint",
+      "prompt": "Three sequential stages: Preparation (120 units/hr) → Cooking (75 units/hr) → Packing (100 units/hr).\n(a) Identify bottleneck and max throughput. (b) Effect of raising Prep to 150/hr. (c) Effect of raising Cooking to 110/hr. (d) How TOC guides priorities.",
+      "thesis": "Cooking is the initial system bottleneck at 75 units/hour. Speeding up Preparation adds zero output and just stacks raw mix in front of the ovens, whereas upgrading Cooking to 110/hour raises output 33% to 100 units/hour—where Packing becomes the new constraint.",
       "working": [
-        "(a) Bottleneck = Cooking (minimum capacity = 75 units/hr). Maximum sustainable system throughput = 75 units/hr.",
-        "(b) Increasing Preparation (a non-bottleneck) from 120 to 150/hr yields ZERO increase in system throughput (still capped at 75/hr by Cooking) and only risks piling up WIP queue before Cooking.",
-        "(c) With Cooking at 110/hr: Capacities become [Prep 120, Cooking 110, Packing 100]. The constraint shifts to Packing (100 units/hr), raising revised line throughput to 100 units/hr (+33.3%).",
-        "(d) Apply TOC's 5 Focusing Steps: Identify Cooking → Exploit Cooking (zero downtime, pre-Cooking QC) → Subordinate Prep & Packing via Drum-Buffer-Rope → Elevate Cooking → Repeat once Packing becomes the new constraint."
+        "(a) A serial line runs only as fast as its slowest link, so Cooking (75 units/hr) is the bottleneck and caps system throughput at 75 units/hr.",
+        "(b) Expanding Preparation from 120 to 150 units/hr does not raise total output at all—line throughput stays frozen at 75/hr while semi-prepared food piles into unwanted Work-in-Process inventory before Cooking.",
+        "(c) Expanding Cooking to 110 units/hr gives stage capacities [Prep 120, Cooking 110, Packing 100]. Cooking is no longer the constraint; Packing now caps output at 100 units/hr, yielding a 33.3% productivity lift.",
+        "(d) Management should follow Goldratt's Five Focusing Steps: first identify Cooking, exploit every idle minute on Cooking (schedule cleaning/changeovers off-shift and place quality inspection before Cooking), subordinate Prep and Packing to Cooking's drumbeat via Drum-Buffer-Rope, elevate Cooking capacity, and finally shift improvement focus onto Packing."
       ],
-      "interpretation": "In food processing, excess WIP before Cooking can also spoil—making Drum-Buffer-Rope upstream release control even more critical than in metalworking.",
+      "interpretation": "In any multi-stage plant or kitchen, spending money on non-bottlenecks creates an illusion of higher local efficiency while factory cash stays stalled at the constraint.",
       "rubric": {
         "fullCredit": [
-          "Correctly identifies 75/hr, zero gain from Prep 150, and constraint shift to Packing at 100/hr",
-          "Explains WIP accumulation risk on non-bottleneck expansion",
-          "Maps all 5 TOC Focusing Steps + DBR clearly"
+          "Explains zero gain + WIP buildup when expanding Prep",
+          "Identifies Packing (100/hr) as the new constraint after Cooking hits 110/hr",
+          "Applies all 5 Focusing Steps to the food line"
         ],
         "trap": [
-          "Averaging capacities ((120+75+100)/3) instead of taking min",
-          "Saying throughput rises to 110/hr in part (c) (missing Packing=100!)"
+          "Averaging capacities or thinking faster Prep raises line speed"
         ]
       }
     },
     {
       "id": "case-b1",
-      "tag": "Practice Paper · Section B Q1",
+      "tag": "Sample B-Q1 · Section B",
       "topicId": "strategy-fit",
-      "title": "Channel Strategy for High-Value Smart Home Security Product",
-      "prompt": "A company is introducing a high-value smart home security product requiring demonstrations, installation support, and after-sales service. Compare online-only sales, specialist dealers, and large-format retailers.",
-      "thesis": "Adopt a Selective Omnichannel model anchored by certified Specialist Dealers (for demos, installation, and trust) paired with a direct D2C/online discovery funnel—avoiding pure online-only or mass large-format retail.",
+      "title": "Channel Strategy for Smart Home Security System",
+      "prompt": "A company is launching a high-value smart home security product requiring live demos, installation support, and after-sales service. Evaluate online-only sales, specialist dealers, and large-format retailers.",
+      "thesis": "The company should anchor its distribution on certified Specialist Dealers using selective coverage, supported by a direct brand website for online discovery and appointment booking—steering clear of pure online-only or mass big-box retail.",
       "working": [
-        "1. Product & Fisher Profile: Innovative, high-margin, high-involvement technical product with heavy pre-sales (demo) and post-sales (installation/warranty) service needs.",
-        "2. Channel Evaluation: (a) Online-Only gives wide reach & low margin sharing, but fails on physical demos, complex installation, and trust—driving high returns. (b) Large-Format Retailers offer footfall, but lack trained technical staff and push price/margin pressure. (c) Specialist Dealers/Integrators deliver consultative selling, certified installation, and recurring after-sales support, matching premium brand positioning.",
-        "3. Coverage & Hybrid Design: Selective distribution (protect dealer territories and margins so dealers invest in demo units & technicians) + brand website for lead generation & scheduled dealer installation."
+        "1. Product and Buyer Needs: Because smart security hardware is high-value, technically involved, and protects families' homes, shoppers hesitate to buy blind. They need hands-on proof that the product is reliable, worry-free installation, and dependable warranty service.",
+        "2. Comparing the Three Options: Pure Online-Only keeps margins high and offers national reach, yet leads to heavy returns and poor reviews when customers struggle with wiring and setup. Large-Format Retailers generate high walk-in traffic, but general store clerks lack technical training and big-box buyers relentlessly squeeze wholesale prices. Specialist Security Dealers, by contrast, provide consultative demos, certified home installation, and recurring support that match a premium brand.",
+        "3. Recommended Structure: Use Selective Distribution among trained security integrators so dealers enjoy protected territories and healthy margins—giving them an incentive to stock demo kits and retain skilled technicians—while using your website to educate shoppers and route booked installations to the nearest certified dealer."
       ],
-      "interpretation": "Channel structure must match the product's service intensity; pushing a high-touch security system through low-touch channels creates severe reverse-logistics returns and brand erosion.",
+      "interpretation": "When a product demands high pre-sale education and post-sale installation, saving margin through low-touch channels is false economy if return rates and brand damage spike.",
       "rubric": {
         "fullCredit": [
-          "Evaluates all 3 options across product complexity, customer journey, brand positioning & economics",
-          "Recommends selective coverage + hybrid dealer-assisted online"
+          "Evaluates all 3 channels on demos, installation, brand fit & margins",
+          "Recommends selective specialist dealers + digital booking funnel"
         ],
         "trap": [
-          "Generic pros/cons list without tying to installation/demo requirements or recommending a clear structure"
+          "Listing generic pros/cons without choosing a concrete selective channel architecture"
         ]
       }
     },
     {
       "id": "case-b2",
-      "tag": "Practice Paper · Section B Q2",
+      "tag": "Sample B-Q2 · Section B",
       "topicId": "sop-aggregate",
-      "title": "Seasonal School-Supplies Manufacturer Capacity Options",
-      "prompt": "A school-supplies manufacturer sees a sharp seasonal peak before the academic year followed by low demand. Discuss workforce flexibility, overtime, subcontracting, and inventory build-up.",
-      "thesis": "Use a Mixed (Hybrid) Aggregate Plan: maintain a steady skilled core workforce building standardized SKUs during the trough (inventory build-up), then layer overtime and selective subcontracting for peak seasonal surge.",
+      "title": "Managing Sharp Academic-Year Seasonality in School Supplies",
+      "prompt": "A school-supplies manufacturer sees a sharp peak before the academic year followed by low off-season demand. Compare workforce flexibility, overtime, subcontracting, and pre-season inventory build-up.",
+      "thesis": "Adopt a Mixed Aggregate Plan: keep a steady skilled core team building standardized items smoothly through the off-season, then bridge the short back-to-school surge with targeted overtime and selective subcontracting.",
       "working": [
-        "1. Inventory Build-Up (Level): Works best for standardized notebooks/bags with zero obsolescence risk; smooths factory utilization, avoids hiring/training costs, but ties up working capital and warehouse space.",
-        "2. Workforce Flexibility (Chase): Hiring/laying off seasonal temps avoids off-season carrying costs, but creates training defects, hiring/layoff fees, and severe morale/reputation damage.",
-        "3. Overtime & Subcontracting: Overtime handles moderate short peaks without fixed headcount commitments (watch fatigue & 1.5×–2× wage premium); Subcontracting handles extreme short peaks or specialized SKUs (watch margin loss & quality control).",
-        "4. Decision Rule: Compare marginal cost per peak unit across Carrying Cost (h × months held) vs Overtime Premium vs Subcontracting Margin vs Hiring/Layoff cost while protecting service levels."
+        "1. Inventory Build-Up (Level Core): Pre-building timeless items like ruled notebooks during quiet months stabilizes plant efficiency and avoids seasonal hiring turnover, though it ties up working capital and storage space and only works where SKU obsolescence is low.",
+        "2. Workforce Flexibility (Pure Chase): Hiring and laying off temporary staff avoids warehouse holding costs, yet creates onboarding delays, training defects, and serious reputation/morale friction in local labor markets.",
+        "3. Overtime and Subcontracting: Overtime stretches core staff capacity during peak weeks without long-term fixed payroll commitment (though watched closely for worker fatigue and 1.5× wage premiums). Subcontracting lets external vendors absorb peak overflow or specialized bags/kits cleanly if vendor quality is audited.",
+        "4. Practical Cost Rule: Rank each unit produced during peak by comparing monthly holding cost (for early build) against overtime premium and subcontracting margin—paired with early-bird bulk discounts for schools to flatten demand spikes via S&OP."
       ],
-      "interpretation": "Combined with S&OP early-bird institutional orders (demand shaping with schools/retailers), pre-building base stock + peak overtime minimizes total cost without sacrificing quality.",
+      "interpretation": "Separating stable base products (pre-built smoothly) from uncertain trend items (met with overtime/subcontractors) avoids treating S&OP options as all-or-nothing choices.",
       "rubric": {
         "fullCredit": [
-          "Covers financial + operational + morale trade-offs of all 4 levers",
-          "Proposes a concrete Mixed plan linking standardized vs customized SKUs"
+          "Assesses operational, financial, and morale costs across all 4 levers",
+          "Proposes a realistic Mixed plan tied to SKU predictability"
         ],
         "trap": [
-          "Treating all 4 options as mutually exclusive pure strategies"
+          "Treating Chase, Level, Overtime, and Subcontracting as mutually exclusive"
         ]
       }
     },
     {
       "id": "case-b3",
-      "tag": "Practice Paper · Section B Q3",
+      "tag": "Sample B-Q3 · Section B",
       "topicId": "transport-network",
-      "title": "Procurement vs Logistics: Replenishment Lot Size & Mode Selection",
-      "prompt": "For an imported product, Procurement prefers large infrequent orders, while Logistics argues for smaller frequent shipments. Analyze the total supply chain cost trade-offs.",
-      "thesis": "Optimize Total Landed Cost rather than unit purchase/freight price alone: smaller, faster shipments win when high unit value and demand volatility make cycle, pipeline, and safety-stock holding costs exceed freight premiums.",
+      "title": "Procurement vs Logistics: Lot Size & Freight Mode Trade-Off",
+      "prompt": "On an imported SKU, Procurement favors large infrequent orders while Logistics advocates smaller, more frequent shipments. Explain the cost and service factors needed to resolve this conflict.",
+      "thesis": "Decisions should optimize Total Landed Cost and Customer Service rather than unit purchase or freight price alone: smaller, faster shipments win whenever high item value and demand uncertainty make cycle, pipeline, and safety-stock holding costs exceed transport discounts.",
       "working": [
-        "1. Procurement's Case (Large Lot / Sea): Lowers annual fixed ordering cost (D/Q × S), captures bulk freight/FCL rates, and cuts per-unit transport spend.",
-        "2. Logistics' Case (Smaller Lot / Faster Mode): Slashes Cycle Stock (Q/2), slashes Pipeline Stock (D×L under Ex-Works), lowers Safety Stock (∝ √L), and improves responsiveness against forecast errors.",
-        "3. Synthesis Framework: Use Total Cost = Cycle Holding + Pipeline Holding + Safety Stock Holding + Ordering + Freight. High-value/short-lifecycle/volatile SKUs favor smaller frequent Air/fast shipments; low-value/stable SKUs favor larger Sea/Rail lots."
+        "1. Procurement's Logic: Larger containers and infrequent orders reduce annual fixed PO costs ((D/Q) × S) and secure lower ocean or FCL freight rates per unit.",
+        "2. Logistics' Counter-Argument: Smaller, faster dispatches slash Cycle Stock (Q/2), cut Ex-Works Pipeline Stock (D × L), and shrink required Safety Stock (∝ √L) while keeping stock agile against sudden forecast revisions.",
+        "3. How to Resolve Objective Math: Put both teams on one Total Cost sheet: Ordering + Freight + Cycle Holding + In-Transit Capital + Safety Stock Holding + Stockout/Markdown exposure. Low-value, steady items stay in large slow lots; high-value, volatile items move to smaller frequent shipments—aligning departmental bonuses under S&OP rather than rewarding Procurement solely on purchase price."
       ],
-      "interpretation": "Directly mirrors Session 10 & 15.2 (HE switches to Air, Standard stays on Sea, ME flips with uncertainty) — classic S&OP incentive alignment.",
+      "interpretation": "This reflects Session 10 and Session 15.2 directly: High-End equipment flips from Sea to Air once pipeline and safety stock holding costs are placed on the same P&L as freight.",
       "rubric": {
         "fullCredit": [
-          "Explicitly names all 5 cost components + lead-time √L link",
-          "Explains how unit value & demand volatility shift the break-even"
+          "Accounts for all 5 cost drivers including Pipeline & √L Safety Stock",
+          "Explains how item value and demand variance shift the optimum"
         ],
         "trap": [
-          "Ignoring pipeline (in-transit) stock or safety stock sensitivity to lead time"
+          "Comparing only freight price vs ordering cost while ignoring working capital in transit"
         ]
       }
     },
     {
       "id": "case-b4",
-      "tag": "Practice Paper · Section B Q4",
+      "tag": "Sample B-Q4 · Section B",
       "topicId": "safety-stock-pooling",
-      "title": "Pharmaceutical Distribution Network Design for Smaller Towns",
-      "prompt": "A pharma distributor expanding to smaller cities evaluates hub-and-spoke, local depots, and direct dispatch from main warehouse. Discuss design criteria.",
-      "thesis": "Adopt a Hub-and-Spoke network with regional cold-chain hubs serving Milk-Run or cross-dock spokes—balancing Risk Pooling inventory savings and strict temperature control against rural demand density.",
+      "title": "Pharmaceutical Distribution Network Expansion",
+      "prompt": "A pharmaceutical distributor expanding into smaller cities evaluates hub-and-spoke, local depots, and direct main-warehouse dispatch. Discuss the key network design criteria.",
+      "thesis": "Deploy a two-tier Hub-and-Spoke cold-chain network: stock fast-moving essential medicines near clinics while centrally risk-pooling slow, expensive specialty drugs at regional hubs served by temperature-monitored spoke runs.",
       "working": [
-        "1. Demand Density & Transport Economics: Sparse rural orders make FTL direct dispatch uneconomic; hub-and-spoke consolidates line-haul into hubs before smaller last-mile runs.",
-        "2. Product Characteristics (Pharma): Short shelf life, strict cold-chain/temperature excursion rules, and batch traceability demand controlled handling—favoring fewer high-spec hubs over unmonitored local depots.",
-        "3. Inventory & Service Commitments: Emergency life-saving SKUs require high local availability (CSL), whereas slow-moving expensive specialty drugs should be risk-pooled centrally (√n safety stock savings) and shipped fast on demand."
+        "1. Demand Density & Transport Economics: Sparse orders from small towns make direct truckloads from a single central plant prohibitively expensive; regional hubs let the firm consolidate heavy trunk freight before dispatching multi-stop milk-run vans locally.",
+        "2. Product & Handling Sensitivity (Pharma): Strict cold-chain limits, batch serialization, expiry dates, and regulatory audits demand rigorous quality control—meaning dozens of poorly monitored small depots pose unacceptable spoilage risk compared to audited regional hubs.",
+        "3. Service Commitments & Splintering: Life-saving emergency drugs cannot wait 3 days for transport and belong in fast-moving local depots, while high-cost, intermittent specialty drugs should be pooled regionally via the Square-Root Law so inventory capital isn't wasted across small towns."
       ],
-      "interpretation": "Splintering the network by drug criticality (local forward stock for fast-moving essentials; central pooled hub for expensive/slow specialty drugs) captures both speed and inventory efficiency.",
+      "interpretation": "Splintering the catalog by clinical urgency and unit value lets the distributor hit hospital service windows without sacrificing cold-chain integrity or drowning in expired stock.",
       "rubric": {
         "fullCredit": [
-          "Addresses all 6 prompt criteria systematically",
-          "Integrates Risk Pooling + Cold-Chain compliance + Splintering by SKU speed"
+          "Addresses demand density, service SLAs, cold-chain control, and transport costs",
+          "Applies Risk Pooling + SKU splintering cleanly"
         ],
         "trap": [
-          "Treating pharma like generic FMCG without addressing cold-chain/expiry/control"
+          "Designing pharma depots like generic dry-grocery warehouses without temperature/expiry controls"
         ]
       }
     },
     {
       "id": "case-b5",
-      "tag": "Practice Paper · Section B Q5",
+      "tag": "Sample B-Q5 · Section B",
       "topicId": "project-cpm-pert",
-      "title": "Factory Relocation Scheduling: Slack, Crashing & Fast-Tracking",
-      "prompt": "A company is relocating a manufacturing facility while continuing to serve existing customers. Explain network scheduling, slack, reallocation, fast-tracking, and crashing.",
-      "thesis": "Map all interdependent move, IT, and commissioning streams in a CPM/PERT network to protect live customer supply, reallocating slack from non-critical streams while selectively crashing or fast-tracking bottlenecks with strict risk gates.",
+      "title": "Factory Relocation While Serving Live Customers",
+      "prompt": "A firm is relocating a plant while continuing to serve active customers across interdependent workstreams. Explain network scheduling, slack, resource reallocation, fast-tracking, and crashing.",
+      "thesis": "Build an integrated CPM/PERT move schedule paired with a pre-built inventory buffer so existing customers stay supplied—borrowing technicians from non-critical slack streams while selectively crashing or fast-tracking critical tasks only under strict safety checks.",
       "working": [
-        "1. Network Scheduling & Risk Identification: Build AON diagram across machinery dismantling, site utilities, validation, and customer buffer build; Forward/Backward passes pinpoint Critical Path (zero-slack tasks) and near-critical paths.",
-        "2. Using Slack & Resource Reallocation: Non-critical activities with positive Total Slack can lend technicians/equipment to critical-path tasks without delaying commissioning.",
-        "3. Crashing vs Fast-Tracking: Crashing adds weekend/overtime rigging crews to critical steps (high direct cost, preserves quality sequence); Fast-Tracking overlaps tasks like parallel equipment install & utility testing (no direct overtime cost, high rework/safety risk if prerequisites slip)."
+        "1. Spotting Schedule Risks: Map machinery rigging, utility hookups, IT cutover, and quality validation on an AON network. Running Forward and Backward passes isolates the Critical Path (zero slack) and near-critical paths where a single vendor delay stops plant startup.",
+        "2. Slack & Resource Reallocation: Activities with positive Total Slack can safely lend millwrights, electricians, or testing equipment to bottleneck critical-path tasks without delaying final commissioning.",
+        "3. Crashing vs Fast-Tracking Trade-Offs: Crashing pays overtime or weekend contractor fees to compress critical activities without breaking task sequence (higher direct cost, lower technical risk). Fast-tracking overlaps sequential tasks—such as running electrical wiring while heavy presses are still being leveled—saving time with zero overtime fee, yet creating sharp rework and safety hazards if upstream measurements shift."
       ],
-      "interpretation": "Because existing customers must remain served during relocation, pair the CPM schedule with a pre-built inventory decoupling buffer covering the critical transition window.",
+      "interpretation": "Always build a pre-move finished-goods Decoupling Buffer sized for the critical relocation window so any transition hiccup never reaches existing customers.",
       "rubric": {
         "fullCredit": [
-          "Differentiates Slack reallocation, Crashing (cost-time), and Fast-Tracking (parallel-rework risk)",
-          "Ties interventions to keeping customer supply uninterrupted"
+          "Distinguishes Slack borrowing, Crashing (cost premium), and Fast-Tracking (parallel rework risk)",
+          "Adds customer continuity decoupling stock"
         ],
         "trap": [
-          "Crashing non-critical activities (adds cost with zero schedule gain!)"
+          "Crashing non-critical tasks that already carry slack"
         ]
       }
     },
     {
       "id": "case-b6",
-      "tag": "Practice Paper · Section B Q6",
+      "tag": "Sample B-Q6 · Section B",
       "topicId": "services-reverse-esg",
-      "title": "Hotel Chain Service Breakdown: Queues & Cross-Department Friction",
-      "prompt": "A hotel chain suffers long check-in queues, inconsistent service, and poor coordination between reception, housekeeping, and food services. Diagnose and redesign.",
-      "thesis": "The bottleneck is broken back-office-to-front-office synchronization across the Service Triangle—fix it via mobile pre-check-in (Classic/Uncompromised Reduction), real-time PMS room-readiness sync, and cross-trained check-in standards.",
+      "title": "Resolving Hotel Check-In Queues & Department Friction",
+      "prompt": "A hotel chain faces complaints about long check-in lines, erratic service, and poor handoffs between reception, housekeeping, and food service. Diagnose and recommend fixes.",
+      "thesis": "The root cause is broken back-office-to-front-office coordination rather than receptionist attitude: deploying digital pre-check-in, real-time PMS room-readiness alerts between housekeeping and front desk, and cross-trained welcome standards cuts waits and eliminates friction.",
       "working": [
-        "1. Operational Diagnosis (Service Triangle & IHIP): Arrival variability (3 PM wave) meets Perishability & Simultaneity. Poor system links (housekeeping doesn't update room-ready status to reception) force receptionists to stall even when courteous—illustrating RMG Session 15's rule: 'a service failure is often a process failure.'",
-        "2. Service Redesign Levers: (a) Customer Contact & Tech: digital pre-arrival KYC/mobile key cuts lobby check-in variability; (b) Standardization + Empowerment: 5-minute check-in SOP + staff authority to offer lounge/F&B vouchers during unavoidable delays; (c) Interdepartmental Coordination: shared cloud PMS linking housekeeping completion alerts directly to front desk and F&B welcome prep."
+        "1. Operational Diagnosis (Service Triangle & IHIP): Because hotel rooms are perishable and consumed simultaneously with delivery, afternoon check-in surges hit a rigid capacity wall. Without real-time housekeeping status updates, receptionists stall guests at the counter even when smiling—confirming Session 15's maxim that 'a service failure is usually a process failure.'",
+        "2. Redesign Across Levers: First, cut arrival and request variability via mobile pre-check-in KYC and express key kiosks (Uncompromised Reduction / Self-Service). Second, connect Housekeeping mobile tablets directly into a shared cloud PMS so 'Room Inspected' triggers front-desk release and F&B welcome-amenity prep automatically.",
+        "3. People & Line Design: Replace chaotic multi-counter queues with a single serpentine queue (ensuring perceived fairness), publish a clear 5-minute check-in SOP, and empower staff to issue instant lounge vouchers whenever room turnovers slip."
       ],
-      "interpretation": "Directly echoes RMG Session 15 Slide 8 ('If rooms are not ready or the system is slow, courteous employees alone cannot deliver a 5-minute check-in').",
+      "interpretation": "Fixing technology and interdepartmental handoffs frees frontline employees to deliver warm hospitality instead of apologizing for invisible housekeeping bottlenecks.",
       "rubric": {
         "fullCredit": [
-          "Uses Service Triangle + Variability Strategies + Front/Back-office linkage",
-          "Covers customer contact, roles, standardization, tech, and coordination"
+          "Diagnoses front/back-office sync via Service Triangle & variability levers",
+          "Applies queuing psychology (serpentine line), mobile tech, SOPs & PMS sync"
         ],
         "trap": [
-          "Blaming receptionist politeness instead of diagnosing system/handoff bottlenecks"
+          "Blaming frontline staff training instead of fixing cross-department process design"
         ]
       }
     },
     {
       "id": "case-b7",
-      "tag": "Practice Paper · Section B Q7",
+      "tag": "Sample B-Q7 · Section B",
       "topicId": "services-reverse-esg",
-      "title": "Consumer Electronics Returns & Disposition Decision Framework",
-      "prompt": "A consumer-electronics manufacturer wants to improve recovery from post-use returns across repair, refurbishment, remanufacturing, parts recovery, and recycling.",
-      "thesis": "Build an early-gate Inspection & Grading Triage that routes every unit by expected Net Recovery Value (NRV) minus depreciation delay—capturing highest value via Repair/Refurbish/Remanufacture before falling back to parts harvesting or compliant recycling.",
+      "title": "Consumer Electronics Returns & Recovery Framework",
+      "prompt": "A consumer-electronics firm wants higher value recovery from returned devices across repair, refurbishment, remanufacturing, component harvesting, and recycling.",
+      "thesis": "Put an early inspection and grading gate at the start of returns so every device routes immediately toward whichever path—Repair, Refurbish, Remanufacture, Parts, or Recycling—delivers the highest positive Net Recovery Value before weekly price depreciation erodes it.",
       "working": [
-        "1. 7-Step Flow & Early Triage: Return Initiation (RMA + reason codes) → Consolidated Collection → Rapid Receiving & Diagnostic Grading (separates cosmetic vs functional vs dead-on-arrival early so working capital isn't trapped).",
-        "2. NRV Decision Ladder: NRV = Expected Resale − (Reverse Transport + Testing + Reconditioning + Repackaging). Grade A (unopened/minor) → Restock/Repair; Grade B (used functional) → Refurbish for secondary/certified-refurbished channel (avoids brand cannibalization); Grade C (major defect) → Remanufacture to OEM specs if core assembly is intact; Grade D → Harvest high-value spares (boards/screens); Grade E (no positive NRV) → Certified e-waste recycling under EPR obligations."
+        "1. Fast Early Gatekeeping: Centralize complex rework, yet run rapid RMA authorization and initial diagnostic screening early so dead units aren't shipped expensively across warehouses and functional open-box units return to sale within days.",
+        "2. Routing by Net Recovery Value (NRV = Resale Value − Reverse Transport − Inspection − Rework − Repacking): Grade A unopened/minor returns go straight to Restock or simple Repair; Grade B cosmetic units are Refurbished and sold under a certified open-box sub-brand to prevent cannibalizing flagship retail sales.",
+        "3. Deep Recovery & EPR Compliance: Grade C units with intact core assemblies are Remanufactured to OEM warranty standards; Grade D dead boards still yield expensive displays/chips for spare-parts warranty pools; and Grade E items lacking positive NRV enter certified e-waste Recycling to fulfill EPR rules cleanly."
       ],
-      "interpretation": "Speed of disposition is decisive in consumer electronics because resale prices decay weekly—decentralized initial screening paired with centralized specialized repair/remanufacturing balances speed with economies of scale.",
+      "interpretation": "In consumer tech, recovery value falls rapidly every week a phone sits ungraded—so minimizing inspection cycle time matters just as much as minimizing repair cost.",
       "rubric": {
         "fullCredit": [
-          "Defines NRV formula explicitly",
-          "Distinguishes Repair vs Refurbish vs Remanufacture vs Parts vs Recycling",
-          "Includes resale-channel protection, EPR regulation & centralized/decentralized trade-off"
+          "Explicitly computes disposition choices via NRV",
+          "Covers all 5 recovery tiers, brand cannibalization protection & EPR compliance"
         ],
         "trap": [
-          "Maximizing physical recovery % without checking whether processing cost exceeds resale value"
+          "Assuming 100% refurbishment even when rework cost exceeds resale price"
         ]
       }
     },
     {
       "id": "case-b8",
-      "tag": "Practice Paper · Section B Q8",
+      "tag": "Sample B-Q8 · Section B",
       "topicId": "sop-aggregate",
-      "title": "Beverage Price Promotion Through S&OP Governance",
-      "prompt": "Sales proposes a price promotion during low demand to lift share, while Operations fears short runs, changeovers, and packaging material shortages. How should S&OP resolve this?",
-      "thesis": "Run a joint S&OP scenario evaluation comparing gross margin lift against changeover, overtime, and packaging-rush costs—only approving the promo if total enterprise profit rises and packaging suppliers confirm lead-time feasibility, backed by shared profit KPIs.",
+      "title": "Evaluating a Low-Season Beverage Promotion via S&OP",
+      "prompt": "Sales wants a price promotion during slow months to gain market share, while Operations warns of frequent changeovers and packaging shortages. How should S&OP resolve this?",
+      "thesis": "Use S&OP to compare Net Enterprise Profit across Base and Promotion scenarios—only approving the discount if incremental gross margin outweighs changeover losses and rush packaging premiums, and if suppliers confirm packaging availability upfront.",
       "working": [
-        "1. Demand Shaping & Cannibalization Check: Separate true market expansion vs mere forward-buying/pull-forward (Bullwhip trigger!) from future full-price months.",
-        "2. Capacity & Procurement Alignment: Model changeover time losses, packaging supplier MOQs/lead times (preventing packaging stockouts), and warehouse capacity.",
-        "3. Financial Scenario Matrix & Executive Alignment: Evaluate Base Case vs Promo Case on Net Enterprise Profit (Revenue − Material − Changeover/OT − Holding Cost), resolving Sales (revenue/share bonus) vs Ops (unit cost bonus) conflict via CEO governance and shared profitability incentives (Session 8 SOP framework)."
+        "1. Demand Shaping vs Forward-Buying Trap: First test whether the discount brings genuinely new consumption or merely induces retailers to stockpile cheap crates in low season and skip buying at full price next month (fueling a downstream Bullwhip wave).",
+        "2. Capacity & Packaging Verification: Operations must model exact line changeover hours lost between promoted pack sizes and check aluminum can, PET bottle, or label vendor lead times so the campaign doesn't collapse mid-month from packaging stockouts.",
+        "3. Unified Executive Governance: Put Sales (who normally earn bonuses on top-line volume) and Operations (judged on low changeover costs) onto one shared enterprise profit matrix. Under Session 8 S&OP rules, smoothing demand into slow months can raise net profit—so long as supplier lead times are locked and net margin stays positive after expediting costs."
       ],
-      "interpretation": "A promotion in a low-demand trough *can* dramatically boost profit (Session 8) if it levels plant utilization—provided packaging lead times and forward-buying spikes are controlled.",
+      "interpretation": "A promotion isn't automatically good or bad; S&OP turns a departmental turf war into a joint cash-flow simulation signed off by leadership.",
       "rubric": {
         "fullCredit": [
-          "Addresses all 5 elements: demand shaping, capacity/procurement, financial P&L, scenario comparison, executive/incentive alignment",
-          "Flags forward-buying Bullwhip & packaging bottlenecks"
+          "Covers demand shaping vs cannibalization, changeover/packaging constraints, enterprise P&L & incentive alignment",
+          "Mentions Bullwhip pull-forward risk"
         ],
         "trap": [
-          "Evaluating the promo solely on Sales revenue uplift without deducting changeover/expediting costs"
+          "Approving solely on boosted top-line revenue without deducting manufacturing/packaging costs"
         ]
       }
     }
@@ -4956,7 +5309,7 @@
         "keyPoints": [
           "Forward Pass Merge Rule: take MAX of incoming Early Finishes because downstream work waits for the slowest prerequisite.",
           "Backward Pass Burst Rule: take MIN of outgoing Late Starts so no downstream start is violated.",
-          "Total Slack = LS − ES = LF − EF; Practice Q2 spans A–H with duration 20 days along critical path A→C→E→G→H (Slack 0).",
+          "Total Slack = LS − ES = LF − EF; Practice Q2 spans A–H with duration 20 days along critical path A→B→D→G→H (Slack 0).",
           "Crashing concept (RMG Slide 41 / Case B-Q5): compress the cheapest activity on ALL active critical paths — never crash an activity sitting on slack!"
         ],
         "examTrap": "If crashing a task turns a parallel path critical too, total cost rises if you keep crashing only one branch.",

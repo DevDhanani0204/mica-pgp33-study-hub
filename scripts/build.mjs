@@ -174,7 +174,8 @@ function buildSearchIndex(coursesMeta, subjectsById) {
 function fmtPreMath(str) {
   return esc(str)
     .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
-    .replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9−-]+)/g, '$1<sub>$2</sub>')
+    .replace(/([A-Za-zα-ωΑ-ΩΣ])_([A-Za-z0-9−-]+)/g, '$1<sub>$2</sub>')
+    .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
     .replace(/\^(\*|[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
 }
 

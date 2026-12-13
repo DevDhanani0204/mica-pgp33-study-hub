@@ -1373,6 +1373,58 @@ code, pre, .mono, .tabular {
   color: var(--ink-secondary);
 }
 
+/* Clickable Inline Math Pill inside Topics, Examples & Sessions 9-16 */
+.inline-formula-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  padding: 4px 10px;
+  margin: 2px 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-border);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-math);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.inline-formula-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px -2px var(--accent-glow);
+  transform: translateY(-1px);
+}
+.inline-formula-btn .f-pill-dot {
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+}
+.math-inline-body {
+  display: inline;
+  line-height: 1.5;
+}
+.math-inline-body sub, .inline-math sub {
+  font-size: 0.72em;
+  vertical-align: sub;
+  line-height: 0;
+}
+.math-inline-body sup, .inline-math sup {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+}
+.inline-math {
+  font-family: var(--font-math);
+  font-weight: 600;
+  color: var(--ink-primary);
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+}
+
 /* Redesigned Smooth Formula Cards (Master Formula Sheet) */
 .formula-card-grid {
   display: grid;

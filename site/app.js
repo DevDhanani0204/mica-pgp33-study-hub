@@ -40,11 +40,60 @@
       .replace(/"/g, '&quot;');
   }
 
+  function cleanSubSup(str) {
+    return str
+      .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+      .replace(/([A-Za-zα-ωΑ-ΩΣ])_([A-Za-z0-9−-]+)/g, '$1<sub>$2</sub>')
+      .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
+      .replace(/\^(\*|[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+  }
+
+  function formatInlineMathHtml(rawExpr) {
+    let s = esc(rawExpr || '');
+    // Handle nested ((b - a)/(6))^2 cleanly BEFORE outer slashes
+    s = s.replace(/\(\(([^()]+)\)\s*\/\s*\(([^()]+)\)\)\^([0-9a-zA-Z*]+)/g,
+      '<span class="m-op">(</span><span class="m-frac"><span class="m-num">$1</span><span class="m-bar"></span><span class="m-den">$2</span></span><span class="m-op">)</span><sup>$3</sup>');
+    s = s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g,
+      '<span class="m-frac"><span class="m-num">$1</span><span class="m-bar"></span><span class="m-den">$2</span></span>');
+    s = s.replace(/\(([^()]+)\)\s*\/\s*([A-Za-z0-9_σμΣ²*]+)/g,
+      '<span class="m-frac"><span class="m-num">$1</span><span class="m-bar"></span><span class="m-den">$2</span></span>');
+    s = s.replace(/√\(([^)]+)\)/g,
+      '<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand"><span>$1</span></span></span>');
+    return cleanSubSup(s);
+  }
+
+  function matchFormulaIndex(rawExpr) {
+    const low = String(rawExpr || '').toLowerCase();
+    if (!low.includes('=') && !low.includes('√(') && !low.includes('/(')) return -1;
+    if (low.includes('i_avg') || low.includes('i_max')) return 0;
+    if (low.includes('hc =') || (low.includes('q/2') && low.includes('× i'))) return 1;
+    if (low.includes('q*') || low.includes('2ds') || low.includes('2 × d') || low.includes('2 · d')) return 2;
+    if (low.includes('oc =') || low.includes('(d/q)')) return 3;
+    if (low.includes('ss =') || low.includes('σ_l') || low.includes('σ_d')) return 4;
+    if (low.includes('rop =') || low.includes('μ_l')) return 5;
+    if (low.includes('csl =') || low.includes('stockouts')) return 6;
+    if (low.includes('ss_central') || low.includes('σ_central') || low.includes('√n')) return 7;
+    if (low.includes('i_pipe') || low.includes('d_daily')) return 8;
+    if (low.includes('tc =') && (low.includes('freight') || low.includes('pipe'))) return 9;
+    if (low.includes('f_t =') || low.includes('α(') || low.includes('a_{t-1}')) return 10;
+    if (low.includes('mse')) return 11;
+    if (low.includes('mad') || low.includes('mape')) return 12;
+    if (low.includes('inv_end') || low.includes('inv_begin')) return 13;
+    if (low.includes('workers')) return 14;
+    if (low.includes('ef =') || low.includes('ls =') || low.includes('lf =')) return 15;
+    if (low.includes('t_e =') || low.includes('a + 4m + b')) return 16;
+    if (low.includes('σ^2 =') || low.includes('σ² =') || low.includes('b - a') || low.includes('b − a')) return 17;
+    if (low.includes('σ_cp') || low.includes('t_cp') || low.includes('t - t_cp')) return 18;
+    if (low.includes('takt')) return 19;
+    if (low.includes('cr =') || low.includes('slack =')) return 20;
+    if (low.includes('nrv =')) return 21;
+    return -1;
+  }
+
   function formatProse(text) {
-    // Clean inline formatting for bold, code, math symbols without breaking currency ($200)
     let s = esc(text || '');
-    s = s.replace(/\$\$([^$]+)\$\$/g, '<div class="popover-formula mono" style="margin:10px 0">$1</div>');
-    s = s.replace(/(^|[\s(>])\$(?!\d)([^$\n]{1,70}?)\$/g, '$1<code class="mono">$2</code>');
+    s = s.replace(/\$\$([^$]+)\$\$/g, '<div class="popover-formula" style="margin:10px 0">$1</div>');
+    s = s.replace(/(^|[\s(>])\$(?!\d)([^$\n]{1,70}?)\$/g, '$1`$2`');
     s = s.replace(/\\text\{([^}]+)\}/g, '$1')
          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
          .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
@@ -59,23 +108,32 @@
          .replace(/\\ge/g, '≥')
          .replace(/\\propto/g, '∝')
          .replace(/\\cdot/g, '·')
-         .replace(/\\times/g, '×')
-         .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
-         .replace(/\b([IFATeσμDQCSZ])_(t−1|t-1|avg|max|min|pipe|central|decent|end|begin|target|CP|d|L|E|t|i|0|1)\b/g, '$1<sub>$2</sub>')
-         .replace(/\^([2*n])/g, '<sup>$1</sup>');
+         .replace(/\\times/g, '×');
+
+    // Tokenize backtick expressions so **bold** or underscores never collide inside them
+    const codeTokens = [];
+    s = s.replace(/`([^`]+)`/g, (_, inner) => {
+      const idx = codeTokens.length;
+      const mIdx = matchFormulaIndex(inner);
+      const mathHtml = formatInlineMathHtml(inner);
+      const rendered = mIdx >= 0
+        ? `<button type="button" class="inline-formula-btn" data-open-formula-idx="${mIdx}" title="Open interactive glowing term breakdown"><span class="math-inline-body">${mathHtml}</span><span class="f-pill-dot" aria-hidden="true">✦</span></button>`
+        : `<span class="inline-math">${mathHtml}</span>`;
+      codeTokens.push(rendered);
+      return `@@CODE${idx}@@`;
+    });
+
+    s = cleanSubSup(s);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    s = s.replace(/`([^`]+)`/g, '<code class="mono">$1</code>');
+    s = s.replace(/@@CODE(\d+)@@/g, (_, i) => codeTokens[Number(i)]);
     return s;
   }
 
   const TERM_COLORS = ['var(--term-c0)', 'var(--term-c1)', 'var(--term-c2)', 'var(--term-c3)', 'var(--term-c4)', 'var(--term-c5)'];
 
   function renderMathText(str) {
-    return esc(str)
-      .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
-      .replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9−-]+)/g, '$1<sub>$2</sub>')
-      .replace(/\^(\*|[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+    return cleanSubSup(esc(str));
   }
 
   function renderMathAst(node, interactive = false) {
@@ -416,7 +474,7 @@
       ${sub.calculators?.length ? `<button type="button" class="rail-item ${state.currentView === 'formula-lab' ? 'active' : ''}" data-rail-view="formula-lab"><span>🧮 Formula Lab (${sub.calculators.length})</span></button>` : ''}
       <button type="button" class="rail-item ${state.currentView === 'glossary' ? 'active' : ''}" data-rail-view="glossary"><span>📖 Glossary A–Z (${(sub.glossary || []).length})</span></button>
       <button type="button" class="rail-item ${state.currentView === 'flashcards' ? 'active' : ''}" data-rail-view="flashcards"><span>⚡ Flashcards (${(sub.flashcards || []).length})</span></button>
-      <button type="button" class="rail-item ${state.currentView === 'cases' ? 'active' : ''}" data-rail-view="cases"><span>🎯 Practice Cases (${(sub.practiceCases || []).length})</span></button>
+      <button type="button" class="rail-item ${state.currentView === 'cases' ? 'active' : ''}" data-rail-view="cases"><span>📝 Sample Q&amp;As &amp; Cases (${(sub.practiceCases || []).length})</span></button>
       <button type="button" class="rail-item ${state.currentView === 'quiz' ? 'active' : ''}" data-rail-view="quiz"><span>✅ Quiz Arena (${(sub.quizzes || []).length})</span></button>
       ${(sub.mockExam || sub.zTable) ? `<button type="button" class="rail-item ${state.currentView === 'mock-exam' ? 'active' : ''}" data-rail-view="mock-exam"><span>📝 Mock Paper & Z-Table</span></button>` : ''}
       ${sub.supplements?.items?.length ? `
@@ -480,6 +538,10 @@
     } else if (state.currentView === 'supplements') {
       renderSupplements(root, sub);
     }
+
+    $$('[data-open-formula-idx]', root).forEach(b => {
+      b.onclick = () => openFormulaModal(sub, Number(b.dataset.openFormulaIdx));
+    });
 
     const scheduleLink = window.requestIdleCallback || (fn => setTimeout(fn, 0));
     scheduleLink(() => autoLinkFirstTerms(root, sub));
@@ -570,7 +632,7 @@
             ${topics.map(t => `<button type="button" class="strip-tile ${state.doneTopics.has(`${sub.id}:${t.id}`) ? 'done' : ''}" title="${esc(t.title)}" data-strip-topic="${t.id}"></button>`).join('')}
           </div>` : ''}
 
-        <section class="section-card">
+        <section class="section-card prose-section">
           <span class="micro-label">Curriculum Architect · Decision Tree</span>
           <h2>Which Method or Framework Fits This Exam Problem?</h2>
           <div class="data-table-wrap">
@@ -581,7 +643,7 @@
                   <tr>
                     <td>${formatProse(row.signal)}</td>
                     <td><strong>${esc(row.method)}</strong></td>
-                    <td class="mono" style="font-size:0.8rem">${esc(row.keyFormula)}</td>
+                    <td style="font-size:0.86rem">${formatProse(row.keyFormula)}</td>
                     <td><button type="button" class="pill-btn pill-btn-ghost" data-dt-topic="${row.topicId}">Open →</button></td>
                   </tr>
                 `).join('')}
@@ -636,7 +698,7 @@
         </section>
 
         <div class="rubric-grid">
-          <section class="section-card">
+          <section class="section-card prose-section">
             <span class="micro-label">Last-Hour Sheet</span>
             <h2>Exam-Morning Rapid Checklist</h2>
             <ul style="padding-left:18px;margin:0">
@@ -644,7 +706,7 @@
             </ul>
           </section>
 
-          <section class="section-card">
+          <section class="section-card prose-section">
             <span class="micro-label">Examiner Warnings & Slide Notes</span>
             <h2>Errata & Common Exam Traps</h2>
             <div class="data-table-wrap">
@@ -664,7 +726,7 @@
         </div>
 
         ${(sh.youtubeSessions && sh.youtubeSessions.length) ? `
-          <section class="section-card">
+          <section class="section-card prose-section">
             <span class="micro-label">Recorded Class Playlist Integration</span>
             <h2>YouTube Lecture Takeaways & Exam Guidance</h2>
             <div class="course-grid">
@@ -868,34 +930,36 @@
     const cases = (st.practiceCaseIds || []).map(id => (sub.practiceCases || []).find(c => c.id === id)).filter(Boolean);
     const quizzes = (st.quizIds || []).map(id => (sub.quizzes || []).find(q => q.id === id)).filter(Boolean);
     return `
-      <h2>Practice Cases (Examiner's Eye)</h2>
-      ${cases.length ? cases.map(renderCaseCard).join('') : '<p style="color:var(--ink-muted)">Review all 16 course cases in the Practice Cases rail tab.</p>'}
+      <h2>Sample Questions & Model Exam Answers</h2>
+      ${cases.length ? cases.map(pc => renderCaseCard(pc, false)).join('') : '<p style="color:var(--ink-muted)">Review all 16 solved sample questions in the Sample Q&amp;As &amp; Cases tab.</p>'}
       <h2 style="margin-top:28px">Quick Diagnostic Check</h2>
       ${quizzes.map(q => renderQuizCard(sub, q)).join('')}
     `;
   }
 
-  function renderCaseCard(pc) {
+  function renderCaseCard(pc, defaultOpen = false) {
     return `
       <article class="case-card prose-section" id="case-${esc(pc.id)}">
         <span class="badge">${esc(pc.tag)}</span>
         <h3 style="margin:10px 0 8px">${esc(pc.title)}</h3>
         <p style="white-space:pre-line">${formatProse(pc.prompt)}</p>
-        <button type="button" class="pill-btn pill-btn-primary" data-toggle-sol="${esc(pc.id)}" aria-expanded="false" aria-controls="sol-${esc(pc.id)}">
-          Show Solution & Examiner's Eye
+        <button type="button" class="pill-btn ${defaultOpen ? 'pill-btn-secondary' : 'pill-btn-primary'}" data-toggle-sol="${esc(pc.id)}" aria-expanded="${defaultOpen}" aria-controls="sol-${esc(pc.id)}">
+          ${defaultOpen ? 'Hide Model Exam Answer' : 'View Model Exam Answer →'}
         </button>
-        <div id="sol-${esc(pc.id)}" class="case-solution" hidden>
-          <div class="thesis-banner">Thesis / Verdict: ${formatProse(pc.thesis)}</div>
-          <h4>Step-by-Step Working</h4>
-          <ol style="padding-left:20px">${pc.working.map(w => `<li style="margin-bottom:8px">${formatProse(w)}</li>`).join('')}</ol>
-          <p><strong>Business Interpretation:</strong> ${formatProse(pc.interpretation)}</p>
+        <div id="sol-${esc(pc.id)}" class="case-solution" ${defaultOpen ? '' : 'hidden'}>
+          <div class="thesis-banner">Direct Answer: ${formatProse(pc.thesis)}</div>
+          <h4>Full Written Solution</h4>
+          <div style="display:grid;gap:10px;margin-bottom:12px">
+            ${pc.working.map(w => `<p style="margin:0;color:var(--ink-secondary)">${formatProse(w)}</p>`).join('')}
+          </div>
+          <p><strong>Practical Takeaway:</strong> ${formatProse(pc.interpretation)}</p>
           <div class="rubric-grid">
             <div class="rubric-col rubric-good">
-              <h4>✓ What Earns Full Credit</h4>
+              <h4>✓ What Earns Full Marks</h4>
               <ul style="padding-left:18px;margin:0;font-size:0.86rem">${pc.rubric.fullCredit.map(x => `<li>${formatProse(x)}</li>`).join('')}</ul>
             </div>
             <div class="rubric-col rubric-trap">
-              <h4>⚠ Weak Answer Trap</h4>
+              <h4>⚠ Common Mistake to Avoid</h4>
               <ul style="padding-left:18px;margin:0;font-size:0.86rem">${pc.rubric.trap.map(x => `<li>${formatProse(x)}</li>`).join('')}</ul>
             </div>
           </div>
@@ -947,7 +1011,7 @@
         const open = box.hidden;
         box.hidden = !open;
         btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? 'Hide Solution' : "Show Solution & Examiner's Eye";
+        btn.textContent = open ? 'Hide Model Exam Answer' : 'View Model Exam Answer →';
       };
     });
 
@@ -1013,7 +1077,7 @@
                 <span class="micro-label">${esc(g.fullForm)}</span>
                 <h2 style="margin:2px 0 8px;font-size:1.15rem">${esc(g.term)}</h2>
                 <p style="font-size:0.9rem;color:var(--ink-secondary)">${esc(g.definition)}</p>
-                ${g.formula ? `<div class="popover-formula mono">${esc(g.formula)}</div>` : ''}
+                ${g.formula ? `<div class="popover-formula">${formatInlineMathHtml(g.formula)}</div>` : ''}
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
                 <button type="button" class="pill-btn pill-btn-ghost" data-jump-topic="${esc(g.topicId)}">Open Topic →</button>
@@ -1063,16 +1127,33 @@
   }
 
   function renderCasesPage(root, sub) {
+    let allOpen = true;
     root.innerHTML = `
       <div class="content-container">
         <div class="topic-header">
-          <span class="badge">${esc(sub.code)} · Examiner's Eye Bank</span>
-          <h1>Practice Cases & Worked Solutions</h1>
-          <p class="topic-subtitle">Every case opens with a 1-line Thesis, full working, managerial interpretation, and grading rubric.</p>
+          <div class="topic-meta-row">
+            <span class="badge badge-ready">${esc(sub.code)} · End-Term Sample Paper</span>
+            <button type="button" class="pill-btn pill-btn-secondary" id="toggle-all-answers">Hide All Answers</button>
+          </div>
+          <h1>Sample Questions &amp; Humanised Model Answers</h1>
+          <p class="topic-subtitle">All 16 Section A numericals &amp; Section B theory questions with natural, exam-ready written solutions visible right below each prompt.</p>
         </div>
-        ${(sub.practiceCases || []).map(renderCaseCard).join('')}
+        ${(sub.practiceCases || []).map(pc => renderCaseCard(pc, true)).join('')}
       </div>`;
     wireCasesAndQuizzes(root, sub);
+    const toggleBtn = $('#toggle-all-answers', root);
+    if (toggleBtn) {
+      toggleBtn.onclick = () => {
+        allOpen = !allOpen;
+        toggleBtn.textContent = allOpen ? 'Hide All Answers' : 'Show All Answers';
+        $$('[data-toggle-sol]', root).forEach(b => {
+          const box = $(`#sol-${b.dataset.toggleSol}`, root);
+          if (box) box.hidden = !allOpen;
+          b.setAttribute('aria-expanded', String(allOpen));
+          b.textContent = allOpen ? 'Hide Model Exam Answer' : 'View Model Exam Answer →';
+        });
+      };
+    }
   }
 
   function renderQuizPage(root, sub) {
@@ -1347,14 +1428,20 @@
     });
   }
 
-  // ---------------- Auto-Link Glossary (First Occurrence Per Section ONLY) ----------------
+  // ---------------- Auto-Link Glossary (First Occurrence Per Section, With Aliases) ----------------
   function autoLinkFirstTerms(root, sub) {
     const glossary = (sub.glossary || []).filter(g => g.term && g.term.length >= 2);
     if (!glossary.length) return;
-    const sortedTerms = [...glossary].sort((a, b) => b.term.length - a.term.length);
-    const termMap = new Map(sortedTerms.map(g => [g.term.toLowerCase(), g]));
-    const escaped = sortedTerms.map(g => g.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const regex = new RegExp(`\\b(${escaped.join('|')})\\b`, 'gi');
+    const phraseMap = new Map();
+    glossary.forEach(g => {
+      [g.term, ...(g.aliases || [])].forEach(p => {
+        if (p && p.length >= 2) phraseMap.set(p.toLowerCase(), g);
+      });
+    });
+    const allPhrases = Array.from(phraseMap.keys()).sort((a, b) => b.length - a.length);
+    if (!allPhrases.length) return;
+    const escaped = allPhrases.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const regex = new RegExp(`\\b(${escaped.join('|')})s?\\b`, 'gi');
 
     $$('.prose-section', root).forEach(section => {
       const seenInSection = new Set();
@@ -1362,7 +1449,7 @@
         acceptNode(node) {
           const p = node.parentElement;
           if (!p) return NodeFilter.FILTER_REJECT;
-          if (p.closest('h1,h2,h3,h4,h5,h6,code,pre,a,button,.glossary-term,.micro-label')) return NodeFilter.FILTER_REJECT;
+          if (p.closest('h1,h2,h3,h4,h5,h6,code,pre,a,button,.glossary-term,.micro-label,.inline-formula-btn,.inline-math,.math-expr')) return NodeFilter.FILTER_REJECT;
           return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
         }
       });
@@ -1380,7 +1467,8 @@
 
         while ((m = regex.exec(val)) !== null) {
           const matched = m[0];
-          const g = termMap.get(matched.toLowerCase());
+          const base = m[1].toLowerCase();
+          const g = phraseMap.get(base) || phraseMap.get(matched.toLowerCase());
           if (!g || seenInSection.has(g.term.toLowerCase())) continue;
           seenInSection.add(g.term.toLowerCase());
           changed = true;
@@ -1412,7 +1500,11 @@
     const fWrap = $('#popover-formula-wrap');
     if (g.formula) {
       fWrap.hidden = false;
-      $('#popover-formula').textContent = g.formula;
+      const mIdx = matchFormulaIndex(g.formula);
+      const pf = $('#popover-formula');
+      pf.innerHTML = formatInlineMathHtml(g.formula) + (mIdx >= 0 ? ` <button type="button" class="pill-btn pill-btn-ghost" id="pop-open-anatomy" style="margin-top:6px">Glow Diagram ✦</button>` : '');
+      const popBtn = $('#pop-open-anatomy', pf);
+      if (popBtn) popBtn.onclick = () => { closePopover(); openFormulaModal(sub, mIdx); };
     } else {
       fWrap.hidden = true;
     }
