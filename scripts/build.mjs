@@ -16,6 +16,12 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+function fmtPre(str) {
+  return esc(str)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
 function slugify(s) {
   return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
@@ -131,6 +137,21 @@ function buildSearchIndex(coursesMeta, subjectsById) {
         targetSel: `#glossary-${slugify(g.term)}`
       });
     });
+    (sub.supplements?.items || []).forEach(item => {
+      entries.push({
+        id: `sup-${sub.id}-${item.id}`,
+        subjectId: sub.id,
+        subjectCode: c.code,
+        category: 'supplements',
+        view: 'supplements',
+        topicId: null,
+        subtab: 'concept',
+        title: `[Web Supplement] ${item.title}`,
+        breadcrumb: `${c.code} › Extended Web Supplements`,
+        text: `${item.whyAbsent} ${item.summary} ${(item.formulas || []).join(' ')} ${item.workedExample}`,
+        targetSel: `#${item.id}`
+      });
+    });
   }
   return entries;
 }
@@ -158,7 +179,7 @@ function renderSubjectPreHtml(c, sub) {
       </section>
       <section class="section-card">
         <h2>Last-Hour Exam Checklist</h2>
-        <ul>${(sh.lastHourSheet || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+        <ul>${(sh.lastHourSheet || []).map(item => `<li>${fmtPre(item)}</li>`).join('')}</ul>
       </section>
     </div>`;
 }
@@ -174,25 +195,68 @@ function renderTopicPreHtml(c, sub, t) {
         <h1>${esc(t.title)}</h1>
         <p class="topic-subtitle">${esc(t.subtitle)}</p>
       </header>
-      <div class="feynman-callout"><p>${esc(con.feynmanHook)}</p></div>
+      <div class="feynman-callout"><p>${fmtPre(con.feynmanHook)}</p></div>
       ${(con.sections || []).map(s => `
         <section class="section-card">
           <h2>${esc(s.heading)}</h2>
-          ${s.body ? `<p>${esc(s.body)}</p>` : ''}
-          ${s.bullets ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          ${s.body ? `<p>${fmtPre(s.body)}</p>` : ''}
+          ${s.bullets ? `<ul>${s.bullets.map(b => `<li>${fmtPre(b)}</li>`).join('')}</ul>` : ''}
         </section>
       `).join('')}
       <section class="section-card">
         <h2>Step-by-Step Method</h2>
-        <ol>${(met.steps || []).map(st => `<li>${esc(st)}</li>`).join('')}</ol>
+        <ol>${(met.steps || []).map(st => `<li>${fmtPre(st)}</li>`).join('')}</ol>
       </section>
       ${exs.map(ex => `
         <section class="section-card">
           <h3>${esc(ex.title)}</h3>
-          <p>${esc(ex.problem)}</p>
-          <p><strong>Key Insight:</strong> ${esc(ex.insight)}</p>
+          <p>${fmtPre(ex.problem)}</p>
+          <p><strong>Key Insight:</strong> ${fmtPre(ex.insight)}</p>
         </section>
       `).join('')}
+      <p><a href="/${esc(sub.id)}/">← Back to ${esc(c.code)} Overview</a></p>
+    </div>`;
+}
+
+function renderSupplementsPreHtml(c, sub) {
+  const sup = sub.supplements;
+  return `
+    <div class="content-container">
+      <header class="topic-header">
+        <span class="badge">${esc(sub.code)} · Separate Reference Page</span>
+        <h1>${esc(sup.title)}</h1>
+        <p class="topic-subtitle">${esc(sup.subtitle)}</p>
+      </header>
+      <div class="feynman-callout"><p>${fmtPre(sup.disclaimer)}</p></div>
+      ${(sup.items || []).map(item => `
+        <section class="section-card" id="${esc(item.id)}">
+          <h2>${esc(item.title)}</h2>
+          <p>${fmtPre(item.whyAbsent)}</p>
+          <p>${fmtPre(item.summary)}</p>
+          <pre><code>${esc((item.formulas || []).join('\n'))}</code></pre>
+          <p><strong>Worked Check:</strong> ${fmtPre(item.workedExample)}</p>
+          <p><a href="/${esc(sub.id)}/${esc(item.linkedTopicId)}/">← Linked Topic: ${esc(item.linkedTopicLabel)}</a></p>
+        </section>
+      `).join('')}
+      <p><a href="/${esc(sub.id)}/">← Back to ${esc(c.code)} Overview</a></p>
+    </div>`;
+}
+
+function renderMockExamPreHtml(c, sub) {
+  const me = sub.mockExam;
+  return `
+    <div class="content-container">
+      <header class="topic-header">
+        <span class="badge">${esc(sub.code)} · Mock Exam Paper</span>
+        <h1>${esc(me.title)}</h1>
+        <p class="topic-subtitle">${esc(me.instructions)}</p>
+      </header>
+      <section class="section-card">
+        <h2>Paper Structure</h2>
+        <ul>
+          ${(me.questions || []).map(q => `<li><strong>${esc(q.label)}</strong></li>`).join('')}
+        </ul>
+      </section>
       <p><a href="/${esc(sub.id)}/">← Back to ${esc(c.code)} Overview</a></p>
     </div>`;
 }
@@ -349,6 +413,58 @@ for (const c of coursesMeta.courses) {
           url: `${BASE_URL}${tPath}`
         },
         bodyHtml: renderTopicPreHtml(c, sub, t),
+        coursesMetaInline
+      }),
+      'utf-8'
+    );
+  }
+
+  if (sub.supplements?.items?.length) {
+    const sPath = `/${c.id}/supplements/`;
+    urls.push(sPath);
+    const sDir = path.join(subDir, 'supplements');
+    fs.mkdirSync(sDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(sDir, 'index.html'),
+      buildPageHtml(template, {
+        title: `${sub.supplements.title} (${c.code}) — MICA PGP33 Study Hub`,
+        description: sub.supplements.subtitle,
+        canonicalPath: sPath,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: `${c.code}: ${sub.supplements.title}`,
+          description: sub.supplements.subtitle,
+          isPartOf: { '@type': 'Course', name: `${c.code}: ${c.title}`, url: `${BASE_URL}${subPath}` },
+          url: `${BASE_URL}${sPath}`
+        },
+        bodyHtml: renderSupplementsPreHtml(c, sub),
+        coursesMetaInline
+      }),
+      'utf-8'
+    );
+  }
+
+  if (sub.mockExam) {
+    const mPath = `/${c.id}/mock-exam/`;
+    urls.push(mPath);
+    const mDir = path.join(subDir, 'mock-exam');
+    fs.mkdirSync(mDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(mDir, 'index.html'),
+      buildPageHtml(template, {
+        title: `${sub.mockExam.title} (${c.code}) — MICA PGP33 Study Hub`,
+        description: sub.mockExam.instructions,
+        canonicalPath: mPath,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: `${c.code}: ${sub.mockExam.title}`,
+          description: sub.mockExam.instructions,
+          isPartOf: { '@type': 'Course', name: `${c.code}: ${c.title}`, url: `${BASE_URL}${subPath}` },
+          url: `${BASE_URL}${mPath}`
+        },
+        bodyHtml: renderMockExamPreHtml(c, sub),
         coursesMetaInline
       }),
       'utf-8'

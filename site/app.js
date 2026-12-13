@@ -193,6 +193,21 @@
         targetSel: `#glossary-${slugify(g.term)}`
       });
     });
+    (sub.supplements?.items || []).forEach(item => {
+      out.push({
+        id: `sup-${sub.id}-${item.id}`,
+        subjectId: sub.id,
+        subjectCode: course.code,
+        category: 'supplements',
+        view: 'supplements',
+        topicId: null,
+        subtab: 'concept',
+        title: `[Web Supplement] ${item.title}`,
+        breadcrumb: `${course.code} › Extended Web Supplements`,
+        text: `${item.whyAbsent} ${item.summary} ${(item.formulas || []).join(' ')} ${item.workedExample}`,
+        targetSel: `#${item.id}`
+      });
+    });
   }
 
   function slugify(s) {
@@ -209,7 +224,7 @@
       if (validSub) {
         state.currentSubject = validSub.id;
         const p1 = parts[1] || 'start-here';
-        if (['start-here', 'formula-lab', 'glossary', 'flashcards', 'cases', 'quiz'].includes(p1)) {
+        if (['start-here', 'formula-lab', 'glossary', 'flashcards', 'cases', 'quiz', 'mock-exam', 'supplements'].includes(p1)) {
           state.currentView = p1;
           state.currentTopicId = null;
         } else {
@@ -220,7 +235,7 @@
         return;
       }
     }
-    // Check pre-rendered path fallback (/oscm/strategy-fit/)
+    // Check pre-rendered path fallback (/oscm/strategy-fit/ or /oscm/supplements/)
     let pathname = window.location.pathname;
     if (BASE_PATH && pathname.startsWith(BASE_PATH)) pathname = pathname.slice(BASE_PATH.length) || '/';
     const segs = pathname.split('/').filter(Boolean);
@@ -228,7 +243,10 @@
       const match = state.coursesMeta.courses.find(c => c.id === segs[0]);
       if (match) {
         state.currentSubject = match.id;
-        if (segs[1]) {
+        if (segs[1] && ['supplements', 'mock-exam'].includes(segs[1])) {
+          state.currentView = segs[1];
+          state.currentTopicId = null;
+        } else if (segs[1]) {
           state.currentView = 'topic';
           state.currentTopicId = segs[1];
         } else {
@@ -337,6 +355,11 @@
       <button type="button" class="rail-item ${state.currentView === 'flashcards' ? 'active' : ''}" data-rail-view="flashcards"><span>⚡ Flashcards (${(sub.flashcards || []).length})</span></button>
       <button type="button" class="rail-item ${state.currentView === 'cases' ? 'active' : ''}" data-rail-view="cases"><span>🎯 Practice Cases (${(sub.practiceCases || []).length})</span></button>
       <button type="button" class="rail-item ${state.currentView === 'quiz' ? 'active' : ''}" data-rail-view="quiz"><span>✅ Quiz Arena (${(sub.quizzes || []).length})</span></button>
+      ${(sub.mockExam || sub.zTable) ? `<button type="button" class="rail-item ${state.currentView === 'mock-exam' ? 'active' : ''}" data-rail-view="mock-exam"><span>📝 Mock Paper & Z-Table</span></button>` : ''}
+      ${sub.supplements?.items?.length ? `
+        <div class="rail-section-label">Outside Slides (Separate)</div>
+        <button type="button" class="rail-item ${state.currentView === 'supplements' ? 'active' : ''}" data-rail-view="supplements"><span>📚 Web Supplements (${sub.supplements.items.length})</span></button>
+      ` : ''}
     `;
 
     $$('[data-rail-view]', rail).forEach(b => {
@@ -387,6 +410,10 @@
       renderCasesPage(root, sub);
     } else if (state.currentView === 'quiz') {
       renderQuizPage(root, sub);
+    } else if (state.currentView === 'mock-exam') {
+      renderMockExam(root, sub);
+    } else if (state.currentView === 'supplements') {
+      renderSupplements(root, sub);
     }
 
     const scheduleLink = window.requestIdleCallback || (fn => setTimeout(fn, 0));
@@ -656,6 +683,10 @@
       window.StudyDiagrams.mount(animMount, topic.visualId);
     }
 
+    $$('[data-open-sup]', root).forEach(b => {
+      b.onclick = () => navigate({ view: 'supplements', topicId: null }, `#${b.dataset.openSup}`);
+    });
+
     wireCasesAndQuizzes(root, sub);
   }
 
@@ -685,6 +716,15 @@
               </div>` : ''}
           </section>
         `).join('')}
+        ${(topic.supplementLinks && topic.supplementLinks.length) ? `
+          <aside class="section-card" style="border-style:dashed">
+            <span class="micro-label">Separate Self-Generated Reference Page</span>
+            <h3 style="margin:4px 0 8px;font-size:1rem">Optional Quant Extensions (Not in Class Slides)</h3>
+            <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px">Kept on the separate Supplements page so main notes stay strictly scoped to Term 2 slides &amp; lectures:</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${topic.supplementLinks.map(l => `<button type="button" class="pill-btn pill-btn-secondary" data-open-sup="${esc(l.supId)}">${esc(l.label)}</button>`).join('')}
+            </div>
+          </aside>` : ''}
       `;
     }
 
@@ -703,6 +743,16 @@
           <h2>How to Present This on Exam Paper for Full Credit</h2>
           <p>${formatProse(m.examLayout)}</p>
         </section>
+        ${(topic.supplementLinks && topic.supplementLinks.length) ? `
+          <aside class="section-card" style="border-style:dashed">
+            <span class="micro-label">Separate Self-Generated Reference Page</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+              <span style="font-size:0.88rem;color:var(--ink-secondary)">Additional non-slide quantitative formulas are hosted separately:</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${topic.supplementLinks.map(l => `<button type="button" class="pill-btn pill-btn-secondary" data-open-sup="${esc(l.supId)}">${esc(l.label)}</button>`).join('')}
+              </div>
+            </div>
+          </aside>` : ''}
       `;
     }
 
@@ -952,6 +1002,164 @@
     wireCasesAndQuizzes(root, sub);
   }
 
+  let examTimerHandle = null;
+  function renderMockExam(root, sub) {
+    if (examTimerHandle) { clearInterval(examTimerHandle); examTimerHandle = null; }
+    const me = sub.mockExam;
+    const zRows = sub.zTable || [];
+    const cases = sub.practiceCases || [];
+    let secondsLeft = (me?.durationMinutes || 120) * 60;
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    root.innerHTML = `
+      <div class="content-container">
+        <div class="topic-header">
+          <div class="topic-meta-row">
+            <span class="badge badge-ready">${esc(sub.code)} · Official Exam Pattern</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="mono badge" id="exam-clock" style="font-size:0.95rem">${fmtTime(secondsLeft)}</span>
+              <button type="button" class="pill-btn pill-btn-primary" id="exam-timer-start">Start 2h Timer</button>
+              <button type="button" class="pill-btn pill-btn-ghost" id="exam-timer-reset">Reset</button>
+            </div>
+          </div>
+          <h1>${esc(me?.title || 'End-Term Mock Exam Paper')}</h1>
+          <p class="topic-subtitle">${esc(me?.instructions || '')}</p>
+        </div>
+
+        ${(me?.questions || []).map(q => {
+          const optCases = (q.caseIds || []).map(id => cases.find(c => c.id === id)).filter(Boolean);
+          return `
+            <section class="section-card">
+              <span class="badge ${q.compulsory ? 'badge-ready' : ''}">${esc(q.label)}</span>
+              <div style="margin-top:12px">
+                ${optCases.map((pc, idx) => `
+                  <div style="${idx > 0 ? 'margin-top:18px;padding-top:18px;border-top:1px dashed var(--border-subtle)' : ''}">
+                    <span class="micro-label">${q.compulsory ? (idx === 0 ? 'Part A (Quant / Sequencing)' : 'Part B (Seminar Case)') : (idx === 0 ? 'Option A' : 'OR · Option B')}</span>
+                    ${renderCaseCard(pc)}
+                  </div>
+                `).join('')}
+              </div>
+            </section>`;
+        }).join('')}
+
+        ${zRows.length ? `
+          <section class="section-card" id="z-table-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+              <div>
+                <span class="micro-label">Standard Normal Distribution Table (Exam Handout)</span>
+                <h2 style="margin:4px 0 0">Area from 0 to z (Cumulative Prob = 0.5000 + Table Value)</h2>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <label for="z-lookup-input" class="micro-label" style="margin:0">Highlight z:</label>
+                <input id="z-lookup-input" type="text" class="field-input mono" style="width:96px" placeholder="e.g. 1.64" aria-label="Lookup z value">
+              </div>
+            </div>
+            <div id="z-lookup-readout" class="mono" style="font-size:0.86rem;color:var(--accent-primary);margin-bottom:10px">Type z (0.00 to 3.09) — e.g. z=1.64 gives 0.4495 → CSL = 94.95%</div>
+            <div class="data-table-wrap" style="max-height:380px;overflow:auto">
+              <table class="data-table mono" style="font-size:0.78rem">
+                <thead><tr><th>z</th>${[0,1,2,3,4,5,6,7,8,9].map(h => `<th>.0${h}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${zRows.map(r => `<tr><th>${esc(r.z)}</th>${r.cols.map((val, cIdx) => `<td data-zcell="${esc(r.z)}${cIdx}">${esc(val)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>` : ''}
+      </div>`;
+
+    wireCasesAndQuizzes(root, sub);
+    const clock = $('#exam-clock', root);
+    const startBtn = $('#exam-timer-start', root);
+    if (startBtn) {
+      startBtn.onclick = () => {
+        if (examTimerHandle) {
+          clearInterval(examTimerHandle);
+          examTimerHandle = null;
+          startBtn.textContent = 'Resume Timer';
+        } else {
+          startBtn.textContent = 'Pause Timer';
+          examTimerHandle = setInterval(() => {
+            if (secondsLeft > 0) secondsLeft -= 1;
+            if (clock) clock.textContent = fmtTime(secondsLeft);
+            if (secondsLeft === 0) { clearInterval(examTimerHandle); examTimerHandle = null; }
+          }, 1000);
+        }
+      };
+    }
+    const resetBtn = $('#exam-timer-reset', root);
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        if (examTimerHandle) { clearInterval(examTimerHandle); examTimerHandle = null; }
+        secondsLeft = (me?.durationMinutes || 120) * 60;
+        if (clock) clock.textContent = fmtTime(secondsLeft);
+        if (startBtn) startBtn.textContent = 'Start 2h Timer';
+      };
+    }
+    const zInp = $('#z-lookup-input', root);
+    if (zInp) {
+      zInp.oninput = () => {
+        $$('[data-zcell]', root).forEach(td => { td.style.background = ''; td.style.fontWeight = ''; });
+        const v = parseFloat(zInp.value);
+        const readout = $('#z-lookup-readout', root);
+        if (Number.isNaN(v) || v < 0 || v > 3.09) return;
+        const key = v.toFixed(2);
+        const cell = $(`[data-zcell="${key}"]`, root);
+        if (cell) {
+          cell.style.background = 'var(--accent-soft, rgba(59,130,246,0.22))';
+          cell.style.fontWeight = '700';
+          cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          const area = parseFloat(cell.textContent);
+          readout.textContent = `z = ${key} → Area(0 to z) = ${area.toFixed(4)} → Right-tail CSL = ${((0.5 + area) * 100).toFixed(2)}%`;
+        }
+      };
+    }
+  }
+
+  function renderSupplements(root, sub) {
+    const sup = sub.supplements;
+    if (!sup) {
+      root.innerHTML = `<div class="content-container"><section class="section-card"><p>No separate web supplements defined for ${esc(sub.code)}.</p></section></div>`;
+      return;
+    }
+    root.innerHTML = `
+      <div class="content-container">
+        <div class="topic-header">
+          <div class="topic-meta-row">
+            <span class="badge">${esc(sub.code)} · Separate Reference Page</span>
+            <button type="button" class="pill-btn pill-btn-secondary" id="sup-back-main">← Back to Main ${esc(sub.code)} Guide</button>
+          </div>
+          <h1>${esc(sup.title)}</h1>
+          <p class="topic-subtitle">${esc(sup.subtitle)}</p>
+        </div>
+        <div class="feynman-callout prose-section">
+          <span class="micro-label">Strict Source Boundary</span>
+          <p style="margin:0">${formatProse(sup.disclaimer)}</p>
+        </div>
+        ${(sup.items || []).map(item => `
+          <article class="section-card prose-section" id="${esc(item.id)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="badge">Linked Main Topic: ${esc(item.linkedTopicLabel)}</span>
+              <button type="button" class="pill-btn pill-btn-ghost" data-jump-topic="${esc(item.linkedTopicId)}">Open ${esc(item.linkedTopicLabel)} →</button>
+            </div>
+            <h2>${esc(item.title)}</h2>
+            <p style="font-size:0.86rem;color:var(--ink-muted)"><strong>Why separated:</strong> ${esc(item.whyAbsent)}</p>
+            <p>${formatProse(item.summary)}</p>
+            <div class="popover-formula mono" style="margin:12px 0;white-space:pre-line">${esc((item.formulas || []).join('\n'))}</div>
+            <div class="thesis-banner" style="margin-bottom:0"><strong>Worked Check:</strong> ${formatProse(item.workedExample)}</div>
+          </article>
+        `).join('')}
+      </div>`;
+    const backBtn = $('#sup-back-main', root);
+    if (backBtn) backBtn.onclick = () => navigate({ view: 'start-here', topicId: null });
+    $$('[data-jump-topic]', root).forEach(b => {
+      b.onclick = () => navigate({ view: 'topic', topicId: b.dataset.jumpTopic, subtab: 'concept' });
+    });
+  }
+
   // ---------------- Auto-Link Glossary (First Occurrence Per Section ONLY) ----------------
   function autoLinkFirstTerms(root, sub) {
     const glossary = (sub.glossary || []).filter(g => g.term && g.term.length >= 2);
@@ -1144,7 +1352,7 @@
 
     if (low.includes('eoq') && nums.length >= 3) {
       const [D, S, Hraw, C] = nums;
-      const H = C ? (Hraw / 100) * C : (Hraw > 1 ? Hraw : Hraw * 100);
+      const H = C !== undefined ? (Hraw <= 1 ? Hraw * C : (Hraw / 100) * C) : Hraw;
       const qOpt = Math.sqrt((2 * D * S) / H);
       replyHtml = `<strong>EOQ Calculator:</strong> For D=${D}, S=${S}, H=${H.toFixed(2)}: <br><span class="mono">Q* = ${qOpt.toFixed(2)} units</span> · Orders = ${(D / qOpt).toFixed(2)}/yr.`;
     } else if (low.includes('cagr') && nums.length >= 3) {

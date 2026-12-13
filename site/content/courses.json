@@ -1,5 +1,5 @@
 {
-  "program": "MICA PGP33 \u2014 Term II \u00b7 Phase 1 End-Semester Hub",
+  "program": "MICA PGP33 — Term II · Phase 1 End-Semester Hub",
   "tagline": "First-principles exam guides, animated models, live formula labs, and Examiner's Eye case rubrics.",
   "updatedAt": "2026-12-13",
   "courses": [
@@ -10,7 +10,7 @@
       "shortTitle": "OSCM",
       "faculty": "Prof. Siddharth Joshi & Dr. Radha Mohan Gupta",
       "status": "ready",
-      "statusLabel": "Complete \u00b7 Exam Ready",
+      "statusLabel": "Complete · Exam Ready",
       "icon": "assets/subject-oscm.png",
       "accent": "#3279f9",
       "summary": "End-to-end field guide covering Supply Chain Fit, Bullwhip Coordination, Forecasting, S&OP, EOQ, Safety Stock & Risk Pooling, Transport Mode Selection, CPM/PERT, Theory of Constraints, Sequencing, Service Operations, Reverse Logistics, and ESG.",
@@ -19,7 +19,7 @@
         "formulas": 20,
         "cases": 16,
         "quizzes": 24,
-        "videos": 4
+        "videos": 5
       }
     },
     {
@@ -29,7 +29,7 @@
       "shortTitle": "HBCV",
       "faculty": "MICA PGP33 Faculty",
       "status": "preview",
-      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
+      "statusLabel": "Syllabus Shell · Ready for Slides",
       "icon": "assets/subject-hbcv.png",
       "accent": "#188038",
       "summary": "Value creation logic, unit economics, competitive advantage, business models, and stakeholder value capture. Ready for notes, slides, and case extraction.",
@@ -54,7 +54,7 @@
       "shortTitle": "Semiotics",
       "faculty": "MICA PGP33 Faculty",
       "status": "preview",
-      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
+      "statusLabel": "Syllabus Shell · Ready for Slides",
       "icon": "assets/subject-semiotics.png",
       "accent": "#7c3aed",
       "summary": "Signs, signifiers, cultural codes, mythologies, and decoding brand & consumer meaning systems. Ready for readings, ads, and visual case extraction.",
@@ -79,7 +79,7 @@
       "shortTitle": "CBMD",
       "faculty": "MICA PGP33 Faculty",
       "status": "preview",
-      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
+      "statusLabel": "Syllabus Shell · Ready for Slides",
       "icon": "assets/subject-cbmd.png",
       "accent": "#d97706",
       "summary": "Perception, motivation, attitude formation, heuristics, decision journeys, and translating behavioral insights into marketing decisions.",
@@ -104,7 +104,7 @@
       "shortTitle": "SCSD",
       "faculty": "MICA PGP33 Faculty",
       "status": "preview",
-      "statusLabel": "Syllabus Shell \u00b7 Ready for Slides",
+      "statusLabel": "Syllabus Shell · Ready for Slides",
       "icon": "assets/subject-scsd.png",
       "accent": "#0891b2",
       "summary": "Turning analytical findings into clear, persuasive executive narratives, visual hierarchies, and audience-calibrated strategic communication.",
