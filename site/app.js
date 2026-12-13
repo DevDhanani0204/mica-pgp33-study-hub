@@ -872,7 +872,7 @@
             <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary)"><strong>Why this matters on the job &amp; exam:</strong> ${formatProse(z.whyCare)}</p>
           </div>` : ''}
         <div class="feynman-callout prose-section">
-          <span class="micro-label">Role 1 · Core Rule Summary</span>
+          
           <p style="margin:0">${formatProse(c.feynmanHook)}</p>
         </div>
         <div id="anim-mount"></div>
@@ -908,7 +908,7 @@
       const m = st.method;
       return `
         <section class="section-card prose-section">
-          <span class="micro-label">Role 2 · Step-by-Step Solving Protocol</span>
+          
           <h2>Execution Sequence</h2>
           <ol style="padding-left:20px">
             ${(m.steps || []).map(step => `<li style="margin-bottom:12px">${formatProse(step)}</li>`).join('')}
@@ -938,16 +938,16 @@
         <div id="anim-mount"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 8px">
           <div>
-            <span class="micro-label" style="margin:0">Role 3 · Active Learning Walkthroughs</span>
-            <h2 style="margin:2px 0 0">Classroom Problems (Try Yourself First!)</h2>
+            
+            <h2 style="margin:2px 0 0">Class problems</h2>
           </div>
-          ${exList.length ? `<button type="button" class="pill-btn pill-btn-secondary" id="toggle-all-examples">Reveal All Solutions</button>` : ''}
+          ${exList.length ? `<button type="button" class="pill-btn pill-btn-secondary" id="toggle-all-examples">Show all solutions</button>` : ''}
         </div>
         ${exList.map((ex, idx) => `
           <section class="section-card prose-section">
             <span class="micro-label">Worked Classroom Problem ${idx + 1}</span>
             <h2>${esc(ex.title)}</h2>
-            <p style="white-space:pre-line"><strong>Problem:</strong> ${formatProse(ex.problem)}</p>
+            ${ex.workbook && window.Workbook ? window.Workbook.problem(ex.workbook) : `<p style="white-space:pre-line"><strong>Problem:</strong> ${formatProse(ex.problem)}</p>`}
             ${ex.table ? `
               <div class="data-table-wrap" style="margin:10px 0 14px">
                 <table class="data-table">
@@ -957,14 +957,13 @@
               </div>` : ''}
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
               ${ex.hint ? `<button type="button" class="pill-btn pill-btn-ghost" data-toggle-hint="ex-${idx}" aria-expanded="false" aria-controls="hint-ex-${idx}">Need a Hint?</button>` : ''}
-              <button type="button" class="pill-btn pill-btn-primary" data-toggle-ex="${idx}" aria-expanded="false" aria-controls="ex-sol-${idx}">Try First · Show Step-by-Step Solution →</button>
+              <button type="button" class="pill-btn pill-btn-primary" data-toggle-ex="${idx}" aria-expanded="false" aria-controls="ex-sol-${idx}">Show the solution</button>
             </div>
             ${ex.hint ? `<div id="hint-ex-${idx}" class="feynman-callout" style="margin-top:10px;margin-bottom:0" hidden><strong>Hint:</strong> ${formatProse(ex.hint)}</div>` : ''}
             <div id="ex-sol-${idx}" class="case-solution" hidden>
-              <ol style="padding-left:20px;margin-top:10px">
+              ${ex.workbook && window.Workbook ? window.Workbook.solution(ex.workbook) : `<ol style="padding-left:20px;margin-top:10px">
                 ${ex.steps.map(s => `<li style="margin-bottom:8px">${formatProse(s)}</li>`).join('')}
-              </ol>
-              <div class="thesis-banner" style="margin-top:14px;margin-bottom:0">Key Insight: ${formatProse(ex.insight)}</div>
+              </ol>`}
             </div>
           </section>
         `).join('')}
@@ -998,24 +997,24 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${pc.hint ? `<button type="button" class="pill-btn pill-btn-ghost" data-toggle-hint="case-${esc(pc.id)}" aria-expanded="false" aria-controls="hint-case-${esc(pc.id)}">Need a Hint?</button>` : ''}
           <button type="button" class="pill-btn ${defaultOpen ? 'pill-btn-secondary' : 'pill-btn-primary'}" data-toggle-sol="${esc(pc.id)}" aria-expanded="${defaultOpen}" aria-controls="sol-${esc(pc.id)}">
-            ${defaultOpen ? 'Hide Model Exam Answer' : 'Try First · View Model Exam Answer →'}
+            ${defaultOpen ? 'Hide the solution' : 'Show the solution'}
           </button>
         </div>
         ${pc.hint ? `<div id="hint-case-${esc(pc.id)}" class="feynman-callout" style="margin-top:10px;margin-bottom:0" hidden><strong>Hint:</strong> ${formatProse(pc.hint)}</div>` : ''}
         <div id="sol-${esc(pc.id)}" class="case-solution" ${defaultOpen ? '' : 'hidden'}>
-          <div class="thesis-banner">Direct Answer: ${formatProse(pc.thesis)}</div>
-          <h4>Full Written Solution</h4>
-          <div style="display:grid;gap:10px;margin-bottom:12px">
+          <div class="thesis-banner">Answer: ${formatProse(pc.thesis)}</div>
+          <h4>Step-by-step solution</h4>
+          ${pc.workbook && window.Workbook ? window.Workbook.solution(pc.workbook, { withFind: true, withGiven: true }) : `<div style="display:grid;gap:10px;margin-bottom:12px">
             ${pc.working.map(w => `<p style="margin:0;color:var(--ink-secondary)">${formatProse(w)}</p>`).join('')}
-          </div>
-          <p><strong>Practical Takeaway:</strong> ${formatProse(pc.interpretation)}</p>
+          </div>`}
+          ${pc.interpretation ? `<p><strong>What this means:</strong> ${formatProse(pc.interpretation)}</p>` : ''}
           <div class="rubric-grid">
             <div class="rubric-col rubric-good">
-              <h4>✓ What Earns Full Marks</h4>
+              <h4>What earns full marks</h4>
               <ul style="padding-left:18px;margin:0;font-size:0.86rem">${pc.rubric.fullCredit.map(x => `<li>${formatProse(x)}</li>`).join('')}</ul>
             </div>
             <div class="rubric-col rubric-trap">
-              <h4>⚠ Common Mistake to Avoid</h4>
+              <h4>Common mistake</h4>
               <ul style="padding-left:18px;margin:0;font-size:0.86rem">${pc.rubric.trap.map(x => `<li>${formatProse(x)}</li>`).join('')}</ul>
             </div>
           </div>
@@ -1079,7 +1078,7 @@
         const open = box.hidden;
         box.hidden = !open;
         btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? 'Hide Step-by-Step Solution' : 'Try First · Show Step-by-Step Solution →';
+        btn.textContent = open ? 'Hide the solution' : 'Show the solution';
       };
     });
 
@@ -1088,12 +1087,12 @@
     if (toggleAllEx) {
       toggleAllEx.onclick = () => {
         exAllOpen = !exAllOpen;
-        toggleAllEx.textContent = exAllOpen ? 'Hide All Solutions' : 'Reveal All Solutions';
+        toggleAllEx.textContent = exAllOpen ? 'Hide all solutions' : 'Show all solutions';
         $$('[data-toggle-ex]', root).forEach(b => {
           const box = $(`#ex-sol-${b.dataset.toggleEx}`, root);
           if (box) box.hidden = !exAllOpen;
           b.setAttribute('aria-expanded', String(exAllOpen));
-          b.textContent = exAllOpen ? 'Hide Step-by-Step Solution' : 'Try First · Show Step-by-Step Solution →';
+          b.textContent = exAllOpen ? 'Hide the solution' : 'Show the solution';
         });
       };
     }
@@ -1104,7 +1103,7 @@
         const open = box.hidden;
         box.hidden = !open;
         btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? 'Hide Model Exam Answer' : 'Try First · View Model Exam Answer →';
+        btn.textContent = open ? 'Hide the solution' : 'Show the solution';
       };
     });
 
@@ -1243,7 +1242,7 @@
           const box = $(`#sol-${b.dataset.toggleSol}`, root);
           if (box) box.hidden = !allOpen;
           b.setAttribute('aria-expanded', String(allOpen));
-          b.textContent = allOpen ? 'Hide Model Exam Answer' : 'Try First · View Model Exam Answer →';
+          b.textContent = allOpen ? 'Hide the solution' : 'Show the solution';
         });
       };
     }

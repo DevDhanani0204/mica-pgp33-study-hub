@@ -134,7 +134,7 @@
     (c.qs || []).forEach((q, i) => {
       const sid = `sol-${c.id}-${i}`;
       h += `<div class="q"><p class="qt">${q.q}${q.mk ? `<span class="mk">${q.mk}</span>` : ''}</p><button class="reveal" aria-expanded="false" aria-controls="${sid}">Show solution</button>
-      <div class="sol" id="${sid}" hidden><div class="thesis${q.neg ? ' r' : ''}">${q.thesis}</div>${q.work ? `<h5>Working</h5><div class="work">${q.work}</div>` : ''}${q.interp ? `<h5>What it means</h5><div class="interp">${q.interp}</div>` : ''}
+      <div class="sol" id="${sid}" hidden><div class="thesis${q.neg ? ' r' : ''}">${q.thesis}</div>${(HB.wb && HB.wb[c.id] && HB.wb[c.id][i] && window.Workbook) ? `<h5>Step-by-step solution</h5>${window.Workbook.solution(HB.wb[c.id][i], { withFind: true, withGiven: true })}` : (q.work ? `<h5>Working</h5><div class="work">${q.work}</div>` : '')}${q.interp ? `<h5>What it means</h5><div class="interp">${q.interp}</div>` : ''}
       ${q.full ? `<h5>Examiner's eye</h5><div class="rubric"><div><b>What earns full credit</b><ul>${q.full.map(x => `<li>${x}</li>`).join('')}</ul></div><div><b>Weak answer trap</b><ul>${q.trap.map(x => `<li>${x}</li>`).join('')}</ul></div></div>` : ''}</div></div>`;
     });
     return h + '</div></section>';

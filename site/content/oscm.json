@@ -3656,7 +3656,221 @@
               "Annual Freight: Rail = 3,600 × $300 = $1,080,000. Road = 3,600 × $400 = $1,440,000.",
               "Total Cost: Rail = $1,088,000 vs Road = $1,447,500 → Rail saves $359,500/yr (freight savings dwarf the $500 pipeline difference)."
             ],
-            "insight": "Even when freight dominates, show every cost line cleanly—and if Q isn't given (as in Practice Q7), solve Q* = EOQ first!"
+            "insight": "Even when freight dominates, show every cost line cleanly—and if Q isn't given (as in Practice Q7), solve Q* = EOQ first!",
+            "workbook": {
+              "story": [
+                "A warehouse needs <b>3,600 units</b> of a product every year. Every time the warehouse places an order, it spends <b>$200</b> on paperwork and handling, no matter how many units it orders.",
+                "Each unit costs <b>$100</b> at the factory gate. This is called the <i>ex-works</i> price, which means the buyer pays the freight to bring the goods to the warehouse. Keeping stock is not free: every year, it costs <b>25%</b> of a unit's value to hold one unit (money tied up, storage and insurance).",
+                "The warehouse always orders <b>240 units</b> at a time. Each unit weighs <b>100 pounds</b>.",
+                "The VP of Logistics can send the goods by <b>rail</b> or by <b>road</b>. Rail takes <b>8 days</b> and charges <b>$3 for every pound</b>. Road takes <b>6 days</b> and charges <b>$4 for every pound</b>.",
+                "Which way of shipping costs less in a year, once we add up every cost: holding the stock in the warehouse, holding the stock while it travels, placing orders, and paying for freight?"
+              ],
+              "find": "We need to find the total yearly cost of using rail and the total yearly cost of using road, and then choose the cheaper one.",
+              "given": [
+                [
+                  "Yearly demand (D)",
+                  "3,600 units",
+                  "The problem says the warehouse needs 3,600 units every year."
+                ],
+                [
+                  "Cost of placing one order (S)",
+                  "$200",
+                  "The problem says each order costs $200, whatever its size."
+                ],
+                [
+                  "Price of one unit (C)",
+                  "$100",
+                  "The ex-works price of one unit at the factory."
+                ],
+                [
+                  "Holding rate (i)",
+                  "25% a year",
+                  "Holding one unit for a year costs 25% of its price."
+                ],
+                [
+                  "Order size (Q)",
+                  "240 units",
+                  "The warehouse always orders 240 units at a time."
+                ],
+                [
+                  "Weight of one unit",
+                  "100 pounds",
+                  "Given in the problem."
+                ],
+                [
+                  "Rail: travel time and freight",
+                  "8 days, $3 per pound",
+                  "Given for the rail option."
+                ],
+                [
+                  "Road: travel time and freight",
+                  "6 days, $4 per pound",
+                  "Given for the road option."
+                ]
+              ],
+              "steps": [
+                {
+                  "t": "Find the cost of holding one unit for a year",
+                  "s": [
+                    "Holding stock costs 25% of a unit's price every year. A unit costs $100, so we take 25% of $100."
+                  ],
+                  "calc": "H = i × C = 25% × $100 = $25 per unit per year",
+                  "from": [
+                    [
+                      "25%",
+                      "is the holding rate from the problem"
+                    ],
+                    [
+                      "$100",
+                      "is the ex-works price of one unit"
+                    ]
+                  ],
+                  "so": "So, keeping one unit in stock for a whole year costs $25."
+                },
+                {
+                  "t": "Find how many orders are placed in a year",
+                  "s": [
+                    "The warehouse needs 3,600 units in a year and gets 240 units with every order. To find how many orders it places, we divide the yearly need by the size of one order."
+                  ],
+                  "calc": "Number of orders = D ÷ Q = 3,600 ÷ 240 = 15 orders a year",
+                  "from": [
+                    [
+                      "3,600",
+                      "is the yearly demand"
+                    ],
+                    [
+                      "240",
+                      "is the order size"
+                    ]
+                  ],
+                  "so": "So, the warehouse places 15 orders every year, which means one order lasts 365 ÷ 15, or about 24 days."
+                },
+                {
+                  "t": "Find how many units are used each day",
+                  "s": [
+                    "Each order of 240 units lasts about 24 days. Dividing the units by the days tells us how many units are used each day. (Dividing 3,600 by 365 gives 9.86, which rounds to the same 10 units; the class slide uses 10.)"
+                  ],
+                  "calc": "Daily demand d = 240 ÷ 24 = 10 units a day",
+                  "from": [
+                    [
+                      "240",
+                      "is the order size"
+                    ],
+                    [
+                      "24",
+                      "is the number of days one order lasts, from Step 2"
+                    ]
+                  ],
+                  "so": "So, the warehouse uses about 10 units every day."
+                },
+                {
+                  "t": "Find the cost of the stock sitting in the warehouse (cycle stock)",
+                  "s": [
+                    "When an order of 240 units arrives, stock starts at 240 and falls to 0 before the next order arrives. On average, half of the order is on the shelf, which is 240 ÷ 2 = 120 units.",
+                    "Each of these units costs $25 a year to hold. This cost is the <mark>same for rail and road</mark>, because the order size does not change."
+                  ],
+                  "calc": "Cycle stock cost = (Q ÷ 2) × H = (240 ÷ 2) × $25 = 120 × $25 = $3,000 a year",
+                  "from": [
+                    [
+                      "240",
+                      "is the order size"
+                    ],
+                    [
+                      "$25",
+                      "is the yearly holding cost per unit from Step 1"
+                    ]
+                  ],
+                  "so": "So, the cycle stock costs $3,000 a year for both rail and road."
+                },
+                {
+                  "t": "Find the cost of placing orders",
+                  "s": [
+                    "The warehouse places 15 orders a year, and each order costs $200. We multiply the two. This cost is also <mark>the same for rail and road</mark>."
+                  ],
+                  "calc": "Ordering cost = (D ÷ Q) × S = 15 × $200 = $3,000 a year",
+                  "from": [
+                    [
+                      "15",
+                      "is the number of orders from Step 2"
+                    ],
+                    [
+                      "$200",
+                      "is the cost of one order"
+                    ]
+                  ],
+                  "so": "So, ordering costs $3,000 a year for both options."
+                },
+                {
+                  "t": "Find the cost of the stock that is travelling (pipeline stock)",
+                  "s": [
+                    "Because the goods are bought ex-works, the warehouse owns them while they are on the train or truck. On any day, the units in transit equal the units used per day times the number of travel days.",
+                    "Rail takes 8 days, so 10 × 8 = 80 units are always travelling. Road takes 6 days, so 10 × 6 = 60 units are always travelling. Each travelling unit also costs $25 a year to hold."
+                  ],
+                  "calc": "Rail: 10 × 8 = 80 units × $25 = $2,000 a year\nRoad: 10 × 6 = 60 units × $25 = $1,500 a year",
+                  "from": [
+                    [
+                      "10",
+                      "is the daily demand from Step 3"
+                    ],
+                    [
+                      "8 and 6",
+                      "are the rail and road travel times"
+                    ],
+                    [
+                      "$25",
+                      "is the yearly holding cost per unit"
+                    ]
+                  ],
+                  "so": "So, the stock in transit costs $2,000 a year by rail and $1,500 a year by road."
+                },
+                {
+                  "t": "Find the yearly freight bill",
+                  "s": [
+                    "Freight is charged per pound. One unit weighs 100 pounds, so by rail it costs 100 × $3 = $300 to move one unit, and by road 100 × $4 = $400. The warehouse moves all 3,600 units in a year."
+                  ],
+                  "calc": "Rail: 3,600 × $300 = $1,080,000 a year\nRoad: 3,600 × $400 = $1,440,000 a year",
+                  "from": [
+                    [
+                      "100",
+                      "is the weight of one unit in pounds"
+                    ],
+                    [
+                      "$3 and $4",
+                      "are the freight rates per pound"
+                    ],
+                    [
+                      "3,600",
+                      "is the yearly demand"
+                    ]
+                  ],
+                  "so": "So, freight costs $1,080,000 a year by rail and $1,440,000 a year by road."
+                },
+                {
+                  "t": "Add up every cost for each option and compare",
+                  "s": [
+                    "Now we add the four costs for each option: cycle stock, ordering, pipeline stock and freight."
+                  ],
+                  "calc": "Rail: $3,000 + $3,000 + $2,000 + $1,080,000 = $1,088,000\nRoad: $3,000 + $3,000 + $1,500 + $1,440,000 = $1,447,500\nDifference: $1,447,500 − $1,088,000 = $359,500",
+                  "from": [
+                    [
+                      "$3,000",
+                      "cycle stock (Step 4) and ordering (Step 5)"
+                    ],
+                    [
+                      "$2,000 and $1,500",
+                      "pipeline stock (Step 6)"
+                    ],
+                    [
+                      "$1,080,000 and $1,440,000",
+                      "freight (Step 7)"
+                    ]
+                  ],
+                  "so": "So, rail costs $359,500 less every year than road."
+                }
+              ],
+              "answer": "The VP should choose <mark>rail</mark>. Its total yearly cost is <b>$1,088,000</b>, compared with <b>$1,447,500</b> for road, a saving of <b>$359,500</b> a year. Road saves only $500 a year on stock in transit because it is faster, but it charges $360,000 more in freight.",
+              "check": "If the order size had not been given, we would first calculate the economic order quantity (EOQ) and use it as Q in Steps 2, 4 and 5."
+            }
           },
           {
             "title": "Worked Example 3: 3-Plant Distribution Network — Direct Trucks vs Cross-Dock Hub O",
