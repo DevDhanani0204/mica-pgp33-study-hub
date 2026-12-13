@@ -2103,9 +2103,19 @@
         "rule": "In Session 14.2 Slide 5, central delivery is $12.625/unit, producing an exact $546,000 break-even ($2.625 × 208,000 = $546,000). In Session 14.1 Slide 20 (90% CSL), exact z=1.2816 gives 36.25 (4×9.06) and 18.13 (rounded up to 37 and 19 in Slide 21). Always show exact formula steps so full step-credit is guaranteed."
       },
       {
-        "trap": "Session 14.2 ($12.625 vs $12.65 spoken in Risk Pooling video) & Session 14.1 (37, 19)",
-        "why": "Slight rounding differences across slides vs spoken walkthroughs",
-        "rule": "In Session 14.2 Slide 5, central delivery is $12.625/unit, producing an exact $546,000 break-even ($2.625 × 208,000 = $546,000). In Session 14.1 Slide 20 (90% CSL), exact z=1.2816 gives 36.25 (4×9.06) and 18.13 (rounded up to 37 and 19 in Slide 21). Always show exact formula steps so full step-credit is guaranteed."
+        "trap": "Studio Session 3 Slides 6 vs 7: direct-mode distance 3,740 or 3,744 km?",
+        "why": "Slide 6 shows 3,740 km; Slide 7 carries 3,744 km into the cost line",
+        "rule": "The 9 links add up to 3(200) + 4(206) + 2(223) = 1,870 km one way, so 3,740 km per round of trips. Exact transport cost = 3,740 × 2 × 52/3 = ₹129,653 (slide: ₹129,792), and direct total = ₹183,653 (slide: ₹183,792). The ranking (cross-dock ₹164,784 < milk run ₹180,032 < direct) does not change."
+      },
+      {
+        "trap": "Using n − 1 or n for MSE without saying which",
+        "why": "RMG's Session 7 & 8 slides divide by n − 1; the Session 4 workbook uses Excel AVERAGE (÷ n)",
+        "rule": "State the divisor. Session 4 data: MSE = 150 / 3 = 50 on the workbook convention, or 150 / 2 = 75 on RMG's. MAD and MAPE always divide by n."
+      },
+      {
+        "trap": "Session 12–13 Slide 13 shows rounded normal probabilities",
+        "why": "Slide gives 0.43, 0.022 and 0.24 for the 500-hour / σ 100 training-program question",
+        "rule": "Exact Z-table values: P(500–650) = 0.4332, P(>700) = 0.5 − 0.4772 = 0.0228, P(550–650) = 0.4332 − 0.1915 = 0.2417. Show the table lookups so either answer earns credit."
       }
     ],
     "youtubeSessions": [
@@ -2329,6 +2339,51 @@
                   ]
                 ]
               }
+            },
+            {
+              "heading": "5. McKinsey (2011): The Four-Splinter Case & Using the Network as a Hedge",
+              "body": "Malik, Niemeyer and Ruwadi argue that one supply chain optimised once for every product and customer no longer works when demand is volatile and SKUs multiply. Leading firms do two things: they **splinter** one monolithic chain into several smaller ones, and they treat their manufacturing footprint as a **hedge** against wage, currency, tariff and freight swings.",
+              "table": {
+                "headers": [
+                  "Splinter (US consumer-durables maker)",
+                  "Share of SKUs",
+                  "Share of profits",
+                  "Where made & how planned"
+                ],
+                "rows": [
+                  [
+                    "High volume – low volatility",
+                    "8%",
+                    "55%",
+                    "China, built to long-run forecasts (forecasts get better once the volatile 'noise' is taken out)"
+                  ],
+                  [
+                    "High volume – high volatility",
+                    "2%",
+                    "10%",
+                    "United States, made to order (no forecast)"
+                  ],
+                  [
+                    "Low volume – high volatility",
+                    "65%",
+                    "10%",
+                    "United States, made to order (no forecast)"
+                  ],
+                  [
+                    "Low volume – low volatility",
+                    "25%",
+                    "25%",
+                    "United States and Mexico, simplified forecast"
+                  ]
+                ]
+              },
+              "bullets": [
+                "**Results of splintering:** cost of goods sold fell by about 15%, lead time dropped from an average of 10 days to 3, and service levels and quality improved.",
+                "**Second-order benefits:** once split, the US plants could use **postponement** (semi-finished components assembled to order), whose lower inventory cost partly offset higher US labour cost; a packaged-goods maker could apply lean methods and faster changeovers.",
+                "**How many splinters?** Start by plotting demand volatility against volume and comparing total landed cost by location, then check against what customers actually value (speed, packaging innovation, product complexity).",
+                "**Network as a hedge:** design the footprint to minimise total landed-cost *risk* across scenarios, not just today's cost. The same durables maker found China cheapest today but Mexico better under several wage and currency scenarios, so it began building a Mexican supplier base to flex production between the two.",
+                "**Uncertainty examples to quote:** tariff scenarios can swing the landed cost of products like washing machines by up to 20%; Chinese wages jumped 20% or more in some cities in 2010; Nike made more shoes in Vietnam than in China for the first time in 2010."
+              ]
             }
           ]
         },
@@ -2420,7 +2475,8 @@
         "quizIds": [
           "q-fisher-1",
           "q-decoupling-1",
-          "q-oe-1"
+          "q-oe-1",
+          "a-q-mckinsey-1"
         ]
       },
       "startFromZero": {
@@ -2543,7 +2599,7 @@
         "examples": [
           {
             "title": "Worked Example: Seminar Session 3 — Uncoordinated vs Synchronized Profit Pie",
-            "problem": "Raw material costs $2.95. Marginal conversion costs are Supplier $0.20, Manufacturer $2.55, Distributor $0.25, Retailer $0.55 (Total SC cost = $6.50). Before alignment, selling prices are $3.60 → $7.55 → $8.45 → $10.00 (demand = 100). After synchronization, prices adjust to $3.35 → $7.05 → $7.70 → $9.00 (demand = 200). Compare profit shares and absolute profits.",
+            "problem": "As given in Seminar Session 3, \"Distribution of Supply Chain Costs and Profits\":\nRaw materials: purchase price = 2.95. Customer: retail price = 10.\nMarginal cost added at each stage: Suppliers 0.2 · Manufacturers 2.55 · Distributors 0.25 · Retailers 0.55.\nSelling prices: Suppliers 3.60 · Manufacturers 7.55 · Distributors 8.45 · Retailers 10.\nFor each player find the input cost, individual profit and percentage of total supply chain profit; then the supply chain cost, supply chain profit and total absolute profit if demand is 100 at a price of 10.\nAfter synchronization/alignment the selling prices become Suppliers 3.35 · Manufacturers 7.05 · Distributors 7.7 · Retailers 9, and demand rises to 200 at a price of 9. Repeat the calculation and compare profit percentage and absolute profit before and after alignment.",
             "steps": [
               "Before Alignment (Price $10, Demand 100): Unit profits are Supplier $0.45 ($45), Manufacturer $1.40 ($140), Distributor $0.65 ($65), Retailer $1.00 ($100). Total SC Profit = $3.50 × 100 = $350.",
               "After Alignment (Price $9, Demand 200): Unit profits fall to Supplier $0.20 ($40), Manufacturer $1.15 ($230), Distributor $0.40 ($80), Retailer $0.75 ($150). Total SC Profit = $2.50 × 200 = $500 (+42.9%!).",
@@ -2718,6 +2774,15 @@
                 "**Train-Test Split & 3-Step Seasonal Regression:** Fit models on earlier 3 years (Train), score accuracy on the latest year (Test), pick the lowest MAE/WAPE model; for seasonal products, run trend regression on annual totals first, then split into quarters via historical seasonal % shares.",
                 "**Stochastic Planning (IPL Jersey Example) & Excel Solver:** When demand hinges on uncertain events (like team wins), choose no-loss safe volume (`300` vs probability-weighted `400`) paired with **Dual Sourcing** (cheap long-lead Bangladesh/Sri Lanka base + responsive high-cost Ahmedabad top-up)."
               ]
+            },
+            {
+              "heading": "5. Elements of a Good Forecast, the 6-Step Forecasting Process & Choosing a Technique (RMG Session 7 & 8)",
+              "bullets": [
+                "**Elements of a good forecast:** it should be timely, accurate, reliable, expressed in meaningful units, in writing, simple to understand and use, and cost-effective.",
+                "**6 steps of the forecasting process:** (1) Determine the purpose of the forecast → (2) Establish a time horizon → (3) Obtain, clean and analyse appropriate data → (4) Select a forecasting technique → (5) Make the forecast → (6) Monitor the forecast errors (and go back to step 4 if errors drift).",
+                "**Factors in choosing a technique:** cost, accuracy, availability of historical data, availability of forecasting software, time needed to gather and analyse data and prepare the forecast, and the forecast horizon.",
+                "**Qualitative vs quantitative:** qualitative methods bring in soft information (human factors, personal opinions, hunches) that is hard to quantify; quantitative methods rely on hard data, either projecting history (time series) or using causal variables (associative / regression)."
+              ]
             }
           ]
         },
@@ -2826,12 +2891,61 @@
                 ]
               ]
             }
+          },
+          {
+            "title": "Worked Example 3: Session 4 - Forecast Accuracy.xlsx — MAE, MSE, MAPE & WAPE on Three Periods",
+            "problem": "The Session 4 workbook gives three periods of actual demand and forecast. Compute the Mean Absolute Error, Mean Square Error, Mean Absolute Percentage Error and Weighted Absolute Percentage Error, and explain why MAPE and WAPE give different answers.",
+            "table": {
+              "headers": [
+                "Actual Demand",
+                "Forecast",
+                "Absolute Error",
+                "Square Error",
+                "Percentage Error"
+              ],
+              "rows": [
+                [
+                  "30",
+                  "25",
+                  "5",
+                  "25",
+                  "16.67"
+                ],
+                [
+                  "50",
+                  "55",
+                  "5",
+                  "25",
+                  "10"
+                ],
+                [
+                  "20",
+                  "30",
+                  "10",
+                  "100",
+                  "50"
+                ]
+              ]
+            },
+            "hint": "Build the three error columns first (absolute, squared, percentage). The workbook averages each column over n = 3. For WAPE, each period's % error is weighted by that period's share of total actual demand (30/100, 50/100, 20/100).",
+            "steps": [
+              "MAE (the workbook's name for MAD) = (5 + 5 + 10) / 3 = 6.67 units.",
+              "MSE = (25 + 25 + 100) / 3 = 50. Note: the workbook uses Excel AVERAGE, so it divides by n = 3. RMG's Session 7 & 8 slides divide by n − 1, which would give 150 / 2 = 75. Use whichever convention the question states, and say which one you used.",
+              "MAPE = (16.67% + 10% + 50%) / 3 = 25.56%. Period 3 dominates because a 10-unit miss on a small actual of 20 is a 50% error.",
+              "WAPE = 0.3 × 16.67% + 0.5 × 10% + 0.2 × 50% = 5% + 5% + 10% = 20%. The weights 0.3 / 0.5 / 0.2 are each period's share of total actual demand (30, 50, 20 out of 100).",
+              "Shortcut check: WAPE = Σ|A − F| / ΣA × 100 = 20 / 100 × 100 = 20%. Same answer, so either route earns full marks."
+            ],
+            "insight": "MAPE treats every period equally, so one small-volume period can inflate it (25.56%). WAPE weights each miss by how much demand that period actually carried (20%), which is why managers prefer it for SKUs with uneven volumes."
           }
         ],
-        "practiceCaseIds": [],
+        "practiceCaseIds": [
+          "a-case-forecast-compare"
+        ],
         "quizIds": [
           "q-forecast-1",
-          "q-forecast-2"
+          "q-forecast-2",
+          "a-q-wape-1",
+          "a-q-forecast-steps-1"
         ]
       },
       "startFromZero": {
@@ -2961,36 +3075,18 @@
             "table": {
               "headers": [
                 "Quarter",
-                "Q1",
-                "Q2",
-                "Q3",
-                "Q4",
-                "Total"
+                "1",
+                "2",
+                "3",
+                "4"
               ],
               "rows": [
                 [
-                  "Demand (Bikes)",
-                  "40,000",
-                  "57,500",
-                  "55,000",
-                  "52,500",
-                  "205,000"
-                ],
-                [
-                  "Chase Workers Req.",
-                  "178",
-                  "256",
-                  "245",
-                  "234",
-                  "–"
-                ],
-                [
-                  "Level (228 Staff) Output",
-                  "51,250",
-                  "51,250",
-                  "51,250",
-                  "51,250",
-                  "205,000"
+                  "Aggregate Demand",
+                  "40000",
+                  "57500",
+                  "55000",
+                  "52500"
                 ]
               ]
             },
@@ -3038,6 +3134,63 @@
               "Plan B (All-Year Volume Cut at $0.95): Revenue jumps to 240,000 × $0.95 = $228,000 (CMO loves the top-line surge!), BUT extra material (0.75 × 240k = $180,000) + 266 expanded staff ($35,112) leaves lower profit ($12,888 vs Plan A's $28,500)."
             ],
             "insight": "True S&OP breaks siloed KPIs: if Marketing is judged solely on revenue, they push aggressive discounts that bloat operations cost. Tie executive bonuses to total company profit!"
+          },
+          {
+            "title": "Worked Example 3: RMG Session 9 & 10 — Four-Month Chase vs Level vs Stable vs Mixed Plan",
+            "problem": "Demand for January to April is 800, 1,000, 1,200 and 900 units. Each worker produces 100 units a month on regular time. The firm starts January with 8 workers and no inventory. Build (1) a Chase plan, (2) a Level plan, (3) a Stable-workforce test at 8 workers, and (4) a Mixed plan with 9 workers plus overtime. Which plans meet all demand?",
+            "table": {
+              "headers": [
+                "Month",
+                "Demand",
+                "Chase workers (hire / lay off)",
+                "Level: closing inventory (10 workers × 100)",
+                "Stable 8 workers: cumulative unmet",
+                "Mixed 9 workers: overtime / closing inventory"
+              ],
+              "rows": [
+                [
+                  "January",
+                  "800",
+                  "8 (0)",
+                  "200",
+                  "0",
+                  "0 / 100"
+                ],
+                [
+                  "February",
+                  "1,000",
+                  "10 (+2)",
+                  "200",
+                  "200",
+                  "100 / 100"
+                ],
+                [
+                  "March",
+                  "1,200",
+                  "12 (+2)",
+                  "0",
+                  "600",
+                  "300 / 100"
+                ],
+                [
+                  "April",
+                  "900",
+                  "9 (−3)",
+                  "100",
+                  "700",
+                  "0 / 100"
+                ]
+              ]
+            },
+            "hint": "Average demand is 3,900 / 4 = 975 a month. With whole workers at 100 units each, the Level plan needs 10 workers (1,000 a month). Track inventory with Closing = Opening + Production − Demand.",
+            "steps": [
+              "Chase: workers = demand / 100 = 8, 10, 12, 9. Starting from 8: hire 2 in February, hire 2 in March, lay off 3 in April. Total 4 hires and 3 layoffs, production 3,900, no planned inventory.",
+              "Level: 975 average rounds up to 10 workers × 100 = 1,000 a month (hire 2 before January, then hold steady). Closing inventory: 0 + 1,000 − 800 = 200; 200 + 1,000 − 1,000 = 200; 200 + 1,000 − 1,200 = 0; 0 + 1,000 − 900 = 100. Total production 4,000, all demand met.",
+              "Stable workforce at 8: capacity is 800 a month, 3,200 in total against 3,900 demand. Shortfalls are 0, 200, 400 and 100, so cumulative unmet demand is 0, 200, 600 and 700. If backorders are not allowed, this plan is infeasible.",
+              "Mixed: keep 9 workers (900 a month regular time). January makes 900 against 800, leaving 100 in stock. Overtime adds 100 in February and 300 in March; April needs none. Inventory stays at 100 every month. Totals: 3,600 regular + 400 overtime = 4,000 units, all demand met.",
+              "Comparison: Chase uses workforce changes (hire/lay-off cost) and holds no stock; Level uses inventory (carrying cost) and keeps the workforce stable; Stable-8 has the lowest labour cost but cannot meet demand; Mixed spreads the load across a slightly larger crew, a small buffer and overtime."
+            ],
+            "insight": "Same demand and the same productivity, four very different cost profiles. In the exam, lay out the month-by-month table first, then name the lever each plan uses (workforce, inventory, nothing, or several) and flag any plan that leaves demand unmet."
           }
         ],
         "practiceCaseIds": [
@@ -3047,7 +3200,8 @@
         ],
         "quizIds": [
           "q-aggplan-1",
-          "q-sop-1"
+          "q-sop-1",
+          "a-q-aggplan-rmg-1"
         ]
       },
       "startFromZero": {
@@ -3240,13 +3394,12 @@
               "bullets": null
             },
             {
-              "heading": "4. Prof. Joshi's 6-Input Framework & Risk Mitigation Rule (Video 4)",
-              "body": "In the Risk Pooling lecture, Prof. Joshi gives a 6-step extraction checklist for every centralization problem: (1) Period Demand μ & σ (verify same time unit as lead time!), (2) Unit Cost, (3) Cost of Capital i (decimal), (4) Transport Cost $/unit (Regional vs Central), (5) Cycle Service Level (CSL), and (6) Lead Time L. Real-world India contrast: Boeing centralizes spares in Nagpur (geographic center), whereas auto OEMs run 4 regional hubs (North/South/East/West). **Crucial Managerial Rule:** When centralized vs decentralized costs tie (as in Session 14.2 at $546k vs $546k) or central savings are only marginal, choose **DECENTRALIZED** for supply chain risk mitigation—one flood or strike at a central hub halts the whole nation.",
-              "bullets": null
-            },
-            {
               "heading": "4. Uncertain Lead Time Buffer & Chebyshev vs Normal Curve",
               "body": "When **both** daily demand AND supplier delivery lead time fluctuate (e.g., Session 12–13 tablet problem: `D = 2,500/day`, `σ_D = 500`, mean `L = 7d`, `σ_L = 7d`), buffer risk explodes (`σ_total = √(L·σ_D² + D²·σ_LT²)` = `17,500`, needing `22,491` buffer units at 90% CSL!). Also note **Chebyshev's Theorem** guarantees at least `1 − 1/k²` data lies within `±k·σ` for *any* weird distribution without contradicting the tighter `68% / 95% / 99.7%` Normal bell curve."
+            },
+            {
+              "heading": "5. Cycle Service Level from \"Acceptable Stockouts\" (Session 14.2)",
+              "body": "Cycle Service Level (CSL) is the probability of **not** running out during one replenishment cycle. If management tolerates **k** stockouts a year and places **n = D / Q** orders a year, then `CSL = 1 − k/n`. Example: 20 orders a year with 1 acceptable stockout → CSL = 95% → z = 1.65. Average safety inventory is the stock still on hand when a replenishment arrives: `SS = ROP − mean lead-time demand`."
             }
           ]
         },
@@ -3265,7 +3418,7 @@
             "title": "Worked Example 1: Session 14.1 — Car Dealership Pooling (4 Outlets → 1) & T-Shirt Levers",
             "problem": "(Part A — Car Dealership Pooling): A car dealership has 4 retail outlets serving a geographical area. Weekly demand for cars at each outlet is normally distributed with Mean = 25 and Std Dev = 5. Lead time from the manufacturer is 2 weeks. What would be the effect on Safety Inventory if the four outlets are replaced by a single centralized outlet and a cycle service level of 90% (`z = 1.28`) is termed acceptable?\n(Part B — T-Shirt Retail Store Levers): Weekly demand for T-shirts at a large retail outlet is normally distributed with Mean = 2,500 and Std Dev = 800. Lead time from the supplier is 9 weeks and the outlet targets a 95% service level (`z = 1.65`). Calculate: (A) expected savings in safety stock if the supplier reduces lead time to 1 week, (B) safety stock if demand SD drops to 400 at 9 weeks lead time, and (C) safety stock if both SD drops to 400 and lead time drops to 1 week.",
             "steps": [
-              "(A) Per outlet: σ_L = 5√2 = 7.071 → SS_one = 1.28 × 7.071 = 9.05 ≈ 9.2 (or 9.3) → Total across 4 outlets = 4 × 9.2 = 37 units. Pooled central: σ_central = √4 × 5 = 10 → σ_L = 10√2 = 14.14 → SS_central = 1.28 × 14.14 = 18.1 ≈ 19 units (nearly 50% savings!).",
+              "(A) Per outlet: σ_L = 5 × √2 = 7.071 → SS per outlet = 1.28 × 7.071 = 9.05 cars → across 4 outlets = 4 × 9.05 = 36.2 ≈ **37 cars** (class answer, rounding up to whole cars). Pooled central: σ_weekly = √4 × 5 = 10 → σ_L = 10 × √2 = 14.14 → SS = 1.28 × 14.14 = 18.1 ≈ **19 cars** (class answer). Pooling halves safety stock because σ grows only with √n.",
               "(B) Baseline (σ=800, L=9): SS = 1.65 × 800 × √9 = 3,960 units. Cut L to 1 wk: SS = 1.65 × 800 × √1 = 1,320 (saves 2,640 units!). Cut σ to 400 (L=9): SS = 1.65 × 400 × 3 = 1,980. Cut both (σ=400, L=1): SS = 1.65 × 400 × 1 = 660."
             ],
             "insight": "Cutting lead time from 9 weeks to 1 week cuts safety stock by 66.7% (because √9 → √1), often delivering bigger savings than demand forecasting improvements alone!",
@@ -3313,6 +3466,31 @@
               "(d) Total Annual System Cost: Ordering = `20 × $12 = $240`; Cycle Holding = `(400/2) × $1.20 = $240`; Safety Stock Holding = `41.25 × $1.20 ≈ $49` → Total = `$529/year`."
             ],
             "insight": "Watch how the exam converts 'accept N stockouts per year' into a Cycle Service Level: first find annual replenishment cycles (`D / Q*`), then `CSL = 1 - (Allowable Stockouts / Annual Orders)`!"
+          },
+          {
+            "title": "Worked Example 5: Sessions 12-13 & 14.1 — Training Programme Hours (Reading the Normal Table)",
+            "problem": "As given in Sessions 12-13 and 14.1 (Normal Distribution):\nA Study of past participants in a training program showed that the average length of time spent on the program is 500 hours with a standard deviation of 100.\nWhat is the probability that a participant selected at random will require more than 500 hours to complete the program\nWhat is the probability that a participant will require between 650 and 500 hours to complete the program\nWhat is the probability that a candidate will require more than 700 hours to complete the program",
+            "steps": [
+              "Convert every boundary to z = (X − μ) / σ: 500 → z = 0; 550 → 0.5; 650 → 1.5; 700 → 2.0. The class table gives the area from 0 to z.",
+              "(a) P(X > 500) = right half of the curve = **0.50**.",
+              "(b) P(500 < X < 650) = area 0 → 1.5 = **0.4332** (class slide: 0.43).",
+              "(c) P(X > 700) = 0.5000 − area 0 → 2.0 = 0.5000 − 0.4772 = **0.0228** (class slide: 0.022).",
+              "(d) P(550 < X < 650) = area 0 → 1.5 − area 0 → 0.5 = 0.4332 − 0.1915 = **0.2417** (class slide: 0.43 − 0.19 = 0.24)."
+            ],
+            "insight": "This is the same table skill used for safety stock and PERT: draw the bell, shade the region, then add or subtract \"0 to z\" areas. Never subtract from 1 when the table already starts at the mean."
+          },
+          {
+            "title": "Worked Example 6: Session 14.2 — EOQ Primer with Safety Stock (Industrial Distributor)",
+            "problem": "As given in Session 14.2, \"EOQ–Primer\":\nAn Industrial Product Distributor has forecasted weekly demand for a particular product to be 154 units with a standard deviation of 25. Lead time for the product is 1 week. Ordering cost per order is $12 and holding cost is 20%. The cost of each unit is $6. Company management is willing to accept an average of one stock out per year.\nWhat is reorder point, safety stock and total cost to the company for operating this system",
+            "steps": [
+              "Annual demand D = 154 × 52 = 8,008 units; H = 0.20 × $6 = $1.20 per unit per year.",
+              "EOQ = √(2 × 8,008 × 12 / 1.20) = √160,160 = 400.2 ≈ **400 units** → 8,008 / 400 ≈ **20 orders a year**.",
+              "One acceptable stockout in 20 cycles → CSL = 19/20 = **95%** → z = 1.65.",
+              "Safety stock = 1.65 × 25 × √1 = 41.25 ≈ **42 units** (class rounds up); ROP = 154 + 42 = **196 units**.",
+              "Annual costs: ordering = 20 × $12 = **$240**; cycle holding = (400/2) × $1.20 = **$240**; safety-stock holding = 41 × $1.20 ≈ **$49** (class slide uses 41 units here). Total ≈ **$529 a year**."
+            ],
+            "insight": "Turn \"acceptable stockouts per year\" into a cycle service level by dividing by the number of order cycles. At EOQ, ordering cost equals cycle holding cost ($240 each); safety stock adds its own holding cost on top.",
+            "hint": "Small inconsistency on the class slide: safety stock is rounded to 42 for the ROP but 41 units are used in the holding-cost line. Either is accepted if you state it."
           }
         ],
         "practiceCaseIds": [
@@ -3322,7 +3500,9 @@
         "quizIds": [
           "q-safety-1",
           "q-pooling-1",
-          "q-ztable-1"
+          "q-ztable-1",
+          "b-q-pool-2",
+          "b-q-csl-1"
         ]
       },
       "supplementLinks": [
@@ -3408,10 +3588,6 @@
                 "**Milk Run:** One truck visits multiple drop/pickup points weekly (1 week supply) → drops holding cost by 2/3 to ₹18,000/yr, Total Cost = ₹180,032.",
                 "**Cross-Docking (Hub O):** Trucks bring 1 week supply from A, B, C to central hub O (₹12,000/yr rent), swap pallets without storing, and deliver to X, Y, Z → cuts distance to 1,296 km/week and wins at **₹164,784/yr**! *(Note: when unit price drops from 200 to 75, holding savings shrink and Direct becomes cheapest at ₹150,042!)*"
               ]
-            },
-            {
-              "heading": "3. Day-by-Day Warehouse + In-Transit Inventory Profile (Session 11.xlsx)",
-              "body": "The `Session 11.xlsx` workbook tracks inventory across a 24-day cycle (D = 3,600/yr ≈ 10/day, Q = 240). Starting warehouse stock drains from 240 to 0 (avg 120 units). Under **Rail (L = 8 days)**, the replenishment order sits in transit from Day 17 to Day 24 (8 days × 240 units / 24 days = **80 avg in-transit units** → 200 total avg inventory). Under **Road (L = 6 days)**, the shipment travels from Day 19 to Day 24 (6 days × 240 / 24 = **60 avg in-transit units** → 180 total avg inventory)."
             },
             {
               "heading": "3. Day-by-Day Warehouse + In-Transit Inventory Profile (Session 11.xlsx)",
@@ -3514,6 +3690,50 @@
               "Decision: Cross-Dock Hub O wins by ~₹19,000/year while tripling delivery freshness (weekly instead of once every 3 weeks)!"
             ],
             "insight": "Cross-docking avoids storing stock at Hub O (0 warehouse stock!)—its sole job is swapping half-mixed pallets into full weekly multi-SKU trucks to kill both long delivery wait and warehouse holding cost."
+          },
+          {
+            "title": "Worked Example 3: Studio Session 3 — Direct vs Milk Run vs Cross-Dock (3 Plants, 3 Cities)",
+            "problem": "As given in Studio Session 3, \"Distribution Network Design\":\nDistances between plants (A, B, C), warehouse (O) and demand points (X, Y, Z) are given in the table below.\nEach plant (A,B,C) produces one type of product-thus total 3 products. Truck capacity is 300 units. Weekly demand for each product is 100 at each demand point (X,Y,Z). Warehouse (O) cost/rent is 12000 per year. Cost of transport is 2 per km. Inventory cost is 20% per year. Cost of each product is 200.\nFor each design (Direct Mode, Milk Run, Cross-Docking at O) find: Number of weeks of supply in one truck arrival · Total Distance travelled by trucks in one trip · Total Transportation cost · Inventory Carrying Cost · Total cost of using the design.\nThen repeat with a cost of each product of 75.",
+            "table": {
+              "headers": [
+                "Route",
+                "Distance (km)"
+              ],
+              "rows": [
+                [
+                  "AX, BY, CZ",
+                  "200"
+                ],
+                [
+                  "AZ, CX",
+                  "223"
+                ],
+                [
+                  "AY, BX, BZ, CY",
+                  "206"
+                ],
+                [
+                  "XY, YZ",
+                  "50"
+                ],
+                [
+                  "AO, CO, OX, OZ",
+                  "112"
+                ],
+                [
+                  "BO, OY",
+                  "100"
+                ]
+              ]
+            },
+            "hint": "Link distances: AX, BY, CZ = 200; AZ, CX = 223; AY, BX, BZ, CY = 206; XY, YZ = 50; AO, CO, OX, OZ = 112; BO, OY = 100 km.",
+            "steps": [
+              "**Direct:** each plant sends one full 300-unit truck to each city → 3 weeks of supply per arrival. Round-trip distance per cycle = 2 × (3 × 200 + 2 × 223 + 4 × 206) = 2 × 1,870 = **3,740 km** (the class slide prints 3,744). Transport = 3,744 × ₹2 × 52/3 = **₹1,29,792**. Average cycle stock = 150 per product per city → 450 per city × 3 cities × ₹200 × 20% = **₹54,000**. Total ≈ **₹1,83,792**.",
+              "**Milk Run:** one truck a week collects from the plants and drops at the cities → 1 week of supply. Distance per weekly trip = **1,558 km** → 1,558 × ₹2 × 52 = **₹1,62,032**. Cycle stock falls to 50 per product per city → ₹18,000. Total = **₹1,80,032**.",
+              "**Cross-Dock O:** weekly full trucks plant → O → city, re-sorted at O without storage → 1 week of supply. Distance per week = **1,296 km** → ₹1,34,784; holding ₹18,000; rent ₹12,000. Total = **₹1,64,784**, the cheapest at ₹200 per unit.",
+              "**Sensitivity (unit cost ₹75):** holding falls to ₹20,250 (direct) and ₹6,750 (others). Totals become Direct **₹1,50,042**, Milk Run ₹1,68,782, Cross-Dock ₹1,53,534 → **Direct now wins**."
+            ],
+            "insight": "Product value decides the network: expensive products justify frequent, consolidated deliveries (cross-dock) that cut cycle stock; cheap products favour full direct trucks that minimise kilometres. Always rerun the comparison when the unit cost changes."
           }
         ],
         "practiceCaseIds": [
@@ -3523,7 +3743,8 @@
         ],
         "quizIds": [
           "q-transport-1",
-          "q-transport-2"
+          "q-transport-2",
+          "b-q-net-1"
         ]
       },
       "startFromZero": {
@@ -3617,13 +3838,15 @@
               ]
             },
             {
-              "heading": "4. Project Types, Teams, Conflict & Virtual Governance (RMG Session 11 & 12)",
-              "body": "Beyond CPM/PERT math, RMG Sessions 11 & 12 cover organizational project management essentials:",
+              "heading": "5. Project vs Process, and What Each Life-Cycle Phase Produces (RMG Session 11 & 12)",
+              "body": "A **project** is temporary, innovative, time-bound and delivers a unique output with less certain cost and time; a **process** is permanent, repetitive, delivers the same output and has known performance, cost and time. Project management balances **people, process and deliverables** with a focus on **quality, cost and schedule**.",
               "bullets": [
-                "**Project Categories:** Greenfield (new site), Brownfield (existing facility), Modernization, Expansion, Vertical Integration (Upstream/Downstream), Diversification (Concentric/Conglomerate), and Divestment.",
-                "**High-Performing Teams & Norms:** Optimal size ≤ 10 members, clear roles, full-time commitment, shared compelling vision, zero tolerance for hiding slipping milestones ('acceptable to be in trouble, NOT acceptable to surprise others').",
-                "**Functional vs Dysfunctional Conflict:** Encourage functional conflict (assign Devil's Advocate or 15-minute dissent drill); contain dysfunctional conflict (Mediate, Arbitrate, Control, Accept, or Eliminate).",
-                "**Virtual Teams & Pitfalls:** Two main hurdles are building trust (kickoff face-to-face, clear roles) and communication protocols (prevent vanishing, video verification). Guard against **Groupthink** (illusion of invulnerability, self-censorship), Bureaucratic Bypass Syndrome, and Going Native using **Nominal Group Technique (NGT)**."
+                "**Initiation:** feasibility study, business case, **Project Charter** (vision, objectives), high-level scope, key stakeholders, project team and office.",
+                "**Planning:** **Statement of Work**, **Work Breakdown Structure (WBS)**, project plan with resources and timeline, roles, budget and risk plan.",
+                "**Execution:** do the work, coordinate the team and vendors, manage quality and communication.",
+                "**Monitoring & Control:** track schedule, cost and scope against plan; regular reviews and communication; act early when a task slips.",
+                "**Closure:** hand over deliverables, release resources, close contracts and record lessons learned.",
+                "**Project or not?** New car model, marketing campaign launch, EHR implementation, mobile banking app, online course: projects. Routine maintenance, routine patient care, regular financial reporting, grading: processes."
               ]
             }
           ]
@@ -3656,85 +3879,67 @@
             "table": {
               "headers": [
                 "Activity",
-                "Pred.",
-                "a",
-                "m",
-                "b",
-                "T_E = (a+4m+b)/6",
-                "σ = (b−a)/6"
+                "Immediate Predecessor(s)",
+                "Optimistic",
+                "Most Likely",
+                "Pessimistic"
               ],
               "rows": [
                 [
                   "A",
-                  "–",
+                  "-",
                   "4",
                   "6",
-                  "8",
-                  "6",
-                  "4/6"
+                  "8"
                 ],
                 [
                   "B",
                   "A",
                   "5",
                   "7",
-                  "15",
-                  "8",
-                  "10/6"
+                  "15"
                 ],
                 [
                   "C",
                   "A",
                   "4",
                   "8",
-                  "12",
-                  "8",
-                  "8/6"
+                  "12"
                 ],
                 [
                   "D",
                   "B",
                   "10",
                   "18",
-                  "26",
-                  "18",
-                  "16/6"
+                  "26"
                 ],
                 [
                   "E",
                   "C",
                   "8",
                   "9",
-                  "16",
-                  "10",
-                  "8/6"
+                  "16"
                 ],
                 [
                   "F",
                   "D",
                   "4",
                   "8",
-                  "12",
-                  "8",
-                  "8/6"
+                  "12"
                 ],
                 [
                   "G",
                   "E",
                   "1",
                   "2",
-                  "3",
-                  "2",
-                  "2/6"
+                  "3"
                 ],
                 [
                   "H",
-                  "F, G",
+                  "F,G",
                   "6",
                   "7",
-                  "8",
-                  "7",
-                  "2/6"
+                  "8"
                 ]
               ]
             },
@@ -3795,10 +4000,49 @@
             "hint": "Sweep Forward from A (taking MAX at merge nodes G and H), then sweep Backward from H's Early Finish (taking MIN at burst nodes A and C).",
             "steps": [
               "Forward Pass (ES / EF): A(0→3); B(3→7), C(3→5); D(7→12), E(5→6), F(5→7); G waits for max(12, 6) = 12 → G(12→16); H waits for max(7, 16) = 16 → H(16→19). Minimum project finish = 19 days.",
-              "Backward Pass (LS / LF from Day 19): H(16→19, Slack 0); G(12→16, Slack 0); F(13→16, Slack 11d); D(7→12, Slack 0); E(11→12, Slack 6d); B(3→7, Slack 0); C finishes min(11, 13) = 11 → C(9→11, Slack 6d); A(0→3, Slack 0).",
-              "Critical Path: A → B → D → G → H (19 days, zero slack everywhere). Tasks C, E have 6 days slack and Task F has 11 days slack."
+              "Backward Pass (LS / LF from Day 19): H(16→19, Slack 0); G(12→16, Slack 0); F(14→16, Slack 9d); D(7→12, Slack 0); E(11→12, Slack 6d); B(3→7, Slack 0); C finishes min(LS_E 11, LS_F 14) = 11 → C(9→11, Slack 6d); A(0→3, Slack 0).",
+              "Critical Path: A → B → D → G → H (19 days, zero slack everywhere). Tasks C and E have 6 days of slack; Task F has 9 days (LS 14 − ES 5), matching the Session 9 slide."
             ],
             "insight": "Practice Forward MAX at merges and Backward MIN at bursts here until automatic—every PERT exam problem uses this exact sweep first!"
+          },
+          {
+            "title": "Worked Example 3: Session 9 — Warm-Up CPM (4 Activities)",
+            "problem": "As given in Session 9, \"Determining Critical Path and Project Duration\". The activity table is given below.\nFor each activity find Earliest Start, Earliest Finish, Latest Start and Latest Finish, then the critical path and project duration.",
+            "steps": [
+              "Forward pass: A 0→5; B 5→8; C 5→13; D waits for max(8, 13) = 13 → 13→15. Project = **15 days**.",
+              "Backward pass from 15: D 13→15; C 5→13; B LF = 13 → LS = 10; A LF = min(10, 5) = 5 → 0→5.",
+              "Slack: A 0, C 0, D 0, **B = 10 − 5 = 5 days**. Critical path **A → C → D**."
+            ],
+            "table": {
+              "headers": [
+                "Activity",
+                "Immediate Predecessor(s)",
+                "Normal time (days)"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "None",
+                  "5"
+                ],
+                [
+                  "B",
+                  "A",
+                  "3"
+                ],
+                [
+                  "C",
+                  "A",
+                  "8"
+                ],
+                [
+                  "D",
+                  "B,C",
+                  "2"
+                ]
+              ]
+            },
+            "insight": "B can start up to 5 days late without moving the finish date: that is the slack you can lend to critical tasks."
           }
         ],
         "practiceCaseIds": [
@@ -3809,7 +4053,8 @@
         "quizIds": [
           "q-pert-1",
           "q-pert-2",
-          "q-cpm-1"
+          "q-cpm-1",
+          "b-q-cpm-2"
         ]
       },
       "supplementLinks": [
@@ -3967,6 +4212,16 @@
                   ]
                 ]
               }
+            },
+            {
+              "heading": "4. Types of Bottleneck, Capacity Utilisation and Value Stream Mapping (Session 16)",
+              "body": "The bottleneck is not always a machine. Capacity utilisation at each step = system output ÷ step capacity; only the bottleneck runs at 100%.",
+              "bullets": [
+                "**Demand bottleneck:** plant can make 1,000 a day but orders are 600. **Supply bottleneck:** capacity 500 cars a day but parts for 300. **Financial bottleneck:** demand and workforce exist but no funds for machines. **Regulatory bottleneck:** licence or FDI clearance delays. The slide adds: the bottleneck is often in people's minds.",
+                "**Shirt line utilisation at 160 shirts/week:** Cutting 160/192 = 83%, Sewing 1 160/240 = 67%, **Sewing 2 160/160 = 100%**, Packing 160/480 = 33%.",
+                "**Process mapping vs Value Stream Mapping:** a process map shows steps, decisions, inputs and outputs; a VSM also captures material flow, information flow and time (processing time, lead time, batch size, set-up time, scrap %).",
+                "**Pull at shop-floor level:** let the bottleneck decide when parts are released; keep a buffer and a quality check before it; extra output from non-bottlenecks only ties up working capital."
+              ]
             }
           ]
         },
@@ -3981,39 +4236,48 @@
         "examples": [
           {
             "title": "Worked Example: Seminar Session 6 — SPT vs Critical Ratio (6 Jobs)",
-            "problem": "Jobs (Processing p, Due d): A(2, 5), B(5, 20), C(3, 9), D(4, 3), E(6, 19), F(7, 23). Compare SPT vs CR total lateness.",
+            "problem": "As given in Seminar Session 6, \"Sequencing and Scheduling\". The jobs are given below.\nSequence the jobs using Shortest Processing Time and Critical Ratio (and, as in the later slides, Earliest Due Date, Longest Processing Time and Minimum Slack Time). For each rule show the Finish Time and Lateness of each job.",
             "steps": [
               "SPT sequence (by ascending p): A(2) → C(3) → D(4) → B(5) → E(6) → F(7). Finish times: [2, 5, 9, 14, 20, 27]. Lateness = max(0, Finish−Due): A:0, C:0, D:6, B:0, E:1, F:4 → Total Lateness = 11 days.",
-              "Critical Ratio (d/p): D(0.75) < A(2.50) < C(3.00) < E(3.17) < F(3.29) < B(4.00). Finish times: [4, 6, 9, 15, 22, 27]. Lateness: D:1, A:1, C:0, E:0, F:0, B:7 → Total Lateness = 9 days (beats SPT!)."
+              "Critical Ratio (d/p): D(0.75) < A(2.50) < C(3.00) < E(3.17) < F(3.29) < B(4.00). Finish times: [4, 6, 9, 15, 22, 27]. Lateness: D:1, A:1, C:0, E:0, F:0, B:7 → Total Lateness = 9 days (beats SPT!).",
+              "Other rules on the same six jobs (Seminar 6 slides 9–14): **EDD** D → A → C → E → B → F gives total lateness **6 days** (D 1, A 1, F 4); **Minimum Slack** (slack = due − processing: D −1, A 3, C 6, E 13, B 15, F 16) gives the same order and **6 days**; **LPT** F → E → B → D → C → A gives **57 days** (D 19, C 16, A 22). Ranking on total lateness: EDD = Min Slack (6) < CR (9) < SPT (11) < LPT (57)."
             ],
             "insight": "Note that Seminar Session 6 defines Lateness as max(0, Finish − Due) (technically Tardiness, zero for early jobs). Always follow the class convention unless signed lateness is requested.",
             "table": {
               "headers": [
                 "Job",
-                "A",
-                "B",
-                "C",
-                "D",
-                "E",
-                "F"
+                "Processing Time",
+                "Due Date promised to Customer"
               ],
               "rows": [
                 [
-                  "Processing Time (p, days)",
+                  "A",
                   "2",
-                  "5",
-                  "3",
-                  "4",
-                  "6",
-                  "7"
+                  "5"
                 ],
                 [
-                  "Due Date (d, days)",
+                  "B",
                   "5",
-                  "20",
-                  "9",
+                  "20"
+                ],
+                [
+                  "C",
                   "3",
-                  "19",
+                  "9"
+                ],
+                [
+                  "D",
+                  "4",
+                  "3"
+                ],
+                [
+                  "E",
+                  "6",
+                  "19"
+                ],
+                [
+                  "F",
+                  "7",
                   "23"
                 ]
               ]
@@ -4065,6 +4329,17 @@
               "(d) Takt Time for Demand = 172 shirts/wk: Takt Time = Available Time / Demand = 2,400 / 172 = 13.95 ≈ 13.96 min/shirt. Because baseline Stage 2 (15 min) > Takt (13.96 min), baseline fails demand until Load Balancing brings every station ≤ 13 min!"
             ],
             "insight": "A classic Elevate step without buying equipment: combine adjacent specialized stations and cross-train operators so idle non-bottleneck minutes help the constraint!"
+          },
+          {
+            "title": "Worked Example 3: RMG Session 13 — Three-Stage Line (Cutting 100, Assembly 60, Packaging 90)",
+            "problem": "One product flows through Cutting (100 units/hr), Assembly (60 units/hr) and Packaging (90 units/hr). (a) What is the maximum output? (b) What happens if Cutting rises to 120? (c) What if Assembly rises to 80? (d) Apply the five focusing steps.",
+            "steps": [
+              "(a) Output is set by the slowest stage: **Assembly, 60 units/hr**.",
+              "(b) Cutting 100 → 120 adds local capacity only: system output stays **60 units/hr** (and WIP piles up before Assembly).",
+              "(c) Assembly 60 → 80: output rises to **80 units/hr**; Assembly is still the constraint because Packaging (90) is faster.",
+              "(d) Identify: Assembly. Exploit: cut downtime, keep materials ready, protect quality. Subordinate: release work at Assembly's pace. Elevate: add a shift, cross-train, better equipment. Repeat: once Assembly passes 90, Packaging becomes the constraint."
+            ],
+            "insight": "Exploit and subordinate before you spend money to elevate. A local improvement matters only if it improves system throughput."
           }
         ],
         "practiceCaseIds": [
@@ -4073,7 +4348,9 @@
         ],
         "quizIds": [
           "q-toc-1",
-          "q-seq-1"
+          "q-seq-1",
+          "b-q-seq-2",
+          "b-q-toc-2"
         ]
       },
       "supplementLinks": [
@@ -4160,11 +4437,99 @@
               ]
             },
             {
-              "heading": "4. Waiting Lines & Service Line Structures (RMG Session 15, Slides 18–21)",
-              "body": "A queue forms whenever customer arrivals temporarily exceed service capacity (`Arrivals → Waiting Line → Service Channel → Departure`). Managers trade off extra capacity cost against customer wait time and abandonment across 6 waiting-line elements and 5 line structures:",
+              "heading": "5. Designing the Service System (RMG Session 15)",
+              "body": "Services differ from manufacturing in the design decisions they force, because the customer is inside the process.",
+              "table": {
+                "headers": [
+                  "Design decision",
+                  "Production system",
+                  "Service system"
+                ],
+                "rows": [
+                  [
+                    "Facility location",
+                    "Near supply, transport or labour",
+                    "Near the customer"
+                  ],
+                  [
+                    "Facility layout",
+                    "Built for production efficiency",
+                    "Built for the customer's physical and psychological needs"
+                  ],
+                  [
+                    "Process design",
+                    "Customer not involved in most steps",
+                    "Each stage directly affects the customer"
+                  ],
+                  [
+                    "Scheduling",
+                    "Customer cares about completion dates",
+                    "Customer is in the schedule and must be accommodated"
+                  ],
+                  [
+                    "Worker skills",
+                    "Technical skills",
+                    "Technical plus interpersonal skills"
+                  ],
+                  [
+                    "Quality control",
+                    "Measurable, fixed standards",
+                    "Standards in the eye of the beholder"
+                  ],
+                  [
+                    "Time standards",
+                    "Tight (work on surrogates)",
+                    "Loose (depends on customer needs)"
+                  ]
+                ]
+              },
               "bullets": [
-                "**6 Elements of a Waiting-Line Model:** Arrival Rate (λ), Service Rate (μ per channel), Number of Channels (parallel servers), Queue Discipline (FIFO, priority, appointment), System Capacity (max queue limit), and Customer Behavior (join, balk, renege/abandon, jockey).",
-                "**5 Line Structures:** (1) Single-channel, single-phase (1-person barbershop); (2) Single-channel, multiphase (automated car wash); (3) Multichannel, single-phase (department store checkout counters); (4) Multichannel, multiphase (hospital admissions); (5) Mixed / alternative path structures."
+                "**Service-System Design Matrix:** the more customer contact, the higher the sales opportunity and the lower the production efficiency. Uses: integrate operations and marketing strategy, clarify the delivery mix, compare competitors, track life-cycle changes.",
+                "**Three contrasting designs:** production-line approach (McDonald's), self-service approach (ATMs), personal-attention approach (Ritz-Carlton).",
+                "**Seven traits of a well-designed service system:** consistent with the operating focus; user-friendly; robust; easy to sustain consistent performance; strong back-office to front-office links; manages evidence of service quality; cost-effective."
+              ]
+            },
+            {
+              "heading": "6. Running Reverse Logistics: Reasons, Grading, Network and KPIs (RMG Session 14)",
+              "body": "Reverse flows are less predictable than forward flows: volume, timing and product condition all vary, so the process is collect → inspect → sort → decide → recover.",
+              "table": {
+                "headers": [
+                  "Observed condition",
+                  "Possible action"
+                ],
+                "rows": [
+                  [
+                    "Unopened and saleable",
+                    "Return to saleable inventory"
+                  ],
+                  [
+                    "Opened but unused",
+                    "Repackage and resell after checks"
+                  ],
+                  [
+                    "Minor defect",
+                    "Repair"
+                  ],
+                  [
+                    "Used but functional",
+                    "Refurbish and resell"
+                  ],
+                  [
+                    "Major component failure",
+                    "Remanufacture or recover components"
+                  ],
+                  [
+                    "No economic recovery potential",
+                    "Dispose appropriately"
+                  ]
+                ]
+              },
+              "bullets": [
+                "**Why products come back:** customer reasons (wrong size, change of mind), quality reasons (defect, transit damage, warranty failure), business reasons (excess stock, seasonal returns, recalls) and end-of-life (trade-ins, repair, recovery).",
+                "**Return policy trade-off:** liberal returns raise customer confidence and conversion but also return volumes, handling cost and inventory uncertainty. Aim to make legitimate returns easy and avoidable returns rare.",
+                "**Network design:** centralised processing gives scale, specialised facilities and standard processes but longer return lead time; decentralised processing is faster and closer to return sources but costs more in facilities.",
+                "**KPIs:** return rate, return cycle time, processing cost per unit, recovery rate, first-time disposition accuracy, net recovery value. A high recovery rate is bad if recovery costs exceed the value recovered.",
+                "**By industry:** automotive (remanufactured engines, gearboxes), electronics (trade-ins, refurbishment), FMCG (returnable bottles, crates), pharma (expired, recalled, temperature-excursion stock under strict controls)."
               ]
             }
           ]
@@ -4236,7 +4601,9 @@
         "quizIds": [
           "q-service-1",
           "q-reverse-1",
-          "q-esg-1"
+          "q-esg-1",
+          "b-q-svc-2",
+          "b-q-rev-2"
         ]
       },
       "supplementLinks": [
@@ -5218,6 +5585,17 @@
         "Global Choke Points",
         "Chabahar"
       ]
+    },
+    {
+      "term": "Supply Chain Splintering",
+      "fullForm": "Splintering a monolithic supply chain (McKinsey, 2011)",
+      "definition": "Splitting one supply chain into several smaller ones, each matched to a segment of products by demand volatility and volume, with its own location and planning method (forecast vs make-to-order).",
+      "formula": "",
+      "topicId": "strategy-fit",
+      "aliases": [
+        "Splinter",
+        "Splintered supply chain"
+      ]
     }
   ],
   "calculators": [
@@ -5402,14 +5780,68 @@
       "module": "Reverse & ESG",
       "front": "How do Repair, Refurbishment, and Remanufacturing differ?",
       "back": "Repair fixes a specific defect; Refurbishment cleans/restores acceptable used condition; Remanufacturing disassembles extensively and rebuilds to full OEM specification."
+    },
+    {
+      "id": "a-fc-1",
+      "module": "Strategy",
+      "front": "McKinsey (2011): what are the two moves leading firms make to build the supply chain of the future?",
+      "back": "(1) Splinter one monolithic chain into smaller chains by demand volatility × volume. (2) Use the manufacturing network as a hedge: pick a footprint that minimises landed-cost risk across wage, currency, tariff and freight scenarios (e.g. China today, Mexico as a flex option)."
+    },
+    {
+      "id": "a-fc-2",
+      "module": "Forecasting",
+      "front": "WAPE vs MAPE: what is the difference?",
+      "back": "MAPE is the plain average of each period's |A − F| / A, so small-volume periods can dominate. WAPE = Σ|A − F| / ΣA, which weights each period's % error by its share of actual demand (Session 4 workbook: MAPE 25.56% vs WAPE 20%)."
+    },
+    {
+      "id": "a-fc-3",
+      "module": "Aggregate Planning",
+      "front": "RMG four-month example (demand 800/1,000/1,200/900; 100 units per worker): which plans meet all demand?",
+      "back": "Chase (8→10→12→9 workers; hire 4, lay off 3), Level (10 workers, inventory 200/200/0/100) and Mixed (9 workers + 100 & 300 overtime, inventory 100) all meet demand. Stable at 8 workers leaves 700 units unmet."
+    },
+    {
+      "id": "b-fc-1",
+      "module": "Inventory",
+      "front": "How do you turn \"acceptable stockouts per year\" into a cycle service level?",
+      "back": "CSL = 1 − (acceptable stockouts ÷ number of order cycles). 1 stockout in 20 cycles → 95% → z = 1.65."
+    },
+    {
+      "id": "b-fc-2",
+      "module": "Networks",
+      "front": "Direct vs milk run vs cross-dock: which wins for high-value vs low-value products?",
+      "back": "High value: cross-dock or milk run (weekly deliveries cut cycle stock). Low value: direct full trucks (fewest kilometres). Studio 3: ₹200 → cross-dock ₹1,64,784; ₹75 → direct ₹1,50,042."
+    },
+    {
+      "id": "b-fc-3",
+      "module": "Projects",
+      "front": "Project vs process: four differences?",
+      "back": "Project: temporary, unique output, time-bound, uncertain cost/time. Process: permanent, repetitive, same output, known cost/time."
+    },
+    {
+      "id": "b-fc-4",
+      "module": "TOC",
+      "front": "Name four kinds of bottleneck beyond a slow machine.",
+      "back": "Demand, supply (parts), financial (funds) and regulatory (licences/clearances). Session 16 adds: often in people's minds."
+    },
+    {
+      "id": "b-fc-5",
+      "module": "Services",
+      "front": "Three contrasting service designs?",
+      "back": "Production-line (McDonald's), self-service (ATM), personal attention (Ritz-Carlton)."
+    },
+    {
+      "id": "b-fc-6",
+      "module": "Reverse",
+      "front": "Six reverse-logistics KPIs?",
+      "back": "Return rate, return cycle time, processing cost per unit, recovery rate, first-time disposition accuracy, net recovery value."
     }
   ],
   "practiceCases": [
     {
       "id": "case-q1",
-      "tag": "Sample Q1 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · Packaged-Food Packaging Component EOQ",
       "topicId": "eoq-carrying",
-      "title": "Packaged-Food Packaging Component EOQ",
+      "title": "Q1.",
       "prompt": "A packaged-food company consumes 30,000 units of a packaging component annually. The cost of placing an order is ₹750 and the annual inventory holding cost is ₹18 per unit.\n(a) Calculate the Economic Order Quantity (EOQ). (6 marks)\n(b) Calculate the annual ordering cost and annual holding cost at EOQ. (4 marks)",
       "thesis": "The company should order 1,581 units per batch (roughly 19 orders a year), which brings annual ordering and holding costs into balance at ₹14,230 each for a minimum total inventory cost of ₹28,460 per year.",
       "working": [
@@ -5434,9 +5866,9 @@
     },
     {
       "id": "case-q2",
-      "tag": "Sample Q2 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · Production Line Installation Network & Critical Path",
       "topicId": "project-cpm-pert",
-      "title": "Production Line Installation Network & Critical Path",
+      "title": "Q2.",
       "prompt": "A company is planning the installation of a new production line. The activities and their durations are given below:\n(a) Draw the project network diagram. (2 marks)\n(b) Identify the critical path. (4 marks)\n(c) Calculate the minimum time required to complete the project. (4 marks)",
       "thesis": "The installation finishes in a minimum of 20 days, governed by the Critical Path A → B → D → G → H, where every task has zero scheduling buffer.",
       "working": [
@@ -5509,9 +5941,9 @@
     },
     {
       "id": "case-q3",
-      "tag": "Sample Q3 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · Home-Appliance Aggregate Plan: Chase vs Level",
       "topicId": "sop-aggregate",
-      "title": "Home-Appliance Aggregate Plan: Chase vs Level",
+      "title": "Q3.",
       "prompt": "A home-appliance manufacturer has the following monthly demand forecast:\nEach worker can produce 20 units per month. The company currently has 9 workers. It is evaluating a Level strategy with a fixed workforce of 11 workers throughout the three months.\nCost information:\n• Hiring cost: ₹2,800 per worker\n• Lay-off cost: ₹2,200 per worker\n• Inventory holding cost: ₹90 per unit per month, based on ending inventory\n• Opening inventory: Zero\n(a) Calculate the relevant costs under the Chase strategy, adjusting the workforce to meet each month's demand. (3 marks)\n(b) Under the Level strategy, calculate monthly production, ending inventory and holding cost. (5 marks)\n(c) Compare the costs and recommend which strategy the company should adopt. (2 marks)",
       "thesis": "Pure Chase costs ₹20,000 with zero stockouts, while the 11-worker Level plan incurs ₹9,200 in hiring/storage yet hits an unacceptable 20-unit August shortage. Even stepping up to 12 Level workers (which holds 140 cumulative unit-months of stock) costs ₹21,000—making Chase the lowest-cost zero-stockout plan.",
       "working": [
@@ -5551,9 +5983,9 @@
     },
     {
       "id": "case-q4",
-      "tag": "Sample Q4 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · Online Retailer: 4 Regional Warehouses vs 1 Central Hub",
       "topicId": "safety-stock-pooling",
-      "title": "Online Retailer: 4 Regional Warehouses vs 1 Central Hub",
+      "title": "Q4.",
       "prompt": "An online retailer is evaluating whether to operate four regional warehouses or one central warehouse to serve the national market.\nThe demand at each regional warehouse is 900 units per week, with a standard deviation of 250 units per week. The product costs ₹800 per unit and the annual inventory holding rate is 22%. The required service level is 95% (use z = 1.645). Supplier lead time is 3 weeks.\nThe annual cost of operating four regional warehouses is ₹12,00,000 more than the cost of operating one central warehouse. The delivery cost per unit is ₹35 when using four regional warehouses and ₹43 when using one central warehouse.\nRecommend the network design. Calculate the safety stock and inventory holding cost implications of the two alternatives, and compare these with the facility and delivery cost differences.",
       "thesis": "The retailer should keep all 4 Regional Warehouses. Even though centralizing saves ₹14,50,732 in warehouse rent and safety-stock capital, the extra ₹8 per unit in national shipping across 1,87,200 units adds ₹14,97,600—meaning centralizing actually loses ₹46,868 a year while slowing delivery.",
       "working": [
@@ -5577,9 +6009,9 @@
     },
     {
       "id": "case-q5",
-      "tag": "Sample Q5 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · Workshop Job Sequencing: Critical Ratio vs SPT",
       "topicId": "toc-sequencing",
-      "title": "Workshop Job Sequencing: Critical Ratio vs SPT",
+      "title": "Q5.",
       "prompt": "Six maintenance jobs are waiting to be processed at a central workshop. The workshop is ready to begin at time period 0. The processing times and promised completion dates are:\n(a) Calculate total absolute lateness using the Critical Ratio (CR) heuristic. (5 marks)\n(b) Calculate total absolute lateness using the Shortest Processing Time (SPT) heuristic. (5 marks)\nFor each rule, show the job sequence, completion time and lateness of each job.",
       "thesis": "The Critical Ratio (CR) rule delivers the better schedule with 5 total days of lateness, compared to 7 total days under Shortest Processing Time (SPT), because CR pulls urgent Job D forward instead of letting long jobs stall it.",
       "working": [
@@ -5641,9 +6073,9 @@
     },
     {
       "id": "case-q6",
-      "tag": "Sample Q6 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · NPD PERT Network & Completion Probabilities",
       "topicId": "project-cpm-pert",
-      "title": "NPD PERT Network & Completion Probabilities",
+      "title": "Q6.",
       "prompt": "A new product development project has the following activity estimates:\nDraw the network diagram and calculate:\n(a) Expected duration of the project. (4 marks)\n(b) Project completion time at 95% confidence/probability. (3 marks)\n(c) Probability that the project will not be completed within 40 days. (3 marks)\nUse the PERT expected-time and variance formulae and show the critical-path calculations.",
       "thesis": "The project is expected to finish in 34 days along the Critical Path A → B → D → F → G (standard deviation 2.60 days). Promising a 95% reliable deadline requires 38.28 days, and there is only about a 1.06% risk of running past Day 40.",
       "working": [
@@ -5728,9 +6160,9 @@
     },
     {
       "id": "case-q7",
-      "tag": "Sample Q7 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · Rail vs Road Transport Selection with Derived EOQ",
       "topicId": "transport-network",
-      "title": "Rail vs Road Transport Selection with Derived EOQ",
+      "title": "Q7.",
       "prompt": "Annual demand for a product at a distribution warehouse is 4,800 units. The fixed cost per order is $180. The ex-works cost of each unit is $120 and the annual inventory holding cost is 20% of unit cost. Each unit weighs 80 pounds.\nThe Logistics Head is evaluating two transport alternatives:\n(a) Calculate the relevant annual cost of using rail and road, including transportation and inventory-related costs. (6 marks)\n(b) Calculate the EOQ / number of units that should be ordered each time an order is placed. (4 marks)\nState clearly the cost components included in your comparison and any assumptions made.",
       "thesis": "The warehouse should order 268 units at a time (~18 times a year) and ship by Rail ($1,257,281/year total), saving $287,053 per year compared to Road ($1,544,334/year).",
       "working": [
@@ -5774,9 +6206,9 @@
     },
     {
       "id": "case-q8",
-      "tag": "Sample Q8 · Section A (10 Marks)",
+      "tag": "MICA Practice Questions · Section A – Numerical Problems · 10 marks · Food-Processing Line Bottleneck & Shifting Constraint",
       "topicId": "toc-sequencing",
-      "title": "Food-Processing Line Bottleneck & Shifting Constraint",
+      "title": "Q8.",
       "prompt": "A food-processing line has three sequential stages:\n(a) Identify the bottleneck and the maximum throughput of the line. (3 marks)\n(b) If management increases Preparation capacity to 150 units per hour, what will happen to overall throughput? Explain. (2 marks)\n(c) If Cooking capacity is improved to 110 units per hour, identify the new system constraint and calculate the revised throughput. (2 marks)\n(d) Briefly explain how the Theory of Constraints can guide management's improvement priorities. (3 marks)",
       "thesis": "Cooking is the initial system bottleneck at 75 units/hour. Speeding up Preparation adds zero output and just stacks raw mix in front of the ovens, whereas upgrading Cooking to 110/hour raises output 33% to 100 units/hour—where Packing becomes the new constraint.",
       "working": [
@@ -5820,9 +6252,9 @@
     },
     {
       "id": "case-b1",
-      "tag": "Sample B-Q1 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Channel Strategy for Smart Home Security System",
       "topicId": "strategy-fit",
-      "title": "Channel Strategy for Smart Home Security System",
+      "title": "Q1.",
       "prompt": "A company is introducing a high-value smart home security product. Customers may need product demonstrations, installation support and after-sales service. The marketing team is considering online-only sales, specialist dealers and large-format retailers.\n\nEvaluate the channel options available to the company. How should product characteristics, customer buying behaviour, service expectations, brand positioning and channel capabilities influence the choice of channel structure and market coverage?",
       "thesis": "The company should anchor its distribution on certified Specialist Dealers using selective coverage, supported by a direct brand website for online discovery and appointment booking—steering clear of pure online-only or mass big-box retail.",
       "working": [
@@ -5844,9 +6276,9 @@
     },
     {
       "id": "case-b2",
-      "tag": "Sample B-Q2 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Managing Sharp Academic-Year Seasonality in School Supplies",
       "topicId": "sop-aggregate",
-      "title": "Managing Sharp Academic-Year Seasonality in School Supplies",
+      "title": "Q2.",
       "prompt": "A manufacturer of school supplies experiences a sharp seasonal peak before the academic year, followed by a period of relatively low demand.\n\nDiscuss the operational and financial implications of using workforce flexibility, overtime, subcontracting and inventory build-up to manage this pattern. How should the organisation decide the appropriate combination of these alternatives while protecting service levels and controlling total cost?",
       "thesis": "Adopt a Mixed Aggregate Plan: keep a steady skilled core team building standardized items smoothly through the off-season, then bridge the short back-to-school surge with targeted overtime and selective subcontracting.",
       "working": [
@@ -5869,9 +6301,9 @@
     },
     {
       "id": "case-b3",
-      "tag": "Sample B-Q3 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Procurement vs Logistics: Lot Size & Freight Mode Trade-Off",
       "topicId": "transport-network",
-      "title": "Procurement vs Logistics: Lot Size & Freight Mode Trade-Off",
+      "title": "Q3.",
       "prompt": "A distributor is reviewing its replenishment policy for an imported product. Procurement prefers large, infrequent orders, while Logistics argues that smaller and more frequent shipments may improve responsiveness and reduce inventory exposure.\n\nExplain the factors that should be considered in balancing ordering cost, holding cost, transportation cost and lead time. Discuss how replenishment quantity and transport-mode selection can influence total supply chain cost and customer service.",
       "thesis": "Decisions should optimize Total Landed Cost and Customer Service rather than unit purchase or freight price alone: smaller, faster shipments win whenever high item value and demand uncertainty make cycle, pipeline, and safety-stock holding costs exceed transport discounts.",
       "working": [
@@ -5893,9 +6325,9 @@
     },
     {
       "id": "case-b4",
-      "tag": "Sample B-Q4 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Pharmaceutical Distribution Network Expansion",
       "topicId": "safety-stock-pooling",
-      "title": "Pharmaceutical Distribution Network Expansion",
+      "title": "Q4.",
       "prompt": "A pharmaceutical distributor is expanding its service coverage to smaller cities and towns. It is considering a hub-and-spoke arrangement, local depots and direct dispatch from its main warehouse.\n\nDiscuss the criteria that should guide the design of this distribution network. In your answer, consider demand density, service commitments, product characteristics, inventory availability, transportation economics and the need for control over product handling.",
       "thesis": "Deploy a two-tier Hub-and-Spoke cold-chain network: stock fast-moving essential medicines near clinics while centrally risk-pooling slow, expensive specialty drugs at regional hubs served by temperature-monitored spoke runs.",
       "working": [
@@ -5917,9 +6349,9 @@
     },
     {
       "id": "case-b5",
-      "tag": "Sample B-Q5 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Factory Relocation While Serving Live Customers",
       "topicId": "project-cpm-pert",
-      "title": "Factory Relocation While Serving Live Customers",
+      "title": "Q5.",
       "prompt": "A company is preparing to relocate a manufacturing facility while continuing to serve existing customers. Several activities are interdependent, and a delay in one workstream may affect commissioning and commercial operations.\n\nExplain how project managers can use network-based scheduling to identify schedule risks and manage interdependent activities. Discuss the use of slack, resource reallocation, fast-tracking and crashing, including the risks associated with these interventions.",
       "thesis": "Build an integrated CPM/PERT move schedule paired with a pre-built inventory buffer so existing customers stay supplied—borrowing technicians from non-critical slack streams while selectively crashing or fast-tracking critical tasks only under strict safety checks.",
       "working": [
@@ -5941,9 +6373,9 @@
     },
     {
       "id": "case-b6",
-      "tag": "Sample B-Q6 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Resolving Hotel Check-In Queues & Department Friction",
       "topicId": "services-reverse-esg",
-      "title": "Resolving Hotel Check-In Queues & Department Friction",
+      "title": "Q6.",
       "prompt": "A hotel chain is receiving complaints about long check-in queues, inconsistent service and poor coordination between reception, housekeeping and food services.\n\nAnalyse the operational causes that may be contributing to these problems. Recommend improvements to the service delivery design, explaining how customer contact, employee roles, process standardisation, technology and interdepartmental coordination can improve both customer experience and operating performance.",
       "thesis": "The root cause is broken back-office-to-front-office coordination rather than receptionist attitude: deploying digital pre-check-in, real-time PMS room-readiness alerts between housekeeping and front desk, and cross-trained welcome standards cuts waits and eliminates friction.",
       "working": [
@@ -5965,9 +6397,9 @@
     },
     {
       "id": "case-b7",
-      "tag": "Sample B-Q7 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Consumer Electronics Returns & Recovery Framework",
       "topicId": "services-reverse-esg",
-      "title": "Consumer Electronics Returns & Recovery Framework",
+      "title": "Q7.",
       "prompt": "A consumer-electronics manufacturer wants to improve recovery of products collected after use. Some products can be repaired, some can be refurbished, while others may only be suitable for component recovery or recycling.\n\nDevelop a decision framework for managing these product returns. Explain how inspection, quality grading, recovery economics, environmental obligations and resale channels should influence the choice among repair, refurbishment, remanufacturing, parts recovery and recycling.",
       "thesis": "Put an early inspection and grading gate at the start of returns so every device routes immediately toward whichever path—Repair, Refurbish, Remanufacture, Parts, or Recycling—delivers the highest positive Net Recovery Value before weekly price depreciation erodes it.",
       "working": [
@@ -5989,9 +6421,9 @@
     },
     {
       "id": "case-b8",
-      "tag": "Sample B-Q8 · Section B",
+      "tag": "MICA Practice Questions · Section B – Theory and Application Questions · Evaluating a Low-Season Beverage Promotion via S&OP",
       "topicId": "sop-aggregate",
-      "title": "Evaluating a Low-Season Beverage Promotion via S&OP",
+      "title": "Q8.",
       "prompt": "A beverage company is considering a price promotion to increase sales during a period of low demand. Sales expects the promotion to improve market share, but Operations is concerned about short production runs, changeovers and the availability of packaging materials.\n\nExplain how the company should evaluate the proposal through its S&OP process. Discuss the role of demand shaping, capacity and procurement planning, financial evaluation, scenario analysis and executive decision-making in reaching an enterprise-wide decision.",
       "thesis": "Use S&OP to compare Net Enterprise Profit across Base and Promotion scenarios—only approving the discount if incremental gross margin outweighs changeover losses and rush packaging premiums, and if suppliers confirm packaging availability upfront.",
       "working": [
@@ -6010,6 +6442,81 @@
         ]
       },
       "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
+    },
+    {
+      "id": "a-case-forecast-compare",
+      "tag": "Practice · Section A style (8 Marks)",
+      "topicId": "forecasting",
+      "title": "Two Forecasting Models: Which One Would You Keep?",
+      "prompt": "A retailer tested two forecasting models over four months.\nActual demand: 120, 80, 200, 100.\nModel A forecasts: 110, 95, 180, 105.\nModel B forecasts: 125, 70, 190, 90.\n(a) Compute MAD, MSE, MAPE and WAPE for both models. (6 marks)\n(b) Compute the Mean Forecast Error (MFE) for both and comment on bias. Which model would you keep? (2 marks)",
+      "table": {
+        "headers": [
+          "Measure",
+          "Model A",
+          "Model B"
+        ],
+        "rows": [
+          [
+            "Errors (A − F)",
+            "+10, -15, +20, -5",
+            "-5, +10, +10, +10"
+          ],
+          [
+            "MAD",
+            "12.50",
+            "8.75"
+          ],
+          [
+            "MSE (÷ n = 4)",
+            "187.50",
+            "81.25"
+          ],
+          [
+            "MSE (÷ n − 1 = 3, RMG convention)",
+            "250.00",
+            "108.33"
+          ],
+          [
+            "MAPE",
+            "10.52%",
+            "7.92%"
+          ],
+          [
+            "WAPE",
+            "10.00%",
+            "7.00%"
+          ],
+          [
+            "MFE (bias)",
+            "+2.50",
+            "+6.25"
+          ]
+        ]
+      },
+      "thesis": "Model B is more accurate on every error measure (MAD 8.75 vs 12.50, WAPE 7.00% vs 10.00%), but it under-forecasts in three of four months (MFE +6.25). Keep Model B and correct its bias, rather than switch to the less accurate Model A.",
+      "working": [
+        "Errors are Actual − Forecast. Model A: +10, −15, +20, −5. Model B: −5, +10, +10, +10.",
+        "MAD: A = (10 + 15 + 20 + 5) / 4 = 12.50; B = (5 + 10 + 10 + 10) / 4 = 8.75.",
+        "MSE: A = (100 + 225 + 400 + 25) / 4 = 187.50 (or 750 / 3 = 250.00 on the n − 1 convention); B = (25 + 100 + 100 + 100) / 4 = 81.25 (or 325 / 3 = 108.33).",
+        "MAPE: A = (8.33% + 18.75% + 10% + 5%) / 4 = 10.52%; B = (4.17% + 12.5% + 5% + 10%) / 4 = 7.92%.",
+        "WAPE = Σ|error| / Σ actual: A = 50 / 500 = 10.00%; B = 35 / 500 = 7.00%.",
+        "MFE = Σ(A − F) / n: A = 10 / 4 = +2.50 (errors almost cancel, so little bias); B = 25 / 4 = +6.25 (positive, so B forecasts too low most months)."
+      ],
+      "interpretation": "Accuracy and bias are different questions. MAD, MSE, MAPE and WAPE all say Model B misses by less. MFE says Model B's misses lean one way: it keeps forecasting too low, which in practice means stockouts. A simple fix is to add the average bias back to Model B's forecast and keep monitoring the tracking signal.",
+      "rubric": {
+        "fullCredit": [
+          "Uses Actual − Forecast consistently",
+          "States which MSE divisor (n or n − 1) was used",
+          "Computes WAPE as Σ|e| / ΣA, not as the plain average of % errors",
+          "Separates accuracy (MAD/MSE/MAPE/WAPE) from bias (MFE)"
+        ],
+        "trap": [
+          "Averaging signed errors and calling it MAD",
+          "Dividing % errors by forecast instead of actual",
+          "Choosing Model A only because its MFE is closer to zero"
+        ]
+      },
+      "hint": "Make one error column per model first. Then MAD, MSE and MAPE are column averages, WAPE is total absolute error over total actual, and MFE keeps the + and − signs."
     }
   ],
   "quizzes": [
@@ -6348,6 +6855,186 @@
       "answer": 1,
       "hint": "Scope 1 = direct fuel burned; Scope 2 = purchased energy; Scope 3 = upstream/downstream chain.",
       "explanation": "Purchased electricity, steam, heating, or cooling generated off-site are Scope 2 indirect emissions."
+    },
+    {
+      "id": "a-q-wape-1",
+      "topicId": "forecasting",
+      "type": "mcq",
+      "question": "Actuals are 30, 50 and 20; forecasts are 25, 55 and 30. What is the WAPE?",
+      "options": [
+        "25.56%",
+        "20%",
+        "6.67%",
+        "16.67%"
+      ],
+      "answer": 1,
+      "hint": "Add up the absolute errors and divide by total actual demand.",
+      "explanation": "Σ|A − F| = 5 + 5 + 10 = 20 and ΣA = 100, so WAPE = 20%. 25.56% is the MAPE, which gives the small 20-unit period the same weight as the 50-unit period."
+    },
+    {
+      "id": "a-q-forecast-steps-1",
+      "topicId": "forecasting",
+      "type": "mcq",
+      "question": "In RMG's 6-step forecasting process, which step comes immediately after 'Establish a time horizon'?",
+      "options": [
+        "Select a forecasting technique",
+        "Make the forecast",
+        "Obtain, clean and analyse appropriate data",
+        "Monitor the forecast errors"
+      ],
+      "answer": 2,
+      "hint": "You cannot choose a technique until you know what data you have.",
+      "explanation": "The order is purpose → time horizon → obtain, clean and analyse data → select technique → make the forecast → monitor errors."
+    },
+    {
+      "id": "a-q-aggplan-rmg-1",
+      "topicId": "sop-aggregate",
+      "type": "mcq",
+      "question": "Demand is 800, 1,000, 1,200 and 900 units; each worker makes 100 units a month. If the firm keeps its 8 workers fixed, what is the cumulative unmet demand by April?",
+      "options": [
+        "0 units",
+        "400 units",
+        "700 units",
+        "900 units"
+      ],
+      "answer": 2,
+      "hint": "Capacity is 800 a month. Add up each month's shortfall.",
+      "explanation": "Shortfalls are 0 + 200 + 400 + 100 = 700 units (total demand 3,900 minus capacity 3,200). The stable 8-worker plan is infeasible without backorders."
+    },
+    {
+      "id": "a-q-mckinsey-1",
+      "topicId": "strategy-fit",
+      "type": "mcq",
+      "question": "In McKinsey's (2011) consumer-durables case, how were the most volatile SKUs (produced in the US) planned after splintering?",
+      "options": [
+        "Built in China to long-run forecasts",
+        "Made directly to customer orders, with no demand forecast",
+        "Held as finished goods in regional warehouses",
+        "Outsourced to the lowest-cost supplier each quarter"
+      ],
+      "answer": 1,
+      "hint": "For highly volatile demand, a forecast adds little.",
+      "explanation": "The company stopped forecasting its most volatile SKUs and made them to order in the US, close to customers, while stable high-volume SKUs stayed in China on long-run forecasts."
+    },
+    {
+      "id": "b-q-pool-2",
+      "topicId": "safety-stock-pooling",
+      "type": "mcq",
+      "question": "Four outlets each have σ = 5 cars/week. If inventory is pooled in one location, the weekly σ of combined demand is:",
+      "options": [
+        "20",
+        "10",
+        "5",
+        "2.5"
+      ],
+      "answer": 1,
+      "hint": "Variances add: σ_pooled = √4 × 5 = 10, not 4 × 5 = 20.",
+      "explanation": "Pooling cuts safety stock because σ grows with √n, so combined safety stock halves when 4 locations merge."
+    },
+    {
+      "id": "b-q-csl-1",
+      "topicId": "safety-stock-pooling",
+      "type": "mcq",
+      "question": "A firm places 25 orders a year and accepts 1 stockout a year. Its cycle service level is:",
+      "options": [
+        "96%",
+        "99%",
+        "75%",
+        "4%"
+      ],
+      "answer": 0,
+      "hint": "CSL = 1 − stockouts ÷ order cycles.",
+      "explanation": "1 − 1/25 = 0.96 = 96%."
+    },
+    {
+      "id": "b-q-net-1",
+      "topicId": "transport-network",
+      "type": "mcq",
+      "question": "In Studio Session 3, cross-docking beats direct shipment at a unit cost of ₹200 but loses at ₹75. Why?",
+      "options": [
+        "Cheaper products make holding cost small, so saving kilometres matters more than cutting cycle stock",
+        "Cross-dock rent rises when products are cheap",
+        "Trucks carry fewer cheap units",
+        "Milk runs become illegal"
+      ],
+      "answer": 0,
+      "hint": "Which cost line scales with unit value?",
+      "explanation": "Holding cost = units × unit cost × 20%. At ₹75 the cycle-stock saving from weekly deliveries is small, so direct trucks with the fewest kilometres win."
+    },
+    {
+      "id": "b-q-cpm-2",
+      "topicId": "project-cpm-pert",
+      "type": "mcq",
+      "question": "In the Session 9 network (A5, B3 after A, C8 after A, D2 after B and C), the slack of B is:",
+      "options": [
+        "0 days",
+        "3 days",
+        "5 days",
+        "8 days"
+      ],
+      "answer": 2,
+      "hint": "Compare B's latest start with its earliest start.",
+      "explanation": "ES_B = 5, LS_B = 13 − 3 = 10, slack = 5 days."
+    },
+    {
+      "id": "b-q-seq-2",
+      "topicId": "toc-sequencing",
+      "type": "mcq",
+      "question": "For the Seminar 6 jobs, which rule gives the lowest total lateness?",
+      "options": [
+        "SPT",
+        "LPT",
+        "EDD (tied with Minimum Slack)",
+        "Critical Ratio"
+      ],
+      "answer": 2,
+      "hint": "Compare totals: SPT 11, CR 9, EDD 6, Min Slack 6, LPT 57.",
+      "explanation": "EDD and Minimum Slack both give 6 days of total lateness here; SPT minimises average flow time instead."
+    },
+    {
+      "id": "b-q-toc-2",
+      "topicId": "toc-sequencing",
+      "type": "mcq",
+      "question": "Cutting 100/hr, Assembly 60/hr, Packaging 90/hr. Cutting is upgraded to 120/hr. New system output?",
+      "options": [
+        "120/hr",
+        "90/hr",
+        "60/hr",
+        "80/hr"
+      ],
+      "answer": 2,
+      "hint": "Which stage still limits the line?",
+      "explanation": "Assembly stays the bottleneck at 60/hr; upgrading a non-constraint adds only WIP."
+    },
+    {
+      "id": "b-q-svc-2",
+      "topicId": "services-reverse-esg",
+      "type": "mcq",
+      "question": "Which design decision is reversed in a service system compared with manufacturing?",
+      "options": [
+        "Facility location must be near the customer",
+        "Quality standards become fixed",
+        "Time standards become tight",
+        "Workers need only technical skills"
+      ],
+      "answer": 0,
+      "hint": "Who must the facility be close to?",
+      "explanation": "Services are produced and consumed together, so facilities sit near customers; standards become looser and staff need interpersonal skills."
+    },
+    {
+      "id": "b-q-rev-2",
+      "topicId": "services-reverse-esg",
+      "type": "mcq",
+      "question": "A returned item is \"used but functional\". The usual disposition is:",
+      "options": [
+        "Return to saleable stock unopened",
+        "Refurbish and resell",
+        "Remanufacture the major assembly",
+        "Dispose"
+      ],
+      "answer": 1,
+      "hint": "Check the RMG 14 grading table.",
+      "explanation": "Used-but-functional items are refurbished (cleaned, tested, faulty parts replaced) and resold."
     }
   ],
   "status": "ready",

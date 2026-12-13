@@ -95,7 +95,7 @@
     });
     return h + '</div></article>';
   }
-  function renderLab() { return `<article class="page"><div class="phead"><div class="src">Every formula in the course, with live calculators</div><h1>Formula Lab</h1><p class="lede">Change any input and the working rewrites itself. Each calculator shows the formula, the substitution and the decision rule, in the order you should write them in the paper.</p></div><div class="body"><div class="col">${HB.lab}</div><aside class="margin"><div class="note key"><h5>The one test</h5><p style="margin:0">Value is created when the return on the capital used beats the cost of that capital: <b>ROIC &gt; WACC</b>, or <b>economic profit &gt; 0</b>.</p></div></aside></div></article>`; }
+  function renderLab() { return `<article class="page"><div class="phead"><div class="src">Every formula in the course, with live calculators</div><h1>Formula Lab</h1><p class="lede">Change any input and the working updates. Each calculator shows the formula, the substitution and the decision rule, in the order you should write them in the paper.</p></div><div class="body"><div class="col">${HB.lab}</div><aside class="margin"><div class="note key"><h5>The test for value creation</h5><p style="margin:0">Value is created when the return on the capital used beats the cost of that capital: <b>ROIC &gt; WACC</b>, or <b>economic profit &gt; 0</b>.</p></div></aside></div></article>`; }
   function renderGlossary() {
     const g = HB.glossary.slice().sort((a, b) => a.k.localeCompare(b.k));
     let h = `<article class="page"><div class="phead"><div class="src">${g.length} terms</div><h1>Glossary A to Z</h1><p class="lede">Every term is linked wherever it appears in the guide. Select a dotted term anywhere to see this card in place.</p></div><div class="col"><div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th><th>Formula</th></tr></thead><tbody>`;
@@ -111,12 +111,24 @@
 
   /* ---------- case rendering ---------- */
   function exhibitTable(ex, ei) {
-    let h = `<div class="exh"><b>${ex.t}</b><div class="tw"><table data-ex="${ei}"><thead><tr>${ex.head.map((c, i) => `<th class="${i ? 'n' : ''}">${c}</th>`).join('')}</tr></thead><tbody>`;
+    let h = `<div class="exh"><b>${ex.t}</b>${ex.note ? `<div class="exn">${ex.note}</div>` : ''}<div class="tw"><table data-ex="${ei}"><thead><tr>${ex.head.map((c, i) => `<th class="${i ? 'n' : ''}">${c}</th>`).join('')}</tr></thead><tbody>`;
     ex.rows.forEach((r, ri) => { h += `<tr>${r.map((c, ci) => `<td class="${ci ? 'n' : ''}" data-rc="${ri}-${ci}">${c}</td>`).join('')}</tr>`; });
     return h + '</tbody></table></div></div>';
   }
   HB.exhibitTable = exhibitTable;
+  // Paragraphs in a brief that introduce "Exhibit N" are moved next to that exhibit's first table
+  function placeExhibitNotes(c) {
+    if (c._placed || !c.brief || !c.ex) return; c._placed = true;
+    const d = document.createElement('div'); d.innerHTML = c.brief;
+    [...d.children].forEach(el => {
+      const m = el.textContent.trim().match(/^Exhibit\s+([0-9]+[A-Z]?)\b/i); if (!m) return;
+      const ex = c.ex.find(x => new RegExp('^Exhibit\\s+' + m[1] + '\\b', 'i').test(x.t.replace(/<[^>]+>/g, '')));
+      if (!ex) return; ex.note = (ex.note || '') + el.outerHTML; el.remove();
+    });
+    c.brief = d.innerHTML;
+  }
   function renderCase(c) {
+    placeExhibitNotes(c);
     let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div><button class="play" data-video="${c.id}" aria-label="Watch the solution to ${esc(c.title.replace(/<[^>]+>/g, ''))}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the solution <small>${fmtT(HB.videoLength(c))}</small></button></div><div class="sv" id="sv-${c.id}" hidden></div><div class="case-b">${c.brief || ''}`;
     (c.ex || []).forEach((ex, i) => { h += exhibitTable(ex, i); });
     (c.qs || []).forEach((q, i) => {

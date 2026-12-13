@@ -1,4 +1,4 @@
-/* HBCV Value Desk — animated diagrams, calculators, Value Engine */
+/* HBCV Value Desk: animated diagrams, calculators, Value Engine */
 (function () {
   'use strict';
   const HB = window.HB; HB.viz = {}; HB.calc = {};
@@ -16,34 +16,92 @@
   const ICON = { play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" style="fill:currentColor;stroke:none"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3"/></svg>', prev: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>', reset: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>' };
 
   /* ---------- step player ---------- */
+  /* "Before we solve" intro scenes and chapter labels for each diagram */
+  const INTRO = {
+    roicTree: { p: 'Apex Capital must choose between two retailers.', g: ['RetailCo: revenue £500m, EBIT £50m, invested capital £400m', 'QuickShop: revenue £250m, EBIT £30m, invested capital £120m', 'Tax 20%; WACC 10% for both'], q: 'Which company creates more value for shareholders?', labels: ['Revenue', 'NOPAT', 'Capital', 'ROIC', 'vs WACC', 'Economic profit'] },
+    createCapture: { p: 'A customer would pay up to £100 for a product that costs £40 to make.', g: ['Willingness to pay (WTP): £100', 'Cost to produce: £40', 'Scenario A price £50; Scenario B price £90'], q: 'How much value is created, and who captures it at each price?', labels: ['WTP and cost', 'Value created', 'Price £50', 'Price £90', 'Above WTP'] },
+    profitPool: { p: 'The airline value chain has four stages with very different margins.', g: ['Aircraft makers £15bn at 12%', 'Airlines £100bn at 5%', 'Airports £20bn at 25%', 'Loyalty programmes £5bn at 40%'], q: 'Where in the chain is the profit made?', labels: ['Revenue', 'Margins', 'Profit', 'Profit shares', 'Where to play'] },
+    growthEP: { p: 'Three companies each add £50m of revenue next year.', g: ['StoreCo 10% EBIT margin, needs £40m more capital', 'StreamCo 20% margin, needs £5m', 'LicenseCo 30% margin, needs £2m', 'Tax 20%; WACC 10%'], q: 'How much value does the same £50m of growth add in each?', labels: ['New capital', 'New NOPAT', 'Incremental ROIC', 'Incremental EP'] },
+    payback: { p: 'LearnFast pays to win each subscriber, then earns a monthly contribution.', g: ['Fee ₹1,500 a month; variable cost ₹300', 'Marketing ₹60 Cr wins 50,000 customers', 'Average lifetime 24 months'], q: 'When does a customer pay back, and what is each one worth?', labels: ['CAC', 'Monthly contribution', 'Payback', 'LTV', 'Growth plan', 'Retention'] },
+    priceVolume: { p: 'BrewLeaf must choose a price for Vietnam, where buyers are price sensitive.', g: ['Volume index 126 at USD 0.45 falling to 68 at USD 0.75', 'Index 100 at USD 0.60; elasticity about −1.6', 'Assumed unit cost USD 0.36 (not given in the case)'], q: 'Which price maximises revenue, and which maximises profit?', labels: ['Volume', 'Revenue', 'Profit', 'Profit peak', 'Decision'] },
+    evBridge: { p: 'A fund buys a company with debt and sells it five years later.', g: ['Entry: EV £160m (8× £20m EBITDA), debt £100m, equity £60m', 'Exit: EBITDA £30m at 10×, debt £60m'], q: 'Where did the gain in equity value come from?', labels: ['Entry equity', 'EBITDA growth', 'Multiple', 'Deleveraging', 'Exit equity'] },
+    evTree: { p: 'Vayu can launch SwapGrid in full or run a pilot first.', g: ['Full: ₹60 Cr, 25% chance of ₹200 Cr NOPAT', 'Pilot: ₹15 Cr, 30% chance of meeting milestones', 'After a good pilot: ₹45 Cr more, 70% chance of ₹200 Cr'], q: 'Which route has the higher expected value?', labels: ['Full bet', 'EV of full bet', 'Pilot', 'Stage 2', 'Staged EV'] },
+    automation: { p: 'ServeQuick handles 180,000 support contacts a year at £8 each.', g: ['Chatbot: 65% automated at £1.50, licence £180,000, capital £1.2m', 'AI layer: +17% automated, licence +£120,000, capital £0.8m', 'Tax 25%; WACC 12%'], q: 'Does each phase earn more than its cost of capital?', labels: ['Human cost', 'Automated cost', 'Phase 1', 'Phase 2 alone', 'Combined'] },
+    capitalMap: { p: 'NexaGroup has four businesses and one cost of capital.', g: ['Capital: Consumer ₹9,000 Cr, B2B ₹6,000 Cr, Digital ₹4,000 Cr, Infrastructure ₹16,000 Cr', 'After-tax ROIC: 24%, 21%, 30%, 1.7%', 'WACC 10%'], q: 'Where is value created, and where is capital trapped?', labels: ['Divisions', 'WACC line', 'Value creators', 'Infrastructure', 'Implication'] },
+    ansoff: { p: 'FreshBite can back only one of four growth options.', g: ['A protein bars, B schools and universities', 'C direct-to-consumer, D accelerate the core', 'Economic profit: A £0.2m, B £10.5m, C £8.8m, D £7.5m'], q: 'How risky is each option, and which creates the most value?', labels: ['The grid', 'D and B', 'A and C', 'Size by EP', 'Decision'] },
+    occupancy: { p: 'A UK nursery has mostly fixed staff costs.', g: ['Capacity 90 children; target occupancy 85%', 'Revenue £14,000 per child; labour 62% of revenue', 'EBITDA margin 2% at 70% occupancy up to 15% at 95%'], q: 'How sensitive is profit to occupancy?', labels: ['The curve', 'Target', 'Downside', 'Plan check'] },
+    epSpread: { p: 'Four companies with different sizes and costs of capital.', g: ['InfraCore ₹8,000 Cr at 8% (WACC 10%)', 'SwiftRetail ₹1,500 Cr at 12% (WACC 12%)', 'PharmaNova ₹3,000 Cr at 24% (WACC 11%)', 'DataFlow ₹750 Cr at 40% (WACC 13%)'], q: 'Which creates the most economic profit?', labels: ['Capital', 'Spread', 'EP as area', 'Zero and negative'] }
+  };
+  const plainT = h => String(h).replace(/<[^>]+>/g, '');
+  const wrapT = (str, n) => { const w = plainT(str).split(' '); const out = []; let line = ''; w.forEach(x => { if ((line + ' ' + x).trim().length > n) { out.push(line.trim()); line = x; } else line += ' ' + x; }); if (line.trim()) out.push(line.trim()); return out; };
+  const fmtClock = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+  const spoken = s => plainT(s).replace(/₹/g, 'rupees ').replace(/£/g, 'pounds ').replace(/ Cr\b/g, ' crore').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ');
+  function drawIntro(cfg, I, a) {
+    const W = cfg.w, H = cfg.h; let s = '', y = 34;
+    s += R(18, 12, W - 36, H - 24, { f: C.sheet, s: C.rule, rx: 14, op: Math.min(1, a * 1.6) });
+    s += T(40, y + 6, 'Before we solve', { w: 800, s: 13, c: 'var(--green-ink)', op: a }); y += 30;
+    wrapT(I.p || cfg.title, 78).forEach(l => { s += T(40, y, l, { w: 800, s: 17, op: a }); y += 24; }); y += 6;
+    (I.g || []).forEach((g, i) => { const op = Math.max(0, Math.min(1, a * 3 - .4 - i * .35)); wrapT(g, 86).forEach((l, j) => { if (j === 0) s += Ci(48, y - 5, 3.5, { f: C.g, op }); s += T(60, y, l, { s: 14, c: C.ink2, op }); y += 20; }); y += 3; });
+    const qop = Math.max(0, Math.min(1, a * 3 - 1.6)); const ql = wrapT('Question: ' + plainT(I.q || ''), 80); const qh = 22 + ql.length * 20; const qy = Math.min(H - qh - 18, y + 8);
+    s += R(36, qy, W - 72, qh, { f: C.gs, s: C.g, rx: 10, op: qop }); ql.forEach((l, i) => { s += T(52, qy + 27 + i * 20, l, { w: 700, s: 15, op: qop, c: 'var(--green-ink)' }); });
+    return s;
+  }
+  /* ---------- video player for diagrams ---------- */
   function Viz(el, cfg) {
-    const n = cfg.caps.length; let k = 0, t = 1, playing = false, speed = 1, raf = 0, timer = 0;
+    const I = INTRO[el.dataset.viz] || {};
+    const scenes = [{ intro: true, cap: `<b>Before we solve.</b> ${I.p || ''} The question: ${I.q || cfg.title}`, label: 'Setup' }].concat(cfg.caps.map((c, i) => ({ k: i, cap: c, label: (I.labels || [])[i] || 'Step ' + (i + 1) })));
+    const durs = scenes.map(sc => Math.max(4.2, plainT(sc.cap).split(/\s+/).length * 0.42 + 1.2) + (sc.intro ? 2 : 0));
+    const starts = durs.map((d, i) => durs.slice(0, i).reduce((a, b) => a + b, 0)); const total = durs.reduce((a, b) => a + b, 0);
     el.className = 'viz'; el.setAttribute('role', 'figure'); el.setAttribute('aria-label', cfg.title);
-    el.innerHTML = `<div class="viz-h"><b>${cfg.title}</b><span>${cfg.tag || 'animated · step through'}</span></div><div class="viz-scroll"><svg class="stage" viewBox="0 0 ${cfg.w} ${cfg.h}" role="img" aria-label="${cfg.title}"></svg></div><div class="viz-cap" aria-live="polite"></div>
-    <div class="viz-ctl"><button class="pp" aria-label="Play">${ICON.play}<span>Play</span></button><button data-a="prev" aria-label="Step back">${ICON.prev}</button><button data-a="next" aria-label="Step forward">${ICON.next}</button><button data-a="reset" aria-label="Replay from the start">${ICON.reset}</button><button data-a="snd" class="snd" aria-pressed="true" aria-label="Narration"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button><select aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><span class="dots">${cfg.caps.map(() => '<i></i>').join('')}</span></div>`;
-    const svg = el.querySelector('svg.stage'), cap = el.querySelector('.viz-cap'), pp = el.querySelector('.pp'), dots = el.querySelectorAll('.dots i'), snd = el.querySelector('[data-a=snd]');
-    function paint() { svg.innerHTML = cfg.draw(k, ease(t)); cap.innerHTML = `<b>Step ${k + 1} of ${n}.</b> ${cfg.caps[k]}`; dots.forEach((d, i) => d.classList.toggle('on', i === k)); }
-    function anim() { cancelAnimationFrame(raf); if (RM) { t = 1; paint(); return; } t = 0; const t0 = performance.now(), dur = (cfg.dur || 900) / speed; const f = now => { t = Math.min(1, (now - t0) / dur); paint(); if (t < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
-    function go(i) { k = Math.max(0, Math.min(n - 1, i)); anim(); }
+    el.innerHTML = `<div class="viz-h"><b>${cfg.title}</b><span>narrated video · ${fmtClock(total)}</span></div>
+      <div class="viz-scroll"><svg class="stage" viewBox="0 0 ${cfg.w} ${cfg.h}" role="img" aria-label="${cfg.title}"></svg><button class="viz-big" aria-label="Play the video">${ICON.play}</button></div>
+      <p class="sv-cap viz-cap" aria-live="polite"></p>
+      <div class="sv-bar"><button class="sv-pp" aria-label="Play">${ICON.play}</button>
+      <div class="sv-track"><input type="range" min="0" max="1000" value="0" aria-label="Video timeline"><div class="sv-ticks">${starts.slice(1).map(x => `<i style="left:${x / total * 100}%"></i>`).join('')}</div></div>
+      <span class="sv-time">0:00 / ${fmtClock(total)}</span>
+      <button class="sv-snd" aria-pressed="true" aria-label="Narration on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <select class="sv-speed" aria-label="Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+      <button class="sv-fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="sv-chaps">${scenes.map((sc, i) => `<button data-i="${i}">${sc.label}</button>`).join('')}</div>`;
+    const q = x => el.querySelector(x); const svg = q('svg.stage'), cap = q('.viz-cap'), pp = q('.sv-pp'), snd = q('.sv-snd'), range = q('input[type=range]');
+    const st = { t: 0, i: -1, playing: false, speed: 1, raf: 0, last: 0, speaking: false, started: false };
     const voiceOn = () => { try { return JSON.parse(localStorage.getItem('hbcv-voice') ?? 'true'); } catch (e) { return true; } };
-    function say(text, done) {
-      if (!voiceOn() || !window.speechSynthesis || !userStarted) { done(); return; }
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, '').replace(/₹/g, 'rupees ').replace(/£/g, 'pounds ').replace(/ Cr\b/g, ' crore')); const vs = speechSynthesis.getVoices(); const v = vs.find(x => /en-IN/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.rate = Math.min(1.6, .98 * speed); let fired = false; const fin = () => { if (!fired) { fired = true; done(); } }; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); setTimeout(fin, 20000); } catch (e) { done(); }
+    snd.setAttribute('aria-pressed', voiceOn());
+    const sceneAt = t => { let i = 0; starts.forEach((x, j) => { if (t >= x) i = j; }); return i; };
+    function paint() {
+      const i = sceneAt(st.t), sc = scenes[i], local = RM ? 1 : Math.min(1, (st.t - starts[i]) / (sc.intro ? 2.2 : .9));
+      svg.innerHTML = sc.intro ? drawIntro(cfg, I, local) : cfg.draw(sc.k, ease(local));
+      range.value = Math.round(st.t / total * 1000); q('.sv-time').textContent = fmtClock(st.t) + ' / ' + fmtClock(total);
+      if (i !== st.i) { st.i = i; cap.innerHTML = sc.intro ? sc.cap : `<b>${sc.label}.</b> ${sc.cap}`; el.querySelectorAll('.sv-chaps button').forEach((b, j) => b.classList.toggle('on', j === i)); if (st.playing) speak(sc); }
     }
-    let userStarted = false;
-    function tick() { clearTimeout(timer); if (!playing) return; const myK = k; let spoke = false, waited = false; const next = () => { if (!playing || k !== myK || !(spoke && waited)) return; if (k < n - 1) { go(k + 1); tick(); } else { setPlay(false); } };
-      say(cfg.caps[k], () => { spoke = true; next(); }); timer = setTimeout(() => { waited = true; next(); }, (cfg.hold || 2600) / speed); }
-    function setPlay(on) { playing = on; pp.innerHTML = on ? ICON.pause + '<span>Pause</span>' : ICON.play + '<span>Play</span>'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); if (on) { if (k === n - 1) go(0); tick(); } else { clearTimeout(timer); try { if (userStarted) speechSynthesis.cancel(); } catch (e) { } } }
-    snd.onclick = () => { const v = !voiceOn(); try { localStorage.setItem('hbcv-voice', JSON.stringify(v)); } catch (e) { } snd.setAttribute('aria-pressed', v); if (!v) try { speechSynthesis.cancel(); } catch (e) { } };
-    pp.onclick = () => { userStarted = true; setPlay(!playing); };
-    el.querySelector('[data-a=prev]').onclick = () => { setPlay(false); go(k - 1); };
-    el.querySelector('[data-a=next]').onclick = () => { setPlay(false); go(k + 1); };
-    el.querySelector('[data-a=reset]').onclick = () => { userStarted = true; go(0); setPlay(true); };
-    el.querySelector('select').onchange = e => { speed = +e.target.value; };
-    t = 1; paint(); try { snd.setAttribute('aria-pressed', JSON.parse(localStorage.getItem('hbcv-voice') ?? 'true')); } catch (e) { }
-    // autoplay once when scrolled into view (not under reduced motion)
-    if (!RM && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); go(0); setPlay(true); } }, { threshold: .55 }); io.observe(el); }
-    window.addEventListener('hbcv-theme', paint);
+    function speak(sc) {
+      try { speechSynthesis.cancel(); } catch (e) { }
+      if (!voiceOn() || !window.speechSynthesis || !st.started) { st.speaking = false; return; }
+      const u = new SpeechSynthesisUtterance(spoken(sc.intro ? `Before we solve. ${I.p || ''} ${(I.g || []).join('. ')}. The question is: ${I.q || ''}` : sc.cap)); const vs = speechSynthesis.getVoices(); const v = vs.find(x => /en-IN/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.rate = Math.min(1.6, .98 * st.speed);
+      st.speaking = true; const done = () => { st.speaking = false; }; u.onend = done; u.onerror = done; setTimeout(done, 30000); speechSynthesis.speak(u);
+    }
+    function frame(now) {
+      if (!st.playing) return; const dt = (now - st.last) / 1000 * st.speed; st.last = now;
+      const i = sceneAt(st.t), end = starts[i] + durs[i];
+      let nt = st.t + dt; if (st.speaking && nt >= end - .02) nt = end - .02; // wait for the narrator
+      st.t = Math.min(total, nt); paint();
+      if (st.t >= total - .001) { pause(); el.classList.add('ended'); return; }
+      st.raf = requestAnimationFrame(frame);
+    }
+    function play() { st.started = true; el.classList.add('started'); el.classList.remove('ended'); if (st.t >= total - .05) st.t = 0; st.playing = true; st.last = performance.now(); pp.innerHTML = ICON.pause; pp.setAttribute('aria-label', 'Pause'); st.i = -1; paint(); st.raf = requestAnimationFrame(frame); }
+    function pause() { st.playing = false; cancelAnimationFrame(st.raf); try { if (st.started) speechSynthesis.cancel(); } catch (e) { } st.speaking = false; pp.innerHTML = ICON.play; pp.setAttribute('aria-label', 'Play'); }
+    function seek(t) { st.t = Math.max(0, Math.min(total - .01, t)); st.i = -1; paint(); st.last = performance.now(); }
+    pp.onclick = () => st.playing ? pause() : play();
+    q('.viz-big').onclick = () => play();
+    range.oninput = e => seek(e.target.value / 1000 * total);
+    q('.sv-speed').onchange = e => { st.speed = +e.target.value; };
+    snd.onclick = () => { const v = !voiceOn(); try { localStorage.setItem('hbcv-voice', JSON.stringify(v)); } catch (e) { } snd.setAttribute('aria-pressed', v); if (!v) { try { speechSynthesis.cancel(); } catch (e) { } st.speaking = false; } };
+    q('.sv-fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); };
+    el.querySelectorAll('.sv-chaps button').forEach(b => b.onclick = () => { seek(starts[+b.dataset.i] + .01); if (!st.playing) play(); });
+    el.tabIndex = -1; el.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); st.playing ? pause() : play(); } if (e.key === 'ArrowRight') seek(st.t + 5); if (e.key === 'ArrowLeft') seek(st.t - 5); };
+    st.t = 0; paint(); if (!RM) { /* show the intro card fully drawn while waiting */ svg.innerHTML = drawIntro(cfg, I, 1); }
+    window.addEventListener('hbcv-theme', () => { if (!st.playing) { const i = sceneAt(st.t); svg.innerHTML = scenes[i].intro ? drawIntro(cfg, I, 1) : cfg.draw(scenes[i].k, 1); } });
+    window.addEventListener('hashchange', () => { if (st.playing) pause(); });
   }
   HB.Viz = Viz;
 
@@ -142,7 +200,7 @@
     caps: ['Each company adds £50m of revenue. What differs is how much capital the growth needs: £40m, £5m, £2m.',
       'Incremental NOPAT = £50m × EBIT margin × (1 − 20%): £4m, £8m, £12m.',
       'Incremental ROIC = new NOPAT ÷ new capital: StoreCo 10%, StreamCo 160%, LicenseCo 600%.',
-      'Incremental EP = new NOPAT − new capital × 10%: StoreCo £0m, StreamCo £7.5m, LicenseCo £11.8m. Capital-light growth compounds value; capital-heavy growth at ROIC = WACC adds none.'],
+      'Incremental EP = new NOPAT − new capital × 10%: StoreCo £0m, StreamCo £7.5m, LicenseCo £11.8m. Capital-light growth keeps adding value; capital-heavy growth at ROIC = WACC adds none.'],
     draw(k, t) {
       const d = [['StoreCo', 40, 4, .10, 0], ['StreamCo', 5, 8, 1.6, 7.5], ['LicenseCo', 2, 12, 6, 11.8]]; let s = '';
       d.forEach(([n, cap, nop, roic, ep], i) => {
@@ -283,7 +341,7 @@
       'The brass line is WACC (10%). Above it a division creates value; below it destroys value.',
       'Consumer, B2B and Digital earn 21–30% on 54% of the capital.',
       'Infrastructure holds 46% of the capital (₹16,000 Cr) and earns 1.7%: economic profit −₹1,330 Cr, wiping out most of what the rest create.',
-      'So the group EP fell to ₹1,000 Cr even as revenue grew. The plan writes itself: release or fix the trapped capital, feed Digital.'],
+      'So the group EP fell to ₹1,000 Cr even as revenue grew. The plan follows from this: release or fix the capital tied up in Infrastructure and invest in Digital.'],
     draw(k, t) {
       const d = [['Consumer', 9000, .24, 18000], ['B2B', 6000, .21, 12000], ['Digital', 4000, .30, 8000], ['Infrastructure', 16000, .0169, 12000]];
       const x0 = 80, X = c => x0 + c / 35000 * 1300, Y = r => 290 - r * 780; let s = '';
