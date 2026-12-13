@@ -314,6 +314,7 @@
   }
 
   async function navigate(opts, scrollSel = null) {
+    if (window.StudyDiagrams?.stopAll) window.StudyDiagrams.stopAll();
     if (opts.subject) state.currentSubject = opts.subject;
     if (opts.view) state.currentView = opts.view;
     if ('topicId' in opts) state.currentTopicId = opts.topicId;

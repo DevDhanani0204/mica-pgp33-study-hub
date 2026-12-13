@@ -799,7 +799,7 @@ code, pre, .mono, .tabular {
   gap: 6px;
 }
 .anim-canvas-wrap {
-  padding: var(--space-5);
+  padding: var(--space-3);
   background: var(--bg-canvas);
 }
 .anim-svg {
@@ -808,12 +808,76 @@ code, pre, .mono, .tabular {
   max-height: 310px;
   display: block;
 }
+.anim-video-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 840 / 380;
+  display: block;
+  border-radius: var(--radius-md);
+}
+.video-controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+.video-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.video-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.video-scrubber {
+  flex: 1;
+  accent-color: var(--accent-bright);
+  cursor: pointer;
+  height: 6px;
+}
+.video-time {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
 .anim-caption {
   padding: 12px 18px;
   border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  font-size: 0.88rem;
+  background: var(--bg-surface-elevated);
+  font-size: 0.9rem;
   color: var(--ink-secondary);
+}
+.video-subtitles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sub-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+.video-stage.is-speaking .sub-dot {
+  background: var(--chart-emerald);
+  box-shadow: 0 0 10px var(--chart-emerald);
+}
+.video-stage:fullscreen {
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+}
+.video-stage:fullscreen .anim-video-canvas {
+  max-height: 70vh;
+  object-fit: contain;
 }
 
 /* Examiner's Eye Case Drawers */

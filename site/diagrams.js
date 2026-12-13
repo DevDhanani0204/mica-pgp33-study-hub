@@ -1,443 +1,1153 @@
 /* ==========================================================================
-   Role 4: Interactive Animated SVG Learning Visuals
-   Supports Play/Pause, Step Back/Forward, Reset, 0.5x/1x/1.5x Speed,
-   and prefers-reduced-motion static stepped frames.
+   Role 4: 60fps Animated Canvas Video Engine + Voiceover & Web Audio SFX
+   Real continuous motion, smooth cubic-Bezier flows, moving cargo/waves,
+   timeline scrubber, scene chapters, and synced SpeechSynthesis narration.
    ========================================================================== */
 
 window.StudyDiagrams = (function () {
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInOut = (t) => {
+    const x = clamp(t);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+  const seg = (t, s, e) => easeInOut(clamp((t - s) / Math.max(0.0001, e - s)));
 
+  // ---------------- Web Audio SFX + Web Speech Voiceover ----------------
+  const SoundEngine = {
+    ctx: null,
+    init() {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try { this.ctx = new AC(); } catch (_) {}
+    },
+    tone(freq, dur = 0.22, gainPeak = 0.055, type = 'sine', delay = 0) {
+      if (!this.ctx) return;
+      try {
+        const c = this.ctx;
+        const t = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(gainPeak, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      } catch (_) {}
+    },
+    chime(mood = 'neutral') {
+      this.init();
+      if (mood === 'good') {
+        this.tone(523.25, 0.28, 0.045, 'triangle', 0);
+        this.tone(659.25, 0.28, 0.045, 'triangle', 0.08);
+        this.tone(783.99, 0.42, 0.05, 'triangle', 0.16);
+      } else if (mood === 'warn') {
+        this.tone(330, 0.18, 0.05, 'sine', 0);
+        this.tone(247, 0.28, 0.05, 'sine', 0.11);
+      } else {
+        this.tone(440, 0.18, 0.04, 'sine', 0);
+        this.tone(587.33, 0.22, 0.035, 'sine', 0.07);
+      }
+    }
+  };
+
+  function pickVoice() {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const prefs = ['Google UK English', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Ryan', 'Samantha', 'Daniel'];
+    for (const p of prefs) {
+      const hit = voices.find(v => v.name.includes(p));
+      if (hit) return hit;
+    }
+    return voices.find(v => /^en/i.test(v.lang)) || voices[0] || null;
+  }
+
+  function speakText(text, speed, onEnd) {
+    if (!window.speechSynthesis || !text) { if (onEnd) onEnd(); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.rate = clamp(1.02 * speed, 0.7, 1.75);
+      u.pitch = 1.0;
+      u.onend = () => { if (onEnd) onEnd(); };
+      u.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(u);
+    } catch (_) {
+      if (onEnd) onEnd();
+    }
+  }
+
+  function cancelSpeech() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  // ---------------- Theme Token Reader for Crisp Canvas Colors ----------------
+  function getPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const g = (k, fb) => (cs.getPropertyValue(k) || '').trim() || fb;
+    return {
+      bg: g('--bg-canvas', '#f8fafd'),
+      surface: g('--bg-surface', '#f1f5fa'),
+      card: g('--bg-surface-elevated', '#ffffff'),
+      ink: g('--ink-primary', '#11141c'),
+      ink2: g('--ink-secondary', '#3e4554'),
+      muted: g('--ink-muted', '#5c6475'),
+      border: g('--border-strong', 'rgba(17,20,28,0.22)'),
+      hairline: g('--border-hairline', 'rgba(17,20,28,0.12)'),
+      accent: g('--accent-bright', '#3279f9'),
+      accentText: g('--accent-primary', '#1a58d2'),
+      blue: g('--chart-blue', '#2563eb'),
+      green: g('--chart-emerald', '#10b981'),
+      amber: g('--chart-amber', '#d97706'),
+      rose: g('--chart-rose', '#e11d48'),
+      violet: g('--chart-violet', '#7c3aed'),
+      grid: g('--chart-grid', 'rgba(17,20,28,0.08)'),
+      successBg: g('--feedback-success-bg', '#ebfaf1'),
+      errorBg: g('--feedback-error-bg', '#fef1f2'),
+      neutralBg: g('--feedback-neutral-bg', '#eef3fc'),
+      sans: g('--font-sans', 'system-ui, sans-serif'),
+      mono: g('--font-mono', 'monospace')
+    };
+  }
+
+  // ---------------- Shared Canvas Drawing Primitives ----------------
+  function roundRect(ctx, x, y, w, h, r = 12) {
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h);
+  }
+
+  function drawGridBg(ctx, w, h, P) {
+    ctx.fillStyle = P.bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = P.grid;
+    for (let x = 24; x < w; x += 28) {
+      for (let y = 24; y < h; y += 28) {
+        ctx.fillRect(x, y, 2, 2);
+      }
+    }
+  }
+
+  function drawNode(ctx, x, y, w, h, title, sub, val, stroke, fill, valCol, P) {
+    ctx.save();
+    ctx.shadowColor = stroke;
+    ctx.shadowBlur = 12;
+    roundRect(ctx, x, y, w, h, 14);
+    ctx.fillStyle = fill || P.card;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+
+    ctx.fillStyle = P.ink;
+    ctx.font = `700 14px ${P.sans}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(title, x + w / 2, y + 27);
+    if (sub) {
+      ctx.fillStyle = P.ink2;
+      ctx.font = `500 12px ${P.mono}`;
+      ctx.fillText(sub, x + w / 2, y + 48);
+    }
+    if (val) {
+      ctx.fillStyle = valCol || P.accentText;
+      ctx.font = `700 13px ${P.mono}`;
+      ctx.fillText(val, x + w / 2, y + (sub ? 70 : 54));
+    }
+    ctx.restore();
+  }
+
+  function drawFlowLine(ctx, x1, y1, x2, y2, cx, cy, col, width, phase, packetCount, P) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(cx, cy, x2, y2);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = width;
+    ctx.globalAlpha = 0.32;
+    ctx.stroke();
+
+    ctx.setLineDash([10, 12]);
+    ctx.lineDashOffset = -phase * 90;
+    ctx.globalAlpha = 0.85;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (let k = 0; k < packetCount; k++) {
+      const t = (phase + k / packetCount) % 1;
+      const omt = 1 - t;
+      const px = omt * omt * x1 + 2 * omt * t * cx + t * t * x2;
+      const py = omt * omt * y1 + 2 * omt * t * cy + t * t * y2;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawBadge(ctx, cx, cy, text, bg, stroke, textCol, P) {
+    ctx.save();
+    ctx.font = `700 13px ${P.mono}`;
+    const tw = Math.max(150, ctx.measureText(text).width + 32);
+    roundRect(ctx, cx - tw / 2, cy - 18, tw, 36, 18);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+    ctx.fillStyle = textCol;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 1);
+    ctx.restore();
+  }
+
+  // ---------------- 11 Choreographed Animated Video Specs ----------------
   const SPECS = {
     'anim-decoupling': {
       title: 'Decoupling Point & Warehouse Pooling (Studio Session 1)',
-      steps: [
-        { label: '1. Direct Push Baseline', caption: 'Factory pushes 60 P1 + 60 P2 directly to D1 and D2 before seeing actual demand.' },
-        { label: '2. Scenario A Split (80/40)', caption: 'Actual demand splits 80 P1 / 40 P2: 20 P1 lost sales + 20 P2 expire unsold → Net Profit = ₹400.' },
-        { label: '3. Scenario B Spike (100/20)', caption: 'Higher volatility (100 P1 / 20 P2) causes 40 lost + 40 expired per market → Net Loss = −₹400!' },
-        { label: '4. Pooled Decoupling Warehouse', caption: 'Pooling 120 P1 + 120 P2 at a ₹400/day hub lets Pull dispatch match actual demand → Profit holds at +₹800!' }
+      scenes: [
+        {
+          label: 'Direct Push',
+          dur: 6.5,
+          mood: 'neutral',
+          voice: 'In Direct Push, the factory commits sixty P1 and sixty P2 units straight to Market D1 and Market D2 before actual orders arrive.',
+          caption: 'Factory pushes 60 P1 + 60 P2 per market blind before seeing real demand.'
+        },
+        {
+          label: 'Scenario A (80/40)',
+          dur: 6.5,
+          mood: 'neutral',
+          voice: 'When demand splits eighty-twenty-forty, each store suffers twenty lost sales and twenty expired units, leaving only four hundred rupees profit.',
+          caption: 'Mild 80/40 swing burns 20 lost + 20 spoiled units per store → profit shrinks to ₹400.'
+        },
+        {
+          label: 'Scenario B Spike',
+          dur: 6.5,
+          mood: 'warn',
+          voice: 'When volatility widens to one hundred versus twenty, spoilers and missed sales double, flipping total profit to a minus four hundred rupee loss.',
+          caption: 'Severe 100/20 spike causes 40 missed + 40 expired units per market → Net Loss = −₹400!'
+        },
+        {
+          label: 'Decoupling Hub',
+          dur: 7.5,
+          mood: 'good',
+          voice: 'By pooling one hundred twenty units of each product in a central decoupling hub, pull shipments react to real orders, yielding plus eight hundred rupees profit even after hub cost!',
+          caption: 'Central Decoupling Hub (₹400 rent) converts volatile demand into +₹800 net profit with zero waste!'
+        }
       ],
-      render: (step) => `
-        <svg class="anim-svg" viewBox="0 0 760 260" role="img" aria-label="Decoupling point warehouse pooling diagram">
-          <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-secondary)"/>
-            </marker>
-          </defs>
-          <rect x="24" y="92" width="120" height="72" rx="14" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
-          <text x="84" y="124" text-anchor="middle" fill="var(--ink-primary)" font-size="13" font-weight="700">Factory</text>
-          <text x="84" y="144" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="var(--font-mono)">120 P1 + 120 P2</text>
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        const hubAppear = sceneIdx === 3 ? easeOut(sp * 1.4) : 0;
+        const phase = totalT * 0.42;
 
-          ${step === 3 ? `
-            <line x1="146" y1="128" x2="258" y2="128" stroke="var(--chart-blue)" stroke-width="2.5" marker-end="url(#arr)"/>
-            <rect x="262" y="76" width="176" height="104" rx="16" fill="var(--feedback-neutral-bg)" stroke="var(--chart-blue)" stroke-width="2"/>
-            <text x="350" y="106" text-anchor="middle" fill="var(--accent-primary)" font-size="13" font-weight="700">Decoupling Hub</text>
-            <text x="350" y="126" text-anchor="middle" fill="var(--ink-secondary)" font-size="11">Pooled Pull Buffer</text>
-            <text x="350" y="146" text-anchor="middle" fill="var(--chart-emerald)" font-size="12" font-weight="700" font-family="var(--font-mono)">Cost: ₹400/day</text>
-            <text x="350" y="166" text-anchor="middle" fill="var(--chart-emerald)" font-size="11">0 Stockouts · 0 Waste</text>
-            <line x1="440" y1="108" x2="544" y2="66" stroke="var(--chart-emerald)" stroke-width="2.5" marker-end="url(#arr)"/>
-            <line x1="440" y1="148" x2="544" y2="190" stroke="var(--chart-emerald)" stroke-width="2.5" marker-end="url(#arr)"/>
-          ` : `
-            <line x1="146" y1="112" x2="544" y2="66" stroke="${step === 0 ? 'var(--chart-blue)' : 'var(--chart-rose)'}" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
-            <line x1="146" y1="144" x2="544" y2="190" stroke="${step === 0 ? 'var(--chart-blue)' : 'var(--chart-rose)'}" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
-            <rect x="255" y="108" width="190" height="40" rx="20" fill="${step === 0 ? 'var(--bg-surface)' : 'var(--feedback-error-bg)'}" stroke="${step === 0 ? 'var(--border-hairline)' : 'var(--feedback-error-border)'}"/>
-            <text x="350" y="133" text-anchor="middle" fill="${step === 0 ? 'var(--ink-secondary)' : 'var(--feedback-error-ink)'}" font-size="12" font-weight="700">
-              ${step === 0 ? 'Direct Push: 60 P1 + 60 P2 each' : step === 1 ? 'Scenario A: Net Profit = +₹400' : 'Scenario B: Net Loss = −₹400!'}
-            </text>
-          `}
+        // Factory
+        drawNode(ctx, 34, 140, 152, 94, 'Factory Supply', '120 P1 + 120 P2', sceneIdx === 3 ? 'Push to Hub' : 'Blind Push × 2', P.accent, P.card, P.accentText, P);
 
-          <rect x="550" y="24" width="186" height="84" rx="14" fill="var(--bg-surface)" stroke="${step === 3 ? 'var(--chart-emerald)' : 'var(--border-strong)'}" stroke-width="1.5"/>
-          <text x="643" y="50" text-anchor="middle" fill="var(--ink-primary)" font-size="13" font-weight="700">Market D1</text>
-          <text x="643" y="70" text-anchor="middle" fill="var(--ink-secondary)" font-size="11" font-family="var(--font-mono)">
-            ${step === 0 ? 'Expected: 60 P1 / 60 P2' : step === 1 ? 'Demand: 80 P1 / 40 P2' : step === 2 ? 'Demand: 100 P1 / 20 P2' : 'Exact Pull: 100 P1 / 20 P2'}
-          </text>
-          <text x="643" y="92" text-anchor="middle" fill="${step === 3 ? 'var(--chart-emerald)' : step === 0 ? 'var(--ink-muted)' : 'var(--chart-rose)'}" font-size="12" font-weight="700" font-family="var(--font-mono)">
-            ${step === 0 ? 'Shipped: 60 / 60' : step === 1 ? 'Profit: +₹200' : step === 2 ? 'Loss: −₹200' : 'Profit: +₹600'}
-          </text>
+        // Decoupling Hub morphing in at Scene 4
+        if (hubAppear > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = hubAppear;
+          const hy = lerp(180, 134, hubAppear);
+          drawNode(ctx, 315, hy, 196, 108, 'Decoupling Hub', '240 Pooled Units', 'Cost ₹400 · Pull Ready', P.green, P.successBg, P.green, P);
+          drawFlowLine(ctx, 188, 187, 313, hy + 54, 250, 187, P.green, 3, phase * 1.3, 3, P);
+          drawFlowLine(ctx, 513, hy + 34, 594, 90, 550, 110, P.green, 3, phase * 1.5, 2, P);
+          drawFlowLine(ctx, 513, hy + 76, 594, 286, 550, 260, P.green, 3, phase * 1.5, 2, P);
+          ctx.restore();
+        }
 
-          <rect x="550" y="148" width="186" height="84" rx="14" fill="var(--bg-surface)" stroke="${step === 3 ? 'var(--chart-emerald)' : 'var(--border-strong)'}" stroke-width="1.5"/>
-          <text x="643" y="174" text-anchor="middle" fill="var(--ink-primary)" font-size="13" font-weight="700">Market D2</text>
-          <text x="643" y="194" text-anchor="middle" fill="var(--ink-secondary)" font-size="11" font-family="var(--font-mono)">
-            ${step === 0 ? 'Expected: 60 P1 / 60 P2' : step === 1 ? 'Demand: 40 P1 / 80 P2' : step === 2 ? 'Demand: 20 P1 / 100 P2' : 'Exact Pull: 20 P1 / 100 P2'}
-          </text>
-          <text x="643" y="216" text-anchor="middle" fill="${step === 3 ? 'var(--chart-emerald)' : step === 0 ? 'var(--ink-muted)' : 'var(--chart-rose)'}" font-size="12" font-weight="700" font-family="var(--font-mono)">
-            ${step === 0 ? 'Total Cap: 240' : step === 1 ? 'Total: +₹400' : step === 2 ? 'Total: −₹400' : 'Net After Hub: +₹800'}
-          </text>
-        </svg>`
+        if (hubAppear < 0.99) {
+          ctx.save();
+          ctx.globalAlpha = 1 - hubAppear;
+          const lCol = sceneIdx === 0 ? P.blue : P.rose;
+          drawFlowLine(ctx, 188, 166, 594, 90, 390, 96, lCol, 2.5, phase, 2, P);
+          drawFlowLine(ctx, 188, 208, 594, 286, 390, 276, lCol, 2.5, phase + 0.35, 2, P);
+          ctx.restore();
+        }
+
+        // Rolling profit readout
+        const targetP = sceneIdx === 0 ? 1200 : sceneIdx === 1 ? 400 : sceneIdx === 2 ? -400 : 800;
+        const prevP = sceneIdx === 0 ? 1200 : sceneIdx === 1 ? 1200 : sceneIdx === 2 ? 400 : -400;
+        const curProfit = Math.round(lerp(prevP, targetP, easeInOut(sp * 1.2)));
+        const badgeText = sceneIdx === 0
+          ? 'Expected Profit: +₹1,200 (if flat)'
+          : `Net System Profit: ${curProfit >= 0 ? '+₹' + curProfit : '−₹' + Math.abs(curProfit)}`;
+        drawBadge(ctx, 412, sceneIdx === 3 ? 52 : 187, badgeText,
+          curProfit < 0 ? P.errorBg : sceneIdx === 3 ? P.successBg : P.neutralBg,
+          curProfit < 0 ? P.rose : sceneIdx === 3 ? P.green : P.accent,
+          curProfit < 0 ? P.rose : sceneIdx === 3 ? P.green : P.accentText, P);
+
+        // Markets D1 & D2
+        const d1Sub = sceneIdx === 0 ? 'Need: 60 / 60' : sceneIdx === 1 ? 'Need: 80 / 40' : 'Need: 100 P1 / 20 P2';
+        const d1Val = sceneIdx === 0 ? 'Served 60/60' : sceneIdx === 1 ? 'Profit: +₹200' : sceneIdx === 2 ? 'Loss: −₹200' : 'Pulled: +₹600';
+        const d2Sub = sceneIdx === 0 ? 'Need: 60 / 60' : sceneIdx === 1 ? 'Need: 40 / 80' : 'Need: 20 P1 / 100 P2';
+        const d2Val = sceneIdx === 0 ? '0 Waste' : sceneIdx === 1 ? '40 Spoiled/Lost' : sceneIdx === 2 ? '80 Spoiled/Lost' : 'Pulled: +₹600';
+        const mCol = sceneIdx === 3 ? P.green : sceneIdx === 0 ? P.blue : P.rose;
+
+        drawNode(ctx, 598, 42, 206, 94, 'Market D1', d1Sub, d1Val, mCol, P.card, mCol, P);
+        drawNode(ctx, 598, 240, 206, 94, 'Market D2', d2Sub, d2Val, mCol, P.card, mCol, P);
+      }
     },
 
     'anim-bullwhip': {
       title: 'Bullwhip Effect Amplification & POS Remedy (Lee et al., 1997)',
-      steps: [
-        { label: '1. Steady Consumer POS', caption: 'End consumers buy steadily (±5% noise around 100 units/week).' },
-        { label: '2. Retailer & Wholesaler Batching', caption: 'Forecast updating + batch ordering amplify swings to ±25% at Wholesaler.' },
-        { label: '3. Factory & Supplier Whiplash', caption: 'Promotions + shortage gaming blow up Manufacturer orders to ±70% swings!' },
-        { label: '4. Coordinated POS + EDLP Cure', caption: 'Sharing real-time POS + Everyday Low Pricing collapses upstream variance back near true demand.' }
+      scenes: [
+        { label: 'Retail POS', dur: 5.8, mood: 'neutral', voice: 'At the checkout counter, customer demand stays calm and predictable, fluctuating only about five percent.', caption: 'Consumer demand stays smooth around 100 units/week (±5% ripple).' },
+        { label: 'Order Batching', dur: 6.2, mood: 'neutral', voice: 'Weekly order batching and local forecast updates stretch those gentle ripples into twenty-five percent swings upstream.', caption: 'Batching and rolling forecasts magnify variance at Retailer and Wholesaler.' },
+        { label: 'Factory Whiplash', dur: 6.5, mood: 'warn', voice: 'Add trade promotions and shortage gaming, and factory orders whip violently by plus or minus seventy percent!', caption: 'Shortage gaming + promotions drive huge ±70% upstream order whips.' },
+        { label: 'POS + EDLP Cure', dur: 7.0, mood: 'good', voice: 'Sharing live point-of-sale data alongside Everyday Low Pricing collapses upstream whiplash right back near consumer demand.', caption: 'Shared POS telemetry + EDLP flattens factory volatility back down to ±12%.' }
       ],
-      render: (step) => {
-        const amp = step === 0 ? [8, 8, 8, 8] : step === 1 ? [8, 22, 34, 34] : step === 2 ? [8, 24, 46, 72] : [8, 11, 13, 15];
-        const tiers = ['Retail POS', 'Retailer Orders', 'Wholesaler', 'Factory → Supplier'];
-        const colors = ['var(--chart-emerald)', 'var(--chart-blue)', 'var(--chart-amber)', step === 3 ? 'var(--chart-emerald)' : 'var(--chart-rose)'];
-        const paths = amp.map((a, idx) => {
-          const x0 = 40 + idx * 175;
-          const midY = 130;
-          return `
-            <rect x="${x0}" y="28" width="150" height="196" rx="12" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
-            <text x="${x0 + 75}" y="50" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">${tiers[idx]}</text>
-            <line x1="${x0 + 16}" y1="${midY}" x2="${x0 + 134}" y2="${midY}" stroke="var(--chart-grid)" stroke-dasharray="4 3"/>
-            <polyline fill="none" stroke="${colors[idx]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
-              points="${x0+18},${midY} ${x0+38},${midY-a} ${x0+60},${midY+a*0.8} ${x0+82},${midY-a*1.05} ${x0+104},${midY+a*0.95} ${x0+132},${midY-a*0.3}"/>
-            <text x="${x0 + 75}" y="210" text-anchor="middle" fill="${colors[idx]}" font-size="11" font-family="var(--font-mono)" font-weight="700">Swing ±${Math.round(a * 0.9)}%</text>
-          `;
-        }).join('');
-        return `<svg class="anim-svg" viewBox="0 0 760 250" role="img" aria-label="Bullwhip order variability across supply chain tiers">${paths}</svg>`;
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        const ampsFrom = sceneIdx === 0 ? [8, 8, 8, 8] : sceneIdx === 1 ? [8, 8, 8, 8] : sceneIdx === 2 ? [8, 22, 34, 38] : [8, 26, 48, 70];
+        const ampsTo = sceneIdx === 0 ? [8, 9, 10, 10] : sceneIdx === 1 ? [8, 22, 34, 38] : sceneIdx === 2 ? [8, 26, 48, 70] : [8, 10, 12, 14];
+        const names = ['1. Retail POS', '2. Retailer Orders', '3. Wholesaler', '4. Factory'];
+        const cols = [P.green, P.blue, P.amber, sceneIdx === 3 ? P.green : P.rose];
+        const activeProg = easeInOut(sp * 1.15);
+
+        names.forEach((nm, i) => {
+          const x = 32 + i * 198;
+          const cw = 180;
+          const cy = 186;
+          const amp = lerp(ampsFrom[i], ampsTo[i], activeProg);
+          const col = cols[i];
+
+          roundRect(ctx, x, 56, cw, 250, 16);
+          ctx.fillStyle = P.card;
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = i <= sceneIdx ? col : P.hairline;
+          ctx.stroke();
+
+          ctx.fillStyle = P.ink;
+          ctx.font = `700 13px ${P.sans}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(nm, x + cw / 2, 84);
+
+          // Center axis
+          ctx.beginPath();
+          ctx.moveTo(x + 16, cy);
+          ctx.lineTo(x + cw - 16, cy);
+          ctx.strokeStyle = P.grid;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Live animated sine wave
+          ctx.beginPath();
+          for (let px = 0; px <= cw - 32; px += 3) {
+            const norm = px / (cw - 32);
+            const wy = cy + Math.sin(norm * Math.PI * 3.5 - totalT * 4.2 + i * 0.9) * amp * Math.sin(norm * Math.PI * 0.9 + 0.15);
+            if (px === 0) ctx.moveTo(x + 16 + px, wy);
+            else ctx.lineTo(x + 16 + px, wy);
+          }
+          ctx.save();
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = col;
+          ctx.font = `700 13px ${P.mono}`;
+          ctx.fillText(`Swing ±${Math.round(amp * 1.0)}%`, x + cw / 2, 286);
+
+          if (i < 3) {
+            drawFlowLine(ctx, x + cw + 2, 186, x + cw + 16, 186, x + cw + 9, 174, cols[i + 1], 2.5, totalT * 0.8, 1, P);
+          }
+        });
+
+        drawBadge(ctx, w / 2, 338,
+          sceneIdx === 3 ? 'EDLP + Shared POS cuts safety buffer waste across all tiers' : 'Small retail bumps compound into severe upstream volatility',
+          sceneIdx === 3 ? P.successBg : P.neutralBg, sceneIdx === 3 ? P.green : P.accent, sceneIdx === 3 ? P.green : P.accentText, P);
       }
     },
 
     'anim-forecasting': {
-      title: 'Exponential Smoothing Responsiveness (Low α vs High α)',
-      steps: [
-        { label: '1. Steady Baseline', caption: 'Actual demand sits steadily around 100 units; both α = 0.2 and α = 0.7 track closely.' },
-        { label: '2. Sudden Demand Step (+40)', caption: 'Actual demand jumps to 140! At t = 4, forecast error e = +40 triggers adjustment.' },
-        { label: '3. α = 0.7 Reacts Rapidly', caption: 'High smoothing constant α = 0.7 jumps 70% of the gap immediately, minimizing lag.' },
-        { label: '4. Noise vs Lag Trade-off', caption: 'Low α = 0.2 lags behind step shifts (higher bias) but resists random one-period spikes.' }
+      title: 'Exponential Smoothing Race (α = 0.2 vs α = 0.7)',
+      scenes: [
+        { label: 'Quiet Periods', dur: 5.5, mood: 'neutral', voice: 'During stable periods near one hundred units, both low alpha zero point two and high alpha zero point seven closely hug actual demand.', caption: 'Steady baseline (t = 1..3): both smoothing factors track ~100 calmly.' },
+        { label: 'Demand Jump +40', dur: 6.2, mood: 'warn', voice: 'Suddenly actual demand leaps to one hundred forty at period four, creating an immediate forty-unit forecast miss.', caption: 'Period 4 step jump (+40): error e = A − F sparks corrective adjustment.' },
+        { label: 'α = 0.7 Sprints', dur: 6.8, mood: 'good', voice: 'High alpha zero point seven closes seventy percent of the gap right away, tracking the new level rapidly.', caption: 'High α = 0.7 leaps 70% toward the step change with minimal lag.' },
+        { label: 'Lag vs Noise', dur: 6.5, mood: 'neutral', voice: 'Notice low alpha zero point two lags well behind a structural jump, yet protects against single-week random noise.', caption: 'Exam rule: Low α filters noise; High α adapts quickly to trend/level shifts.' }
       ],
-      render: (step) => {
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        roundRect(ctx, 44, 34, w - 88, h - 72, 18);
+        ctx.fillStyle = P.card;
+        ctx.fill();
+        ctx.strokeStyle = P.hairline;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
         const actual = [100, 102, 98, 140, 142, 138];
         const fLow = [100, 100, 100.4, 99.9, 107.9, 114.7];
         const fHigh = [100, 100, 101.4, 99.0, 127.7, 137.7];
-        const showN = step === 0 ? 3 : step === 1 ? 4 : step === 2 ? 5 : 6;
-        const pts = (arr) => arr.slice(0, showN).map((v, i) => `${90 + i * 115},${220 - (v - 80) * 2.2}`).join(' ');
-        return `
-          <svg class="anim-svg" viewBox="0 0 760 250" role="img" aria-label="Exponential smoothing comparison chart">
-            <line x1="60" y1="210" x2="710" y2="210" stroke="var(--border-strong)"/>
-            <line x1="60" y1="30" x2="60" y2="210" stroke="var(--border-strong)"/>
-            <polyline fill="none" stroke="var(--ink-primary)" stroke-width="3" points="${pts(actual)}"/>
-            <polyline fill="none" stroke="var(--chart-blue)" stroke-width="2.5" stroke-dasharray="6 4" points="${pts(fLow)}"/>
-            ${step >= 2 ? `<polyline fill="none" stroke="var(--chart-emerald)" stroke-width="3" points="${pts(fHigh)}"/>` : ''}
-            ${actual.slice(0, showN).map((v, i) => `<circle cx="${90 + i * 115}" cy="${220 - (v - 80) * 2.2}" r="4.5" fill="var(--ink-primary)"/>`).join('')}
-            <text x="510" y="42" fill="var(--ink-primary)" font-size="12" font-weight="700">● Actual Demand</text>
-            <text x="510" y="62" fill="var(--chart-blue)" font-size="12" font-weight="700">-- Forecast (α = 0.2)</text>
-            <text x="510" y="82" fill="var(--chart-emerald)" font-size="12" font-weight="700">— Forecast (α = 0.7)</text>
-          </svg>`;
+
+        const maxPt = sceneIdx === 0 ? lerp(0.4, 2, seg(sp, 0, 0.9))
+          : sceneIdx === 1 ? lerp(2, 3.2, seg(sp, 0, 0.85))
+          : sceneIdx === 2 ? lerp(3.2, 4.4, seg(sp, 0, 0.9))
+          : lerp(4.4, 5.0, seg(sp, 0, 0.8));
+
+        const gx = (i) => 110 + i * 118;
+        const gy = (v) => 295 - (v - 85) * 3.1;
+
+        // Axes
+        ctx.strokeStyle = P.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(88, 70); ctx.lineTo(88, 295); ctx.lineTo(750, 295);
+        ctx.stroke();
+
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = P.muted;
+          ctx.font = `600 12px ${P.mono}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`t=${i + 1}`, gx(i), 316);
+        }
+
+        function drawSeries(arr, col, width, dash = []) {
+          ctx.save();
+          ctx.beginPath();
+          const whole = Math.floor(maxPt);
+          const frac = maxPt - whole;
+          for (let i = 0; i <= Math.min(5, whole); i++) {
+            const x = gx(i), y = gy(arr[i]);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          if (whole < 5 && frac > 0) {
+            const x = lerp(gx(whole), gx(whole + 1), frac);
+            const y = lerp(gy(arr[whole]), gy(arr[whole + 1]), frac);
+            ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = col;
+          ctx.lineWidth = width;
+          ctx.setLineDash(dash);
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 8;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        drawSeries(actual, P.ink, 3.2);
+        drawSeries(fLow, P.blue, 2.8, [7, 5]);
+        if (sceneIdx >= 2) drawSeries(fHigh, P.green, 3.2);
+
+        for (let i = 0; i <= Math.min(5, Math.floor(maxPt + 0.05)); i++) {
+          ctx.fillStyle = P.ink;
+          ctx.beginPath();
+          ctx.arc(gx(i), gy(actual[i]), 5.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Error callout at t=4
+        if (maxPt >= 3) {
+          ctx.fillStyle = P.rose;
+          ctx.font = `700 12px ${P.mono}`;
+          ctx.textAlign = 'left';
+          ctx.fillText('Step +40', gx(3) + 10, gy(140) + 4);
+        }
+
+        // Legend box
+        ctx.textAlign = 'left';
+        ctx.font = `700 12.5px ${P.sans}`;
+        ctx.fillStyle = P.ink; ctx.fillText('● Actual Demand', 565, 68);
+        ctx.fillStyle = P.blue; ctx.fillText('-- α = 0.2 (Smooth / Lag)', 565, 90);
+        ctx.fillStyle = P.green; ctx.fillText('— α = 0.7 (Fast React)', 565, 112);
       }
     },
 
     'anim-aggplan': {
-      title: 'Aggregate Planning: Chase vs Level Inventory & Shortage Check',
-      steps: [
-        { label: '1. Seasonal Demand Profile', caption: 'Practice Q3 demand: July 200, August 260 (peak), September 180 (20 units/worker/mo).' },
-        { label: '2. Chase Strategy (₹20,000)', caption: 'Hire/layoff workers monthly (10 → 13 → 9) so inventory stays 0. Total adjust cost = ₹20,000.' },
-        { label: '3. Level 11 Workers (220/mo)', caption: 'July builds +20 surplus, but August needs 260 vs 240 available → −20 shortage trap!' },
-        { label: '4. Level 12 Workers or Mixed OT', caption: '12 workers (240/mo) clears August at 0 stockout (₹17,400) — or 11 workers + 20 OT units!' }
+      title: 'S&OP Chase vs Level Shortage Trap (Practice Q3)',
+      scenes: [
+        { label: 'Monthly Demand', dur: 5.5, mood: 'neutral', voice: 'Demand rises from two hundred in July to a two hundred sixty August peak, then settles to one hundred eighty.', caption: 'Forecast profile: July 200 → August 260 Peak → September 180.' },
+        { label: 'Chase (₹20,000)', dur: 6.2, mood: 'neutral', voice: 'Chase varies hiring and firing from ten to thirteen back to nine workers so output matches demand at zero stock.', caption: 'Chase matches demand exactly (0 inventory) via ₹20,000 hire/layoff spend.' },
+        { label: 'Level 11 Trap', dur: 6.8, mood: 'warn', voice: 'Careful! At eleven steady workers making two hundred twenty monthly, July surplus only covers two hundred forty in August, leaving a minus twenty shortage!', caption: 'TRAP: 11 workers builds +20 in July, still hits −20 SHORTAGE in August!' },
+        { label: 'Level 12 Fix', dur: 6.8, mood: 'good', voice: 'Adding just one worker to reach twelve level staff makes two hundred forty units monthly, clearing August with zero shortages for seventeen thousand four hundred rupees.', caption: '12 Level workers clears August cleanly at ₹17,400, beating Chase by ₹2,600!' }
       ],
-      render: (step) => {
-        const months = ['July (200)', 'August (260)', 'September (180)'];
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
         const dem = [200, 260, 180];
-        const prod = step <= 1 ? [200, 260, 180] : step === 2 ? [220, 220, 220] : [240, 240, 240];
-        const inv = step <= 1 ? [0, 0, 0] : step === 2 ? [20, -20, 20] : [40, 20, 80];
-        return `
-          <svg class="anim-svg" viewBox="0 0 760 250" role="img" aria-label="Chase versus Level aggregate planning chart">
-            ${months.map((m, i) => {
-              const x = 90 + i * 220;
-              const dh = dem[i] * 0.55;
-              const ph = prod[i] * 0.55;
-              return `
-                <rect x="${x}" y="${185 - dh}" width="46" height="${dh}" rx="6" fill="var(--chart-blue)" opacity="0.85"/>
-                <rect x="${x + 54}" y="${185 - ph}" width="46" height="${ph}" rx="6" fill="${inv[i] < 0 ? 'var(--chart-rose)' : 'var(--chart-emerald)'}" opacity="0.88"/>
-                <text x="${x + 50}" y="206" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">${m}</text>
-                <text x="${x + 50}" y="226" text-anchor="middle" fill="${inv[i] < 0 ? 'var(--chart-rose)' : 'var(--ink-secondary)'}" font-size="11" font-family="var(--font-mono)" font-weight="700">
-                  End Inv: ${inv[i] < 0 ? inv[i] + ' SHORT!' : '+' + inv[i]}
-                </text>
-              `;
-            }).join('')}
-            <text x="580" y="34" fill="var(--chart-blue)" font-size="12" font-weight="700">■ Demand</text>
-            <text x="580" y="54" fill="var(--chart-emerald)" font-size="12" font-weight="700">■ Production</text>
-          </svg>`;
+        const prevP = sceneIdx === 0 ? [0, 0, 0] : sceneIdx <= 2 ? [200, 260, 180] : [220, 220, 220];
+        const toP = sceneIdx === 0 ? [0, 0, 0] : sceneIdx === 1 ? [200, 260, 180] : sceneIdx === 2 ? [220, 220, 220] : [240, 240, 240];
+        const prevInv = sceneIdx <= 1 ? [0, 0, 0] : sceneIdx === 2 ? [0, 0, 0] : [20, -20, 20];
+        const toInv = sceneIdx <= 1 ? [0, 0, 0] : sceneIdx === 2 ? [20, -20, 20] : [40, 20, 80];
+        const pAnim = easeInOut(sp * 1.15);
+        const months = ['July', 'August (Peak)', 'September'];
+
+        months.forEach((m, i) => {
+          const x = 92 + i * 238;
+          const base = 262;
+          const dh = dem[i] * 0.68 * (sceneIdx === 0 ? easeOut(sp * 1.4) : 1);
+          const curP = lerp(prevP[i], toP[i], pAnim);
+          const ph = curP * 0.68;
+          const curInv = Math.round(lerp(prevInv[i], toInv[i], pAnim));
+
+          // Demand Bar
+          roundRect(ctx, x, base - dh, 54, dh, 8);
+          ctx.fillStyle = P.blue;
+          ctx.fill();
+          ctx.fillStyle = P.ink;
+          ctx.font = `700 12px ${P.mono}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(Math.round(dem[i]), x + 27, base - dh - 8);
+
+          // Production Bar
+          if (sceneIdx >= 1) {
+            roundRect(ctx, x + 64, base - ph, 54, ph, 8);
+            ctx.fillStyle = curInv < 0 ? P.rose : P.green;
+            ctx.fill();
+            ctx.fillStyle = curInv < 0 ? P.rose : P.green;
+            ctx.fillText(Math.round(curP), x + 91, base - ph - 8);
+          }
+
+          ctx.fillStyle = P.ink;
+          ctx.font = `700 14px ${P.sans}`;
+          ctx.fillText(m, x + 59, 290);
+
+          const invText = curInv < 0 ? `Inv: ${curInv} SHORT!` : `End Inv: +${curInv}`;
+          ctx.fillStyle = curInv < 0 ? P.rose : P.ink2;
+          ctx.font = `700 12.5px ${P.mono}`;
+          ctx.fillText(invText, x + 59, 314);
+        });
+
+        drawBadge(ctx, w / 2, 36,
+          sceneIdx === 0 ? '■ Demand Profile' : sceneIdx === 1 ? 'Chase Plan: 10→13→9 Workers · Cost = ₹20,000'
+          : sceneIdx === 2 ? 'Level 11 Workers (220/mo) → August Stockout!' : 'Level 12 Workers (240/mo) → 0 Shortage · ₹17,400 Total',
+          sceneIdx === 2 ? P.errorBg : sceneIdx === 3 ? P.successBg : P.neutralBg,
+          sceneIdx === 2 ? P.rose : sceneIdx === 3 ? P.green : P.accent,
+          sceneIdx === 2 ? P.rose : sceneIdx === 3 ? P.green : P.accentText, P);
       }
     },
 
     'anim-eoq': {
-      title: 'EOQ Sawtooth Depletion & Total Cost Cross-Over',
-      steps: [
-        { label: '1. Sawtooth Cycle Stock', caption: 'Order Q arrives when stock hits 0; steady sales drain stock linearly → Average Inventory = Q / 2.' },
-        { label: '2. Ordering vs Holding Trade-off', caption: 'Tiny orders (Q=100) spike annual Ordering Cost; huge orders (Q=4,000) bloat Holding Cost.' },
-        { label: '3. Cost Curves Cross at Q*', caption: 'At EOQ = √(2DS / (iC)), Ordering Cost equals Holding Cost — minimizing Total Annual Cost!' }
+      title: 'EOQ Sawtooth Stock Cycle & Cost Cross-Over',
+      scenes: [
+        { label: 'Sawtooth Cycle', dur: 6.2, mood: 'neutral', voice: 'Each order restores stock up to Q, and steady daily demand drains inventory linearly down to zero so average stock stays at Q over two.', caption: 'Live sawtooth cycle: Q arrives cleanly at zero → average cycle stock = Q / 2.' },
+        { label: 'OC vs HC Curve', dur: 6.5, mood: 'neutral', voice: 'Too-small orders send ordering costs sky-high, while oversized orders bloat carrying costs linearly.', caption: 'Ordering Cost (D·S/Q) drops with Q while Holding Cost (Q·H/2) climbs steadily.' },
+        { label: 'Minimum at Q*', dur: 7.0, mood: 'good', voice: 'Exact economic order quantity occurs right where the two cost curves intersect, locking in the lowest total annual cost.', caption: 'Optimal lot Q* sits precisely where Annual Ordering Cost equals Holding Cost!' }
       ],
-      render: (step) => `
-        <svg class="anim-svg" viewBox="0 0 760 250" role="img" aria-label="EOQ sawtooth and cost crossover diagram">
-          <!-- Left: Sawtooth -->
-          <rect x="24" y="20" width="330" height="210" rx="14" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
-          <text x="42" y="44" fill="var(--ink-primary)" font-size="12" font-weight="700">Sawtooth Stock (Avg = Q/2)</text>
-          <polyline fill="none" stroke="var(--chart-blue)" stroke-width="2.5"
-            points="52,70 52,70 135,190 135,70 218,190 218,70 301,190"/>
-          <line x1="48" y1="130" x2="315" y2="130" stroke="var(--chart-emerald)" stroke-width="2" stroke-dasharray="6 4"/>
-          <text x="240" y="122" fill="var(--chart-emerald)" font-size="11" font-family="var(--font-mono)" font-weight="700">Avg = Q/2</text>
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        // Left: Sawtooth animated live
+        roundRect(ctx, 28, 30, 365, 305, 16);
+        ctx.fillStyle = P.card; ctx.fill(); ctx.strokeStyle = P.hairline; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = P.ink; ctx.font = `700 14px ${P.sans}`; ctx.textAlign = 'left';
+        ctx.fillText('Cycle Inventory Sawtooth (Avg = Q / 2)', 48, 62);
 
-          <!-- Right: Cost Cross -->
-          <rect x="380" y="20" width="356" height="210" rx="14" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
-          <text x="400" y="44" fill="var(--ink-primary)" font-size="12" font-weight="700">Annual Cost Curve (OC = HC at Q*)</text>
-          <path d="M415,64 Q470,150 695,188" fill="none" stroke="var(--chart-amber)" stroke-width="2.5"/>
-          <line x1="415" y1="196" x2="695" y2="74" stroke="var(--chart-blue)" stroke-width="2.5"/>
-          ${step >= 1 ? `<path d="M415,52 Q525,152 695,62" fill="none" stroke="var(--ink-primary)" stroke-width="2.5" stroke-dasharray="5 3"/>` : ''}
-          ${step >= 2 ? `
-            <circle cx="534" cy="144" r="7" fill="var(--chart-emerald)"/>
-            <line x1="534" y1="144" x2="534" y2="205" stroke="var(--chart-emerald)" stroke-dasharray="4 3"/>
-            <text x="544" y="142" fill="var(--chart-emerald)" font-size="12" font-family="var(--font-mono)" font-weight="700">Q* (Min TC)</text>
-          ` : ''}
-        </svg>`
+        const sawX0 = 56, sawW = 305, topY = 104, botY = 278;
+        const avgY = (topY + botY) / 2;
+        ctx.strokeStyle = P.green; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sawX0, avgY); ctx.lineTo(sawX0 + sawW, avgY); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = P.green; ctx.font = `700 12px ${P.mono}`;
+        ctx.fillText('Avg = Q/2', sawX0 + sawW - 72, avgY - 10);
+
+        // Moving sawtooth scroll
+        const period = sawW / 3;
+        const shift = (totalT * 42) % period;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(sawX0, topY - 12, sawW, botY - topY + 24); ctx.clip();
+        ctx.beginPath();
+        for (let k = -1; k <= 4; k++) {
+          const sx = sawX0 + k * period - shift;
+          if (k === -1) ctx.moveTo(sx, topY);
+          else ctx.lineTo(sx, topY);
+          ctx.lineTo(sx + period, botY);
+          ctx.lineTo(sx + period, topY);
+        }
+        ctx.strokeStyle = P.blue; ctx.lineWidth = 2.8; ctx.stroke();
+        ctx.restore();
+
+        // Axes L
+        ctx.strokeStyle = P.border; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(sawX0, topY - 14); ctx.lineTo(sawX0, botY); ctx.lineTo(sawX0 + sawW, botY); ctx.stroke();
+
+        // Right: Animated Cost Crossover
+        roundRect(ctx, 412, 30, 400, 305, 16);
+        ctx.fillStyle = P.card; ctx.fill(); ctx.strokeStyle = P.hairline; ctx.stroke();
+        ctx.fillStyle = P.ink; ctx.font = `700 14px ${P.sans}`;
+        ctx.fillText('Annual Cost Trade-Off (OC = HC at Q*)', 432, 62);
+
+        const cX0 = 445, cY0 = 96, cW = 330, cH = 190;
+        ctx.strokeStyle = P.border; ctx.beginPath(); ctx.moveTo(cX0, cY0); ctx.lineTo(cX0, cY0 + cH); ctx.lineTo(cX0 + cW, cY0 + cH); ctx.stroke();
+
+        const sweep = sceneIdx === 0 ? 0.25 : sceneIdx === 1 ? lerp(0.25, 1, easeInOut(sp)) : 1;
+        const drawCurve = (fn, col, dash = []) => {
+          ctx.save(); ctx.beginPath();
+          const steps = 40;
+          for (let i = 1; i <= Math.max(1, Math.floor(steps * sweep)); i++) {
+            const u = i / steps;
+            const px = cX0 + u * cW;
+            const py = cY0 + cH - fn(u) * cH;
+            if (i === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = col; ctx.lineWidth = 2.8; ctx.setLineDash(dash); ctx.stroke(); ctx.restore();
+        };
+
+        drawCurve((u) => Math.min(0.95, 0.14 / Math.max(0.14, u)), P.amber); // Ordering Cost
+        drawCurve((u) => u * 0.85, P.blue); // Holding Cost
+        if (sceneIdx >= 1) drawCurve((u) => Math.min(0.98, 0.14 / Math.max(0.15, u) + u * 0.85 - 0.12), P.ink, [5, 4]);
+
+        if (sceneIdx === 2) {
+          const uStar = 0.405;
+          const qx = cX0 + uStar * cW;
+          const qy = cY0 + cH - (uStar * 0.85) * cH;
+          const pulse = 7 + Math.sin(totalT * 6) * 2.5;
+          ctx.save();
+          ctx.strokeStyle = P.green; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(qx, cY0 + cH); ctx.stroke();
+          ctx.shadowColor = P.green; ctx.shadowBlur = 14;
+          ctx.fillStyle = P.green; ctx.beginPath(); ctx.arc(qx, qy, pulse, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = P.green; ctx.font = `700 13px ${P.mono}`;
+          ctx.fillText('Q* (Min Total Cost)', qx + 12, qy - 6);
+          ctx.restore();
+        }
+      }
     },
 
     'anim-riskpool': {
-      title: 'Safety Stock Bell Curve & √n Risk Pooling (4 WH → 1 Central)',
-      steps: [
-        { label: '1. Regional Uncertainty', caption: 'Each of 4 warehouses faces weekly demand SD = 250 over 3-wk lead time (SS = 712 units each).' },
-        { label: '2. Decentralized Total = 2,849', caption: 'Four isolated buffers stack linearly: 4 × 712 = 2,849 units of safety stock.' },
-        { label: '3. Central Pooling (√4 Factor)', caption: 'Variances add, not SDs! σ_central = √4 × 250 = 500 → Total SS drops 50% to 1,425 units!' }
+      title: 'Safety Stock Bell Curve & √n Risk Pooling',
+      scenes: [
+        { label: '4 Isolated Hubs', dur: 6.0, mood: 'neutral', voice: 'Four separate warehouses each hold seven hundred twelve buffer units to guarantee ninety-five percent service alone.', caption: 'Each regional hub buffers independently: σ = 250/wk over 3 weeks.' },
+        { label: '2,849 Total Buffer', dur: 6.0, mood: 'warn', voice: 'Stacking four isolated buffers creates two thousand eight hundred forty-nine total units of safety stock.', caption: 'Linear decentralized sum: 4 × 712 = 2,849 buffer units locked in stock.' },
+        { label: 'Square-Root Pooling', dur: 7.2, mood: 'good', voice: 'Because independent variances add while standard deviations scale by the square root of four, pooling cuts total safety stock by fifty percent to one thousand four hundred twenty-five!', caption: 'Centralization divides total SS by √4 = 2 → saves 50% (drops 2,849 → 1,425)!' }
       ],
-      render: (step) => `
-        <svg class="anim-svg" viewBox="0 0 760 250" role="img" aria-label="Risk pooling safety stock comparison">
-          <rect x="28" y="26" width="330" height="198" rx="14" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
-          <text x="48" y="52" fill="var(--ink-primary)" font-size="13" font-weight="700">Normal Lead-Time Demand (CSL 95%)</text>
-          <path d="M55,186 C110,186 135,74 190,74 C245,74 270,186 325,186" fill="var(--accent-soft)" stroke="var(--chart-blue)" stroke-width="2.5"/>
-          <line x1="190" y1="74" x2="190" y2="186" stroke="var(--ink-muted)" stroke-dasharray="4 3"/>
-          <line x1="248" y1="115" x2="248" y2="186" stroke="var(--chart-emerald)" stroke-width="2.5"/>
-          <text x="190" y="206" text-anchor="middle" fill="var(--ink-secondary)" font-size="11" font-family="var(--font-mono)">μ_L</text>
-          <text x="258" y="206" text-anchor="middle" fill="var(--chart-emerald)" font-size="11" font-family="var(--font-mono)" font-weight="700">ROP = μ_L + SS</text>
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        const mergeT = sceneIdx === 2 ? easeInOut(sp * 1.15) : 0;
 
-          <rect x="382" y="26" width="350" height="198" rx="14" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
-          <text x="404" y="52" fill="var(--ink-primary)" font-size="13" font-weight="700">Safety Stock Pooling Savings</text>
-          <rect x="420" y="84" width="240" height="36" rx="8" fill="var(--chart-amber)" opacity="0.88"/>
-          <text x="432" y="107" fill="#fff" font-size="12" font-weight="700" font-family="var(--font-mono)">4 Regional WH: 2,849 units</text>
-          ${step >= 2 ? `
-            <rect x="420" y="142" width="120" height="36" rx="8" fill="var(--chart-emerald)"/>
-            <text x="432" y="165" fill="#fff" font-size="12" font-weight="700" font-family="var(--font-mono)">1 Central: 1,425 (−50%)</text>
-          ` : `<text x="420" y="164" fill="var(--ink-muted)" font-size="12">Step forward to pool via √4…</text>`}
-        </svg>`
+        // Left: Normal Curve + Animated ROP fill
+        roundRect(ctx, 28, 34, 355, 290, 16);
+        ctx.fillStyle = P.card; ctx.fill(); ctx.strokeStyle = P.hairline; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = P.ink; ctx.font = `700 14px ${P.sans}`; ctx.textAlign = 'left';
+        ctx.fillText('Lead-Time Demand Bell Curve', 48, 66);
+
+        const bx = 205, by = 248, bw = 120;
+        ctx.beginPath();
+        ctx.moveTo(bx - bw, by);
+        for (let dx = -bw; dx <= bw; dx += 4) {
+          const z = dx / 36;
+          const y = by - Math.exp(-0.5 * z * z) * 135;
+          ctx.lineTo(bx + dx, y);
+        }
+        ctx.lineTo(bx + bw, by); ctx.closePath();
+        ctx.fillStyle = P.neutralBg; ctx.fill();
+        ctx.strokeStyle = P.blue; ctx.lineWidth = 2.6; ctx.stroke();
+
+        // Sweeping ROP line
+        const ropX = bx + lerp(44, 62, sceneIdx === 2 ? 0 : Math.sin(totalT * 2) * 0.5 + 0.5);
+        ctx.strokeStyle = P.green; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(ropX, by); ctx.lineTo(ropX, by - 90); ctx.stroke();
+        ctx.fillStyle = P.muted; ctx.font = `600 12px ${P.mono}`; ctx.textAlign = 'center';
+        ctx.fillText('μ_L', bx, 272);
+        ctx.fillStyle = P.green; ctx.fillText('ROP = μ_L + SS', ropX + 18, 272);
+
+        // Right: 4 regional bars visually merging and shrinking by 50%!
+        roundRect(ctx, 405, 34, 405, 290, 16);
+        ctx.fillStyle = P.card; ctx.fill(); ctx.strokeStyle = P.hairline; ctx.stroke();
+        ctx.fillStyle = P.ink; ctx.font = `700 14px ${P.sans}`; ctx.textAlign = 'left';
+        ctx.fillText('4 Warehouses → 1 Central Pool (÷ √4)', 426, 66);
+
+        const unitTotal = Math.round(lerp(2849, 1425, mergeT));
+        for (let k = 0; k < 4; k++) {
+          const yStart = 96 + k * 46;
+          const yEnd = 165;
+          const cy = lerp(yStart, yEnd, mergeT);
+          const barW = lerp(74, 152, mergeT);
+          const xStart = 434 + k * 84;
+          const cx = lerp(xStart, 445, mergeT);
+          ctx.save();
+          ctx.globalAlpha = mergeT > 0.85 && k > 0 ? 1 - (mergeT - 0.85) * 6 : 1;
+          roundRect(ctx, cx, cy, barW, 34, 8);
+          ctx.fillStyle = mergeT > 0.5 ? P.green : P.amber;
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = `700 11.5px ${P.mono}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(mergeT > 0.7 && k === 0 ? `Central: ${unitTotal}` : `WH${k + 1}: 712`, cx + barW / 2, cy + 21);
+          ctx.restore();
+        }
+        drawBadge(ctx, 608, 286, `Total Safety Stock: ${unitTotal.toLocaleString()} units`,
+          mergeT > 0.5 ? P.successBg : P.neutralBg, mergeT > 0.5 ? P.green : P.amber, mergeT > 0.5 ? P.green : P.amber, P);
+      }
     },
 
     'anim-transport': {
-      title: 'Sea vs Air Pipeline Stock & Cross-Docking (Sessions 10, 15.2 & Studio 3)',
-      steps: [
-        { label: '1. Sea Freight (4-wk Pipeline)', caption: 'Sea carries Q=400 (200 cycle + 400 in-transit = 600 avg stock) — cheap freight but huge capital lockup.' },
-        { label: '2. Air Freight (1-wk Pipeline)', caption: 'Air carries Q=100 (50 cycle + 100 in-transit = 150 avg stock) — wins on High-End & flips Medium with SS!' },
-        { label: '3. Cross-Docking Hub O', caption: 'Studio Session 3: consolidating 3 plants at hub O cuts weekly distance 3,744 → 1,296 km & wins at ₹1.65L.' }
+      title: 'Sea vs Air Pipeline Stock & Cross-Dock Hub O',
+      scenes: [
+        { label: '4-Wk Sea Pipeline', dur: 6.2, mood: 'warn', voice: 'Under Ex-Works terms, slow four-week sea shipping holds six hundred units in cycle and pipeline inventory, bleeding holding capital.', caption: 'Slow 4-wk Sea freight drags 400 in-transit + 200 cycle units = 600 avg stock.' },
+        { label: '1-Wk Air Speed', dur: 6.5, mood: 'good', voice: 'Switching to one-week air cuts pipeline and safety stock by seventy-five percent, flipping total cost in favor of air for High and Medium gear!', caption: '1-wk Air slashes avg stock 600 → 150 and beats Sea on High & Medium value!' },
+        { label: 'Cross-Dock Hub O', dur: 7.2, mood: 'good', voice: 'And for regional networks, routing three plants through Cross-Dock Hub O drops weekly travel from three thousand seven hundred forty-four down to one thousand two hundred ninety-six kilometers!', caption: 'Studio Session 3: Hub O consolidates loads → wins at ₹164,784/yr total.' }
       ],
-      render: (step) => `
-        <svg class="anim-svg" viewBox="0 0 760 250" role="img" aria-label="Transport pipeline inventory and cross docking diagram">
-          <rect x="30" y="34" width="330" height="184" rx="14" fill="var(--bg-surface)" stroke="${step === 0 ? 'var(--chart-amber)' : 'var(--border-hairline)'}" stroke-width="2"/>
-          <text x="50" y="64" fill="var(--ink-primary)" font-size="13" font-weight="700">Sea (L = 4 wks · Q = 400)</text>
-          <rect x="50" y="88" width="95" height="34" rx="8" fill="var(--chart-blue)"/>
-          <text x="97" y="109" text-anchor="middle" fill="#fff" font-size="11" font-family="var(--font-mono)">Cycle 200</text>
-          <rect x="152" y="88" width="185" height="34" rx="8" fill="var(--chart-amber)"/>
-          <text x="244" y="109" text-anchor="middle" fill="#fff" font-size="11" font-family="var(--font-mono)">Pipeline 400 (Ex-Works)</text>
-          <text x="50" y="156" fill="var(--ink-secondary)" font-size="12" font-family="var(--font-mono)">Avg Total: 600 units · +120 SS</text>
-          <text x="50" y="182" fill="var(--chart-rose)" font-size="12" font-weight="700">HE + ME lose to Air w/ Safety Stock</text>
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        if (sceneIdx < 2) {
+          // Moving Ship vs Jet comparison
+          const lanes = [
+            { y: 54, label: 'SEA FREIGHT (L = 4 wks · Q = 400)', stock: '600 Avg Units + 120 SS', col: P.amber, spd: 0.14, badge: 'Cargo Ship' },
+            { y: 204, label: 'AIR FREIGHT (L = 1 wk · Q = 100)', stock: '150 Avg Units (−75% Stock!)', col: P.green, spd: 0.48, badge: 'Air Cargo' }
+          ];
+          lanes.forEach((ln, idx) => {
+            roundRect(ctx, 36, ln.y, 768, 126, 16);
+            ctx.fillStyle = P.card; ctx.fill();
+            ctx.lineWidth = idx === sceneIdx ? 2.5 : 1.4;
+            ctx.strokeStyle = idx === sceneIdx ? ln.col : P.hairline; ctx.stroke();
 
-          <rect x="394" y="34" width="336" height="184" rx="14" fill="var(--bg-surface)" stroke="${step >= 1 ? 'var(--chart-emerald)' : 'var(--border-hairline)'}" stroke-width="2"/>
-          <text x="414" y="64" fill="var(--ink-primary)" font-size="13" font-weight="700">${step === 2 ? 'Cross-Dock Hub O (₹164,784/yr)' : 'Air (L = 1 wk · Q = 100)'}</text>
-          <rect x="414" y="88" width="46" height="34" rx="8" fill="var(--chart-blue)"/>
-          <rect x="466" y="88" width="70" height="34" rx="8" fill="var(--chart-emerald)"/>
-          <text x="550" y="109" fill="var(--ink-primary)" font-size="11" font-family="var(--font-mono)">Avg: 150 units (−75%)</text>
-          <text x="414" y="156" fill="var(--ink-secondary)" font-size="12" font-family="var(--font-mono)">
-            ${step === 2 ? '1,296 km/wk · ₹18k Holding + ₹12k Rent' : 'HE: ₹27.12L vs Sea ₹33.48L'}
-          </text>
-          <text x="414" y="182" fill="var(--chart-emerald)" font-size="12" font-weight="700">
-            ${step === 2 ? 'Beats Direct (₹1.84L) & Milk Run (₹1.80L)' : 'ME: ₹25.02L (Flips to Air!)'}
-          </text>
-        </svg>`
+            ctx.fillStyle = P.ink; ctx.font = `700 14px ${P.sans}`; ctx.textAlign = 'left';
+            ctx.fillText(ln.label, 58, ln.y + 30);
+            ctx.fillStyle = ln.col; ctx.font = `700 13px ${P.mono}`; ctx.textAlign = 'right';
+            ctx.fillText(ln.stock, 780, ln.y + 30);
+
+            // Moving carrier across track
+            const trX0 = 60, trX1 = 740;
+            ctx.strokeStyle = P.grid; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(trX0, ln.y + 82); ctx.lineTo(trX1, ln.y + 82); ctx.stroke();
+            const px = lerp(trX0, trX1 - 96, (totalT * ln.spd) % 1);
+            roundRect(ctx, px, ln.y + 64, 96, 34, 10);
+            ctx.fillStyle = ln.col; ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = `700 11.5px ${P.mono}`; ctx.textAlign = 'center';
+            ctx.fillText(ln.badge, px + 48, ln.y + 85);
+          });
+        } else {
+          // Cross-Dock Hub O animation
+          const plants = [[85, 74, 'Plant P1'], [85, 190, 'Plant P2'], [85, 306, 'Plant P3']];
+          const stores = [[735, 74, 'Store R1'], [735, 190, 'Store R2'], [735, 306, 'Store R3']];
+          const hx = 410, hy = 190;
+          plants.forEach(([px, py, lb]) => {
+            drawFlowLine(ctx, px + 50, py, hx - 60, hy, 250, py, P.green, 2.5, totalT * 0.6, 2, P);
+            drawNode(ctx, px - 55, py - 28, 110, 56, lb, 'Inbound', '', P.blue, P.card, P.blue, P);
+          });
+          stores.forEach(([sx, sy, lb]) => {
+            drawFlowLine(ctx, hx + 60, hy, sx - 55, sy, 570, sy, P.green, 2.5, totalT * 0.6 + 0.3, 2, P);
+            drawNode(ctx, sx - 55, sy - 28, 110, 56, lb, 'Consolidated', '', P.green, P.card, P.green, P);
+          });
+          drawNode(ctx, hx - 74, hy - 54, 148, 108, 'Hub O', '1,296 km/wk', '₹164,784/yr WIN', P.green, P.successBg, P.green, P);
+        }
+      }
     },
 
     'anim-pert': {
-      title: 'PERT/CPM Forward-Backward Pass & Normal Tail (Session 15.1 Flagship)',
-      steps: [
-        { label: '1. AON Network & T_E', caption: 'Compute T_E = (a+4m+b)/6 for A(6), B(8), C(8), D(18), E(10), F(8), G(2), H(7).' },
-        { label: '2. Forward Pass (MAX at Merge)', caption: 'At merge node H (from F=40 & G=26), take MAX = 40 → Project Expected Duration = 47 days.' },
-        { label: '3. Backward Pass & Critical Path', caption: 'Critical Path A → B → D → F → H has Slack = 0; C-E-G carries 14 days of slack.' },
-        { label: '4. Critical Path SD & P(>45)', caption: 'Sum variances on CP ONLY → σ_CP = 3.50. Because 45 < 47, P(not finishing in 45) = 71.6%!' }
+      title: 'PERT Forward-Backward Pass & Normal Tail (Session 15.1)',
+      scenes: [
+        { label: 'Activity T_E', dur: 6.0, mood: 'neutral', voice: 'Step one converts three-point estimates into expected times T E for nodes A through H.', caption: 'Expected T_E computed via (a + 4m + b) / 6 for every task.' },
+        { label: 'Forward Pass MAX', dur: 6.5, mood: 'neutral', voice: 'During the forward pass, merge node H compares F at forty against G at twenty-six, taking the maximum of forty for a forty-seven-day project finish.', caption: 'Forward sweep locks project mean μ = 47 days (MAX = 40 at node H).' },
+        { label: 'Critical Path', dur: 6.8, mood: 'warn', voice: 'Tracing backward reveals A, B, D, F, H has zero slack—that is our critical path, while C-E-G has fourteen days slack.', caption: 'Critical Path A → B → D → F → H illuminates (Slack = 0; C-E-G = 14 slack).' },
+        { label: 'Normal Prob 71.6%', dur: 7.0, mood: 'good', voice: 'Summing variances strictly on the critical path yields standard deviation three point five zero. Finishing after forty-five days holds a seventy-one point six percent probability!', caption: 'Sum CP variances only → σ_CP = 3.50 → P(Duration > 45) = 71.6%!' }
       ],
-      render: (step) => {
-        const cpColor = step >= 2 ? 'var(--chart-rose)' : 'var(--chart-blue)';
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
         const nodes = [
-          { id: 'A', x: 32, y: 98, d: 6, es: 0, ef: 6, cp: true },
-          { id: 'B', x: 158, y: 42, d: 8, es: 6, ef: 14, cp: true },
-          { id: 'C', x: 158, y: 154, d: 8, es: 6, ef: 14, cp: false },
-          { id: 'D', x: 294, y: 42, d: 18, es: 14, ef: 32, cp: true },
-          { id: 'E', x: 294, y: 154, d: 10, es: 14, ef: 24, cp: false },
-          { id: 'F', x: 430, y: 42, d: 8, es: 32, ef: 40, cp: true },
-          { id: 'G', x: 430, y: 154, d: 2, es: 24, ef: 26, cp: false },
-          { id: 'H', x: 566, y: 98, d: 7, es: 40, ef: 47, cp: true }
+          { id: 'A', x: 34, y: 148, d: 6, es: 0, ef: 6, cp: true },
+          { id: 'B', x: 162, y: 74, d: 8, es: 6, ef: 14, cp: true },
+          { id: 'C', x: 162, y: 222, d: 8, es: 6, ef: 14, cp: false },
+          { id: 'D', x: 296, y: 74, d: 18, es: 14, ef: 32, cp: true },
+          { id: 'E', x: 296, y: 222, d: 10, es: 14, ef: 24, cp: false },
+          { id: 'F', x: 430, y: 74, d: 8, es: 32, ef: 40, cp: true },
+          { id: 'G', x: 430, y: 222, d: 2, es: 24, ef: 26, cp: false },
+          { id: 'H', x: 564, y: 148, d: 7, es: 40, ef: 47, cp: true }
         ];
-        const edges = [['A','B'],['A','C'],['B','D'],['C','E'],['D','F'],['E','G'],['F','H'],['G','H']];
         const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
-        return `
-          <svg class="anim-svg" viewBox="0 0 760 240" role="img" aria-label="PERT AON critical path network diagram">
-            ${edges.map(([u,v]) => {
-              const a = byId[u], b = byId[v];
-              const isCp = a.cp && b.cp && step >= 2;
-              return `<line x1="${a.x+92}" y1="${a.y+26}" x2="${b.x}" y2="${b.y+26}" stroke="${isCp ? cpColor : 'var(--border-strong)'}" stroke-width="${isCp ? 3 : 1.5}"/>`;
-            }).join('')}
-            ${nodes.map(n => `
-              <rect x="${n.x}" y="${n.y}" width="92" height="52" rx="10" fill="var(--bg-surface)" stroke="${n.cp && step >= 2 ? cpColor : 'var(--border-strong)'}" stroke-width="${n.cp && step >= 2 ? 2.5 : 1.5}"/>
-              <text x="${n.x+46}" y="${n.y+22}" text-anchor="middle" fill="var(--ink-primary)" font-size="13" font-weight="700">${n.id} (${n.d})</text>
-              <text x="${n.x+46}" y="${n.y+41}" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="var(--font-mono)">
-                ${step >= 1 ? `${n.es} → ${n.ef}` : 'T_E = ' + n.d}
-              </text>
-            `).join('')}
-            ${step === 3 ? `
-              <rect x="668" y="54" width="84" height="132" rx="12" fill="var(--feedback-success-bg)" stroke="var(--feedback-success-border)"/>
-              <text x="710" y="96" text-anchor="middle" fill="var(--feedback-success-ink)" font-size="11" font-weight="700">μ = 47</text>
-              <text x="710" y="118" text-anchor="middle" fill="var(--feedback-success-ink)" font-size="11" font-weight="700">σ = 3.50</text>
-              <text x="710" y="146" text-anchor="middle" fill="var(--feedback-success-ink)" font-size="11" font-weight="700">P(&gt;45)</text>
-              <text x="710" y="166" text-anchor="middle" fill="var(--feedback-success-ink)" font-size="13" font-weight="800" font-family="var(--font-mono)">71.6%</text>
-            ` : ''}
-          </svg>`;
+        const edges = [['A','B'],['A','C'],['B','D'],['C','E'],['D','F'],['E','G'],['F','H'],['G','H']];
+        const waveX = sceneIdx === 1 ? lerp(40, 660, easeInOut(sp)) : sceneIdx === 2 ? lerp(660, 40, easeInOut(sp)) : 700;
+
+        edges.forEach(([u, v]) => {
+          const a = byId[u], b = byId[v];
+          const isCp = a.cp && b.cp && sceneIdx >= 2;
+          const col = isCp ? P.rose : P.border;
+          if (isCp) {
+            drawFlowLine(ctx, a.x + 96, a.y + 32, b.x, b.y + 32, (a.x + 96 + b.x) / 2, (a.y + b.y) / 2 + 32, P.rose, 3.2, totalT * 0.7, 1, P);
+          } else {
+            ctx.beginPath(); ctx.moveTo(a.x + 96, a.y + 32); ctx.lineTo(b.x, b.y + 32);
+            ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.stroke();
+          }
+        });
+
+        nodes.forEach(n => {
+          const litForward = sceneIdx >= 1 && (sceneIdx > 1 || n.x <= waveX);
+          const isCp = n.cp && sceneIdx >= 2;
+          const col = isCp ? P.rose : litForward ? P.blue : P.border;
+          drawNode(ctx, n.x, n.y, 96, 66, `${n.id} (${n.d}d)`, litForward ? `${n.es} → ${n.ef}` : `T_E=${n.d}`, '', col, isCp ? P.errorBg : P.card, col, P);
+        });
+
+        if (sceneIdx === 3) {
+          roundRect(ctx, 680, 64, 134, 240, 16);
+          ctx.fillStyle = P.successBg; ctx.fill(); ctx.strokeStyle = P.green; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = P.green; ctx.font = `700 13px ${P.mono}`; ctx.textAlign = 'center';
+          ctx.fillText('μ_CP = 47', 747, 118);
+          ctx.fillText('σ_CP = 3.50', 747, 148);
+          ctx.fillText('Z = −0.57', 747, 184);
+          ctx.font = `800 17px ${P.mono}`;
+          ctx.fillText('P = 71.6%', 747, 232);
+        }
       }
     },
 
     'anim-toc': {
-      title: 'Theory of Constraints & Drum-Buffer-Rope (Practice Q8)',
-      steps: [
-        { label: '1. Identify Bottleneck', caption: 'Prep (120/hr) → Cooking (75/hr) → Packing (100/hr). Cooking caps total line output at 75/hr.' },
-        { label: '2. Non-Bottleneck Trap', caption: 'Boosting Prep to 150/hr adds ZERO throughput and stacks wasteful WIP queue in front of Cooking!' },
-        { label: '3. Elevate Constraint + Shift', caption: 'Elevating Cooking to 110/hr raises system output to 100/hr — now Packing becomes the new constraint.' }
+      title: 'Theory of Constraints & WIP Traffic Jam (Practice Q8)',
+      scenes: [
+        { label: 'Find Bottleneck', dur: 6.0, mood: 'neutral', voice: 'Prep feeds at one hundred twenty per hour, Cooking handles only seventy-five, and Packing does one hundred. Cooking dictates total restaurant output.', caption: 'Cooking (75/hr) bottlenecks the entire 120 → 75 → 100 service line.' },
+        { label: 'Non-Bottleneck Trap', dur: 6.5, mood: 'warn', voice: 'Watch what happens when you boost Prep to one hundred fifty per hour: work-in-process boxes pile into a red jam before Cooking while output stays frozen at seventy-five!', caption: 'Boosting non-bottleneck Prep to 150/hr stacks red WIP jams with ZERO gain!' },
+        { label: 'Elevate Cooking', dur: 7.0, mood: 'good', voice: 'Only elevating the Cooking constraint to one hundred ten clears the jam and lifts output thirty-three percent to one hundred per hour, shifting the bottleneck to Packing!', caption: 'Elevate Cooking (75 → 110) → system throughput surges to 100/hr (+33%)!' }
       ],
-      render: (step) => {
-        const caps = step === 0 ? [120, 75, 100] : step === 1 ? [150, 75, 100] : [120, 110, 100];
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        const caps = sceneIdx === 0 ? [120, 75, 100] : sceneIdx === 1 ? [150, 75, 100] : [120, 110, 100];
+        const bIdx = sceneIdx < 2 ? 1 : 2;
         const names = ['Preparation', 'Cooking', 'Packing'];
-        const bIdx = step <= 1 ? 1 : 2;
-        return `
-          <svg class="anim-svg" viewBox="0 0 760 240" role="img" aria-label="Theory of constraints bottleneck flow diagram">
-            ${names.map((nm, i) => {
-              const x = 44 + i * 240;
-              const isB = i === bIdx;
-              return `
-                <rect x="${x}" y="60" width="184" height="106" rx="14" fill="${isB ? 'var(--feedback-error-bg)' : 'var(--bg-surface)'}" stroke="${isB ? 'var(--chart-rose)' : 'var(--border-strong)'}" stroke-width="${isB ? 2.5 : 1.5}"/>
-                <text x="${x + 92}" y="94" text-anchor="middle" fill="var(--ink-primary)" font-size="14" font-weight="700">${nm}</text>
-                <text x="${x + 92}" y="122" text-anchor="middle" fill="${isB ? 'var(--chart-rose)' : 'var(--chart-blue)'}" font-size="16" font-weight="800" font-family="var(--font-mono)">${caps[i]} / hr</text>
-                <text x="${x + 92}" y="148" text-anchor="middle" fill="var(--ink-muted)" font-size="11">${isB ? 'BOTTLENECK (Drum)' : (i === 0 && step === 1 ? 'WIP Pile-up!' : 'Non-constraint')}</text>
-              `;
-            }).join('')}
-            <rect x="210" y="190" width="340" height="34" rx="17" fill="var(--feedback-success-bg)" stroke="var(--feedback-success-border)"/>
-            <text x="380" y="212" text-anchor="middle" fill="var(--feedback-success-ink)" font-size="12.5" font-weight="700" font-family="var(--font-mono)">
-              System Max Output: ${step <= 1 ? '75 units/hr' : '100 units/hr (+33%)'}
-            </text>
-          </svg>`;
+
+        // Moving conveyor track
+        ctx.strokeStyle = P.hairline; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(60, 175); ctx.lineTo(780, 175); ctx.stroke();
+
+        // Moving workpieces along conveyor; pile up before station 1 in Scene 1
+        for (let k = 0; k < 12; k++) {
+          let px;
+          if (sceneIdx === 1 && k % 2 === 1) {
+            px = 278 + ((k * 13) % 44) + Math.sin(totalT * 7 + k) * 3;
+          } else {
+            px = 60 + ((totalT * (sceneIdx === 2 ? 160 : 115) + k * 60) % 710);
+          }
+          ctx.fillStyle = (sceneIdx === 1 && px > 270 && px < 328) ? P.rose : P.blue;
+          ctx.beginPath(); ctx.arc(px, 175, 6.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        names.forEach((nm, i) => {
+          const x = 58 + i * 260;
+          const isB = i === bIdx;
+          const col = isB ? P.rose : P.blue;
+          drawNode(ctx, x, 92, 198, 128, nm, `${caps[i]} units / hr`,
+            isB ? 'BOTTLENECK (Drum)' : (i === 0 && sceneIdx === 1 ? 'WIP Overload!' : 'Non-Constraint'),
+            col, isB ? P.errorBg : P.card, col, P);
+        });
+
+        const outRate = Math.round(lerp(sceneIdx < 2 ? 75 : 75, sceneIdx === 2 ? 100 : 75, easeOut(sp)));
+        drawBadge(ctx, w / 2, 294,
+          `System Throughput: ${outRate} units/hr${sceneIdx === 2 ? ' (+33% · Constraint moved to Packing)' : ''}`,
+          sceneIdx === 2 ? P.successBg : sceneIdx === 1 ? P.errorBg : P.neutralBg,
+          sceneIdx === 2 ? P.green : sceneIdx === 1 ? P.rose : P.accent,
+          sceneIdx === 2 ? P.green : sceneIdx === 1 ? P.rose : P.accentText, P);
       }
     },
 
     'anim-circular': {
-      title: 'Reverse Logistics Disposition & Net Recovery Value (RMG Session 14)',
-      steps: [
-        { label: '1. Return & Early Inspection', caption: 'Uncertain returns enter fast Inspection & Grading to preserve remaining resale value.' },
-        { label: '2. NRV Disposition Routing', caption: 'Compare Net Recovery Value = Expected Resale − Recovery Costs across Restock, Repair, Refurbish, Remanufacture.' },
-        { label: '3. Smartphone Example (₹5,600)', caption: '₹8,000 resale − (₹400 transport + ₹200 test + ₹1,500 repair + ₹300 pack) = ₹5,600 NRV!' }
+      title: 'Reverse Logistics Grading & NRV Waterfall (RMG Session 14)',
+      scenes: [
+        { label: 'Scan & Grade', dur: 5.8, mood: 'neutral', voice: 'Returned items glide rapidly into early inspection so time-sensitive resale value does not decay.', caption: 'Fast gatekeeping & grading prevents steep electronics depreciation.' },
+        { label: 'Disposition Tracks', dur: 6.2, mood: 'neutral', voice: 'Returns route dynamically toward the disposition track yielding the highest Net Recovery Value.', caption: 'Compare NRV across Restock, Refurbish, Remanufacture, and Recycle.' },
+        { label: '₹5,600 NRV Check', dur: 7.0, mood: 'good', voice: 'From an eight-thousand-rupee resale phone, subtracting four hundred transport, two hundred inspection, fifteen hundred repair, and three hundred packaging yields plus five thousand six hundred rupees Net Recovery Value!', caption: '₹8,000 resale − ₹2,400 recovery costs = +₹5,600 Net Recovery Value!' }
       ],
-      render: (step) => `
-        <svg class="anim-svg" viewBox="0 0 760 240" role="img" aria-label="Reverse logistics disposition waterfall">
-          <rect x="28" y="80" width="176" height="84" rx="14" fill="var(--bg-surface)" stroke="var(--chart-blue)" stroke-width="2"/>
-          <text x="116" y="114" text-anchor="middle" fill="var(--ink-primary)" font-size="13" font-weight="700">Inspect & Grade</text>
-          <text x="116" y="136" text-anchor="middle" fill="var(--ink-muted)" font-size="11">Condition Check</text>
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        drawNode(ctx, 34, 134, 178, 108, 'Inspect & Grade', 'Laser Triage', 'Fast Turnaround', P.blue, P.card, P.blue, P);
 
-          ${[
-            { y: 24, t: 'Restock (Unopened)', v: 'Full Retail', c: 'var(--chart-emerald)' },
-            { y: 84, t: 'Refurbish (NRV > 0)', v: '₹5,600 Net', c: 'var(--chart-blue)' },
-            { y: 144, t: 'Remanufacture', v: 'OEM Spec', c: 'var(--chart-violet)' },
-            { y: 196, t: 'Recycle / Dispose', v: 'EPR Compliant', c: 'var(--ink-muted)' }
-          ].map((r, idx) => `
-            <line x1="206" y1="122" x2="292" y2="${r.y + 20}" stroke="${step >= 1 ? r.c : 'var(--border-hairline)'}" stroke-width="2"/>
-            <rect x="296" y="${r.y}" width="424" height="38" rx="10" fill="var(--bg-surface)" stroke="${step === 2 && idx === 1 ? 'var(--chart-emerald)' : 'var(--border-hairline)'}" stroke-width="${step === 2 && idx === 1 ? 2.5 : 1.2}"/>
-            <text x="316" y="${r.y + 24}" fill="var(--ink-primary)" font-size="12.5" font-weight="700">${r.t}</text>
-            <text x="698" y="${r.y + 24}" text-anchor="end" fill="${r.c}" font-size="12" font-family="var(--font-mono)" font-weight="700">${r.v}</text>
-          `).join('')}
-        </svg>`
+        // Moving scanner beam on box
+        const sy = 150 + (Math.sin(totalT * 4) * 0.5 + 0.5) * 60;
+        ctx.strokeStyle = P.green; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(50, sy); ctx.lineTo(194, sy); ctx.stroke();
+
+        const routes = [
+          { y: 42, t: 'Restock (Unopened)', v: 'Full Margin', c: P.green },
+          { y: 122, t: 'Refurbish (Winner)', v: 'NRV = +₹5,600', c: P.blue },
+          { y: 202, t: 'Remanufacture', v: 'OEM Spec', c: P.violet },
+          { y: 282, t: 'Recycle / EPR', v: 'Materials Only', c: P.muted }
+        ];
+        routes.forEach((r, idx) => {
+          const lit = sceneIdx >= 1;
+          if (lit && (sceneIdx === 1 || idx === 1)) {
+            drawFlowLine(ctx, 214, 188, 326, r.y + 28, 270, 188, r.c, 2.5, totalT * 0.65, 2, P);
+          } else {
+            ctx.beginPath(); ctx.moveTo(214, 188); ctx.lineTo(326, r.y + 28);
+            ctx.strokeStyle = P.hairline; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+          roundRect(ctx, 328, r.y, 476, 56, 12);
+          ctx.fillStyle = sceneIdx === 2 && idx === 1 ? P.successBg : P.card;
+          ctx.fill();
+          ctx.lineWidth = sceneIdx === 2 && idx === 1 ? 2.5 : 1.3;
+          ctx.strokeStyle = sceneIdx === 2 && idx === 1 ? P.green : P.hairline;
+          ctx.stroke();
+
+          ctx.fillStyle = P.ink; ctx.font = `700 13.5px ${P.sans}`; ctx.textAlign = 'left';
+          ctx.fillText(r.t, 348, r.y + 33);
+          ctx.fillStyle = r.c; ctx.font = `700 13px ${P.mono}`; ctx.textAlign = 'right';
+          ctx.fillText(r.v, 782, r.y + 33);
+        });
+      }
     },
 
     'anim-orientation': {
-      title: 'Structured Case-Solving Loop (Thesis → Framework → Trade-off)',
-      steps: [
-        { label: '1. Lead with 1-Line Thesis', caption: 'Open every exam answer with an unambiguous verdict so examiners immediately know your stance.' },
-        { label: '2. Apply Core Framework', caption: 'Map facts systematically onto course tools (Value Stick, RDE, ELM, SCQA/MECE).' },
-        { label: '3. Quantify Trade-Offs & Risks', caption: 'Support your verdict with unit numbers, assumptions, and Examiner\'s Eye edge checks.' }
+      title: 'Structured Exam Case Loop (Thesis → Framework → Rubric)',
+      scenes: [
+        { label: '1. 1-Line Thesis', dur: 5.5, mood: 'neutral', voice: 'Always lead your exam answer with a sharp one-line verdict so the grader immediately sees your recommendation.', caption: 'Start with a crisp one-line decision before writing any calculations.' },
+        { label: '2. Course Framework', dur: 5.5, mood: 'neutral', voice: 'Anchor the case cleanly in the exact framework from your syllabus.', caption: 'Map facts directly onto course Value Stick, RDE, ELM, or SCQA pillars.' },
+        { label: '3. Quant + Rubric', dur: 6.0, mood: 'good', voice: 'Back up your verdict with step-by-step numbers, business assumptions, and Examiner’s Eye trap checks.', caption: 'Close with sensitivity checks and full-credit interpretation.' }
       ],
-      render: (step) => `
-        <svg class="anim-svg" viewBox="0 0 760 200" role="img" aria-label="Structured case solving flow">
-          ${['1. 1-Line Thesis', '2. Core Framework', '3. Trade-offs & Rubric'].map((t, i) => {
-            const x = 40 + i * 240;
-            const active = i <= step;
-            return `
-              <rect x="${x}" y="54" width="200" height="92" rx="16" fill="${active ? 'var(--feedback-neutral-bg)' : 'var(--bg-surface)'}" stroke="${active ? 'var(--chart-blue)' : 'var(--border-hairline)'}" stroke-width="2"/>
-              <text x="${x + 100}" y="106" text-anchor="middle" fill="var(--ink-primary)" font-size="13.5" font-weight="700">${t}</text>
-            `;
-          }).join('')}
-        </svg>`
+      render(ctx, w, h, sceneIdx, sp, totalT, P) {
+        drawGridBg(ctx, w, h, P);
+        const cards = [
+          { t: '1. 1-Line Thesis', sub: 'Clear Verdict First', c: P.blue },
+          { t: '2. Course Framework', sub: 'Syllabus Structure', c: P.violet },
+          { t: '3. Quant + Rubric', sub: 'Numbers & Traps', c: P.green }
+        ];
+        cards.forEach((cd, i) => {
+          const x = 48 + i * 260;
+          const active = i === sceneIdx;
+          if (i < 2) drawFlowLine(ctx, x + 220, 188, x + 258, 188, x + 239, 174, active ? cd.c : P.border, 2.5, totalT * 0.7, 1, P);
+          drawNode(ctx, x, 118, 220, 140, cd.t, cd.sub, active ? 'ACTIVE STEP' : i < sceneIdx ? 'COMPLETE' : 'NEXT',
+            active ? cd.c : P.hairline, active ? P.neutralBg : P.card, cd.c, P);
+        });
+      }
     }
   };
 
-  const instances = new Map();
-
-  function mount(container, visualId) {
-    const spec = SPECS[visualId] || SPECS['anim-orientation'];
-    const id = 'anim_' + Math.random().toString(36).slice(2, 8);
-    const state = { step: 0, playing: false, speed: 1, timer: null };
-    instances.set(id, { spec, state, container });
-
-    function draw() {
-      const s = spec.steps[state.step];
-      container.innerHTML = `
-        <div class="anim-stage" data-anim-id="${id}">
-          <div class="anim-toolbar">
-            <div>
-              <span class="micro-label">Interactive Visual · Step ${state.step + 1} of ${spec.steps.length}</span>
-              <strong>${spec.title}</strong>
-            </div>
-            <div class="anim-controls">
-              <button type="button" class="pill-btn pill-btn-primary" data-act="play" aria-label="${state.playing ? 'Pause animation' : 'Play animation'}">
-                ${state.playing ? '⏸ Pause' : '▶ Play'}
-              </button>
-              <button type="button" class="pill-btn" data-act="prev" aria-label="Step backward">◀</button>
-              <button type="button" class="pill-btn" data-act="next" aria-label="Step forward">▶</button>
-              <button type="button" class="pill-btn" data-act="reset" aria-label="Reset animation">↺ Reset</button>
-              <button type="button" class="pill-btn mono" data-act="speed" aria-label="Toggle animation speed">${state.speed}x</button>
-            </div>
-          </div>
-          <div class="anim-canvas-wrap">${spec.render(state.step)}</div>
-          <div class="anim-caption"><strong>${s.label}:</strong> ${s.caption}</div>
-        </div>`;
-
-      container.querySelector('[data-act="play"]').onclick = () => togglePlay();
-      container.querySelector('[data-act="prev"]').onclick = () => { stop(); state.step = (state.step - 1 + spec.steps.length) % spec.steps.length; draw(); };
-      container.querySelector('[data-act="next"]').onclick = () => { stop(); state.step = (state.step + 1) % spec.steps.length; draw(); };
-      container.querySelector('[data-act="reset"]').onclick = () => { stop(); state.step = 0; draw(); };
-      container.querySelector('[data-act="speed"]').onclick = () => {
-        state.speed = state.speed === 1 ? 1.5 : state.speed === 1.5 ? 0.5 : 1;
-        if (state.playing) { stop(); start(); } else draw();
-      };
-    }
-
-    function stop() {
-      state.playing = false;
-      if (state.timer) { clearInterval(state.timer); state.timer = null; }
-    }
-    function start() {
-      if (reducedMotion) {
-        state.playing = false;
-        state.step = (state.step + 1) % spec.steps.length;
-        draw();
-        return;
-      }
-      state.playing = true;
-      draw();
-      state.timer = setInterval(() => {
-        state.step = (state.step + 1) % spec.steps.length;
-        draw();
-      }, Math.round(2400 / state.speed));
-    }
-    function togglePlay() {
-      if (state.playing) { stop(); draw(); } else start();
-    }
-
-    draw();
+  // ---------------- Video Controller Registry & Cleanup ----------------
+  const activePlayers = new Set();
+  function stopAll() {
+    cancelSpeech();
+    for (const p of activePlayers) p.destroy();
+    activePlayers.clear();
   }
 
-  return { mount };
+  function mount(container, visualId) {
+    stopAll();
+    const spec = SPECS[visualId] || SPECS['anim-orientation'];
+    const totalDur = spec.scenes.reduce((a, s) => a + s.dur, 0);
+    const sceneStarts = [];
+    let acc = 0;
+    for (const s of spec.scenes) { sceneStarts.push(acc); acc += s.dur; }
+
+    const st = {
+      playing: false,
+      voiceOn: true,
+      speed: 1,
+      t: 0,
+      lastTs: 0,
+      rafId: null,
+      lastSpokenScene: -1,
+      speechBusy: false,
+      destroyed: false
+    };
+
+    container.innerHTML = `
+      <div class="anim-stage video-stage">
+        <div class="anim-toolbar">
+          <div>
+            <span class="micro-label" data-v-kicker>Animated Explainer Video · Scene 1 of ${spec.scenes.length}</span>
+            <strong>${spec.title}</strong>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="pill-btn pill-btn-primary" data-v-play aria-label="Play animated video with voice">▶ Play Video</button>
+            <button type="button" class="pill-btn pill-btn-accent" data-v-voice aria-pressed="true" aria-label="Toggle voice narration">🔊 Voice On</button>
+            <button type="button" class="pill-btn" data-v-prev aria-label="Previous scene">◀</button>
+            <button type="button" class="pill-btn" data-v-next aria-label="Next scene">▶</button>
+            <button type="button" class="pill-btn" data-v-reset aria-label="Reset video">↺</button>
+            <button type="button" class="pill-btn mono" data-v-speed aria-label="Toggle playback speed">1x</button>
+            <button type="button" class="pill-btn" data-v-fs aria-label="Toggle fullscreen">⛶</button>
+          </div>
+        </div>
+        <div class="anim-canvas-wrap">
+          <canvas class="anim-video-canvas" width="840" height="380" role="img" aria-label="${spec.title} animated diagram"></canvas>
+        </div>
+        <div class="video-controls-bar">
+          <div class="video-chapters" role="group" aria-label="Video scenes">
+            ${spec.scenes.map((sc, i) => `<button type="button" class="chip ${i === 0 ? 'active' : ''}" data-v-scene="${i}">${i + 1}. ${sc.label}</button>`).join('')}
+          </div>
+          <div class="video-scrubber-row">
+            <input type="range" min="0" max="1000" value="0" class="video-scrubber" data-v-scrub aria-label="Scrub video timeline">
+            <span class="mono video-time" data-v-time>0:00 / 0:${String(Math.round(totalDur)).padStart(2, '0')}</span>
+          </div>
+        </div>
+        <div class="anim-caption video-subtitles" data-v-sub>
+          <span class="sub-dot" aria-hidden="true"></span>
+          <span data-v-sub-text><strong>${spec.scenes[0].label}:</strong> ${spec.scenes[0].caption}</span>
+        </div>
+      </div>`;
+
+    const stage = container.querySelector('.video-stage');
+    const canvas = container.querySelector('.anim-video-canvas');
+    const ctx = canvas.getContext('2d');
+    const btnPlay = container.querySelector('[data-v-play]');
+    const btnVoice = container.querySelector('[data-v-voice]');
+    const btnSpeed = container.querySelector('[data-v-speed]');
+    const scrub = container.querySelector('[data-v-scrub]');
+    const timeEl = container.querySelector('[data-v-time]');
+    const kickerEl = container.querySelector('[data-v-kicker]');
+    const subTextEl = container.querySelector('[data-v-sub-text]');
+    const chapBtns = Array.from(container.querySelectorAll('[data-v-scene]'));
+
+    // Scale backing store cleanly for sharp Retina lines without blurring
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = 840 * dpr;
+    canvas.height = 380 * dpr;
+
+    function sceneAt(t) {
+      for (let i = spec.scenes.length - 1; i >= 0; i--) {
+        if (t >= sceneStarts[i] - 0.001) {
+          const s = spec.scenes[i];
+          return { idx: i, frac: clamp((t - sceneStarts[i]) / s.dur) };
+        }
+      }
+      return { idx: 0, frac: 0 };
+    }
+
+    function updateUi(sIdx) {
+      const s = spec.scenes[sIdx];
+      kickerEl.textContent = `${st.playing ? 'Playing Video' : 'Animated Video'} · Scene ${sIdx + 1} of ${spec.scenes.length}`;
+      subTextEl.innerHTML = `<strong>${s.label}:</strong> ${s.caption}`;
+      chapBtns.forEach((b, i) => b.classList.toggle('active', i === sIdx));
+      scrub.value = Math.round((st.t / totalDur) * 1000);
+      const cSec = Math.floor(st.t);
+      const tSec = Math.round(totalDur);
+      timeEl.textContent = `0:${String(cSec).padStart(2, '0')} / 0:${String(tSec).padStart(2, '0')}`;
+      stage.classList.toggle('is-speaking', st.playing && st.voiceOn);
+    }
+
+    function triggerSceneAudio(sIdx) {
+      if (st.lastSpokenScene === sIdx) return;
+      st.lastSpokenScene = sIdx;
+      const sc = spec.scenes[sIdx];
+      if (!st.voiceOn) return;
+      SoundEngine.chime(sc.mood);
+      st.speechBusy = true;
+      speakText(sc.voice, st.speed, () => { st.speechBusy = false; });
+    }
+
+    function renderOnce() {
+      const P = getPalette();
+      const { idx, frac } = sceneAt(st.t);
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      spec.render(ctx, 840, 380, idx, reducedMotion ? 0.85 : frac, st.t, P);
+      ctx.restore();
+      updateUi(idx);
+    }
+
+    function tick(now) {
+      if (st.destroyed) return;
+      if (!st.lastTs) st.lastTs = now;
+      const dt = Math.min(0.1, (now - st.lastTs) / 1000);
+      st.lastTs = now;
+
+      if (st.playing && !reducedMotion) {
+        const before = sceneAt(st.t);
+        const endOfScene = sceneStarts[before.idx] + spec.scenes[before.idx].dur;
+        const nextT = st.t + dt * st.speed;
+
+        // Hold gently near scene boundary if speech narration is still finishing a sentence
+        if (st.voiceOn && st.speechBusy && nextT >= endOfScene - 0.12 && window.speechSynthesis?.speaking) {
+          st.t = endOfScene - 0.12;
+        } else {
+          st.t = nextT;
+        }
+
+        if (st.t >= totalDur) {
+          st.t = totalDur;
+          renderOnce();
+          pause();
+          return;
+        }
+        const after = sceneAt(st.t);
+        if (after.idx !== st.lastSpokenScene) triggerSceneAudio(after.idx);
+      }
+
+      renderOnce();
+      if (st.playing) st.rafId = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (st.t >= totalDur - 0.05) st.t = 0;
+      st.playing = true;
+      st.lastTs = 0;
+      btnPlay.textContent = '⏸ Pause';
+      btnPlay.setAttribute('aria-label', 'Pause animated video');
+      const cur = sceneAt(st.t);
+      st.lastSpokenScene = -1;
+      triggerSceneAudio(cur.idx);
+      if (st.rafId) cancelAnimationFrame(st.rafId);
+      st.rafId = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      st.playing = false;
+      st.speechBusy = false;
+      cancelSpeech();
+      btnPlay.textContent = '▶ Play Video';
+      btnPlay.setAttribute('aria-label', 'Play animated video with voice');
+      if (st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = null; }
+      renderOnce();
+    }
+
+    function jumpScene(idx, andPlay = true) {
+      const safe = ((idx % spec.scenes.length) + spec.scenes.length) % spec.scenes.length;
+      st.t = sceneStarts[safe] + (andPlay ? 0.02 : spec.scenes[safe].dur * 0.72);
+      st.lastSpokenScene = -1;
+      if (andPlay) {
+        play();
+      } else {
+        pause();
+        if (st.voiceOn) triggerSceneAudio(safe);
+        renderOnce();
+      }
+    }
+
+    btnPlay.onclick = () => (st.playing ? pause() : play());
+    btnVoice.onclick = () => {
+      st.voiceOn = !st.voiceOn;
+      btnVoice.setAttribute('aria-pressed', String(st.voiceOn));
+      btnVoice.textContent = st.voiceOn ? '🔊 Voice On' : '🔇 Muted';
+      if (!st.voiceOn) cancelSpeech();
+      else if (st.playing) { st.lastSpokenScene = -1; triggerSceneAudio(sceneAt(st.t).idx); }
+      updateUi(sceneAt(st.t).idx);
+    };
+    container.querySelector('[data-v-prev]').onclick = () => jumpScene(sceneAt(st.t).idx - 1, st.playing);
+    container.querySelector('[data-v-next]').onclick = () => jumpScene(sceneAt(st.t).idx + 1, st.playing);
+    container.querySelector('[data-v-reset]').onclick = () => { st.t = 0; st.lastSpokenScene = -1; pause(); };
+    btnSpeed.onclick = () => {
+      st.speed = st.speed === 1 ? 1.25 : st.speed === 1.25 ? 1.5 : st.speed === 1.5 ? 0.75 : 1;
+      btnSpeed.textContent = `${st.speed}x`;
+    };
+    container.querySelector('[data-v-fs]').onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else stage.requestFullscreen?.().catch(() => {});
+    };
+    chapBtns.forEach(b => { b.onclick = () => jumpScene(Number(b.dataset.vScene), true); });
+    scrub.oninput = () => {
+      st.t = (Number(scrub.value) / 1000) * totalDur;
+      st.lastSpokenScene = sceneAt(st.t).idx;
+      cancelSpeech();
+      renderOnce();
+    };
+
+    // Start at hero frame 0.68 of Scene 1 so preview never looks blank, then Play animates smoothly from 0:00
+    st.t = Math.min(sceneStarts[0] + spec.scenes[0].dur * 0.65, totalDur);
+    renderOnce();
+
+    // Redraw immediately when user switches theme
+    const obs = new MutationObserver(() => renderOnce());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    activePlayers.add({
+      destroy() {
+        st.destroyed = true;
+        if (st.rafId) cancelAnimationFrame(st.rafId);
+        obs.disconnect();
+      }
+    });
+  }
+
+  return { mount, stopAll };
 })();
