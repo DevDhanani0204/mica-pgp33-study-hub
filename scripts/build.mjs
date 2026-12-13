@@ -222,6 +222,7 @@ function renderTopicPreHtml(c, sub, t) {
         <p class="topic-subtitle">${esc(t.subtitle)}</p>
       </header>
       ${t.startFromZero?.analogy ? `<div class="baseline-card"><p><strong>Start From Zero:</strong> ${fmtPre(t.startFromZero.analogy)}</p></div>` : ''}
+      ${t.videoSetup?.question ? `<div class="video-context-brief"><p><strong>${esc(t.videoSetup.title || 'Problem Setup')}:</strong> ${fmtPre(t.videoSetup.story || '')} — <em>${fmtPre(t.videoSetup.question)}</em></p></div>` : ''}
       <div class="feynman-callout"><p>${fmtPre(con.feynmanHook)}</p></div>
       ${(con.sections || []).map(s => `
         <section class="section-card">

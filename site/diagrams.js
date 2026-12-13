@@ -216,10 +216,80 @@ window.StudyDiagrams = (function () {
     ctx.restore();
   }
 
+  function drawProblemIntro(ctx, w, h, intro, sp, totalT, P) {
+    drawGridBg(ctx, w, h, P);
+    roundRect(ctx, 38, 22, w - 76, h - 44, 18);
+    ctx.fillStyle = P.card;
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = P.accent;
+    ctx.stroke();
+
+    drawBadge(ctx, w / 2, 52, 'BEFORE WE SOLVE · MEET THE QUESTION & GIVEN NUMBERS', P.neutralBg, P.accent, P.accentText, P);
+
+    ctx.fillStyle = P.ink;
+    ctx.font = `700 17px ${P.sans}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(intro.heading, 64, 94);
+
+    ctx.font = `500 13.5px ${P.sans}`;
+    const lines = intro.lines || [];
+    let y = 126;
+    lines.forEach((ln, i) => {
+      const a = clamp((sp - i * 0.14) / 0.28);
+      if (a <= 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = easeOut(a);
+      const slideX = (1 - easeOut(a)) * 18;
+      ctx.fillStyle = P.green;
+      ctx.beginPath();
+      ctx.arc(72 + slideX, y - 4, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = P.ink2;
+      ctx.fillText(ln, 86 + slideX, y);
+      ctx.restore();
+      y += 28;
+    });
+
+    const qAlpha = clamp((sp - 0.45) / 0.35);
+    if (qAlpha > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = easeOut(qAlpha);
+      roundRect(ctx, 64, h - 98, w - 128, 56, 12);
+      ctx.fillStyle = P.successBg;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = P.green;
+      ctx.stroke();
+      ctx.fillStyle = P.green;
+      ctx.font = `700 11.5px ${P.mono}`;
+      ctx.fillText('QUESTION TO SOLVE', 80, h - 78);
+      ctx.fillStyle = P.ink;
+      ctx.font = `700 13.5px ${P.sans}`;
+      ctx.fillText(intro.question, 80, h - 56);
+      ctx.restore();
+    }
+  }
+
   // ---------------- 11 Choreographed Animated Video Specs ----------------
   const SPECS = {
     'anim-decoupling': {
-      title: 'Decoupling Point & Warehouse Pooling (Studio Session 1)',
+      title: 'Cold-Coffee Distribution: Direct Push vs Decoupling Hub',
+      intro: {
+        label: 'The Question',
+        dur: 7.4,
+        mood: 'neutral',
+        heading: 'Problem Setup: Cold-Coffee Flavors P1 & P2 Across Markets D1 & D2',
+        lines: [
+          'Factory ships 240 perishable bottles: Price ₹20, Cost ₹15 (₹5 sold / −₹15 spoiled)',
+          'Expected forecast: 60 P1 + 60 P2 at Market D1, and 60 P1 + 60 P2 at Market D2',
+          'Real swings turn unpredictable: Scenario A (80/40) or Scenario B (100/20)',
+          'Option: Rent 1 shared Decoupling Hub in the middle for ₹400/period'
+        ],
+        question: 'Can paying ₹400 for one central Pull warehouse turn losses into profit?',
+        voice: 'First, meet the question we are solving. A cold-coffee factory makes two perishable flavors P1 and P2, earning twenty rupees revenue on fifteen rupees cost. Forecast demand is sixty-sixty per market, but real orders swing randomly. Should it ship blind directly, or pay four hundred rupees for one shared warehouse?',
+        caption: 'Question Setup: 240 perishable bottles, 2 markets, random flavor swings vs ₹400 central hub.'
+      },
       scenes: [
         {
           label: 'Direct Push',
@@ -305,6 +375,21 @@ window.StudyDiagrams = (function () {
 
     'anim-bullwhip': {
       title: 'Bullwhip Effect Amplification & POS Remedy (Lee et al., 1997)',
+      intro: {
+        label: 'The Question',
+        dur: 7.2,
+        mood: 'neutral',
+        heading: 'Problem Setup: 4-Stage Retail Supply Chain Ordering Game',
+        lines: [
+          'At the store checkout, customer buying stays calm around 100 units/week (±5%)',
+          'Retailer orders from Wholesaler, and Wholesaler orders from Factory weekly',
+          'No stage shares live checkout numbers—each reacts only to orders below it',
+          'Trade promotions + batching + rationing distort signals upward'
+        ],
+        question: 'Why does ±5% shopper demand become ±70% factory chaos—and how do we stop it?',
+        voice: 'Before looking at curves, meet the supply chain setup. Store shoppers buy a steady one hundred bottles every week, varying just five percent. Yet by the time orders reach the factory, factories see huge seventy-percent swings. Let us watch why this game of telephone breaks—and how live point-of-sale data fixes it.',
+        caption: 'Question Setup: Steady ±5% retail demand vs 4 disconnected ordering tiers.'
+      },
       scenes: [
         { label: 'Retail POS', dur: 6.4, mood: 'neutral', voice: 'Think of one supply chain like a game of telephone from store shelf back to factory. At the checkout counter, shopper demand stays calm, varying only plus or minus five percent.', caption: 'Consumer demand stays smooth around 100 units/week (±5% ripple).' },
         { label: 'Order Batching', dur: 6.2, mood: 'neutral', voice: 'Weekly order batching and local forecast updates stretch those gentle ripples into twenty-five percent swings upstream.', caption: 'Batching and rolling forecasts magnify variance at Retailer and Wholesaler.' },
@@ -379,6 +464,21 @@ window.StudyDiagrams = (function () {
 
     'anim-forecasting': {
       title: 'Exponential Smoothing Race (α = 0.2 vs α = 0.7)',
+      intro: {
+        label: 'The Question',
+        dur: 7.2,
+        mood: 'neutral',
+        heading: 'Problem Setup: Weekly Demand Jumps +40 Overnight at Week 4',
+        lines: [
+          'Formula: New Forecast = Old Forecast + α × (Last Actual − Last Forecast)',
+          'Weeks 1 to 3 sit quietly near 100 units/week (Actuals: 100, 102, 98)',
+          'In Week 4, real neighborhood demand leaps +40 units/week (140, 142, 138)',
+          'We test conservative α = 0.2 (20% weight) against aggressive α = 0.7 (70%)'
+        ],
+        question: 'Which smoothing factor α reacts faster to a shift without panicking at noise?',
+        voice: 'Meet the forecasting problem before comparing lines. Sales sit calmly near one hundred units for three weeks, then permanently jump by forty units in week four. We start both forecasts at one hundred and pit cautious alpha zero point two against fast alpha zero point seven.',
+        caption: 'Question Setup: Sales ~100 for 3 wks → +40 shift at t=4; testing α = 0.2 vs α = 0.7.'
+      },
       scenes: [
         { label: 'Quiet Periods', dur: 6.2, mood: 'neutral', voice: 'Imagine trying to guess next week sales so you neither starve shelves nor waste stock. During quiet weeks near one hundred units, both low alpha zero point two and high alpha zero point seven track steadily.', caption: 'Steady baseline (t = 1..3): both smoothing factors track ~100 calmly.' },
         { label: 'Demand Jump +40', dur: 6.2, mood: 'warn', voice: 'Suddenly actual demand leaps to one hundred forty at period four, creating an immediate forty-unit forecast miss.', caption: 'Period 4 step jump (+40): error e = A − F sparks corrective adjustment.' },
@@ -472,12 +572,27 @@ window.StudyDiagrams = (function () {
     },
 
     'anim-aggplan': {
-      title: 'S&OP Chase vs Level Shortage Trap (Practice Q3)',
+      title: 'Home-Appliance Aggregate Planning (Chase vs Level Strategies)',
+      intro: {
+        label: 'The Question',
+        dur: 7.8,
+        mood: 'neutral',
+        heading: 'Problem Setup: Home-Appliance Plant (July – September Workforce Plan)',
+        lines: [
+          'Demand Forecast: July = 200 units  |  August = 260 Peak  |  September = 180 units',
+          'Starting staff = 9 workers (0 opening stock); Each worker makes 20 units/month',
+          'Exact workers needed monthly: July = 10  |  August = 13  |  September = 9',
+          'Cost Rates: Hiring = ₹2,800/worker  |  Layoff = ₹2,200/worker  |  Hold = ₹90/unit/mo'
+        ],
+        question: 'Compare (a) Chase (9→10→13→9), (b) Level 11 workers, and (c) Level 12 workers!',
+        voice: 'First, understand the full problem before any numbers move. A home-appliance plant begins July with nine workers and zero stock; each worker builds twenty units monthly. Forecast demand is two hundred in July, peaks at two hundred sixty in August, then dips to one hundred eighty. Hiring costs twenty-eight hundred, layoffs cost twenty-two hundred, and monthly storage costs ninety rupees per unit. Let us test Chase against steady eleven and twelve-worker Level plans.',
+        caption: 'Question Setup: 9 staff (20/mo) facing 200→260→180 demand; Hire ₹2.8k, Layoff ₹2.2k, Hold ₹90.'
+      },
       scenes: [
-        { label: 'Monthly Demand', dur: 6.2, mood: 'neutral', voice: 'Imagine scheduling factory staff for seasonal waves without blowing budget. Demand climbs from two hundred in July to a two hundred sixty August peak, then cools to one hundred eighty.', caption: 'Forecast profile: July 200 → August 260 Peak → September 180.' },
-        { label: 'Chase (₹20,000)', dur: 6.2, mood: 'neutral', voice: 'Chase varies hiring and firing from ten to thirteen back to nine workers so output matches demand at zero stock.', caption: 'Chase matches demand exactly (0 inventory) via ₹20,000 hire/layoff spend.' },
-        { label: 'Level 11 Trap', dur: 6.8, mood: 'warn', voice: 'Careful! At eleven steady workers making two hundred twenty monthly, July surplus only covers two hundred forty in August, leaving a minus twenty shortage!', caption: 'TRAP: 11 workers builds +20 in July, still hits −20 SHORTAGE in August!' },
-        { label: 'Level 12 Fix', dur: 6.8, mood: 'good', voice: 'Adding just one worker to reach twelve level staff makes two hundred forty units monthly, clearing August with zero shortages for seventeen thousand four hundred rupees.', caption: '12 Level workers clears August cleanly at ₹17,400, beating Chase by ₹2,600!' }
+        { label: 'Monthly Demand', dur: 6.0, mood: 'neutral', voice: 'On the chart, demand starts at two hundred in July, jumps to two hundred sixty in August, and settles back to one hundred eighty in September.', caption: 'Forecast bars: July 200 → August 260 Peak → September 180.' },
+        { label: 'Chase (₹20,000)', dur: 6.4, mood: 'neutral', voice: 'Under Chase, you adjust staffing monthly from nine to ten, thirteen, then nine—paying four hires and four layoffs totaling twenty thousand rupees with zero warehouse stock.', caption: 'Chase matches demand every month (4 hires + 4 layoffs = ₹20,000, zero inventory).' },
+        { label: 'Level 11 Trap', dur: 6.8, mood: 'warn', voice: 'Careful with Level eleven workers making two hundred twenty monthly! July builds twenty spare units, so August delivers only two hundred forty—falling twenty units short!', caption: 'TRAP: 11 steady workers hits a −20 SHORTAGE in August despite ₹9,200 spend!' },
+        { label: 'Level 12 vs Chase', dur: 7.0, mood: 'good', voice: 'Stepping up to twelve steady workers makes two hundred forty monthly: hiring three costs eight thousand four hundred, plus one hundred forty unit-months held equals twenty-one thousand—meaning Chase wins at twenty thousand rupees!', caption: '12 Level workers holds 40+20+80 = 140 units → ₹21,000 total. Chase wins at ₹20,000!' }
       ],
       render(ctx, w, h, sceneIdx, sp, totalT, P) {
         drawGridBg(ctx, w, h, P);
@@ -527,7 +642,7 @@ window.StudyDiagrams = (function () {
 
         drawBadge(ctx, w / 2, 36,
           sceneIdx === 0 ? '■ Demand Profile' : sceneIdx === 1 ? 'Chase Plan: 10→13→9 Workers · Cost = ₹20,000'
-          : sceneIdx === 2 ? 'Level 11 Workers (220/mo) → August Stockout!' : 'Level 12 Workers (240/mo) → 0 Shortage · ₹17,400 Total',
+          : sceneIdx === 2 ? 'Level 11 Workers (220/mo) → August Stockout!' : 'Level 12 = ₹21,000 total → Chase Wins at ₹20,000!',
           sceneIdx === 2 ? P.errorBg : sceneIdx === 3 ? P.successBg : P.neutralBg,
           sceneIdx === 2 ? P.rose : sceneIdx === 3 ? P.green : P.accent,
           sceneIdx === 2 ? P.rose : sceneIdx === 3 ? P.green : P.accentText, P);
@@ -536,6 +651,21 @@ window.StudyDiagrams = (function () {
 
     'anim-eoq': {
       title: 'EOQ Sawtooth Stock Cycle & Cost Cross-Over',
+      intro: {
+        label: 'The Question',
+        dur: 7.2,
+        mood: 'neutral',
+        heading: 'Problem Setup: Balancing Fixed Ordering Cost (S) vs Carrying Cost (H)',
+        lines: [
+          'Every time an order arrives, stock jumps up to Q units and sells down steadily to 0',
+          'Ordering tiny lots often lowers storage space, but triggers constant PO fees (D/Q × S)',
+          'Ordering huge batches rarely cuts PO fees, but bloats shelf & capital cost (Q/2 × H)',
+          'Inputs needed: Annual Demand D, Fixed Cost/Order S, Unit Holding Cost H = i × C'
+        ],
+        question: 'What exact lot size Q* balances both curves at the lowest possible annual cost?',
+        voice: 'Before seeing the curves cross, understand the question EOQ solves. Whenever a warehouse buys steady inventory, small frequent orders multiply delivery paperwork, while giant orders freeze cash on dusty shelves. Let us find the exact order size Q star where both annual costs meet at a minimum.',
+        caption: 'Question Setup: Steady demand sawtooth trade-off between Ordering Cost and Holding Cost.'
+      },
       scenes: [
         { label: 'Sawtooth Cycle', dur: 6.8, mood: 'neutral', voice: 'Think of filling your pantry: buy giant packs rarely to save delivery trips, or buy small packs daily to save shelf space. Here each order tops stock to Q and steady demand drains it cleanly to zero.', caption: 'Live sawtooth cycle: Q arrives cleanly at zero → average cycle stock = Q / 2.' },
         { label: 'OC vs HC Curve', dur: 6.5, mood: 'neutral', voice: 'Too-small orders send ordering costs sky-high, while oversized orders bloat carrying costs linearly.', caption: 'Ordering Cost (D·S/Q) drops with Q while Holding Cost (Q·H/2) climbs steadily.' },
@@ -622,6 +752,21 @@ window.StudyDiagrams = (function () {
 
     'anim-riskpool': {
       title: 'Safety Stock Bell Curve & √n Risk Pooling',
+      intro: {
+        label: 'The Question',
+        dur: 7.4,
+        mood: 'neutral',
+        heading: 'Problem Setup: 4 Regional Warehouses vs 1 Central Hub (95% Service)',
+        lines: [
+          'Each of 4 regional warehouses faces uncertain weekly demand (σ = 250 units/week)',
+          'Supplier replenishment lead time L = 3 weeks; Target Cycle Service = 95% (z = 1.645)',
+          'Formula per site: Safety Stock = z × σ × √L = 1.645 × 250 × √3 ≈ 712 units/site',
+          'Alternative: Consolidate all 4 regional buffers into 1 Central National Warehouse'
+        ],
+        question: 'If regional demands vary independently, how much safety stock vanishes when pooled?',
+        voice: 'Let us set up the warehouse pooling question first. An online brand runs four separate regional hubs, each facing weekly uncertainty of two hundred fifty units across a three-week delivery lag. To stay ninety-five percent stocked, each warehouse needs seven hundred twelve buffer units. What happens when we combine all four into one central hub?',
+        caption: 'Question Setup: 4 hubs × 712 SS units (σ=250, L=3, z=1.645) vs 1 Pooled Hub.'
+      },
       scenes: [
         { label: '4 Isolated Hubs', dur: 6.6, mood: 'neutral', voice: 'Imagine four neighborhood bakeries each keeping spare emergency flour for a busy weekend. Alone, each hub holds seven hundred twelve buffer units to guarantee ninety-five percent service.', caption: 'Each regional hub buffers independently: σ = 250/wk over 3 weeks.' },
         { label: '2,849 Total Buffer', dur: 6.0, mood: 'warn', voice: 'Stacking four isolated buffers creates two thousand eight hundred forty-nine total units of safety stock.', caption: 'Linear decentralized sum: 4 × 712 = 2,849 buffer units locked in stock.' },
@@ -689,6 +834,21 @@ window.StudyDiagrams = (function () {
 
     'anim-transport': {
       title: 'Sea vs Air Pipeline Stock & Cross-Dock Hub O',
+      intro: {
+        label: 'The Question',
+        dur: 7.4,
+        mood: 'neutral',
+        heading: 'Problem Setup: Mode Speed (Sea vs Air) & 3-Plant Cross-Dock Hub O',
+        lines: [
+          'Part A (Mode): Ex-Works buyers own inventory on the move—4-wk Sea (Q=400) vs 1-wk Air (Q=100)',
+          'Part B (Network): Plants A, B, C supply 100 units/wk each to Markets X, Y, Z (300/truck)',
+          'Transport = ₹2/km | Goods = ₹200/unit (20% holding = ₹40/yr) | Hub O rent = ₹12,000/yr',
+          'Compare Direct point-to-point (3,744 km/cycle) vs Cross-Docking weekly via Hub O'
+        ],
+        question: 'When does paying extra for Air freight or Hub O rent actually cut TOTAL supply cost?',
+        voice: 'Let us frame the two logistics problems shown here. First, when you buy goods at the factory gate, every week spent sitting on a slow ocean ship ties up your capital. Second, three factories supplying three cities either run nine separate routes every three weeks or pool weekly loads through central Cross-Dock Hub O.',
+        caption: 'Question Setup: Ex-Works pipeline stock trade-off + 3×3 Cross-Docking network design.'
+      },
       scenes: [
         { label: '4-Wk Sea Pipeline', dur: 6.8, mood: 'warn', voice: 'Every week a shipment sits at sea is money frozen inside moving boxes. Under slow four-week sea freight, you hold six hundred units in transit and cycle inventory before it ever sells.', caption: 'Slow 4-wk Sea freight drags 400 in-transit + 200 cycle units = 600 avg stock.' },
         { label: '1-Wk Air Speed', dur: 6.5, mood: 'good', voice: 'Switching to one-week air cuts pipeline and safety stock by seventy-five percent, flipping total cost in favor of air for High and Medium gear!', caption: '1-wk Air slashes avg stock 600 → 150 and beats Sea on High & Medium value!' },
@@ -742,7 +902,22 @@ window.StudyDiagrams = (function () {
     },
 
     'anim-pert': {
-      title: 'PERT Forward-Backward Pass & Normal Tail (Session 15.1)',
+      title: 'PERT Forward-Backward Pass & Normal Tail Probabilities',
+      intro: {
+        label: 'The Question',
+        dur: 7.6,
+        mood: 'neutral',
+        heading: 'Problem Setup: 8-Task Installation Project (Optimistic, Likely, Pessimistic)',
+        lines: [
+          'Each task gives 3 durations (a, m, b): A(4,6,8), B(5,7,15 | A), C(4,8,12 | A), D(10,18,26 | B)',
+          'Bottom & end tasks: E(8,9,16 | C), F(4,8,12 | D), G(1,2,3 | E), and merge H(6,7,8 | F,G)',
+          'Expected Task Time T_E = (a + 4m + b)/6  |  Task Variance σ² = ((b − a)/6)²',
+          'Warning: Sum variances ONLY along the zero-slack Critical Path!'
+        ],
+        question: 'Find expected project completion, Critical Path, and P(NOT finishing within 45 days)!',
+        voice: 'Before sweeping the network, look at the project table. Eight tasks from A through H depend on earlier tasks—splitting into a top branch and a bottom branch that merge at H. Each task has optimistic, most likely, and pessimistic day guesses. Let us calculate expected durations, lock down the critical path, and check the probability of running past forty-five days.',
+        caption: 'Question Setup: 8 tasks A–H (3-point times a, m, b) merging into H → find CP & P(>45d).'
+      },
       scenes: [
         { label: 'Activity T_E', dur: 6.6, mood: 'neutral', voice: 'Picture planning a product launch where some tasks wait on earlier ones while others run side by side. Step one turns optimistic, likely, and pessimistic guesses into expected times for tasks A through H.', caption: 'Expected T_E computed via (a + 4m + b) / 6 for every task.' },
         { label: 'Forward Pass MAX', dur: 6.5, mood: 'neutral', voice: 'During the forward pass, merge node H compares F at forty against G at twenty-six, taking the maximum of forty for a forty-seven-day project finish.', caption: 'Forward sweep locks project mean μ = 47 days (MAX = 40 at node H).' },
@@ -798,7 +973,22 @@ window.StudyDiagrams = (function () {
     },
 
     'anim-toc': {
-      title: 'Theory of Constraints & WIP Traffic Jam (Practice Q8)',
+      title: 'Theory of Constraints & WIP Traffic Jam',
+      intro: {
+        label: 'The Question',
+        dur: 7.2,
+        mood: 'neutral',
+        heading: 'Problem Setup: 3-Stage Food-Processing Line (120 → 75 → 100 / hr)',
+        lines: [
+          'Stage 1 (Preparation) processes 120 units/hour into Cooking',
+          'Stage 2 (Cooking) processes 75 units/hour into Packing',
+          'Stage 3 (Packing) finishes 100 units/hour out to customers',
+          'Tests: (a) Upgrade Prep to 150/hr  vs  (b) Upgrade Cooking to 110/hr'
+        ],
+        question: 'Why does speeding up Prep fail to add a single unit—while upgrading Cooking lifts output +33%?',
+        voice: 'First, meet the factory floor question. Food flows sequentially through three rooms: Preparation does one hundred twenty units per hour, Cooking handles seventy-five, and Packing handles one hundred. Watch what happens when management invests money to speed up Preparation first—versus upgrading the real bottleneck.',
+        caption: 'Question Setup: 3 serial stages (120 → 75 → 100/hr); test upgrading Prep vs Cooking.'
+      },
       scenes: [
         { label: 'Find Bottleneck', dur: 6.8, mood: 'neutral', voice: 'Picture a busy restaurant assembly line: Prep chops one hundred twenty bowls per hour, Cooking sears only seventy-five, and Packing boxes one hundred. The slowest stove sets restaurant speed!', caption: 'Cooking (75/hr) bottlenecks the entire 120 → 75 → 100 service line.' },
         { label: 'Non-Bottleneck Trap', dur: 6.5, mood: 'warn', voice: 'Watch what happens when you boost Prep to one hundred fifty per hour: work-in-process boxes pile into a red jam before Cooking while output stays frozen at seventy-five!', caption: 'Boosting non-bottleneck Prep to 150/hr stacks red WIP jams with ZERO gain!' },
@@ -845,7 +1035,22 @@ window.StudyDiagrams = (function () {
     },
 
     'anim-circular': {
-      title: 'Reverse Logistics Grading & NRV Waterfall (RMG Session 14)',
+      title: 'Reverse Logistics Grading & Net Recovery Value Waterfall',
+      intro: {
+        label: 'The Question',
+        dur: 7.2,
+        mood: 'neutral',
+        heading: 'Problem Setup: Evaluating a Returned ₹8,000 Smartphone Disposition Track',
+        lines: [
+          'A customer returns a smartphone whose refurbished resale price is ₹8,000',
+          'Recovery expenses: Reverse transport ₹400 + Laser grading ₹200',
+          'Technician repair ₹1,500 + Fresh retail packaging ₹300 (₹2,400 total cost)',
+          'Alternative disposition options: Restock, Refurbish, Remanufacture, or ₹700 Scrap'
+        ],
+        question: 'Does refurbishing generate positive Net Recovery Value vs scraping for ₹700?',
+        voice: 'Meet the returns center problem first. When a shopper sends back a used phone worth eight thousand rupees after refurbishment, it still costs money to ship back, test, repair, and repackage. We sum every hidden reverse expense to see which recovery track leaves the highest Net Recovery Value.',
+        caption: 'Question Setup: ₹8,000 refurbished resale minus ₹400+₹200+₹1,500+₹300 costs vs ₹700 scrap.'
+      },
       scenes: [
         { label: 'Scan & Grade', dur: 6.4, mood: 'neutral', voice: 'When a shopper returns an eight-thousand-rupee phone, profit depends on how fast you inspect and sort it before electronics lose value. Step one rushes returns through laser grading.', caption: 'Fast gatekeeping & grading prevents steep electronics depreciation.' },
         { label: 'Disposition Tracks', dur: 6.2, mood: 'neutral', voice: 'Returns route dynamically toward the disposition track yielding the highest Net Recovery Value.', caption: 'Compare NRV across Restock, Refurbish, Remanufacture, and Recycle.' },
@@ -922,16 +1127,40 @@ window.StudyDiagrams = (function () {
     activePlayers.clear();
   }
 
-  function mount(container, visualId, videoIntro = '') {
+  function mount(container, visualId, videoSetup = null) {
     stopAll();
-    const spec = SPECS[visualId] || SPECS['anim-orientation'];
+    const baseSpec = SPECS[visualId] || SPECS['anim-orientation'];
+    const scenes = baseSpec.intro ? [{ ...baseSpec.intro, isIntro: true }, ...baseSpec.scenes] : baseSpec.scenes;
+    const spec = { ...baseSpec, scenes };
     const totalDur = spec.scenes.reduce((a, s) => a + s.dur, 0);
     const sceneStarts = [];
     let acc = 0;
     for (const s of spec.scenes) { sceneStarts.push(acc); acc += s.dur; }
 
+    let setupHtml = '';
+    if (videoSetup && typeof videoSetup === 'object') {
+      const givensHtml = (videoSetup.givens || []).map(g => `<li>${g}</li>`).join('');
+      const tbl = videoSetup.table
+        ? `<div class="data-table-wrap" style="margin:8px 0"><table class="data-table"><thead><tr>${videoSetup.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${videoSetup.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+        : '';
+      setupHtml = `
+        <div class="video-context-brief">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <span class="micro-label" style="margin:0;color:var(--accent-primary)">Problem Context For This Video (Self-Contained)</span>
+          </div>
+          <strong style="display:block;margin-bottom:4px;font-size:0.96rem">${videoSetup.title || ''}</strong>
+          <p style="margin:0 0 8px">${videoSetup.story || ''}</p>
+          ${givensHtml ? `<ul style="margin:0 0 8px;padding-left:18px;font-size:0.86rem;color:var(--ink-secondary)">${givensHtml}</ul>` : ''}
+          ${tbl}
+          <p style="margin:6px 0 0;color:var(--ink-primary)"><strong>Question to Solve:</strong> ${videoSetup.question || ''}</p>
+        </div>`;
+    } else if (videoSetup) {
+      setupHtml = `<div class="video-context-brief"><strong>Before You Watch (The Setup):</strong> ${videoSetup}</div>`;
+    }
+
     const st = {
       playing: false,
+      playedOnce: false,
       voiceOn: true,
       speed: 1,
       t: 0,
@@ -959,7 +1188,7 @@ window.StudyDiagrams = (function () {
             <button type="button" class="pill-btn" data-v-fs aria-label="Toggle fullscreen">⛶</button>
           </div>
         </div>
-        ${videoIntro ? `<div class="video-context-brief"><strong>Before You Watch (The Setup):</strong> ${videoIntro}</div>` : ''}
+        ${setupHtml}
         <div class="anim-canvas-wrap">
           <canvas class="anim-video-canvas" width="840" height="380" role="img" aria-label="${spec.title} animated diagram"></canvas>
         </div>
@@ -1030,9 +1259,14 @@ window.StudyDiagrams = (function () {
     function renderOnce() {
       const P = getPalette();
       const { idx, frac } = sceneAt(st.t);
+      const sp = reducedMotion ? 0.92 : frac;
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      spec.render(ctx, 840, 380, idx, reducedMotion ? 0.85 : frac, st.t, P);
+      if (baseSpec.intro && idx === 0) {
+        drawProblemIntro(ctx, 840, 380, baseSpec.intro, sp, st.t, P);
+      } else {
+        baseSpec.render(ctx, 840, 380, baseSpec.intro ? idx - 1 : idx, sp, st.t, P);
+      }
       ctx.restore();
       updateUi(idx);
     }
@@ -1070,7 +1304,8 @@ window.StudyDiagrams = (function () {
     }
 
     function play() {
-      if (st.t >= totalDur - 0.05) st.t = 0;
+      if (!st.playedOnce) { st.t = 0; st.playedOnce = true; }
+      else if (st.t >= totalDur - 0.05) st.t = 0;
       st.playing = true;
       st.lastTs = 0;
       btnPlay.textContent = '⏸ Pause';
@@ -1093,6 +1328,7 @@ window.StudyDiagrams = (function () {
     }
 
     function jumpScene(idx, andPlay = true) {
+      st.playedOnce = true;
       const safe = ((idx % spec.scenes.length) + spec.scenes.length) % spec.scenes.length;
       st.t = sceneStarts[safe] + (andPlay ? 0.02 : spec.scenes[safe].dur * 0.72);
       st.lastSpokenScene = -1;
@@ -1133,8 +1369,8 @@ window.StudyDiagrams = (function () {
       renderOnce();
     };
 
-    // Start at hero frame 0.68 of Scene 1 so preview never looks blank, then Play animates smoothly from 0:00
-    st.t = Math.min(sceneStarts[0] + spec.scenes[0].dur * 0.65, totalDur);
+    // Start preview near end of Scene 1 Problem Setup (t = 0.82 * dur) so numbers & question show immediately; first Play starts cleanly from 0:00
+    st.t = Math.min(sceneStarts[0] + spec.scenes[0].dur * 0.82, totalDur);
     renderOnce();
 
     // Redraw immediately when user switches theme

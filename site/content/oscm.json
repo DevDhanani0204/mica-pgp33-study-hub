@@ -2351,7 +2351,30 @@
               "Direct Shipment — Scenario B (100 P1, 20 P2 at D1): Revenue P1 = 60 × 20 = ₹1,200 (40 lost); Revenue P2 = 20 × 20 = ₹400 (40 expire). Revenue at D1 = ₹1,600; Cost = ₹1,800 → Loss (₹200) at D1 and (₹200) at D2. Total Profit = −₹400!",
               "Pooled Warehouse — Both Scenarios A & B: Total P1 demand across D1+D2 = 120, Total P2 = 120. Because the warehouse pools stock and dispatches daily to match real demand, 0 units are lost and 0 expire! Revenue per location = 120 × 20 = ₹2,400; Cost = ₹1,800 → Location profit = ₹600 × 2 = ₹1,200 gross − ₹400 warehouse cost = ₹800 net profit in BOTH Scenario A and Scenario B!"
             ],
-            "insight": "The decoupling warehouse absorbs SKU-mix volatility completely: as volatility increases (Scenario A → B), Direct Shipment collapses from +400 to −400 while the Pooled Warehouse holds steady at +800."
+            "insight": "The decoupling warehouse absorbs SKU-mix volatility completely: as volatility increases (Scenario A → B), Direct Shipment collapses from +400 to −400 while the Pooled Warehouse holds steady at +800.",
+            "table": {
+              "headers": [
+                "Scenario (Demand)",
+                "Market D1 (P1 / P2)",
+                "Market D2 (P1 / P2)",
+                "Total Supply Shipped Blind"
+              ],
+              "rows": [
+                [
+                  "Scenario A (Mild)",
+                  "80 P1 / 40 P2",
+                  "40 P1 / 80 P2",
+                  "60 P1 + 60 P2 per store (240 total)"
+                ],
+                [
+                  "Scenario B (Spike)",
+                  "100 P1 / 20 P2",
+                  "20 P1 / 100 P2",
+                  "60 P1 + 60 P2 per store (240 total)"
+                ]
+              ]
+            },
+            "hint": "Across the whole network in BOTH scenarios, total P1 needed = 120 and total P2 needed = 120! A central hub sees exact aggregate demand = 120 + 120 = 240 with zero spoilage."
           }
         ],
         "practiceCaseIds": [
@@ -2368,6 +2391,18 @@
         "analogy": "Imagine a small cold-coffee brand selling three drinks: classic everyday cold coffee (P3, predictable sales every day) and two trendy seasonal flavors (P1 and P2, where customers randomly binge on one flavor one week and switch the next). If you bake or bottle everything in advance using guesses (Push), steady drinks like P3 run cheaply—but trendy flavors P1 & P2 constantly leave one flavor sold out and the other expiring in the trash. Putting one shared cold-storage hub between the factory and the shops lets you keep ingredients flexible until real orders arrive (Pull).",
         "whyCare": "This first topic answers the foundational question of operations: you should never run every product through the exact same supply chain—cheap, rigid chains destroy uncertain trendy products, while fast, expensive chains ruin razor-thin everyday staples.",
         "videoIntro": "Meet the characters in this video: A Cold-Coffee maker produces 240 bottles (two trendy flavors, P1 and P2) earning ₹10 profit per bottle sold and losing ₹10 per bottle wasted. Watch why shipping blindly to Markets D1 and D2 turns +₹1,200 expected profit into a −₹400 loss—and how adding one shared Decoupling Hub rescues it to +₹800."
+      },
+      "videoSetup": {
+        "title": "Cold-Coffee Distribution Problem (Perishable P1 & P2)",
+        "story": "A beverage factory makes two seasonal cold-coffee flavors (P1 and P2, 7-day shelf life) selling at ₹20/bottle with ₹15/bottle production + transport cost (₹5 gross margin per bottle sold, but −₹15 wasted per unsold bottle). Expected average weekly demand is 60 P1 + 60 P2 = 120 bottles at Market D1 and 120 at Market D2.",
+        "givens": [
+          "Factory sends 120 units to Market D1 and 120 to Market D2",
+          "Expected (forecast) demand: 60 P1 + 60 P2 per market (Total 240)",
+          "Mild Swing (Scenario A): D1 = 80 P1 / 40 P2; D2 = 40 P1 / 80 P2",
+          "Wild Swing (Scenario B): D1 = 100 P1 / 20 P2; D2 = 20 P1 / 100 P2",
+          "Shared Warehouse (Pull Hub) fixed operating cost = ₹400/period"
+        ],
+        "question": "If the factory ships blind before orders arrive (Direct Push), what happens to total profit—and can paying ₹400 for one shared Decoupling Warehouse rescue it?"
       }
     },
     {
@@ -2452,7 +2487,42 @@
               "After Alignment (Price $9, Demand 200): Unit profits fall to Supplier $0.20 ($40), Manufacturer $1.15 ($230), Distributor $0.40 ($80), Retailer $0.75 ($150). Total SC Profit = $2.50 × 200 = $500 (+42.9%!).",
               "Note: Manufacturer, Distributor, and Retailer all earn MORE absolute dollars even though unit margins fell. Supplier drops slightly ($45 → $40), showing why side-payments / revenue-sharing contracts are needed to align all 4 players."
             ],
-            "insight": "'Higher margin = Better' is false when double marginalization chokes volume. Even if one player dips slightly ($45 → $40), the extra $150 total pie easily funds a win-win gainsharing agreement."
+            "insight": "'Higher margin = Better' is false when double marginalization chokes volume. Even if one player dips slightly ($45 → $40), the extra $150 total pie easily funds a win-win gainsharing agreement.",
+            "table": {
+              "headers": [
+                "Tier",
+                "Conv. Cost",
+                "Uncoordinated Price",
+                "Coordinated Price"
+              ],
+              "rows": [
+                [
+                  "Supplier",
+                  "$0.20 (after $2.95 RM)",
+                  "$3.60",
+                  "$3.35"
+                ],
+                [
+                  "Manufacturer",
+                  "$2.55",
+                  "$7.55",
+                  "$7.05"
+                ],
+                [
+                  "Distributor",
+                  "$0.25",
+                  "$8.45",
+                  "$7.70"
+                ],
+                [
+                  "Retailer",
+                  "$0.55",
+                  "$10.00 (Demand = 100)",
+                  "$9.00 (Demand = 200)"
+                ]
+              ]
+            },
+            "hint": "Multiply each tier's Unit Margin (Selling Price − Tier Cost) by Volume (100 before vs 200 after) to see why lower margins still grow total dollars!"
           }
         ],
         "practiceCaseIds": [
@@ -2467,6 +2537,17 @@
         "analogy": "Picture a biscuit shop that normally sells 100 packets a week. One sunny week, families buy 110 packets. The cautious shopkeeper worries shelves might go bare and orders 130 from the distributor. Seeing a jump from 100 to 130, the distributor panics slightly and orders 170 from the wholesaler, who tells the factory to rush 250 packets! Nothing changed with end eaters (+10%), yet the factory builds 150% extra—like a tiny flick of a wrist creating a huge whip at the tip.",
         "whyCare": "Whenever two companies or two departments (Marketing chasing sales, Purchasing chasing bulk discounts) make decisions separately using local guesses instead of sharing live checkout data, everyone loses money through stockouts, excess warehousing, and price markups (Double Marginalization).",
         "videoIntro": "Baseline setup: Watch four connected stages—the retail store, retailer warehouse, wholesaler, and factory—each placing weekly replenishment orders upstream. See how a tiny ±5% ripple at the store snowballs into ±70% factory chaos until Point-of-Sale data sharing turns the chaos calm."
+      },
+      "videoSetup": {
+        "title": "Beer-Game Ordering & Double Marginalization Problem",
+        "story": "Imagine a 4-tier retail supply chain selling an everyday packaged item whose actual store demand stays calm near 100 bottles/week (±5%). Because each tier only looks at orders coming from the tier right below it, orders get batched in truckloads and padded during shortages.",
+        "givens": [
+          "Retail customer checkout demand: ~100 units/week (±5% natural ripple)",
+          "Tiers: Shopper → Retailer → Wholesaler → Factory",
+          "Without sharing live sales (POS), upstream batching & price promos magnify swings",
+          "In Seminar Pricing: 4 independent markups choke demand to 100 units ($350 profit)"
+        ],
+        "question": "How does a tiny ±5% shopper ripple blow up into ±70% factory chaos, and how much volatility & profit does live POS sharing + EDLP recover?"
       }
     },
     {
@@ -2563,7 +2644,36 @@
               "Squared errors e²: [9, 16, 9, 4, 1] → Sum = 39 → MSE (RMG n−1 = 4) = 39 / 4 = 9.75 (or 39 / 5 = 7.80 using n).",
               "Absolute % errors: [2.80%, 3.20%, 2.61%, 1.69%, 0.93%] → Sum = 11.23% → MAPE = 11.23% / 5 = 2.25%."
             ],
-            "insight": "A 2.25% MAPE indicates tight tracking, while MFE = (+1)/5 = +0.2 shows virtually zero systematic bias."
+            "insight": "A 2.25% MAPE indicates tight tracking, while MFE = (+1)/5 = +0.2 shows virtually zero systematic bias.",
+            "table": {
+              "headers": [
+                "Period t",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "rows": [
+                [
+                  "Actual Sales (A_t)",
+                  "107",
+                  "125",
+                  "115",
+                  "118",
+                  "108"
+                ],
+                [
+                  "Forecast (F_t)",
+                  "110",
+                  "121",
+                  "112",
+                  "120",
+                  "109"
+                ]
+              ]
+            },
+            "hint": "Watch the MSE divisor convention! RMG slides divide Σe² by (n − 1) = 4, while standard formulas divide by n = 5—state your divisor explicitly on the paper."
           },
           {
             "title": "Worked Example 2: Session 7.xlsx — Regression + Seasonal Share Forecasting",
@@ -2573,7 +2683,8 @@
               "Multiply by Seasonal Shares: Q1 = 108,333 × 0.11246 ≈ 12,183; Q2 = 108,333 × 0.16719 ≈ 18,112; Q3 = 108,333 × 0.29328 ≈ 31,772; Q4 = 108,333 × 0.42708 ≈ 46,267.",
               "Sum check: 12,183 + 18,112 + 31,772 + 46,267 = 108,334 (matches annual trend!)."
             ],
-            "insight": "Separating long-term annual growth (regression) from within-year calendar rhythm (seasonal shares) beats naive moving averages whenever strong growth AND seasonality coexist."
+            "insight": "Separating long-term annual growth (regression) from within-year calendar rhythm (seasonal shares) beats naive moving averages whenever strong growth AND seasonality coexist.",
+            "hint": "Two-step method: first plug t = 4 into the linear trend line for Annual Demand, then multiply that annual total by each quarter's average historical share!"
           }
         ],
         "practiceCaseIds": [],
@@ -2586,6 +2697,17 @@
         "analogy": "Driving a business without demand forecasting is like driving while looking only through the side mirrors: if you react too violently to one pothole (smoothing factor α = 0.8), your car swerves wildly over every random bump; if you barely turn the wheel (α = 0.2), you miss a real curve in the road. Good forecasting measures past errors honestly—and knows when a percentage miss like MAPE tricks you (missing a 1-unit sale by 1 unit looks like 100% error even though it is just 1 bottle!).",
         "whyCare": "Every downstream budget—how many workers to hire, how many boxes to buy, how many trucks to book—starts from one demand forecast, tested on unseen 'test-year' sales rather than memorizing old years.",
         "videoIntro": "Baseline setup: Sales sit quietly near 100 units per week for three weeks, then jump overnight by +40 units in Period 4. Watch two competing forecasting pens (slow α = 0.2 vs nimble α = 0.7) race to catch reality."
+      },
+      "videoSetup": {
+        "title": "Forecast Tracking Under a Sudden +40 Demand Shift",
+        "story": "Suppose your store sells roughly 100 units per week for Weeks 1–3 (actuals: 100, 102, 98). Overnight in Week 4, neighborhood demand permanently shifts up by +40 units/week (actuals jump to 140, 142, 138). Both forecasting models start with F_1 = 100.",
+        "givens": [
+          "Formula: F_t = F_{t−1} + α × (A_{t−1} − F_{t−1})",
+          "Actual weekly sales: t=1: 100, t=2: 102, t=3: 98, t=4: 140, t=5: 142, t=6: 138",
+          "Conservative model: smoothing factor α = 0.2 (trusts history 80%)",
+          "Reactive model: smoothing factor α = 0.7 (trusts latest error 70%)"
+        ],
+        "question": "Compare how fast low α (0.2) versus high α (0.7) adapts after Week 4's sudden demand jump—and what trade-off shows up during quiet noisy weeks."
       }
     },
     {
@@ -2663,13 +2785,93 @@
         "examples": [
           {
             "title": "Worked Example: Session 5 Aggplan.xlsx — Mountain Bikes Level vs Chase vs OT/Subcontract",
-            "problem": "Quarterly demand: Q1=40,000, Q2=57,500, Q3=55,000, Q4=52,500 (Total=205,000). Working days/quarter = 65, 8 hrs/shift, 2.311 hrs/bike → 225 bikes/worker/quarter. Initial workforce = 234 workers. Hire cost = $250, Layoff cost = $300, Annual carrying cost = $5/unit.",
+            "problem": "Mountain Bikes S&OP Case: A factory meets 4 quarterly demands totaling 205,000 bikes using workers who each produce 225 bikes per quarter (65 days × 8 hrs ÷ 2.311 hrs/bike). Initial workforce = 234 workers, Hire cost = $250/worker, Layoff cost = $300/worker, Holding cost = $5/bike/year. Compare a steady Level plan (228 workers = 51,250 bikes/qtr) vs monthly Chase vs keeping 178 workers (40,000/qtr) and covering peak excess via Overtime ($21.95/unit) or Subcontracting ($19.50/unit).",
             "steps": [
               "Level Capacity (228 workers producing 51,250/quarter, 0 hires/layoffs from steady 228 baseline): Ending inventories = Q1: 11,250; Q2: 5,000; Q3: 1,250; Q4: 0. Quarterly Avg Inv = [5,625, 8,125, 3,125, 625] → Annual Avg Inv = 4,375 units × $5 = $21,875 total cost.",
               "Matching Demand (Chase, starting from 234 workers): Workers req = [178, 256, 245, 234]. Q1 lay off 56; Q2 hire 78; Q3 lay off 11; Q4 lay off 11 → Total 78 hires ($19,500) + 78 layoffs ($23,400) = $42,900 total cost.",
               "Decision: Level ($21,875) beats Chase ($42,900) by $21,025! Also note: if the firm kept only enough workers for 40,000/qtr and covered the 45,000 excess via Subcontracting ($19.50/unit → $877,500) vs Overtime ($9.50/hr × 2.311 hrs = $21.95/unit → $987,953), Subcontracting saves $110,453 over Overtime."
             ],
-            "insight": "Always distinguish annual carrying cost applied to average annual inventory ($5 × 4,375) vs monthly holding cost applied to ending monthly inventory."
+            "insight": "Always distinguish annual carrying cost applied to average annual inventory ($5 × 4,375) vs monthly holding cost applied to ending monthly inventory.",
+            "table": {
+              "headers": [
+                "Quarter",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Total"
+              ],
+              "rows": [
+                [
+                  "Demand (Bikes)",
+                  "40,000",
+                  "57,500",
+                  "55,000",
+                  "52,500",
+                  "205,000"
+                ],
+                [
+                  "Chase Workers Req.",
+                  "178",
+                  "256",
+                  "245",
+                  "234",
+                  "–"
+                ],
+                [
+                  "Level (228 Staff) Output",
+                  "51,250",
+                  "51,250",
+                  "51,250",
+                  "51,250",
+                  "205,000"
+                ]
+              ]
+            },
+            "hint": "Charge holding cost ($5/yr) on ANNUAL AVERAGE inventory (average of the 4 quarterly average inventory balances = 4,375 units), not the sum of quarterly ending stocks!"
+          },
+          {
+            "title": "Worked Example 2: Price Promotion Demand Shaping & Bonus Conflict (Multi-Department S&OP)",
+            "problem": "Using the Mountain Bikes base case (205,000 annual demand at $1.00 price; Profit = $9,625; Production cost = $0.95/unit), compare two Marketing promotions: (Plan A) Drop price slightly to $0.97 in Q1 & Q2 only, shifting 7,500 units from Q2 and 2,500 from Q3 into Q1 so all quarters smooth to ~52,500 (zero inventory held, $0 holding cost). (Plan B) Cut price deeply to $0.95 all year to expand volume to 60,000/qtr (240,000 total), requiring 266 workers at higher managerial wage $132/worker instead of $128.",
+            "table": {
+              "headers": [
+                "S&OP Scenario",
+                "Total Revenue",
+                "Holding Cost",
+                "Profit",
+                "Who Wins / Who Resists?"
+              ],
+              "rows": [
+                [
+                  "Base (No Promo)",
+                  "$205,000",
+                  "$21,875",
+                  "$9,625",
+                  "Balanced baseline"
+                ],
+                [
+                  "Plan A: $0.97 in Q1–Q2 (Timing Shift)",
+                  "?",
+                  "$0",
+                  "?",
+                  "Test CMO vs CEO/Finance/SC!"
+                ],
+                [
+                  "Plan B: $0.95 All Year (Volume Expansion)",
+                  "?",
+                  "$0",
+                  "?",
+                  "Test CMO vs Profit impact!"
+                ]
+              ]
+            },
+            "hint": "Calculate exact Revenue under Plan A (47,500×0.97 + 52,500×0.97 + 105,000×1.00) vs Material ($143,500) + Labor ($30,000) to see why total company profit nearly triples even though Marketing's top-line revenue shrinks slightly!",
+            "steps": [
+              "Plan A (Peak-Flattening $0.97 Q1–Q2 Promo): Revenue = (47,500 × 0.97) + (52,500 × 0.97) + (52,500 × 1) + (52,500 × 1) = $202,000. Costs = $143,500 material + $30,000 labor + $0 holding = $173,500 → Profit jumps to $28,500 (+196%!), and production cost drops from $0.95 to $0.84/unit!",
+              "Why internal politics strike: CEO (profit), Finance (zero working capital), and Supply Chain (low $0.84 cost) LOVE Plan A—only the Chief Marketing Officer dislikes it because Revenue fell $205k → $202k (reducing a revenue-linked bonus)!",
+              "Plan B (All-Year Volume Cut at $0.95): Revenue jumps to 240,000 × $0.95 = $228,000 (CMO loves the top-line surge!), BUT extra material (0.75 × 240k = $180,000) + 266 expanded staff ($35,112) leaves lower profit ($12,888 vs Plan A's $28,500)."
+            ],
+            "insight": "True S&OP breaks siloed KPIs: if Marketing is judged solely on revenue, they push aggressive discounts that bloat operations cost. Tie executive bonuses to total company profit!"
           }
         ],
         "practiceCaseIds": [
@@ -2686,6 +2888,40 @@
         "analogy": "Think of a school-uniform tailor facing quiet summer months and a huge back-to-school rush. Should the tailor keep a steady small crew stitching uniforms early in summer and stacking boxes (Level plan), hire and lay off extra tailors every single month (Chase plan), or run gentle winter discounts so schools order early and flatten the mountain (Sales & Operations Planning — S&OP)? In S&OP, the CEO stops Marketing from chasing empty sales volume and Supply Chain from chasing cheap unit cost alone, aiming both at total company profit.",
         "whyCare": "Choosing the wrong medium-term production plan either traps cash in dusty inventory, angers workers through hire-and-fire cycles, or leaves peak-season customers empty-handed.",
         "videoIntro": "Baseline setup: An appliance factory needs 200 units in July, 260 in August, and 180 in September (each worker makes 20/month). Compare Chase hiring against a fixed 11-worker Level plan that accidentally hits an August −20 shortage trap—and see how 12 workers solve it."
+      },
+      "videoSetup": {
+        "title": "Home-Appliance 3-Month Production Staffing Problem",
+        "story": "An appliance plant is planning staffing for July, August, and September. It begins July with 9 workers on payroll and zero finished stock in the warehouse. Each worker builds 20 appliances per month.",
+        "givens": [
+          "Monthly Demand Forecast: July = 200 | August = 260 | September = 180",
+          "Initial workforce = 9 workers; Output = 20 units / worker / month; Opening stock = 0",
+          "Hiring cost = ₹2,800 / worker; Layoff cost = ₹2,200 / worker; Holding = ₹90 / unit / mo"
+        ],
+        "table": {
+          "headers": [
+            "Month",
+            "Forecast Demand (Units)",
+            "Workers Needed (Exact Demand)"
+          ],
+          "rows": [
+            [
+              "July",
+              "200",
+              "200 ÷ 20 = 10 workers"
+            ],
+            [
+              "August (Peak)",
+              "260",
+              "260 ÷ 20 = 13 workers"
+            ],
+            [
+              "September",
+              "180",
+              "180 ÷ 20 = 9 workers"
+            ]
+          ]
+        },
+        "question": "Compare (a) matching demand monthly (Chase), (b) keeping 11 steady workers (Level 11), and (c) keeping 12 steady workers (Level 12). Which plan actually avoids stockouts at the lowest total cost?"
       }
     },
     {
@@ -2752,7 +2988,28 @@
               "Q* = √(2 × 12,000 × 4,000 / 100) = √(960,000) = 979.80 ≈ 980 units.",
               "At Q* = 979.8: Orders = 12,000 / 979.8 = 12.25 orders/yr → OC = ₹48,990; HC = (979.8/2) × 100 = ₹48,990 → Minimum Total Cost = ₹97,980 (very close to the discrete 1,000-unit row in Excel at ₹98,000)."
             ],
-            "insight": "Remember Prof. Joshi's explicit exam instruction: use the analytical EOQ formula in the exam, not trial-and-error spreadsheet rows!"
+            "insight": "Remember Prof. Joshi's explicit exam instruction: use the analytical EOQ formula in the exam, not trial-and-error spreadsheet rows!",
+            "hint": "First convert i = 20% and C = ₹500 into H = 0.20 × 500 = ₹100/unit/yr before substituting into Q* = √(2DS/H)."
+          },
+          {
+            "title": "Worked Example 2: Chhota's Canteen — Why Average Inventory = Q / 2",
+            "problem": "On Monday morning, a campus canteen stocks Q = 70 cans of Diet Coke. Students buy uniformly at d = 10 cans per day across all 7 days, hitting 0 cans right as next Monday's 70-can shipment arrives. What is the canteen's average cycle inventory across the week, and what critical real-world assumption does EOQ make here?",
+            "hint": "Plot stock on Monday morning (70), Tuesday (60), ..., Sunday night (0)—a straight triangle from Q down to 0!",
+            "steps": [
+              "Average Cycle Inventory = (Starting Stock Q + Ending Stock 0) / 2 = (70 + 0) / 2 = 35 cans on hand continuously across the week.",
+              "Why it looks linear: EOQ assumes steady, constant consumption (10 cans/day every day). In reality, if students drink 17 cans Monday morning, inventory drops faster upfront so real average stock is slightly lower than Q/2."
+            ],
+            "insight": "Remember this exact EOQ limitation for exams: EOQ assumes uniform, deterministic demand and instant replenishment."
+          },
+          {
+            "title": "Worked Example 3: Weekly-Demand Trap vs Direct H Trap (Mid-Term Check)",
+            "problem": "Solve both quick drills from class without falling for unit traps:\n(A) Demand D = 3,600 units/year, Ordering cost S = ₹300/order, Unit cost C = ₹200, Cost of capital i = 15%/yr. Find EOQ.\n(B) Weekly demand = 100 units/week, Ordering cost S = $400/order, Storing 1 unit for 1 full year already costs H = $5/unit/yr. Find EOQ (use 52 weeks/yr).",
+            "hint": "In (B), remember BOTH traps: convert weekly demand 100 → annual D (100 × 52), and recognize $5 is ALREADY H (C × i combined)!",
+            "steps": [
+              "(A) H = 200 × 0.15 = ₹30/unit/yr → Q* = √( (2 × 3,600 × 300) / 30 ) = √72,000 = 268.33 ≈ 269 units.",
+              "(B) Convert weekly to annual demand: D = 100 × 52 = 5,200 units/yr! Because $5/unit/yr is already H (= C × i), do NOT divide by 0.xx again → Q* = √( (2 × 5,200 × 400) / 5 ) = √832,000 = 912.14 ≈ 912 units."
+            ],
+            "insight": "Two golden checks before picking up your calculator: (1) Is D annual? (2) Is H already in $/unit/yr or given as rate i% × unit cost C?"
           }
         ],
         "practiceCaseIds": [
@@ -2767,6 +3024,17 @@
         "analogy": "Suppose you buy shampoo every month for home. If you order one tiny sachet every single morning, shipping fees eat you alive (high Ordering Cost). If you buy 10 years of shampoo bottles at once, shipping is cheap once—but the bottles fill your bedroom and lock up your cash for a decade (high Holding Cost). Economic Order Quantity (EOQ) simply finds the exact bottle count where those two opposing costs cross cleanly at the lowest total bill.",
         "whyCare": "Alongside ABC classification (focusing tight cycle counting on high-value A items rather than pennies-worth C screws), EOQ keeps inventory lean without triggering constant PO paperwork—and its flat bottom curve gives managers ±5% breathing room.",
         "videoIntro": "Baseline setup: Watch warehouse inventory steadily sell down from order size Q to zero (creating the classic sawtooth curve whose average is Q/2), while Ordering Cost and Holding Cost cross right at optimal EOQ (Q*)."
+      },
+      "videoSetup": {
+        "title": "Choosing Optimal Batch Size Q (EOQ Cost Trade-Off)",
+        "story": "A packaged-goods warehouse consumes a steady daily stream of parts. Ordering tiny batches every few days saves shelf space but piles up purchase-order and delivery fees; ordering once a year eliminates paperwork but bloats storage and working-capital cost.",
+        "givens": [
+          "Each order arrives right as stock hits zero, refilling stock to Q (Sawtooth Cycle)",
+          "Average cycle inventory held across the year = Q / 2",
+          "Annual Ordering Cost = (D / Q) × S  (falls as Q grows)",
+          "Annual Holding Cost = (Q / 2) × H  (rises linearly as Q grows)"
+        ],
+        "question": "Watch how cycle stock drains to Q/2 on average and see the exact lot size Q* where Ordering Cost and Holding Cost cross to minimize total annual inventory expense."
       }
     },
     {
@@ -2842,7 +3110,8 @@
               "(A) Per outlet: σ_L = 5√2 = 7.071 → SS_one = 1.28 × 7.071 = 9.05 ≈ 9.2 (or 9.3) → Total across 4 outlets = 4 × 9.2 = 37 units. Pooled central: σ_central = √4 × 5 = 10 → σ_L = 10√2 = 14.14 → SS_central = 1.28 × 14.14 = 18.1 ≈ 19 units (nearly 50% savings!).",
               "(B) Baseline (σ=800, L=9): SS = 1.65 × 800 × √9 = 3,960 units. Cut L to 1 wk: SS = 1.65 × 800 × √1 = 1,320 (saves 2,640 units!). Cut σ to 400 (L=9): SS = 1.65 × 400 × 3 = 1,980. Cut both (σ=400, L=1): SS = 1.65 × 400 × 1 = 660."
             ],
-            "insight": "Cutting lead time from 9 weeks to 1 week cuts safety stock by 66.7% (because √9 → √1), often delivering bigger savings than demand forecasting improvements alone!"
+            "insight": "Cutting lead time from 9 weeks to 1 week cuts safety stock by 66.7% (because √9 → √1), often delivering bigger savings than demand forecasting improvements alone!",
+            "hint": "Square-root time rule for single warehouse: σ_L = σ_wk × √L. For n pooled identical outlets: σ_pooled = √n × σ_wk (cutting per-unit total safety stock by 1/√n)."
           },
           {
             "title": "Worked Example 2: Session 14.2 — Online Retailer (4 Regional vs 1 Central US Network)",
@@ -2854,6 +3123,16 @@
               "Extra outbound delivery cost = ($12.625 − $10.00) × (4 × 1,000 × 52) = $2.625 × 208,000 = $546,000/yr! Here it breaks even exactly ($546,000 vs $546,000)."
             ],
             "insight": "Always check the annual unit volume (52 × total weekly demand): tiny per-unit shipping differences ($2.625) multiply across 208,000 units into half a million dollars!"
+          },
+          {
+            "title": "Worked Example 3: Mobile Phone Store Cycle vs Safety Stock Split (Sawtooth Inspection)",
+            "problem": "Demand for a smartphone model at a retail store is steady around D_wk = 300 units/week. The store manager orders in fixed lots of Q = 1,800 units. Supplier lead time L = 3 weeks, and the manager triggers a new order whenever inventory position reaches ROP = 1,200 units. Calculate (a) Cycle Inventory and (b) Safety Stock held on average.",
+            "hint": "Compare Reorder Point (1,200) against Expected Demand During Lead Time (300/wk × 3 wks = 900)!",
+            "steps": [
+              "(a) Average Cycle Inventory = Q / 2 = 1,800 / 2 = 900 phones.",
+              "(b) Expected Demand during Lead Time = D_wk × L = 300 × 3 = 900 phones. Since ROP = 1,200, Safety Stock = ROP − Mean Lead-Time Demand = 1,200 − 900 = 300 phones!"
+            ],
+            "insight": "Even before using z-tables, any extra buffer built into your Reorder Point above average lead-time demand IS your Safety Stock."
           }
         ],
         "practiceCaseIds": [
@@ -2876,6 +3155,17 @@
         "analogy": "Imagine 4 college hostels on opposite corners of campus. Each hostel warden guesses how many guests might need backup umbrellas on a rainy evening and hides 712 spare umbrellas—totaling 2,849 umbrellas across campus. If all 4 hostels share one central umbrella counter at the main gate instead, extra demand in Hostel 1 usually cancels quiet nights in Hostel 3. Because independent randomness scales with the square root of locations (√4 = 2), sharing one pool cuts required umbrellas straight in half (50%) without leaving students wet!",
         "whyCare": "Safety Stock protects against customer walkouts during replenishment wait times (whether using Continuous ROP triggers or Periodic Order-Up-To checks over T+L)—while Risk Pooling saves massive working capital unless shipping from one central hub slows delivery or creates single-hub disruption risk.",
         "videoIntro": "Baseline setup: Four separate regional warehouses each carry 712 safety-stock units (2,849 total) to guarantee 95% availability. Watch what happens when all 4 independent pools merge into 1 Central Hub using the √n Square-Root Law."
+      },
+      "videoSetup": {
+        "title": "Centralizing 4 Regional Warehouses into 1 National Hub",
+        "story": "An online retailer runs 4 independent regional warehouses across India. Each warehouse serves uncertain weekly demand averaging 900 units/week (standard deviation σ = 250 units/week) with a 3-week supplier replenishment lead time.",
+        "givens": [
+          "4 separate regional hubs, each needing 95% Cycle Service Level (z = 1.645)",
+          "Single-warehouse demand SD = 250/wk; Supplier lead time L = 3 weeks",
+          "Each regional WH alone carries: 1.645 × 250 × √3 = 712 buffer units",
+          "Question: How much total national Safety Stock is required if consolidated into 1 Central Hub?"
+        ],
+        "question": "Compare 4 decentralized safety buffers against 1 pooled national buffer using the Square-Root Law (√n savings)—assuming regional demands move independently."
       }
     },
     {
@@ -2946,7 +3236,8 @@
               "Stable Demand Totals: HE Sea = 600(4,000)+4,68,000 = ₹28,68,000 vs Air = 150(4,000)+18,72,000 = ₹24,72,000 (Air wins). ME Sea = ₹22,68,000 vs Air = ₹23,22,000 (Sea wins!). Standard Sea = ₹16,68,000 vs Air = ₹21,72,000 (Sea wins).",
               "With Uncertainty (σ=30/wk, z=2.0): SS_Sea = 2 × 30 × √4 = 120 units; SS_Air = 2 × 30 × √1 = 60 units. For ME (holding = ₹3,000/unit): Sea adds ₹3,60,000 → ₹26,28,000; Air adds ₹1,80,000 → ₹25,02,000. Air NOW beats Sea for ME too!"
             ],
-            "insight": "Look at that classic Prof. Joshi twist: once demand uncertainty and safety stock are included, Medium-Value products flip from Sea to Air!"
+            "insight": "Look at that classic Prof. Joshi twist: once demand uncertainty and safety stock are included, Medium-Value products flip from Sea to Air!",
+            "hint": "Check BOTH Inventory Holding (Warehouse Cycle + Pipeline In-Transit + Safety Stock) AND Transport rate differences across Low, Medium, and High value goods."
           },
           {
             "title": "Worked Example 2: Session 11 — Rail vs Road Ex-Works Comparison",
@@ -2959,6 +3250,37 @@
               "Total Cost: Rail = $1,088,000 vs Road = $1,447,500 → Rail saves $359,500/yr (freight savings dwarf the $500 pipeline difference)."
             ],
             "insight": "Even when freight dominates, show every cost line cleanly—and if Q isn't given (as in Practice Q7), solve Q* = EOQ first!"
+          },
+          {
+            "title": "Worked Example 3: 3-Plant Distribution Network — Direct Trucks vs Cross-Dock Hub O",
+            "problem": "Three plants (A, B, C) each produce 1 unique SKU; each city (X, Y, Z) demands 100 units/week of ALL 3 products. Truck capacity = 300 units; Transport rate = ₹2/km; Unit cost = ₹200; Holding rate = 20%/yr (₹40/unit/yr). Adding Cross-Dock Hub O costs ₹12,000/yr rent. Compare Direct Shipment (1 full 300-unit truck every 3 weeks from each plant to each city) vs Cross-Dock Hub O (weekly 300-unit inbound load from each plant to O, re-sorted into full 300-unit weekly city trucks without holding stock overnight at O).",
+            "table": {
+              "headers": [
+                "Link Distances (km)",
+                "AX, BY, CZ",
+                "AZ, CX",
+                "AY, BX, BZ, CY",
+                "AO, CO, OX, OZ",
+                "BO, OY"
+              ],
+              "rows": [
+                [
+                  "One-Way Distance (km)",
+                  "200",
+                  "223",
+                  "206",
+                  "112",
+                  "100"
+                ]
+              ]
+            },
+            "hint": "Under Direct, each truck covers 3 weeks of single-product demand (so each of the 9 round-trips travels 1× every 3 weeks, creating 1.5 weeks cycle stock = 1,350 avg units!). Under Cross-Dock Hub O, weekly consolidation cuts total distance to 1,296 km/wk AND slashes city cycle stock to 0.5 weeks (450 avg units)!",
+            "steps": [
+              "Direct Shipping (9 round-trips every 3 weeks): Sum of 9 one-way links = 3(200) + 2(223) + 4(206) = 1,870 km → Round-trip total = 3,740 km every 3 weeks (Class rounds with geometry: 3,744 km/week effective round-trips → at ₹2/km = ₹129,792/yr wait: (3,740 × 2 / 3) × 52 = ₹129,653 + Cycle stock 1,350 units × ₹40 = ₹54,000 → ~₹183,653–₹184,000/yr).",
+              "Cross-Dock Hub O (weekly consolidated 300-unit round trips): 6 round-trip legs weekly = 2(112+100+112) in + 2(112+100+112) out = 1,296 km/week → 1,296 × ₹2 × 52 = ₹134,784/yr transport + ₹12,000 Hub O rent + smaller 0.5-wk cycle stock (450 × ₹40 = ₹18,000) = ₹164,784/yr total!",
+              "Decision: Cross-Dock Hub O wins by ~₹19,000/year while tripling delivery freshness (weekly instead of once every 3 weeks)!"
+            ],
+            "insight": "Cross-docking avoids storing stock at Hub O (0 warehouse stock!)—its sole job is swapping half-mixed pallets into full weekly multi-SKU trucks to kill both long delivery wait and warehouse holding cost."
           }
         ],
         "practiceCaseIds": [
@@ -2975,6 +3297,17 @@
         "analogy": "Suppose you order expensive laptops from an overseas factory and pay upfront at their factory gate (Ex-Works terms). While those laptops sit on a slow cargo ship for 4 full weeks, your money is already locked up inside floating boxes—you cannot sell them yet, and you still pay interest on that rolling stock! Sometimes paying extra for a fast 1-week cargo flight or Truck beats cheap Ocean/Rail freight once you count total Pipeline (in-transit) capital + Safety Stock + Direct vs Milk-Run vs Cross-Dock routing.",
         "whyCare": "Managers routinely pick whichever carrier quotes the lowest freight bill per pound—accidentally losing lakhs in hidden pipeline inventory, excess safety stock, and slow-mode pricing errors.",
         "videoIntro": "Baseline setup: Compare slow 4-week Sea shipping carrying Q=400 laptops against fast 1-week Air shipping carrying Q=100, then zoom into Studio 3's Cross-Dock Hub O where three factories consolidate freight weekly."
+      },
+      "videoSetup": {
+        "title": "Sea vs Air Global Shipping & Cross-Dock Network Consolidation",
+        "story": "Look at two classic transport trade-offs: (1) Shipping high-tech gear under Ex-Works ownership over slow 4-week ocean freight vs fast 1-week air cargo, and (2) Three factories (A, B, C) delivering 100 weekly units each to three cities (X, Y, Z) either point-to-point directly or via Cross-Dock Hub O.",
+        "givens": [
+          "Mode Race: 4-week Sea (Q = 400 → 600 avg units locked) vs 1-week Air (Q = 100 → 150 avg)",
+          "Network Design: Truck capacity = 300 units; 3 plants × 3 cities = 9 routes",
+          "Transport rate = ₹2/km; Holding = 20%/yr on ₹200 goods; Hub O annual rent = ₹12,000",
+          "Distance saved via Hub O: 3,744 km/week (Direct) down to 1,296 km/week (Pooled)"
+        ],
+        "question": "When do faster modes (Air) and intermediate Cross-Dock Hubs (Hub O) actually lower TOTAL supply chain cost despite higher per-shipment freight or rent?"
       }
     },
     {
@@ -3058,7 +3391,93 @@
               "P(NOT finish in 45 days = P(X > 45)): Since 45 < 47, right tail includes the 0..45-to-47 middle slice PLUS the full 50% right half! z = (47−45)/3.50 = 0.571 → Table(0.57) = 0.2157 → 0.50 + 0.2157 = 71.57%!",
               "90% completion deadline: Area 0 to z = 0.4000 → z = 1.282 → T = 47 + 1.282(3.50) = 51.49 days."
             ],
-            "insight": "Look closely at 'not completing in 45 days': because 45 is to the LEFT of mean 47, taking MORE than 45 days is MORE likely than 50% (71.6%), not 28%!"
+            "insight": "Look closely at 'not completing in 45 days': because 45 is to the LEFT of mean 47, taking MORE than 45 days is MORE likely than 50% (71.6%), not 28%!",
+            "table": {
+              "headers": [
+                "Activity",
+                "Pred.",
+                "a",
+                "m",
+                "b",
+                "T_E = (a+4m+b)/6",
+                "σ = (b−a)/6"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "–",
+                  "4",
+                  "6",
+                  "8",
+                  "6",
+                  "4/6"
+                ],
+                [
+                  "B",
+                  "A",
+                  "5",
+                  "7",
+                  "15",
+                  "8",
+                  "10/6"
+                ],
+                [
+                  "C",
+                  "A",
+                  "4",
+                  "8",
+                  "12",
+                  "8",
+                  "8/6"
+                ],
+                [
+                  "D",
+                  "B",
+                  "10",
+                  "18",
+                  "26",
+                  "18",
+                  "16/6"
+                ],
+                [
+                  "E",
+                  "C",
+                  "8",
+                  "9",
+                  "16",
+                  "10",
+                  "8/6"
+                ],
+                [
+                  "F",
+                  "D",
+                  "4",
+                  "8",
+                  "12",
+                  "8",
+                  "8/6"
+                ],
+                [
+                  "G",
+                  "E",
+                  "1",
+                  "2",
+                  "3",
+                  "2",
+                  "2/6"
+                ],
+                [
+                  "H",
+                  "F, G",
+                  "6",
+                  "7",
+                  "8",
+                  "7",
+                  "2/6"
+                ]
+              ]
+            },
+            "hint": "Path A-B-D-F-H sums to 47 days; draw the Normal Bell Curve around 47 before finding P(X > 45)!"
           }
         ],
         "practiceCaseIds": [
@@ -3086,6 +3505,16 @@
         "analogy": "Imagine cooking a 3-course Sunday dinner for guests: roasting chicken takes 60 minutes in the oven, chopping salad takes 10 minutes, and boiling soup takes 20 minutes. Even if you chop salad 5 minutes faster, dinner STILL waits 60 minutes for the roast chicken! The roast chicken sits on the Critical Path (zero extra slack), while salad and soup have plenty of slack. CPM handles fixed cooking times; PERT handles uncertain times (Optimistic a, Most Likely m, Pessimistic b) to calculate the odds of serving dinner on time.",
         "whyCare": "Spending money or rushing non-critical tasks wins zero days on a project schedule—while managing Critical Path risks, WBS work packages, functional conflict, and Groupthink safeguards decides whether a plant launch or software rollout hits its deadline.",
         "videoIntro": "Baseline setup: An 8-step installation project runs from Task A to Task H with parallel branches. Watch the Forward Pass compute earliest finish times (picking MAX at merges), then trace backward to light up the Critical Path and normal deadline odds."
+      },
+      "videoSetup": {
+        "title": "8-Task PERT Installation Network (Tasks A through H)",
+        "story": "A project team is launching an 8-activity facility installation where some steps run in parallel while final steps wait for predecessors. Each task carries Optimistic (a), Most Likely (m), and Pessimistic (b) day estimates.",
+        "givens": [
+          "Tasks & Predecessors: A(–: 4,6,8), B(A: 5,7,15), C(A: 4,8,12), D(B: 10,18,26)",
+          "E(C: 8,9,16), F(D: 4,8,12), G(E: 1,2,3), H(F,G: 6,7,8)",
+          "Notice H merges two paths: Top branch A-B-D-F vs Bottom branch A-C-E-G"
+        ],
+        "question": "Compute expected task times (T_E), sweep Forward & Backward to isolate the zero-slack Critical Path, and calculate the probability of NOT finishing within 45 days."
       }
     },
     {
@@ -3174,7 +3603,85 @@
               "SPT sequence (by ascending p): A(2) → C(3) → D(4) → B(5) → E(6) → F(7). Finish times: [2, 5, 9, 14, 20, 27]. Lateness = max(0, Finish−Due): A:0, C:0, D:6, B:0, E:1, F:4 → Total Lateness = 11 days.",
               "Critical Ratio (d/p): D(0.75) < A(2.50) < C(3.00) < E(3.17) < F(3.29) < B(4.00). Finish times: [4, 6, 9, 15, 22, 27]. Lateness: D:1, A:1, C:0, E:0, F:0, B:7 → Total Lateness = 9 days (beats SPT!)."
             ],
-            "insight": "Note that Seminar Session 6 defines Lateness as max(0, Finish − Due) (technically Tardiness, zero for early jobs). Always follow the class convention unless signed lateness is requested."
+            "insight": "Note that Seminar Session 6 defines Lateness as max(0, Finish − Due) (technically Tardiness, zero for early jobs). Always follow the class convention unless signed lateness is requested.",
+            "table": {
+              "headers": [
+                "Job",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "rows": [
+                [
+                  "Processing Time (p, days)",
+                  "2",
+                  "5",
+                  "3",
+                  "4",
+                  "6",
+                  "7"
+                ],
+                [
+                  "Due Date (d, days)",
+                  "5",
+                  "20",
+                  "9",
+                  "3",
+                  "19",
+                  "23"
+                ]
+              ]
+            },
+            "hint": "Compute CR = d/p at time 0 (Notice Job D already has CR = 3/4 = 0.75 < 1.0—it is critically behind schedule!)."
+          },
+          {
+            "title": "Worked Example 2: Shirt Factory Process Mapping, Load Balancing & Takt Time",
+            "problem": "A garment factory operates 5 days/week, 8 hours/day (= 2,400 min/week). Each shirt passes sequentially through 4 steps: Step 1 Cutting (12.5 min), Step 2 Sewing Stage 1 [Sleeve 1 = 4m, Sleeve 2 = 4m, Pocket = 2m → 10 min total], Step 3 Sewing Stage 2 [Collar = 4m, Collar Logo = 3m, Sleeve Logo = 3m, Buttons = 5m → 15 min total], and Step 4 Packing (5 min).\nFind: (a) Bottleneck and weekly capacity, (b) Cycle Time, (c) Effect of Load Balancing by shifting Sleeve 2 (4m) into Stage 1 or combining Sewing Stage 1+2 with 2 parallel workers, and (d) Required Takt Time if weekly customer demand is 172 shirts.",
+            "table": {
+              "headers": [
+                "Step",
+                "Stage Description",
+                "Baseline Time / Shirt",
+                "Baseline Weekly Capacity"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Cutting",
+                  "12.5 min",
+                  "(2,400 ÷ 12.5) = 192 shirts"
+                ],
+                [
+                  "2",
+                  "Sewing Stage 1",
+                  "10.0 min",
+                  "(2,400 ÷ 10) = 240 shirts"
+                ],
+                [
+                  "3",
+                  "Sewing Stage 2",
+                  "15.0 min",
+                  "(2,400 ÷ 15) = 160 shirts"
+                ],
+                [
+                  "4",
+                  "Packing",
+                  "5.0 min",
+                  "(2,400 ÷ 5) = 480 shirts"
+                ]
+              ]
+            },
+            "hint": "Total weekly time = 5 × 8 × 60 = 2,400 minutes. Remember: moving micro-tasks to balance Stage 1 (12 min) & Stage 2 (13 min)—or cross-training 2 workers across a single 25-min combined stage—unlocks higher throughput without buying new machines!",
+            "steps": [
+              "(a) Bottleneck & Capacity: Step 3 (Sewing Stage 2, 15 min/shirt) is the bottleneck, limiting weekly output to 2,400 / 15 = 160 shirts/week.",
+              "(b) System Cycle Time = Bottleneck time = 15 minutes (one finished shirt leaves Packing every 15 minutes on average).",
+              "(c) Load Balancing & Combining Stages: Re-balancing sub-tasks (e.g., 12 min Stage 1 & 13 min Stage 2) boosts bottleneck capacity from 160 → 185 shirts/week. Better yet, combining Stage 1 + Stage 2 (25 min total) across both operators in parallel yields (2 × 2,400) / 25 = 192 shirts/week (now balanced with Cutting at 192!).",
+              "(d) Takt Time for Demand = 172 shirts/wk: Takt Time = Available Time / Demand = 2,400 / 172 = 13.95 ≈ 13.96 min/shirt. Because baseline Stage 2 (15 min) > Takt (13.96 min), baseline fails demand until Load Balancing brings every station ≤ 13 min!"
+            ],
+            "insight": "A classic Elevate step without buying equipment: combine adjacent specialized stations and cross-train operators so idle non-bottleneck minutes help the constraint!"
           }
         ],
         "practiceCaseIds": [
@@ -3196,6 +3703,17 @@
         "analogy": "Think of an airport security lane: Step 1 checks IDs at 120 passengers/hour, Step 2 scans bags through ONE X-ray tunnel at 75 passengers/hour, and Step 3 lets passengers collect shoes at 100/hour. Hiring faster ID checkers (150/hr) before the X-ray does not clear planes any faster—it just stacks impatient passengers in a traffic jam! Goldratt's Theory of Constraints teaches you to pace the whole airport to the X-ray bottleneck (Drum-Buffer-Rope), widen the X-ray first, and dispatch waiting jobs smartly using rules like SPT or Critical Ratio.",
         "whyCare": "Whether balancing a food assembly line, load-balancing sewing tables on a shirt floor, or scheduling 6 urgent jobs on one workshop machine, focusing on non-bottlenecks wastes money while the real constraint chokes profit.",
         "videoIntro": "Baseline setup: Food passes sequentially through Preparation (120/hr), Cooking (75/hr), and Packing (100/hr). Watch work-in-process jam behind Cooking when Prep accelerates—until widening Cooking frees the flow up to Packing."
+      },
+      "videoSetup": {
+        "title": "3-Stage Food Processing Line Bottleneck (120 → 75 → 100/hr)",
+        "story": "A food-processing kitchen runs three sequential stations in strict order: Preparation feeds Cooking, and Cooking feeds Packing. Customers wait at the end of Packing.",
+        "givens": [
+          "Stage 1 (Preparation) capacity = 120 units/hour",
+          "Stage 2 (Cooking) capacity = 75 units/hour",
+          "Stage 3 (Packing) capacity = 100 units/hour",
+          "Test Interventions: (a) Upgrade Prep to 150/hr, vs (b) Upgrade Cooking to 110/hr"
+        ],
+        "question": "What happens when management invests in speeding up non-bottleneck Preparation vs elevating the Cooking constraint?"
       }
     },
     {
@@ -3271,7 +3789,37 @@
               "Net Recovery Value (Refurbish) = ₹8,000 − ₹2,400 = ₹5,600.",
               "Decision: Refurbish! It generates ₹5,600 net vs ₹700 scrap — and fast inspection early in the pipeline prevents the ₹5,600 value from eroding via tech depreciation."
             ],
-            "insight": "A high recovery rate % is bad if processing costs exceed resale value — always decide disposition by Net Recovery Value."
+            "insight": "A high recovery rate % is bad if processing costs exceed resale value — always decide disposition by Net Recovery Value.",
+            "table": {
+              "headers": [
+                "Cost / Revenue Item",
+                "Refurbish Track",
+                "Scrap Recycle Track"
+              ],
+              "rows": [
+                [
+                  "Expected Market Resale / Value",
+                  "+₹8,000",
+                  "+₹700"
+                ],
+                [
+                  "Reverse Freight",
+                  "−₹400",
+                  "₹0 (bulk scrap)"
+                ],
+                [
+                  "Inspection & Grading",
+                  "−₹200",
+                  "₹0"
+                ],
+                [
+                  "Repair + Repackaging",
+                  "−₹1,800 (1,500 + 300)",
+                  "₹0"
+                ]
+              ]
+            },
+            "hint": "Net Recovery Value = Expected Resale − Total Processing, Transport, Inspection, Repair, and Repackaging costs."
           },
           {
             "title": "Worked Example 2: RMG Session 16 — Classroom Case: Sustainable Packaging (+8% Cost vs −15% Material)",
@@ -3304,6 +3852,16 @@
         "analogy": "Unlike soap bars that sit quietly on a warehouse shelf for six months, an unsold hotel room tonight disappears forever once morning comes (IHIP Perishability)—and guests judge quality while standing in your lobby queue! Meanwhile, when online shoppers return smartphones, every week a phone sits ungraded in a warehouse erodes its resale value. Reverse Logistics routes every return fast by Net Recovery Value (Resale minus Freight, Testing, and Repair), while Sustainability (Scope 1–2–3 + Triple Bottom Line) ensures long-run operational resilience.",
         "whyCare": "Over 70% of modern business roles touch services, customer queues, product returns, or Scope 3 carbon accountability—requiring process redesign instead of simply telling receptionists to smile harder.",
         "videoIntro": "Baseline setup: A returned smartphone worth ₹8,000 in resale arrives at a triage scanner. Watch rapid grading route it cleanly across Restock, Refurbish, Remanufacture, or Recycling tracks—and count how ₹2,400 in processing leaves ₹5,600 Net Recovery Value."
+      },
+      "videoSetup": {
+        "title": "Reverse Logistics Grading & Net Recovery Value (₹8,000 Phone Return)",
+        "story": "An electronics retailer receives a returned smartphone from a customer. Before tossing it into scrap or blindly shipping it back to OEM, the returns center tests it and compares recovery economics across four disposition tracks.",
+        "givens": [
+          "Refurbished market resale price = ₹8,000 per inspected phone",
+          "Reverse freight = ₹400 | Laser grading & test = ₹200",
+          "Repair parts & tech labor = ₹1,500 | Repackaging & handling = ₹300"
+        ],
+        "question": "After subtracting all four recovery expenses from ₹8,000 resale, what is the Net Recovery Value (NRV)—and which disposition track wins?"
       }
     }
   ],
@@ -4450,14 +5008,15 @@
           "Treating ₹18 as 18% holding rate",
           "Rounding Q too early to 1,500 before showing 1,581.14"
         ]
-      }
+      },
+      "hint": "Notice ₹18 is ALREADY in ₹/unit/year (that is H directly—do NOT multiply by a unit price again)."
     },
     {
       "id": "case-q2",
       "tag": "Sample Q2 · Section A (10 Marks)",
       "topicId": "project-cpm-pert",
       "title": "Production Line Installation Network & Critical Path",
-      "prompt": "A company is planning the installation of a new production line:\n• A (Pred: –, 4d) | B (Pred: A, 6d) | C (Pred: A, 3d) | D (Pred: B, 5d)\n• E (Pred: B & C, 4d) | F (Pred: C, 7d) | G (Pred: D & E, 3d) | H (Pred: F & G, 2d)\n(a) Draw the project network diagram. (2 marks)\n(b) Identify the critical path. (4 marks)\n(c) Calculate the minimum time required to complete the project. (4 marks)",
+      "prompt": "A company is planning the installation of a new production line. Using the activity table below:\n(a) Draw the project network diagram. (2 marks)\n(b) Identify the critical path. (4 marks)\n(c) Calculate the minimum time required to complete the project. (4 marks)",
       "thesis": "The installation finishes in a minimum of 20 days, governed by the Critical Path A → B → D → G → H, where every task has zero scheduling buffer.",
       "working": [
         "(a) Sketch an Activity-on-Node (AON) network starting at A (days 0–4), branching simultaneously into B and C, feeding D/E/F, merging into G and finally H.",
@@ -4475,20 +5034,70 @@
         "trap": [
           "Confusing path A→C→E→G→H or taking MIN instead of MAX during Forward Pass"
         ]
-      }
+      },
+      "table": {
+        "headers": [
+          "Activity",
+          "Immediate Predecessor",
+          "Duration (Days)"
+        ],
+        "rows": [
+          [
+            "A",
+            "–",
+            "4"
+          ],
+          [
+            "B",
+            "A",
+            "6"
+          ],
+          [
+            "C",
+            "A",
+            "3"
+          ],
+          [
+            "D",
+            "B",
+            "5"
+          ],
+          [
+            "E",
+            "B and C",
+            "4"
+          ],
+          [
+            "F",
+            "C",
+            "7"
+          ],
+          [
+            "G",
+            "D and E",
+            "3"
+          ],
+          [
+            "H",
+            "F and G",
+            "2"
+          ]
+        ]
+      },
+      "hint": "At merge nodes E, G, and H, Forward Pass Earliest Start ALWAYS equals the LARGEST (maximum) finish time of all predecessors."
     },
     {
       "id": "case-q3",
       "tag": "Sample Q3 · Section A (10 Marks)",
       "topicId": "sop-aggregate",
       "title": "Home-Appliance Aggregate Plan: Chase vs Level",
-      "prompt": "Monthly demand forecast: July = 200 units, August = 260 units, September = 180 units.\nEach worker makes 20 units/month; starting staff = 9 workers; opening inventory = 0. Hiring cost = ₹2,800/worker; Lay-off cost = ₹2,200/worker; Inventory holding = ₹90/unit/month.\n(a) Calculate Chase strategy costs. (b) Evaluate a Level strategy with 11 fixed workers. (c) Compare and recommend.",
-      "thesis": "A pure Chase strategy costs ₹20,000 with zero stockouts, while the 11-worker Level plan spends ₹9,200 directly in hiring and storage yet runs 20 units short in August—so Chase is safer unless backlog is permitted, or better yet, 12 Level workers covers all demand for ₹17,400.",
+      "prompt": "A home-appliance manufacturer has the monthly demand forecast below. Each worker can produce 20 units per month. The company currently has 9 workers and zero opening inventory. Costs: Hiring = ₹2,800/worker, Lay-off = ₹2,200/worker, Inventory holding = ₹90/unit/month on ending inventory.\n(a) Calculate the relevant costs under the Chase strategy, adjusting the workforce each month. (3 marks)\n(b) Under a fixed Level strategy with 11 workers, calculate monthly production, ending inventory, and holding cost. (5 marks)\n(c) Compare strategies and recommend what the company should adopt (check 12 Level workers too). (2 marks)",
+      "thesis": "Pure Chase costs ₹20,000 with zero stockouts, while the 11-worker Level plan incurs ₹9,200 in hiring/storage yet hits an unacceptable 20-unit August shortage. Even stepping up to 12 Level workers (which holds 140 cumulative unit-months of stock) costs ₹21,000—making Chase the lowest-cost zero-stockout plan.",
       "working": [
-        "(a) Under the Chase plan, we adjust staffing each month to match exact demand starting from 9 workers: July needs 200 / 20 = 10 workers (hire 1 for ₹2,800). August needs 260 / 20 = 13 workers (hire 3 more for ₹8,400). September drops to 180 / 20 = 9 workers (lay off 4 for ₹8,800). Zero inventory stays in storage, so total Chase cost is ₹2,800 + ₹8,400 + ₹8,800 = ₹20,000.",
-        "(b) Under the 11-worker Level plan, we hire 2 workers upfront (₹5,600) so the factory produces a steady 220 units per month. July ends with 0 + 220 − 200 = 20 units on hand (₹1,800 holding cost). In August, 20 opening stock plus 220 output gives 240 units against 260 demand—leaving a 20-unit backlog/shortage (zero physical inventory in the warehouse).",
-        "In September, assuming the 20-unit August backlog is cleared first, 220 output meets 180 fresh demand plus the 20-unit backlog, leaving 20 units on hand (₹1,800 holding). Explicit Level cost comes to ₹5,600 hiring + ₹3,600 holding = ₹9,200, plus an unpriced 20-unit August customer delay.",
-        "(c) Recommendation: Do not adopt 11 Level workers blindly because a 20-unit stockout in peak season risks lost sales. If late deliveries are unacceptable and overtime isn't available, choose Chase (₹20,000); better still, check 12 Level workers (₹8,400 hiring + ₹9,000 holding across Jul–Sep = ₹17,400) or 11 workers + 20 August overtime units, which avoids stockouts while beating Chase."
+        "(a) Chase Strategy (starting from 9 workers, adjusting monthly for exact demand): July needs 200 / 20 = 10 workers (hire 1 → ₹2,800). August needs 260 / 20 = 13 workers (hire 3 more → ₹8,400). September drops to 180 / 20 = 9 workers (lay off 4 → ₹8,800). Ending inventory is 0 every month, so Total Chase Cost = ₹2,800 + ₹8,400 + ₹8,800 = ₹20,000.",
+        "(b) 11-Worker Level Plan: Hire 2 workers upfront from 9 to 11 (2 × ₹2,800 = ₹5,600) for flat output of 220 units/month. July ends with 0 + 220 − 200 = +20 units (holding ₹1,800). August starts with 20 + 220 = 240 available against 260 demand → Ending balance = −20 units (20-unit SHORTAGE / backlog, ₹0 warehouse holding).",
+        "In September (clearing the 20-unit backlog first): available after backlog = 220 − 20 = 200 units vs 180 Sept demand → +20 units ending inventory (₹1,800 holding). Direct Level-11 outlay = ₹5,600 hiring + ₹3,600 holding = ₹9,200 PLUS a 20-unit August stockout.",
+        "(c) Comparison & Recommendation: Do not adopt 11 Level workers blindly because stockouts in peak August lose customers/goodwill. Check the smallest feasible zero-shortage Level workforce (12 workers = 240 units/month): Hiring 3 workers costs 3 × ₹2,800 = ₹8,400; monthly ending inventories are July +40 (₹3,600), August +20 (₹1,800), and September +80 (₹7,200), totaling 140 unit-months × ₹90 = ₹12,600 holding → ₹8,400 + ₹12,600 = ₹21,000 (plus 80 leftover units at September-end). Therefore, Chase (₹20,000) saves ₹1,000 vs Level-12 unless 11 workers + 20 August overtime units costs less than ₹10,800."
       ],
       "interpretation": "This classic S&OP problem tests whether you spot a hidden negative ending balance under a flat workforce before recommending the apparently cheaper plan.",
       "rubric": {
@@ -4500,7 +5109,24 @@
         "trap": [
           "Charging ₹9,200 as 'cheaper than ₹20,000' while failing to notice the 20-unit August stockout"
         ]
-      }
+      },
+      "table": {
+        "headers": [
+          "Month",
+          "July",
+          "August",
+          "September"
+        ],
+        "rows": [
+          [
+            "Demand (Units)",
+            "200",
+            "260",
+            "180"
+          ]
+        ]
+      },
+      "hint": "Track cumulative inventory month by month: Beginning Inv + Output − Demand. Negative August ending stock flags a hidden shortage!"
     },
     {
       "id": "case-q4",
@@ -4525,14 +5151,15 @@
         "trap": [
           "Forgetting the 52-week demand multiplier when calculating ₹8 × D delivery difference"
         ]
-      }
+      },
+      "hint": "Include ALL three cost differences: warehouse fixed rent savings (₹12,00,000), pooled Safety Stock holding savings (via √4), AND the +₹8/unit outbound delivery penalty across 1,87,200 units."
     },
     {
       "id": "case-q5",
       "tag": "Sample Q5 · Section A (10 Marks)",
       "topicId": "toc-sequencing",
       "title": "Workshop Job Sequencing: Critical Ratio vs SPT",
-      "prompt": "Six jobs wait at a workshop ready at time 0:\n• A (3d, due Day 7) | B (6d, due Day 20) | C (2d, due Day 5) | D (5d, due Day 13) | E (4d, due Day 16) | F (3d, due Day 22)\nCompare total lateness under (a) Critical Ratio (CR) and (b) Shortest Processing Time (SPT).",
+      "prompt": "Six maintenance jobs wait at a central workshop ready at time 0. Compare total lateness using:\n(a) Critical Ratio (CR) heuristic. (5 marks)\n(b) Shortest Processing Time (SPT) heuristic. (5 marks)\nShow job sequence, completion time, and lateness of each job.",
       "thesis": "The Critical Ratio (CR) rule delivers the better schedule with 5 total days of lateness, compared to 7 total days under Shortest Processing Time (SPT), because CR pulls urgent Job D forward instead of letting long jobs stall it.",
       "working": [
         "(a) Under Critical Ratio (CR = Time Remaining / Processing Time, smallest runs first): A = 7/3 = 2.33, C = 5/2 = 2.50, D = 13/5 = 2.60, B = 20/6 = 3.33, E = 16/4 = 4.00, F = 22/3 = 7.33.",
@@ -4549,14 +5176,54 @@
         "trap": [
           "Subtracting negative 'earliness' against late days"
         ]
-      }
+      },
+      "table": {
+        "headers": [
+          "Job",
+          "Processing Time (Days)",
+          "Promised Due Date (Day)"
+        ],
+        "rows": [
+          [
+            "A",
+            "3",
+            "7"
+          ],
+          [
+            "B",
+            "6",
+            "20"
+          ],
+          [
+            "C",
+            "2",
+            "5"
+          ],
+          [
+            "D",
+            "5",
+            "13"
+          ],
+          [
+            "E",
+            "4",
+            "16"
+          ],
+          [
+            "F",
+            "3",
+            "22"
+          ]
+        ]
+      },
+      "hint": "Critical Ratio at time 0 = (Due Date − 0) / Processing Time. Smallest ratio is most urgent and runs first; follow class convention Lateness = max(0, Completion − Due Date)."
     },
     {
       "id": "case-q6",
       "tag": "Sample Q6 · Section A (10 Marks)",
       "topicId": "project-cpm-pert",
       "title": "NPD PERT Network & Completion Probabilities",
-      "prompt": "NPD activities (Optimistic a, Most Likely m, Pessimistic b in days):\n• A(–: 2,5,8) | B(A: 4,6,14) | C(A: 3,6,9) | D(B: 8,11,14) | E(C: 6,9,12) | F(D,E: 3,6,9) | G(F: 2,5,8)\nFind (a) expected project duration, (b) 95% confidence completion deadline, and (c) probability of not finishing within 40 days.",
+      "prompt": "A new product development project has the following three-point estimates. Draw the network diagram and find:\n(a) Expected duration of the project. (4 marks)\n(b) Project completion time at 95% confidence/probability. (3 marks)\n(c) Probability that the project will not be completed within 40 days. (3 marks)",
       "thesis": "The project is expected to finish in 34 days along the Critical Path A → B → D → F → G (standard deviation 2.60 days). Promising a 95% reliable deadline requires 38.28 days, and there is only about a 1.06% risk of running past Day 40.",
       "working": [
         "First find each task's expected time T_E = (a + 4m + b) / 6 and variance σ² = ((b − a) / 6)²: A = 5d (σ² = 1), B = (4+24+14)/6 = 7d (σ² = (10/6)² = 2.778), C = 6d (1), D = 11d (1), E = 9d (1), F = 6d (1), G = 5d (1).",
@@ -4575,14 +5242,75 @@
         "trap": [
           "Adding standard deviations instead of variances, or including non-critical C & E variances"
         ]
-      }
+      },
+      "table": {
+        "headers": [
+          "Activity",
+          "Predecessor",
+          "Optimistic (a)",
+          "Most Likely (m)",
+          "Pessimistic (b)"
+        ],
+        "rows": [
+          [
+            "A",
+            "–",
+            "2",
+            "5",
+            "8"
+          ],
+          [
+            "B",
+            "A",
+            "4",
+            "6",
+            "14"
+          ],
+          [
+            "C",
+            "A",
+            "3",
+            "6",
+            "9"
+          ],
+          [
+            "D",
+            "B",
+            "8",
+            "11",
+            "14"
+          ],
+          [
+            "E",
+            "C",
+            "6",
+            "9",
+            "12"
+          ],
+          [
+            "F",
+            "D, E",
+            "3",
+            "6",
+            "9"
+          ],
+          [
+            "G",
+            "F",
+            "2",
+            "5",
+            "8"
+          ]
+        ]
+      },
+      "hint": "First convert (a, m, b) into T_E = (a + 4m + b)/6 and σ² = ((b−a)/6)². Sum variances ONLY for activities lying on the Critical Path!"
     },
     {
       "id": "case-q7",
       "tag": "Sample Q7 · Section A (10 Marks)",
       "topicId": "transport-network",
       "title": "Rail vs Road Transport Selection with Derived EOQ",
-      "prompt": "Annual demand = 4,800 units; fixed order cost = $180/order; ex-works unit cost = $120; holding rate = 20%/yr; weight = 80 lbs/unit.\n• Rail: Lead time = 9 days, Freight = $3.25/lb | Road: Lead time = 6 days, Freight = $4.00/lb.\nCompute (a) total relevant annual cost of Rail vs Road and (b) optimal order quantity EOQ.",
+      "prompt": "Annual demand at a warehouse is 4,800 units; fixed ordering cost = $180/order; ex-works unit cost = $120; annual holding rate = 20%; weight = 80 lbs/unit.\n(a) Calculate the relevant annual cost of Rail and Road (transportation + inventory costs). (6 marks)\n(b) Calculate the EOQ order size per replenishment. (4 marks)",
       "thesis": "The warehouse should order 268 units at a time (~18 times a year) and ship by Rail ($1,257,281/year total), saving $287,053 per year compared to Road ($1,544,334/year).",
       "working": [
         "(b) Derive EOQ first because no fixed lot size Q was specified: annual holding cost per unit H = 0.20 × $120 = $24. Using EOQ, Q* = √( (2 × 4,800 × 180) / 24 ) = √72,000 = 268.33 units per order (~17.89 orders/year).",
@@ -4601,14 +5329,34 @@
         "trap": [
           "Omitting pipeline inventory or failing to convert $/lb into $/unit"
         ]
-      }
+      },
+      "table": {
+        "headers": [
+          "Transport Mode",
+          "Transit Lead Time",
+          "Freight Rate ($ per lb)"
+        ],
+        "rows": [
+          [
+            "Rail",
+            "9 days",
+            "$3.25 / lb"
+          ],
+          [
+            "Road",
+            "6 days",
+            "$4.00 / lb"
+          ]
+        ]
+      },
+      "hint": "Ex-Works means buyer owns stock during transit! Include Cycle Holding (Q*/2), Ordering Cost (D/Q* × S), Pipeline Holding (D × (L/365) × H), and Direct Freight."
     },
     {
       "id": "case-q8",
       "tag": "Sample Q8 · Section A (10 Marks)",
       "topicId": "toc-sequencing",
       "title": "Food-Processing Line Bottleneck & Shifting Constraint",
-      "prompt": "Three sequential stages: Preparation (120 units/hr) → Cooking (75 units/hr) → Packing (100 units/hr).\n(a) Identify bottleneck and max throughput. (b) Effect of raising Prep to 150/hr. (c) Effect of raising Cooking to 110/hr. (d) How TOC guides priorities.",
+      "prompt": "A food-processing line runs three sequential stages:\n(a) Identify the bottleneck and max throughput. (3 marks)\n(b) If management expands Preparation to 150 units/hr, what happens to output? (2 marks)\n(c) If Cooking improves to 110 units/hr, identify the new constraint and throughput. (2 marks)\n(d) Explain how Theory of Constraints guides improvement priorities. (3 marks)",
       "thesis": "Cooking is the initial system bottleneck at 75 units/hour. Speeding up Preparation adds zero output and just stacks raw mix in front of the ovens, whereas upgrading Cooking to 110/hour raises output 33% to 100 units/hour—where Packing becomes the new constraint.",
       "working": [
         "(a) A serial line runs only as fast as its slowest link, so Cooking (75 units/hr) is the bottleneck and caps system throughput at 75 units/hr.",
@@ -4626,7 +5374,28 @@
         "trap": [
           "Averaging capacities or thinking faster Prep raises line speed"
         ]
-      }
+      },
+      "table": {
+        "headers": [
+          "Processing Stage",
+          "Capacity (Units per Hour)"
+        ],
+        "rows": [
+          [
+            "Preparation",
+            "120"
+          ],
+          [
+            "Cooking",
+            "75"
+          ],
+          [
+            "Packing",
+            "100"
+          ]
+        ]
+      },
+      "hint": "A serial line cannot push out goods faster than its slowest link—boosting a non-bottleneck only stacks raw WIP before the constraint."
     },
     {
       "id": "case-b1",
@@ -4649,7 +5418,8 @@
         "trap": [
           "Listing generic pros/cons without choosing a concrete selective channel architecture"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b2",
@@ -4673,7 +5443,8 @@
         "trap": [
           "Treating Chase, Level, Overtime, and Subcontracting as mutually exclusive"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b3",
@@ -4696,7 +5467,8 @@
         "trap": [
           "Comparing only freight price vs ordering cost while ignoring working capital in transit"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b4",
@@ -4719,7 +5491,8 @@
         "trap": [
           "Designing pharma depots like generic dry-grocery warehouses without temperature/expiry controls"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b5",
@@ -4742,7 +5515,8 @@
         "trap": [
           "Crashing non-critical tasks that already carry slack"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b6",
@@ -4765,7 +5539,8 @@
         "trap": [
           "Blaming frontline staff training instead of fixing cross-department process design"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b7",
@@ -4788,7 +5563,8 @@
         "trap": [
           "Assuming 100% refurbishment even when rework cost exceeds resale price"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     },
     {
       "id": "case-b8",
@@ -4811,7 +5587,8 @@
         "trap": [
           "Approving solely on boosted top-line revenue without deducting manufacturing/packaging costs"
         ]
-      }
+      },
+      "hint": "Structure your answer cleanly around 3 headings: (1) Strategic Diagnosis, (2) Trade-Off Evaluation using the core course framework, and (3) Actionable Implementation Guardrail."
     }
   ],
   "quizzes": [
