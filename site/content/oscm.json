@@ -2375,6 +2375,42 @@
               ]
             },
             "hint": "Across the whole network in BOTH scenarios, total P1 needed = 120 and total P2 needed = 120! A central hub sees exact aggregate demand = 120 + 120 = 240 with zero spoilage."
+          },
+          {
+            "title": "Worked Example 2: Why Operational Effectiveness Boosts Profit Faster Than Sales Growth",
+            "problem": "Compare two products both generating $100 in base revenue (20 units × $5 each): Product C has Variable Cost $80 (Contribution $20), while thinner-margin Product D has Variable Cost $90 (Contribution $10). Compare a +5% unit sales growth against a −5% operations cost reduction.",
+            "table": {
+              "headers": [
+                "Product",
+                "Base Sales / VC / Contrib.",
+                "+5% Sales Growth Contrib.",
+                "−5% Cost Cut Contrib.",
+                "+5% Sales & −5% Cost Together"
+              ],
+              "rows": [
+                [
+                  "Product C",
+                  "$100 / $80 / $20",
+                  "$105 / $84 / ?",
+                  "$100 / $76 / ?",
+                  "$105 / $79.80 / ?"
+                ],
+                [
+                  "Product D",
+                  "$100 / $90 / $10",
+                  "$105 / $94.50 / ?",
+                  "$100 / $85.50 / ?",
+                  "$105 / $89.78 / ?"
+                ]
+              ]
+            },
+            "hint": "Remember when sales rise +5% (to 21 units), Variable Cost ALSO rises +5%—whereas cutting operating cost leaves all savings straight on Contribution!",
+            "steps": [
+              "+5% Sales Volume: Both Sales AND Variable Cost grow +5%, so Contribution improves by only +5% (Product C: $20 → $21; Product D: $10 → $10.50).",
+              "−5% Operations Cost Cut: Product C VC drops $80 → $76 (Contribution jumps $20 → $24 = +20%!). Product D VC drops $90 → $85.50 (Contribution surges $10 → $14.50 = +45%!).",
+              "Combined (+5% Sales & −5% Cost): Product C reaches $25.20 (+26%), Product D surges to $15.225 (+52.25%)!"
+            ],
+            "insight": "Operational cost excellence acts as a profit multiplier—especially in thin-margin categories like FMCG and retail!"
           }
         ],
         "practiceCaseIds": [
@@ -3133,6 +3169,16 @@
               "(b) Expected Demand during Lead Time = D_wk × L = 300 × 3 = 900 phones. Since ROP = 1,200, Safety Stock = ROP − Mean Lead-Time Demand = 1,200 − 900 = 300 phones!"
             ],
             "insight": "Even before using z-tables, any extra buffer built into your Reorder Point above average lead-time demand IS your Safety Stock."
+          },
+          {
+            "title": "Worked Example 4: Dishwasher Detergent 99% Service Level & Reorder Point",
+            "problem": "Weekly lead-time demand (L = 1 week) for dishwasher detergent boxes follows a Normal distribution with Mean μ_L = 250 boxes and Lead-Time Standard Deviation σ_L = 22 boxes. Calculate (a) Safety Stock (SS) and (b) Reorder Point (R) needed for a 99% Cycle Service Level (use z = 2.33).",
+            "hint": "Look closely! σ_L = 22 is ALREADY the standard deviation during the 1-week lead time—just multiply directly by z = 2.33.",
+            "steps": [
+              "(a) Safety Stock: SS = z × σ_L = 2.33 × 22 = 51.26 ≈ 51 boxes.",
+              "(b) Reorder Point: R = μ_L + SS = 250 + 51 = 301 boxes (trigger a fresh order the instant stock drops to 301)."
+            ],
+            "insight": "A 99% service level means z = 2.33 places 99% of the bell-curve demand realizations safely at or below 301 boxes."
           }
         ],
         "practiceCaseIds": [
@@ -3478,6 +3524,66 @@
               ]
             },
             "hint": "Path A-B-D-F-H sums to 47 days; draw the Normal Bell Curve around 47 before finding P(X > 45)!"
+          },
+          {
+            "title": "Worked Example 2: Pure Deterministic CPM — Forward Pass, Backward Pass & Slack",
+            "problem": "Before adding PERT uncertainty, find the Critical Path, total completion duration, and slack for every task in this deterministic CPM network (durations in days):",
+            "table": {
+              "headers": [
+                "Activity",
+                "Predecessor",
+                "Duration (Days)"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "–",
+                  "3"
+                ],
+                [
+                  "B",
+                  "A",
+                  "4"
+                ],
+                [
+                  "C",
+                  "A",
+                  "2"
+                ],
+                [
+                  "D",
+                  "B",
+                  "5"
+                ],
+                [
+                  "E",
+                  "C",
+                  "1"
+                ],
+                [
+                  "F",
+                  "C",
+                  "2"
+                ],
+                [
+                  "G",
+                  "D, E",
+                  "4"
+                ],
+                [
+                  "H",
+                  "F, G",
+                  "3"
+                ]
+              ]
+            },
+            "hint": "Sweep Forward from A (taking MAX at merge nodes G and H), then sweep Backward from H's Early Finish (taking MIN at burst nodes A and C).",
+            "steps": [
+              "Forward Pass (ES / EF): A(0→3); B(3→7), C(3→5); D(7→12), E(5→6), F(5→7); G waits for max(12, 6) = 12 → G(12→16); H waits for max(7, 16) = 16 → H(16→19). Minimum project finish = 19 days.",
+              "Backward Pass (LS / LF from Day 19): H(16→19, Slack 0); G(12→16, Slack 0); F(13→16, Slack 11d); D(7→12, Slack 0); E(11→12, Slack 6d); B(3→7, Slack 0); C finishes min(11, 13) = 11 → C(9→11, Slack 6d); A(0→3, Slack 0).",
+              "Critical Path: A → B → D → G → H (19 days, zero slack everywhere). Tasks C, E have 6 days slack and Task F has 11 days slack."
+            ],
+            "insight": "Practice Forward MAX at merges and Backward MIN at bursts here until automatic—every PERT exam problem uses this exact sweep first!"
           }
         ],
         "practiceCaseIds": [

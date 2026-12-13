@@ -216,6 +216,26 @@ window.StudyDiagrams = (function () {
     ctx.restore();
   }
 
+  function drawFittedText(ctx, text, x, y, maxW, fontSpec, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.font = fontSpec;
+    ctx.textAlign = 'left';
+    let s = String(text || '');
+    if (ctx.measureText(s).width > maxW) {
+      const m = fontSpec.match(/^(\d+\s+)([\d.]+)px\s+(.+)$/);
+      if (m) {
+        let px = parseFloat(m[2]);
+        while (px > 10.5 && ctx.measureText(s).width > maxW) {
+          px -= 0.7;
+          ctx.font = `${m[1]}${px.toFixed(1)}px ${m[3]}`;
+        }
+      }
+    }
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+
   function drawProblemIntro(ctx, w, h, intro, sp, totalT, P) {
     drawGridBg(ctx, w, h, P);
     roundRect(ctx, 38, 22, w - 76, h - 44, 18);
@@ -227,12 +247,8 @@ window.StudyDiagrams = (function () {
 
     drawBadge(ctx, w / 2, 52, 'BEFORE WE SOLVE · MEET THE QUESTION & GIVEN NUMBERS', P.neutralBg, P.accent, P.accentText, P);
 
-    ctx.fillStyle = P.ink;
-    ctx.font = `700 17px ${P.sans}`;
-    ctx.textAlign = 'left';
-    ctx.fillText(intro.heading, 64, 94);
+    drawFittedText(ctx, intro.heading, 64, 94, w - 128, `700 17px ${P.sans}`, P.ink);
 
-    ctx.font = `500 13.5px ${P.sans}`;
     const lines = intro.lines || [];
     let y = 126;
     lines.forEach((ln, i) => {
@@ -245,8 +261,7 @@ window.StudyDiagrams = (function () {
       ctx.beginPath();
       ctx.arc(72 + slideX, y - 4, 4.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = P.ink2;
-      ctx.fillText(ln, 86 + slideX, y);
+      drawFittedText(ctx, ln, 86 + slideX, y, w - 156, `500 13.5px ${P.sans}`, P.ink2);
       ctx.restore();
       y += 28;
     });
@@ -263,10 +278,9 @@ window.StudyDiagrams = (function () {
       ctx.stroke();
       ctx.fillStyle = P.green;
       ctx.font = `700 11.5px ${P.mono}`;
+      ctx.textAlign = 'left';
       ctx.fillText('QUESTION TO SOLVE', 80, h - 78);
-      ctx.fillStyle = P.ink;
-      ctx.font = `700 13.5px ${P.sans}`;
-      ctx.fillText(intro.question, 80, h - 56);
+      drawFittedText(ctx, intro.question, 80, h - 56, w - 160, `700 13.5px ${P.sans}`, P.ink);
       ctx.restore();
     }
   }
