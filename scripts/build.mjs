@@ -152,6 +152,21 @@ function buildSearchIndex(coursesMeta, subjectsById) {
         targetSel: `#${item.id}`
       });
     });
+    (sub.sessionsOverview?.topics || []).forEach(ov => {
+      entries.push({
+        id: `ov-${sub.id}-${ov.id}`,
+        subjectId: sub.id,
+        subjectCode: c.code,
+        category: 'concepts',
+        view: 'sessions-9-16',
+        topicId: null,
+        subtab: 'concept',
+        title: `${ov.title} (${ov.priority})`,
+        breadcrumb: `${c.code} › Concepts of Sessions 9–16`,
+        text: `${ov.fullConcept} ${(ov.keyPoints || []).join(' ')} ${ov.examTrap}`,
+        targetSel: `#${ov.id}`
+      });
+    });
   }
   return entries;
 }
@@ -219,6 +234,27 @@ function renderTopicPreHtml(c, sub, t) {
           <h3>${esc(ex.title)}</h3>
           <p>${fmtPre(ex.problem)}</p>
           <p><strong>Key Insight:</strong> ${fmtPre(ex.insight)}</p>
+        </section>
+      `).join('')}
+      <p><a href="/${esc(sub.id)}/">← Back to ${esc(c.code)} Overview</a></p>
+    </div>`;
+}
+
+function renderSessionsOverviewPreHtml(c, sub) {
+  const ov = sub.sessionsOverview;
+  return `
+    <div class="content-container">
+      <header class="topic-header">
+        <span class="badge">${esc(sub.code)} · Sessions 9 to 16</span>
+        <h1>${esc(ov.title)}</h1>
+        <p class="topic-subtitle">${esc(ov.subtitle)}</p>
+      </header>
+      ${(ov.topics || []).map(item => `
+        <section class="section-card" id="${esc(item.id)}">
+          <span class="badge">${esc(item.priority)} · ${esc(item.sessionTag)}</span>
+          <h2>${esc(item.title)}</h2>
+          <p>${fmtPre(item.fullConcept)}</p>
+          <ul>${(item.keyPoints || []).map(k => `<li>${fmtPre(k)}</li>`).join('')}</ul>
         </section>
       `).join('')}
       <p><a href="/${esc(sub.id)}/">← Back to ${esc(c.code)} Overview</a></p>
@@ -420,6 +456,32 @@ for (const c of coursesMeta.courses) {
           url: `${BASE_URL}${tPath}`
         },
         bodyHtml: renderTopicPreHtml(c, sub, t),
+        coursesMetaInline
+      }),
+      'utf-8'
+    );
+  }
+
+  if (sub.sessionsOverview?.topics?.length) {
+    const oPath = `/${c.id}/sessions-9-16/`;
+    urls.push(oPath);
+    const oDir = path.join(subDir, 'sessions-9-16');
+    fs.mkdirSync(oDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(oDir, 'index.html'),
+      buildPageHtml(template, {
+        title: `${sub.sessionsOverview.title} (${c.code}) — MICA PGP33 Study Hub`,
+        description: sub.sessionsOverview.subtitle,
+        canonicalPath: oPath,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: `${c.code}: ${sub.sessionsOverview.title}`,
+          description: sub.sessionsOverview.subtitle,
+          isPartOf: { '@type': 'Course', name: `${c.code}: ${c.title}`, url: `${BASE_URL}${subPath}` },
+          url: `${BASE_URL}${oPath}`
+        },
+        bodyHtml: renderSessionsOverviewPreHtml(c, sub),
         coursesMetaInline
       }),
       'utf-8'

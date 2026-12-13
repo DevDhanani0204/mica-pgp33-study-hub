@@ -4833,5 +4833,544 @@
         "0.4990"
       ]
     }
-  ]
+  ],
+  "sessionsOverview": {
+    "title": "Concepts of Sessions 9 to 16",
+    "subtitle": "All 10 priority end-term exam topics plus every Session 9–16 module laid out in full from your uploaded MICA files & lectures — with direct one-click jumps into Concept Videos, Method Layouts, Cases, Calculators, and Separate Web Supplements.",
+    "sessionMap": [
+      {
+        "session": "Sessions 9 & 10",
+        "title": "Aggregate Planning & S&OP",
+        "sources": "RMG Session 9 & 10 PDF · Session 9 PPTX · Practice Q3",
+        "view": "topic",
+        "topicId": "sop-aggregate",
+        "subtab": "concept"
+      },
+      {
+        "session": "Session 11 & 15.2",
+        "title": "Transportation, Transit Stock & Cross-Dock",
+        "sources": "Session 11.xlsx · Session 15.2 · Studio 3 · YouTube Session 2 · Practice Q7",
+        "view": "topic",
+        "topicId": "transport-network",
+        "subtab": "concept"
+      },
+      {
+        "session": "Session 11 & 12",
+        "title": "Project Mgmt, CPM & PERT",
+        "sources": "RMG Session 11 & 12 PDF · Session 15.1 · YouTube 1.1 & 1.2 · Practice Q2 & Q6",
+        "view": "topic",
+        "topicId": "project-cpm-pert",
+        "subtab": "concept"
+      },
+      {
+        "session": "Session 13 & Sem 6",
+        "title": "Theory of Constraints & Scheduling",
+        "sources": "RMG Session 13 PDF · Seminar Session 6 · Practice Q5 & Q8",
+        "view": "topic",
+        "topicId": "toc-sequencing",
+        "subtab": "concept"
+      },
+      {
+        "session": "Sessions 12–14",
+        "title": "Centralization (Risk Pooling) & Safety Stock",
+        "sources": "Session 14 · YouTube Video 5 (Risk Pooling) · Practice Q4",
+        "view": "topic",
+        "topicId": "safety-stock-pooling",
+        "subtab": "concept"
+      },
+      {
+        "session": "Session 14 (RMG)",
+        "title": "Reverse Logistics & Net Recovery Value",
+        "sources": "RMG Session 14 PDF · Practice Case B-Q2",
+        "view": "topic",
+        "topicId": "services-reverse-esg",
+        "subtab": "concept"
+      },
+      {
+        "session": "Session 15",
+        "title": "Service Operations & Waiting Lines",
+        "sources": "RMG Session 15 PDF (Slides 1–21) · Practice Case B-Q6",
+        "view": "topic",
+        "topicId": "services-reverse-esg",
+        "subtab": "concept"
+      },
+      {
+        "session": "Session 16",
+        "title": "Supply Chain Sustainability & Scope 1–3",
+        "sources": "RMG Session 16 PDF · Practice Case B-Q7",
+        "view": "topic",
+        "topicId": "services-reverse-esg",
+        "subtab": "concept"
+      }
+    ],
+    "topics": [
+      {
+        "id": "ov-pert",
+        "priority": "Exam Priority #1",
+        "sessionTag": "Session 15.1 · YouTube 1.1 & 1.2 · Practice Q6",
+        "title": "1. PERT (Program Evaluation & Review Technique)",
+        "fullConcept": "PERT models projects whose task durations are uncertain using three estimates: Optimistic (a), Most Likely (m), and Pessimistic (b). It reduces each task to a Beta-weighted mean duration T_E = (a + 4m + b) / 6 and variance σ² = ((b − a) / 6)². Once T_E acts as the task duration, you execute standard CPM forward/backward passes to identify the Critical Path, sum the variances of CRITICAL PATH activities only, and compute completion probabilities via the Normal Z-score Z = (T_target − T_CP) / √(Σ σ_CP²).",
+        "keyPoints": [
+          "Expected time formula gives 4× weight to Most Likely: T_E = (a + 4m + b) / 6; must obey a ≤ m ≤ b.",
+          "Project mean duration T_CP automatically corresponds to exact 50% completion probability (Z = 0).",
+          "CRITICAL EXAM RULE: Sum activity variances σ² ONLY along the Critical Path — never average standard deviations and never include slack paths unless a parallel path is nearly critical!",
+          "Session 15.1 Flagship check: Critical Path A→B→D→F→H gives μ = 47 days and σ_CP = 3.50 days, so deadline T = 45 days is BEFORE mean → P(>45) = 71.6%."
+        ],
+        "examTrap": "Never take √(Σ σ_i) directly and never add variances of non-critical branches (like C-E-G with 14 days slack).",
+        "links": [
+          {
+            "label": "Concept & Animated PERT Video",
+            "view": "topic",
+            "topicId": "project-cpm-pert",
+            "subtab": "concept"
+          },
+          {
+            "label": "Step-by-Step Method",
+            "view": "topic",
+            "topicId": "project-cpm-pert",
+            "subtab": "method"
+          },
+          {
+            "label": "Practice Q6 Solution",
+            "view": "cases",
+            "scrollSel": "#case-case-q6"
+          },
+          {
+            "label": "PERT Live Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-pert"
+          },
+          {
+            "label": "Interactive Z-Table",
+            "view": "mock-exam",
+            "scrollSel": "#z-table-section"
+          }
+        ]
+      },
+      {
+        "id": "ov-cpm",
+        "priority": "Exam Priority #2",
+        "sessionTag": "YouTube 1.1 PERT · RMG Session 11 & 12 · Practice Q2",
+        "title": "2. CPM (Critical Path Method)",
+        "fullConcept": "CPM schedules projects with known deterministic task durations in an Activity-on-Node (AON) precedence network. A Forward Pass moves left-to-right computing Early Start (ES) and Early Finish (EF = ES + D); whenever paths merge into a task, its ES takes MAX(EF of all predecessors). A Backward Pass moves right-to-left setting LF at terminal tasks equal to project duration and computing Late Start (LS = LF − D); at burst nodes with multiple successors, LF takes MIN(LS of all successors). Every activity with Slack = LS − ES = 0 forms the Critical Path.",
+        "keyPoints": [
+          "Forward Pass Merge Rule: take MAX of incoming Early Finishes because downstream work waits for the slowest prerequisite.",
+          "Backward Pass Burst Rule: take MIN of outgoing Late Starts so no downstream start is violated.",
+          "Total Slack = LS − ES = LF − EF; Practice Q2 spans A–H with duration 20 days along critical path A→C→E→G→H (Slack 0).",
+          "Crashing concept (RMG Slide 41 / Case B-Q5): compress the cheapest activity on ALL active critical paths — never crash an activity sitting on slack!"
+        ],
+        "examTrap": "If crashing a task turns a parallel path critical too, total cost rises if you keep crashing only one branch.",
+        "links": [
+          {
+            "label": "CPM Network Concept",
+            "view": "topic",
+            "topicId": "project-cpm-pert",
+            "subtab": "concept"
+          },
+          {
+            "label": "Worked Examples",
+            "view": "topic",
+            "topicId": "project-cpm-pert",
+            "subtab": "examples"
+          },
+          {
+            "label": "Practice Q2 (20-Day Network)",
+            "view": "cases",
+            "scrollSel": "#case-case-q2"
+          },
+          {
+            "label": "Separate Supplement: Crash Cost Slope",
+            "view": "supplements",
+            "scrollSel": "#sup-crashing",
+            "kind": "sup"
+          }
+        ]
+      },
+      {
+        "id": "ov-scheduling",
+        "priority": "Exam Priority #3",
+        "sessionTag": "Seminar Session 6 · Practice Q5",
+        "title": "3. Scheduling & Job Dispatching Rules",
+        "fullConcept": "When multiple jobs wait for one bottleneck machine or service team, sequencing order dictates average waiting time, peak lateness, and missed deadlines. Course Seminar Session 6 covers five priority dispatching rules: FCFS (First-Come First-Served), SPT (Shortest Processing Time), EDD (Earliest Due Date), CR (Critical Ratio = Days Remaining / Processing Time), and LPT (Longest Processing Time), plus Slack Time Remaining (Due Date − Processing Time).",
+        "keyPoints": [
+          "SPT Rule mathematically guarantees the minimum Average Flow (Completion) Time and minimum average WIP inventory on a single machine.",
+          "EDD Rule minimizes Maximum Lateness (worst single overdue job).",
+          "Critical Ratio (CR = Due Date / Processing Time): always schedule the lowest CR next; CR < 1.0 signals a job is already mathematically late!",
+          "Practice Q5 (verified): CR sequence E→F→B→A→D→C cuts total tardiness to 5 days (E=4, F=1) vs SPT's 7 days (D=4, B=3)."
+        ],
+        "examTrap": "In Seminar Session 6 & Practice Q5, Lateness means Tardiness = max(0, Finish − Due Date): early jobs score 0, NEVER negative credits offsetting late jobs!",
+        "links": [
+          {
+            "label": "Dispatching Concept",
+            "view": "topic",
+            "topicId": "toc-sequencing",
+            "subtab": "concept"
+          },
+          {
+            "label": "Sequencing Method Layout",
+            "view": "topic",
+            "topicId": "toc-sequencing",
+            "subtab": "method"
+          },
+          {
+            "label": "Practice Q5 Rectified Solution",
+            "view": "cases",
+            "scrollSel": "#case-case-q5"
+          },
+          {
+            "label": "Sequencing Live Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-sequencing"
+          },
+          {
+            "label": "Separate Supplement: Johnson 2-Machine",
+            "view": "supplements",
+            "scrollSel": "#sup-johnson",
+            "kind": "sup"
+          }
+        ]
+      },
+      {
+        "id": "ov-transportation",
+        "priority": "Exam Priority #4",
+        "sessionTag": "Session 11 · Session 15.2 · Studio 3 · Video 2 · Practice Q7",
+        "title": "4. Transportation Mode Selection & Network Design",
+        "fullConcept": "Cheaper freight rates rarely win total logistics cost automatically. Choosing between Rail vs Road (Practice Q7) or Sea vs Air (Session 15.2) requires summing four cost drivers: Direct Freight (D × Weight × Rate), Ordering/Shipment Cost ((D/Q) × S), Warehouse Cycle Inventory Holding ((Q/2) × H), and In-Transit Pipeline Holding (I_pipe × H) + Safety Stock Holding when lead times vary. Additionally, Studio Session 3 compares Direct Shipping, Milk Runs, and Cross-Docking through Hub O to shrink multi-plant distance and inventory.",
+        "keyPoints": [
+          "Fast Air (1 wk, Q=100) beats Slow Sea (4 wks, Q=400) for High-End equipment (₹27.12L vs ₹33.48L) AND flips Medium-End to Air once safety stock is priced!",
+          "Practice Q7 Rail ($120/shpt) vs Road ($180/shpt): Rail wins ONLY if lower freight offsets bigger Q/2 cycle stock and longer 20-day transit lockup.",
+          "Studio Session 3 Cross-Dock Hub O cuts total travel from 3,744 km/wk to 1,296 km/wk, winning at ₹164,784/yr over Milk Run (₹1.80L) and Direct (₹1.84L)."
+        ],
+        "examTrap": "Always convert weight per unit × freight rate per lb into freight per unit, then compare Total Annual Cost including Cycle + Pipeline + Freight!",
+        "links": [
+          {
+            "label": "Transport & Animated Sea/Air Video",
+            "view": "topic",
+            "topicId": "transport-network",
+            "subtab": "concept"
+          },
+          {
+            "label": "Total Cost Table Method",
+            "view": "topic",
+            "topicId": "transport-network",
+            "subtab": "method"
+          },
+          {
+            "label": "Practice Q7 (Rail vs Road)",
+            "view": "cases",
+            "scrollSel": "#case-case-q7"
+          },
+          {
+            "label": "Transport Live Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-transport"
+          }
+        ]
+      },
+      {
+        "id": "ov-toc",
+        "priority": "Exam Priority #5",
+        "sessionTag": "RMG Session 13 · Practice Q8",
+        "title": "5. Theory of Constraints (TOC) & Drum-Buffer-Rope",
+        "fullConcept": "Goldratt's Theory of Constraints proves every operating system's maximum throughput is governed solely by its tightest bottleneck resource. Speeding up non-bottleneck stations generates zero additional customer throughput while bloating WIP queues and starving downstream cash. TOC prescribes 5 Focusing Steps: Identify the constraint → Exploit it (100% uptime, zero idle) → Subordinate non-constraints to the Drum's pace using Drum-Buffer-Rope (DBR) → Elevate bottleneck capacity → Repeat so inertia doesn't trap optimization at the old bottleneck.",
+        "keyPoints": [
+          "Practice Q8 Kitchen: Prep (120/hr) → Cooking (75/hr) → Packing (100/hr). Cooking is the bottleneck capping kitchen output at 75 orders/hr.",
+          "Raising Prep 120 → 150 adds 0 orders/hr and piles WIP behind Cooking; raising Cooking 75 → 110 boosts output +33% to 100/hr and shifts bottleneck to Packing!",
+          "Drum-Buffer-Rope (DBR): Bottleneck sets beat (Drum), small time/WIP cushion protects Drum (Buffer), upstream release matches Drum pace (Rope)."
+        ],
+        "examTrap": "An hour lost at a non-bottleneck is a mirage; an hour lost at the bottleneck is an hour lost for the ENTIRE factory!",
+        "links": [
+          {
+            "label": "TOC & Animated WIP Conveyor Video",
+            "view": "topic",
+            "topicId": "toc-sequencing",
+            "subtab": "concept"
+          },
+          {
+            "label": "5 Focusing Steps Layout",
+            "view": "topic",
+            "topicId": "toc-sequencing",
+            "subtab": "method"
+          },
+          {
+            "label": "Practice Q8 (Kitchen Bottleneck)",
+            "view": "cases",
+            "scrollSel": "#case-case-q8"
+          },
+          {
+            "label": "Line Capacity Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-sequencing"
+          }
+        ]
+      },
+      {
+        "id": "ov-centralization",
+        "priority": "Exam Priority #6",
+        "sessionTag": "Session 14 · YouTube Video 5 (Risk Pooling) · Practice Q4",
+        "title": "6. Centralization of Inventory (Risk Pooling)",
+        "fullConcept": "Centralizing safety stock from n independent regional warehouses into 1 central facility pools uncorrelated demand peaks (high demand in Region A cancels low demand in Region B). Because independent demand variances add while standard deviations scale only by √n, total system safety stock drops by factor 1/√n: σ_central = √n × σ_regional, so SS_central = SS_total_decentralized / √n. Trade-off compares warehouse holding savings + fixed overhead savings against longer outbound shipping distance & lead times.",
+        "keyPoints": [
+          "n = 4 identical independent warehouses → centralizing divides total safety stock by √4 = 2 (instant 50% safety-stock cut: Practice Q4 drops 2,849 → 1,425 units).",
+          "Boeing Nagpur MRO spare-parts example (Video 5): costly erratic parts justify global/central hubs; Auto OEMs decentralize cheap steady wipers close to customers.",
+          "Risk Mitigation Tie-Breaker Rule (Video 5): if centralized vs decentralized yield identical total expected cost, ALWAYS pick decentralized to cap supply disruption exposure!"
+        ],
+        "examTrap": "Remember the 3 pooling moderators: higher Value Density & Coefficient of Variation favor centralization, while high positive regional demand correlation shrinks pooling savings!",
+        "links": [
+          {
+            "label": "Risk Pooling & Animated Merge Video",
+            "view": "topic",
+            "topicId": "safety-stock-pooling",
+            "subtab": "concept"
+          },
+          {
+            "label": "Method & 6-Step Video 5 Protocol",
+            "view": "topic",
+            "topicId": "safety-stock-pooling",
+            "subtab": "method"
+          },
+          {
+            "label": "Practice Q4 (4 WH vs 1 Central)",
+            "view": "cases",
+            "scrollSel": "#case-case-q4"
+          },
+          {
+            "label": "Pooling Live Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-pooling"
+          }
+        ]
+      },
+      {
+        "id": "ov-transit",
+        "priority": "Exam Priority #7",
+        "sessionTag": "Session 11 · Session 11.xlsx · YouTube Session 2 · Practice Q7",
+        "title": "7. Transit (Pipeline) Inventory",
+        "fullConcept": "Transit (or Pipeline) Inventory is stock physically moving inside ships, trains, trucks, or aircraft at any moment: I_pipeline = Daily Demand × Transit Lead Time (L_days) = (Q × L) / Cycle Time. Unlike warehouse cycle stock (Q/2), pipeline stock depends strictly on transit speed L and annual throughput D — changing order size Q leaves average in-transit inventory completely unchanged! Crucially, Buyer includes I_pipeline × H ONLY when contract terms assign in-transit ownership to the Buyer (Ex-Works / FOB Origin).",
+        "keyPoints": [
+          "Session 11.xlsx daily simulation: 100 units/day shipped every 10 days with L = 20 days keeps 2 overlapping active shipments on the road constantly → exact avg pipeline = 2,000 units = 100 × 20.",
+          "Incoterms Check (Video 2 & Practice Q7): Ex-Works means Buyer pays holding cost on I_pipeline; Delivered / DDP / CIF shifts transit ownership to Seller.",
+          "Reducing transit time from 20 days to 5 days directly frees 75% of rolling pipeline capital!"
+        ],
+        "examTrap": "Students often omit I_pipeline or add it regardless of contract terms — always check whether the question specifies Ex-Works vs Delivered!",
+        "links": [
+          {
+            "label": "Pipeline Stock Concept & Sea/Air Video",
+            "view": "topic",
+            "topicId": "transport-network",
+            "subtab": "concept"
+          },
+          {
+            "label": "Session 11.xlsx Daily Table",
+            "view": "topic",
+            "topicId": "transport-network",
+            "subtab": "examples"
+          },
+          {
+            "label": "Pipeline Formula Anatomy",
+            "view": "start-here",
+            "scrollSel": "#formula-row-8"
+          },
+          {
+            "label": "Transport Mode Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-transport"
+          }
+        ]
+      },
+      {
+        "id": "ov-logistics",
+        "priority": "Exam Priority #8",
+        "sessionTag": "Sessions 10, 11, 14, 15.2 · RMG 14 & 16 · Studio 3",
+        "title": "8. End-to-End Logistics (Forward, Reverse & Sustainable)",
+        "fullConcept": "Logistics orchestrates both forward physical flow (Carrier & Mode Selection, Cross-Docking vs Milk Runs, Ex-Works pipeline capital, Warehouse consolidation) and reverse closed-loop recovery (RMG Session 14's 7-step returns process: Authorization → Return Transport → Receiving → Inspection/Sorting → Disposition → Processing → Reporting). Decisions weigh total landed cost alongside Net Recovery Value (NRV = Expected Resale − Return Freight − Inspection − Repair − Repacking) and Scope 1–2–3 freight emissions (RMG Session 16).",
+        "keyPoints": [
+          "Forward Logistics (Studio 3): Cross-Dock Hub O beats Direct & Milk Run by matching frequent consolidated transport with ₹1,000/mo low cross-dock rent.",
+          "Reverse Logistics NRV waterfall (RMG Session 14): ₹8,000 phone − ₹400 transport − ₹200 test − ₹1,500 repair − ₹300 pack = ₹5,600 Net Recovery Value.",
+          "Sustainability (RMG Session 16): Scope 3 supplier/3PL freight dominates carbon; lightweight reusable packaging Case (+8% unit cost vs −15% breakage → +32,000 net savings) proves green can win economically."
+        ],
+        "examTrap": "Remember Restock > Refurbish > Remanufacture > Recycle > Dispose hierarchy depends on positive NRV at each step — fast gatekeeping prevents steep electronics depreciation.",
+        "links": [
+          {
+            "label": "Forward Network & Cross-Docking",
+            "view": "topic",
+            "topicId": "transport-network",
+            "subtab": "concept"
+          },
+          {
+            "label": "Reverse Logistics & ESG Concept",
+            "view": "topic",
+            "topicId": "services-reverse-esg",
+            "subtab": "concept"
+          },
+          {
+            "label": "Animated Reverse Flow & NRV Video",
+            "view": "topic",
+            "topicId": "services-reverse-esg",
+            "subtab": "examples"
+          },
+          {
+            "label": "Case B-Q2 (Reverse Logistics)",
+            "view": "cases",
+            "scrollSel": "#case-case-b2"
+          }
+        ]
+      },
+      {
+        "id": "ov-projectmgmt",
+        "priority": "Exam Priority #9",
+        "sessionTag": "RMG Session 11 & 12 · Case B-Q5",
+        "title": "9. Project Management (Life Cycle, WBS, Teams & Conflict)",
+        "fullConcept": "Unlike ongoing repetitive processes, a project is a temporary endeavor with a defined beginning, end, and unique deliverable. RMG Sessions 11 & 12 cover the 4-stage Project Life Cycle (Initiating → Planning → Executing & Controlling → Closing), Work Breakdown Structure (WBS) decomposition into 100% Rule Work Packages, the Triple/Quadruple Constraint (Scope, Time, Cost, Quality/Risk), Stakeholder salience, and high-performing project teams (project norms, virtual communication rules, constructive functional conflict, fighting Groupthink via Devil's Advocate & Nominal Group Technique).",
+        "keyPoints": [
+          "WBS Work Packages define measurable cost, schedule, and single-owner accountability (e.g., Project Delta restructuring).",
+          "Resource Leveling smooths peak labor demand within existing float vs Crashing pays overtime/expedite cost to cut critical path duration.",
+          "Groupthink Safeguards (Slide 56): appoint a rotating Devil's Advocate, hold Anonymous Nominal Group Technique (NGT) silent ideation before discussion."
+        ],
+        "examTrap": "Scope creep silently invalidates baselines unless every change runs through formal Change Control impacting cost, schedule, and risk.",
+        "links": [
+          {
+            "label": "Project Mgmt Foundations",
+            "view": "topic",
+            "topicId": "project-cpm-pert",
+            "subtab": "concept"
+          },
+          {
+            "label": "Case B-Q5 (Project Crashing vs Leveling)",
+            "view": "cases",
+            "scrollSel": "#case-case-b5"
+          },
+          {
+            "label": "Separate Supplement: Tuckman 5 Stages",
+            "view": "supplements",
+            "scrollSel": "#sup-tuckman",
+            "kind": "sup"
+          }
+        ]
+      },
+      {
+        "id": "ov-serviceops",
+        "priority": "Exam Priority #10",
+        "sessionTag": "RMG Session 15 (Slides 1–21) · Case B-Q6",
+        "title": "10. Service Operations & Waiting Lines",
+        "fullConcept": "Service operations produce performances where delivery and consumption happen simultaneously under IHIP constraints (Intangibility, Heterogeneity, Inseparability, Perishability — an unbooked hotel room tonight perishes forever!). RMG Session 15 maps the Service Triangle (Organization, Service System, Customer), Schmenner/Chase Design Matrix balancing customer contact vs operational efficiency, Frei's 5 customer variability types paired with Classic vs Low-Cost Accommodation Strategies, Behavioral Psychology of Waits (occupied time feels shorter; unfair waits feel longer), and Waiting Line structures defined by Arrival Rate (λ), Service Rate (μ), Channels/Phases, Queue Discipline, Capacity, and Balking/Reneging.",
+        "keyPoints": [
+          "IHIP Perishability drives dynamic yield management, reservations, and peak/off-peak shifts because services cannot be inventoried.",
+          "5 Variability Types (Frei): Arrival, Request, Capability, Effort, Subjective Preference — solve via Self-Service Triage, Menu Pricing, or Tiered Capacity.",
+          "Single-Serpentine Queue (1 shared line feeding N tellers, e.g., airport/bank) feels fairer and eliminates slow-lane variance vs Multi-Line parallel queues."
+        ],
+        "examTrap": "Remember MICA RMG Session 15 covers Waiting Lines qualitatively (λ, μ, 5 line structures, Balking/Reneging) — closed-form M/M/1 equations live cleanly on the separate Supplements page!",
+        "links": [
+          {
+            "label": "Service Ops & Waiting Lines Concept",
+            "view": "topic",
+            "topicId": "services-reverse-esg",
+            "subtab": "concept"
+          },
+          {
+            "label": "Service Method & Case Rubric",
+            "view": "topic",
+            "topicId": "services-reverse-esg",
+            "subtab": "method"
+          },
+          {
+            "label": "Case B-Q6 (Hospital & Bank Queues)",
+            "view": "cases",
+            "scrollSel": "#case-case-b6"
+          },
+          {
+            "label": "Separate Supplement: M/M/1 & Little's Law",
+            "view": "supplements",
+            "scrollSel": "#sup-queueing",
+            "kind": "sup"
+          }
+        ]
+      },
+      {
+        "id": "ov-sop",
+        "priority": "Session 9 & 10 Core",
+        "sessionTag": "RMG Session 9 & 10 · Practice Q3",
+        "title": "11. Aggregate Planning & Sales & Operations Planning (S&OP)",
+        "fullConcept": "Medium-term capacity planning (3–18 months) balances irregular monthly demand forecasts against workforce size, inventory carry, overtime, subcontracting, and shortage penalties. Pure Chase adjusts headcount monthly (zero stock, hiring/firing cost), Level holds flat output (builds inventory in troughs, risks peak shortage!), and Mixed strategies pair a lean base workforce with strategic overtime or subcontracting.",
+        "keyPoints": [
+          "Always trace period balance row-by-row: Inv_end = Inv_begin + Production − Demand.",
+          "Practice Q3 (July 200 / Aug 260 / Sep 180): 11 Level workers hits −20 shortage in August; 12 Level workers avoids shortages at ₹17,400 vs Chase ₹20,000!"
+        ],
+        "examTrap": "Under Level planning, ending inventory MUST remain ≥ 0 in EVERY month unless explicit backorder cost is permitted!",
+        "links": [
+          {
+            "label": "S&OP Concept & Video",
+            "view": "topic",
+            "topicId": "sop-aggregate",
+            "subtab": "concept"
+          },
+          {
+            "label": "Practice Q3 Solution",
+            "view": "cases",
+            "scrollSel": "#case-case-q3"
+          },
+          {
+            "label": "S&OP Live Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-aggplan"
+          }
+        ]
+      },
+      {
+        "id": "ov-safety",
+        "priority": "Session 12–14 Core",
+        "sessionTag": "Sessions 12–14 · YouTube Video 2",
+        "title": "12. Safety Stock, Service Levels (CSL) & Reorder Point",
+        "fullConcept": "When daily demand or replenishment lead time fluctuates randomly, firms cushion mean lead-time demand μ_L = D_d × L with Safety Stock SS = z × σ_d × √L, triggering replenishment whenever inventory drops to ROP = μ_L + SS. Target z-scores come from Cycle Service Level: CSL = 1 − (Acceptable Stockouts/yr ÷ Orders/yr), read off the supplied MICA Z-table (Cumulative Probability = 0.5000 + Table Value).",
+        "keyPoints": [
+          "Lead-time std dev scales by √L (NOT L!), assuming independent daily variations.",
+          "Example: 12 orders/yr & max 1 stockout/yr → CSL = 1 − 1/12 = 91.67% → Z-table Area = 0.4167 → z ≈ 1.38."
+        ],
+        "examTrap": "Read your Z-table carefully: MICA provides Area from 0 to z (so 95% CSL looks up 0.95 − 0.50 = 0.4500 → z = 1.645).",
+        "links": [
+          {
+            "label": "Safety Stock Concept",
+            "view": "topic",
+            "topicId": "safety-stock-pooling",
+            "subtab": "concept"
+          },
+          {
+            "label": "Safety Stock Live Calculator",
+            "view": "formula-lab",
+            "scrollSel": "#calc-safety"
+          },
+          {
+            "label": "Interactive MICA Z-Table",
+            "view": "mock-exam",
+            "scrollSel": "#z-table-section"
+          }
+        ]
+      },
+      {
+        "id": "ov-esg",
+        "priority": "Session 16 Core",
+        "sessionTag": "RMG Session 16 · Case B-Q7",
+        "title": "13. Sustainable Supply Chains (Triple Bottom Line & Scope 1–3)",
+        "fullConcept": "Session 16 integrates environmental and social resilience across People, Planet, and Profit. Greenhouse emissions divide into Scope 1 (direct owned fleet/boilers), Scope 2 (purchased electricity/steam), and Scope 3 (upstream supplier mining/manufacturing & downstream 3PL logistics/product end-of-life — typically >75% of total footprint). Total Cost of Ownership (TCO) captures energy, spoilage, breakage, carbon pricing, and regulatory risk rather than unit purchase price alone.",
+        "keyPoints": [
+          "Packaging Case (Session 16): +8% higher green carton unit cost reduces transit damage −15%, yielding +32,000 net savings while cutting waste.",
+          "Circular design eliminates downstream disposal cost while improving Scope 3 intensity."
+        ],
+        "examTrap": "Greenwashing trap: citing carbon offsets alone without Scope 3 supplier audits & lifecycle TCO math fails Examiner's Eye scrutiny!",
+        "links": [
+          {
+            "label": "Sustainability & Reverse Concept",
+            "view": "topic",
+            "topicId": "services-reverse-esg",
+            "subtab": "concept"
+          },
+          {
+            "label": "Case B-Q7 (ESG TCO Case)",
+            "view": "cases",
+            "scrollSel": "#case-case-b7"
+          }
+        ]
+      }
+    ]
+  }
 }

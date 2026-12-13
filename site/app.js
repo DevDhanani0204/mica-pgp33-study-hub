@@ -251,6 +251,21 @@
         targetSel: `#${item.id}`
       });
     });
+    (sub.sessionsOverview?.topics || []).forEach(ov => {
+      out.push({
+        id: `ov-${sub.id}-${ov.id}`,
+        subjectId: sub.id,
+        subjectCode: course.code,
+        category: 'concepts',
+        view: 'sessions-9-16',
+        topicId: null,
+        subtab: 'concept',
+        title: `${ov.title} (${ov.priority})`,
+        breadcrumb: `${course.code} › Concepts of Sessions 9–16`,
+        text: `${ov.fullConcept} ${(ov.keyPoints || []).join(' ')} ${ov.examTrap}`,
+        targetSel: `#${ov.id}`
+      });
+    });
   }
 
   function slugify(s) {
@@ -267,7 +282,7 @@
       if (validSub) {
         state.currentSubject = validSub.id;
         const p1 = parts[1] || 'start-here';
-        if (['start-here', 'formula-lab', 'glossary', 'flashcards', 'cases', 'quiz', 'mock-exam', 'supplements'].includes(p1)) {
+        if (['start-here', 'sessions-9-16', 'formula-lab', 'glossary', 'flashcards', 'cases', 'quiz', 'mock-exam', 'supplements'].includes(p1)) {
           state.currentView = p1;
           state.currentTopicId = null;
         } else {
@@ -286,7 +301,7 @@
       const match = state.coursesMeta.courses.find(c => c.id === segs[0]);
       if (match) {
         state.currentSubject = match.id;
-        if (segs[1] && ['supplements', 'mock-exam'].includes(segs[1])) {
+        if (segs[1] && ['sessions-9-16', 'supplements', 'mock-exam'].includes(segs[1])) {
           state.currentView = segs[1];
           state.currentTopicId = null;
         } else if (segs[1]) {
@@ -377,6 +392,10 @@
       <button type="button" class="rail-item ${state.currentView === 'start-here' ? 'active' : ''}" data-rail-view="start-here">
         <span>★ Start Here · Sheet & Traps</span>
       </button>
+      ${sub.sessionsOverview ? `
+        <button type="button" class="rail-item ${state.currentView === 'sessions-9-16' ? 'active' : ''}" data-rail-view="sessions-9-16">
+          <span>📌 Concepts of Sessions 9–16</span>
+        </button>` : ''}
 
       ${(sub.modules || []).map(mod => `
         <div class="rail-section-label">${esc(mod.title)}</div>
@@ -440,6 +459,8 @@
 
     if (state.currentView === 'start-here') {
       renderStartHere(root, sub);
+    } else if (state.currentView === 'sessions-9-16') {
+      renderSessionsOverview(root, sub);
     } else if (state.currentView === 'topic') {
       const topic = (sub.topics || []).find(t => t.id === state.currentTopicId) || sub.topics[0];
       state.currentTopicId = topic.id;
@@ -1187,6 +1208,102 @@
         }
       };
     }
+  }
+
+  function renderSessionsOverview(root, sub) {
+    const ov = sub.sessionsOverview;
+    if (!ov) {
+      root.innerHTML = `<div class="content-container"><section class="section-card"><p>No Sessions 9–16 breakdown defined for ${esc(sub.code)}.</p></section></div>`;
+      return;
+    }
+    let filterMode = 'all';
+
+    function drawOverview() {
+      const shown = filterMode === 'priority'
+        ? (ov.topics || []).filter(t => String(t.priority).includes('Exam Priority'))
+        : (ov.topics || []);
+
+      root.innerHTML = `
+        <div class="content-container">
+          <div class="topic-header">
+            <div class="topic-meta-row">
+              <span class="badge badge-ready">${esc(sub.code)} · End-Term Priority Guide</span>
+              <button type="button" class="pill-btn pill-btn-secondary" id="ov-go-mock">Open 50-Mark Mock Paper →</button>
+            </div>
+            <h1>${esc(ov.title)}</h1>
+            <p class="topic-subtitle">${esc(ov.subtitle)}</p>
+          </div>
+
+          <section class="section-card">
+            <span class="micro-label">Syllabus Roadmap · Sessions 9 through 16</span>
+            <h2 style="margin-bottom:12px">Session-by-Session Source Map</h2>
+            <div class="course-grid">
+              ${(ov.sessionMap || []).map(sm => `
+                <article class="calc-card" style="padding:14px 16px">
+                  <span class="badge">${esc(sm.session)}</span>
+                  <h3 style="margin:8px 0 4px;font-size:1rem">${esc(sm.title)}</h3>
+                  <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 10px">${esc(sm.sources)}</p>
+                  <button type="button" class="pill-btn pill-btn-ghost" data-ov-map-view="${esc(sm.view)}" data-ov-map-topic="${esc(sm.topicId)}" data-ov-map-sub="${esc(sm.subtab)}">Open Module →</button>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px">
+            <div class="segmented-control" role="group" aria-label="Filter Sessions 9 to 16 topics">
+              <button type="button" class="seg-btn ${filterMode === 'all' ? 'active' : ''}" data-ov-filter="all">All 13 Modules (10 Core + Sessions 9–16)</button>
+              <button type="button" class="seg-btn ${filterMode === 'priority' ? 'active' : ''}" data-ov-filter="priority">Top 10 Exam Priority List Only</button>
+            </div>
+            <span class="mono" style="font-size:0.78rem;color:var(--ink-muted)">Showing ${shown.length} detailed topic cards</span>
+          </div>
+
+          ${shown.map(item => `
+            <article class="section-card prose-section" id="${esc(item.id)}">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+                <span class="badge ${String(item.priority).includes('Exam Priority') ? 'badge-ready' : 'badge-preview'}">${esc(item.priority)}</span>
+                <span class="badge">${esc(item.sessionTag)}</span>
+              </div>
+              <h2 style="margin-bottom:8px">${esc(item.title)}</h2>
+              <p>${formatProse(item.fullConcept)}</p>
+              <ul style="padding-left:20px;margin:10px 0">
+                ${(item.keyPoints || []).map(kp => `<li style="margin-bottom:6px">${formatProse(kp)}</li>`).join('')}
+              </ul>
+              <div class="rubric-col rubric-trap" style="margin:12px 0">
+                <strong style="font-size:0.84rem">⚠ Exam Trap:</strong> <span style="font-size:0.86rem">${formatProse(item.examTrap)}</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                ${(item.links || []).map((lk, lIdx) => `
+                  <button type="button" class="pill-btn ${lk.kind === 'sup' ? 'pill-btn-secondary' : lIdx === 0 ? 'pill-btn-primary' : 'pill-btn-accent'}"
+                    data-ov-jump="${lIdx}" data-ov-card="${esc(item.id)}"
+                    style="${lk.kind === 'sup' ? 'border-style:dashed' : ''}">
+                    ${esc(lk.label)} →
+                  </button>
+                `).join('')}
+              </div>
+            </article>
+          `).join('')}
+        </div>`;
+
+      const mockBtn = $('#ov-go-mock', root);
+      if (mockBtn) mockBtn.onclick = () => navigate({ view: 'mock-exam', topicId: null });
+
+      $$('[data-ov-filter]', root).forEach(b => {
+        b.onclick = () => { filterMode = b.dataset.ovFilter; drawOverview(); autoLinkFirstTerms(root, sub); };
+      });
+      $$('[data-ov-map-view]', root).forEach(b => {
+        b.onclick = () => navigate({ view: b.dataset.ovMapView, topicId: b.dataset.ovMapTopic || null, subtab: b.dataset.ovMapSub || 'concept' });
+      });
+      $$('[data-ov-jump]', root).forEach(b => {
+        b.onclick = () => {
+          const card = (ov.topics || []).find(x => x.id === b.dataset.ovCard);
+          const lk = card?.links?.[Number(b.dataset.ovJump)];
+          if (!lk) return;
+          navigate({ view: lk.view, topicId: lk.topicId || null, subtab: lk.subtab || 'concept' }, lk.scrollSel || null);
+        };
+      });
+    }
+
+    drawOverview();
   }
 
   function renderSupplements(root, sub) {
