@@ -1,0 +1,174 @@
+{
+  "id": "scsd",
+  "code": "SCSD",
+  "title": "Strategic Communication & Storytelling with Data",
+  "subtitle": "Pyramid Principle, visual encoding, and executive data narratives (Orientation Preview)",
+  "status": "preview",
+  "previewNotice": "Orientation shell pre-built around Pyramid Principle & Visual Storytelling best practices. Drop your SCSD decks/datasets anytime to expand.",
+  "sourcesSummary": [
+    "MICA PGP33 Term II Phase 1 Syllabus Slot \u2014 Orientation Preview"
+  ],
+  "startHere": {
+    "decisionTree": [
+      {
+        "id": "scsd-dt-1",
+        "signal": "Structuring a foundational case or framework analysis for this course",
+        "method": "Pyramid Principle, SCQA & Pre-Attentive Visual Encoding",
+        "topicId": "scsd-narrative",
+        "keyFormula": "Data-Ink Ratio = Ink Devoted to Data / Total Ink Used in Graphic"
+      }
+    ],
+    "masterFormulas": [
+      {
+        "group": "Visual Precision",
+        "name": "Data-Ink Ratio (Tufte)",
+        "formula": "Data-Ink Ratio = Ink Devoted to Data / Total Ink Used in Graphic",
+        "symbols": "Maximize by stripping 3D effects, heavy gridlines, and redundant labels",
+        "when": "Auditing executive charts and dashboards",
+        "calcId": null
+      }
+    ],
+    "lastHourSheet": [
+      "1. This SCSD slot is pre-wired for your Term 2 slides, cases, and recordings.",
+      "2. Always open case answers with a crisp 1-line Thesis before detailing frameworks.",
+      "3. Pair named frameworks with specific case evidence and managerial trade-offs."
+    ],
+    "errataTraps": [
+      {
+        "trap": "Pure theory summary without case application",
+        "why": "Listing textbook definitions without linking to numbers or context",
+        "rule": "Tie every framework bullet directly to facts and decisions in the prompt."
+      }
+    ],
+    "youtubeSessions": []
+  },
+  "modules": [
+    {
+      "id": "scsd-m1",
+      "title": "Module 1 \u00b7 Orientation & Core Lens",
+      "topicIds": [
+        "scsd-narrative"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "scsd-narrative",
+      "moduleId": "scsd-m1",
+      "code": "1.1",
+      "title": "Pyramid Principle, SCQA & Pre-Attentive Visual Encoding",
+      "subtitle": "Leading with the answer, structuring MECE logic, and eliminating chartjunk",
+      "sources": [
+        "Orientation Preview"
+      ],
+      "examWeight": "Core Foundation",
+      "visualId": "anim-scsd",
+      "subtabs": {
+        "concept": {
+          "feynmanHook": "Executives don't want a mystery novel where you reveal the answer on Slide 28\u2014they want the **headline takeaway first**, supported by cleanly grouped proof underneath, and charts where one bold accent color screams the single insight in under 3 seconds.",
+          "sections": [
+            {
+              "heading": "1. Minto Pyramid & SCQA Framing",
+              "body": "Open with **Situation \u2192 Complication \u2192 Question \u2192 Answer (Governing Thought)**, then organize supporting arguments in **MECE** (Mutually Exclusive, Collectively Exhaustive) pillars so busy decision-makers absorb logic top-down."
+            },
+            {
+              "heading": "2. Pre-Attentive Attributes & Chart Selection",
+              "body": "Use position and length (bar/line charts) for accurate magnitude comparisons\u2014avoiding pie/3D distortion. Mute gridlines and secondary series in grey, reserving high-contrast cobalt/emerald strictly for the focal insight."
+            }
+          ]
+        },
+        "method": {
+          "steps": [
+            "Step 1 \u2014 Write Action Title: State the 'So What?' takeaway, not 'Q3 Sales Data'.",
+            "Step 2 \u2014 Structure SCQA + MECE Pillars: Lead with the recommendation before methodology.",
+            "Step 3 \u2014 Declutter Visuals: Strip redundant borders, legends, and colors so one focal data point stands out."
+          ],
+          "examLayout": "Draft SCQA opening \u2192 write Action Title \u2192 choose optimal chart encoding + pre-attentive highlight \u2192 justify why competing chart types mislead."
+        },
+        "examples": [
+          {
+            "title": "Worked Orientation Example \u2014 SCSD",
+            "problem": "A 12-category market share pie chart with rainbow colors hides that Region West grew +34% while others stayed flat. Redesign the slide.",
+            "steps": [
+              "Replace the 12-slice pie with a sorted horizontal bar chart of YoY growth %.",
+              "Color 11 flat regions muted slate-grey and highlight Region West in vibrant cobalt (#3279f9) with a direct callout label (+34% YoY)."
+            ],
+            "insight": "Horizontal bar + grey/blue pre-attentive contrast turns a 20-second visual hunt into a 2-second executive insight."
+          }
+        ],
+        "practiceCaseIds": [
+          "scsd-case-1"
+        ],
+        "quizIds": [
+          "scsd-q1"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "SCQA",
+      "fullForm": "Situation, Complication, Question, Answer",
+      "definition": "McKinsey/Minto narrative hook that establishes shared context before delivering the governing recommendation.",
+      "formula": null,
+      "topicId": "scsd-narrative"
+    },
+    {
+      "term": "MECE",
+      "fullForm": "Mutually Exclusive, Collectively Exhaustive",
+      "definition": "Logical grouping rule ensuring categories do not overlap and leave no relevant gap uncovered.",
+      "formula": null,
+      "topicId": "scsd-narrative"
+    }
+  ],
+  "calculators": [],
+  "flashcards": [
+    {
+      "id": "scsd-fc1",
+      "module": "SCSD",
+      "front": "Core principle of Pyramid Principle, SCQA & Pre-Attentive Visual Encoding?",
+      "back": "Executives don't want a mystery novel where you reveal the answer on Slide 28\u2014they want the **headline takeaway first**, supported by cleanly grouped proof underneath, and charts where one bold accent color screams the single insight in under 3 seconds."
+    }
+  ],
+  "practiceCases": [
+    {
+      "id": "scsd-case-1",
+      "tag": "SCSD Preview \u00b7 Executive Deck Case",
+      "topicId": "scsd-narrative",
+      "title": "Restructuring a 20-Slide Analyst Dump for a 5-Minute Board Pitch",
+      "prompt": "An analyst opens with 8 slides of data-cleaning methodology before revealing that churn spiked 2\u00d7 among Month-2 onboarding users. Restructure using SCQA & Pyramid Principle.",
+      "thesis": "Flip the deck upside down: open Slide 1 with the Month-2 churn spike & recommended onboarding fix (Governing Thought), group root causes into 3 MECE drivers, and move data-cleaning appendices to the back.",
+      "working": [
+        "SCQA Opening: Situation (steady top-of-funnel signups) \u2192 Complication (Month-2 churn doubled to 18%) \u2192 Question (where are users dropping?) \u2192 Answer (fix activation friction in Week 3).",
+        "Visuals: Single annotated cohort retention line chart with Week-3 drop highlighted."
+      ],
+      "interpretation": "Boards decide faster when methodology supports the conclusion on demand rather than blocking it upfront.",
+      "rubric": {
+        "fullCredit": [
+          "Applies SCQA + MECE + Action Titles explicitly",
+          "Specifies exact chart type & color-highlight rule"
+        ],
+        "trap": [
+          "Keeping chronological 'what we did first' analyst order"
+        ]
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "scsd-q1",
+      "topicId": "scsd-narrative",
+      "type": "mcq",
+      "question": "In SCSD (Pyramid Principle, SCQA & Pre-Attentive Visual Encoding), what earns top Examiner's Eye marks?",
+      "options": [
+        "Listing definitions without connecting to the business decision",
+        "Leading with a 1-line thesis, applying the core framework systematically, and quantifying trade-offs",
+        "Skipping assumptions and qualitative risks",
+        "Writing a chronological data dump"
+      ],
+      "answer": 1,
+      "hint": "Think like an MBA examiner: clarity, framework fit, and decision logic.",
+      "explanation": "Leading with an unambiguous thesis backed by structured framework analysis and trade-offs consistently earns full credit."
+    }
+  ]
+}

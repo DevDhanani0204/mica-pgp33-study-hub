@@ -1,0 +1,184 @@
+{
+  "id": "hbcv",
+  "code": "HBCV",
+  "title": "How Businesses Create Value",
+  "subtitle": "Value creation mechanics, willingness-to-pay vs cost, unit economics, and durable moats (Orientation Preview)",
+  "status": "preview",
+  "previewNotice": "Orientation shell pre-built using core MBA strategy & value-creation principles. Drop your HBCV Term 2 slides/cases anytime to expand all modules.",
+  "sourcesSummary": [
+    "MICA PGP33 Term II Phase 1 Syllabus Slot \u2014 Orientation Preview"
+  ],
+  "startHere": {
+    "decisionTree": [
+      {
+        "id": "hbcv-dt-1",
+        "signal": "Structuring a foundational case or framework analysis for this course",
+        "method": "Value Stick, WTP\u2013Cost Wedge & Unit Economics",
+        "topicId": "hbcv-value-stick",
+        "keyFormula": "V_total = WTP \u2212 WTS"
+      }
+    ],
+    "masterFormulas": [
+      {
+        "group": "Value Creation",
+        "name": "Total Economic Value Created",
+        "formula": "V_total = WTP \u2212 WTS",
+        "symbols": "WTP = customer willingness to pay; WTS = supplier opportunity cost",
+        "when": "Evaluating strategic value creation vs price redistribution",
+        "calcId": null
+      },
+      {
+        "group": "Unit Economics",
+        "name": "Customer Lifetime Value (Simple)",
+        "formula": "LTV = (ARPU \u00d7 Gross Margin %) / Churn Rate",
+        "symbols": "ARPU = avg revenue per user; Churn = periodic attrition rate",
+        "when": "Evaluating customer acquisition viability",
+        "calcId": null
+      }
+    ],
+    "lastHourSheet": [
+      "1. This HBCV slot is pre-wired for your Term 2 slides, cases, and recordings.",
+      "2. Always open case answers with a crisp 1-line Thesis before detailing frameworks.",
+      "3. Pair named frameworks with specific case evidence and managerial trade-offs."
+    ],
+    "errataTraps": [
+      {
+        "trap": "Pure theory summary without case application",
+        "why": "Listing textbook definitions without linking to numbers or context",
+        "rule": "Tie every framework bullet directly to facts and decisions in the prompt."
+      }
+    ],
+    "youtubeSessions": []
+  },
+  "modules": [
+    {
+      "id": "hbcv-m1",
+      "title": "Module 1 \u00b7 Orientation & Core Lens",
+      "topicIds": [
+        "hbcv-value-stick"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "hbcv-value-stick",
+      "moduleId": "hbcv-m1",
+      "code": "1.1",
+      "title": "Value Stick, WTP\u2013Cost Wedge & Unit Economics",
+      "subtitle": "Decomposing customer surplus, firm margin, supplier surplus, and LTV:CAC health",
+      "sources": [
+        "Orientation Preview"
+      ],
+      "examWeight": "Core Foundation",
+      "visualId": "anim-hbcv",
+      "subtabs": {
+        "concept": {
+          "feynmanHook": "A business only creates genuine economic value when a customer values the product (Willingness to Pay, WTP) well above the total economic cost of resources consumed to make it (Willingness to Sell, WTS). Price merely splits that pie between buyer, company, and suppliers.",
+          "sections": [
+            {
+              "heading": "1. The Value Creation Wedge (WTP \u2212 Cost)",
+              "body": "Total Value Created = Customer WTP \u2212 Supplier Cost. Customer Surplus = WTP \u2212 Price; Firm Margin = Price \u2212 Input Cost; Supplier Surplus = Input Cost \u2212 WTS. Sustainable firms widen the wedge via differentiation (raising WTP) or operational excellence (lowering cost), rather than relying purely on zero-sum price haggling."
+            },
+            {
+              "heading": "2. Core Unit Economics (LTV, CAC & Payback)",
+              "body": "Measure customer-level value creation using LTV (Customer Lifetime Value = Gross Margin \u00d7 Retention Horizon) relative to CAC (Customer Acquisition Cost). Healthy recurring models target LTV:CAC \u2265 3:1 and short CAC payback windows."
+            }
+          ]
+        },
+        "method": {
+          "steps": [
+            "Step 1 \u2014 Map the Value Stick: Estimate Customer WTP, Price, Unit Variable Cost, and Supplier WTS.",
+            "Step 2 \u2014 Separate Value Creation from Value Capture: Check if a strategy enlarges (WTP \u2212 Cost) or merely shifts price.",
+            "Step 3 \u2014 Audit Unit Economics: Verify Contribution Margin > 0, then compute LTV / CAC and Payback Months."
+          ],
+          "examLayout": "Define the Value Stick components \u2192 quantify WTP\u2013Price\u2013Cost gaps \u2192 evaluate moat durability (switching costs, network effects, scale) \u2192 conclude with margin/growth trade-off."
+        },
+        "examples": [
+          {
+            "title": "Worked Orientation Example \u2014 HBCV",
+            "problem": "A D2C subscription brand sells an annual wellness kit for \u20b94,800. Variable fulfillment cost is \u20b92,200 (gross margin \u20b92,600/yr). Average retention is 2.5 years and CAC is \u20b91,950. Assess value capture.",
+            "steps": [
+              "Annual Contribution = \u20b94,800 \u2212 \u20b92,200 = \u20b92,600 (54.2% gross margin).",
+              "Estimated LTV = \u20b92,600 \u00d7 2.5 = \u20b96,500.",
+              "LTV:CAC Ratio = \u20b96,500 / \u20b91,950 = 3.33\u00d7 (> 3\u00d7 benchmark); Payback = 1,950 / (2,600/12) = 9.0 months."
+            ],
+            "insight": "A 3.33\u00d7 LTV:CAC with a 9-month payback signals genuine unit value creation, provided retention assumptions hold beyond Year 1."
+          }
+        ],
+        "practiceCaseIds": [
+          "hbcv-case-1"
+        ],
+        "quizIds": [
+          "hbcv-q1"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "WTP",
+      "fullForm": "Willingness to Pay",
+      "definition": "Maximum price a customer is willing to pay for a product or service before walking away.",
+      "formula": "Customer Surplus = WTP \u2212 Price",
+      "topicId": "hbcv-value-stick"
+    },
+    {
+      "term": "LTV:CAC",
+      "fullForm": "Lifetime Value to Acquisition Cost Ratio",
+      "definition": "Ratio comparing total gross contribution earned from a customer relationship against the cost to acquire them.",
+      "formula": "LTV / CAC",
+      "topicId": "hbcv-value-stick"
+    }
+  ],
+  "calculators": [],
+  "flashcards": [
+    {
+      "id": "hbcv-fc1",
+      "module": "HBCV",
+      "front": "Core principle of Value Stick, WTP\u2013Cost Wedge & Unit Economics?",
+      "back": "A business only creates genuine economic value when a customer values the product (Willingness to Pay, WTP) well above the total economic cost of resources consumed to make it (Willingness to Sell, WTS). Price merely splits that pie between buyer, company, and suppliers."
+    }
+  ],
+  "practiceCases": [
+    {
+      "id": "hbcv-case-1",
+      "tag": "HBCV Preview \u00b7 Framework Case",
+      "topicId": "hbcv-value-stick",
+      "title": "Discounting vs Product Bundling for Margin Defense",
+      "prompt": "A B2B SaaS platform faces 15% price pressure from a low-cost rival. Sales proposes matching the 15% discount across all renewals; Product suggests bundling onboarding analytics that raise customer WTP at minimal marginal cost. Evaluate using the Value Stick.",
+      "thesis": "Choose Product Bundling to widen the WTP\u2013Cost wedge and protect recurring gross margins, rather than matching a 15% across-the-board price cut that destroys firm value capture.",
+      "working": [
+        "Price Cut Impact: Dropping price by 15% leaves total value created (WTP \u2212 Cost) unchanged while shifting surplus directly from Firm Margin to Customer Surplus\u2014permanently anchoring lower renewal expectations.",
+        "Bundling Impact: Adding low-marginal-cost analytics raises customer WTP by >15%, expanding total value created and preserving nominal pricing power."
+      ],
+      "interpretation": "Competitive resilience comes from widening the Value Stick (raising WTP or cutting true delivery cost), not engaging in symmetric price wars.",
+      "rubric": {
+        "fullCredit": [
+          "Uses Value Stick (WTP, Price, Cost) explicitly",
+          "Contrasts zero-sum price cuts against positive-sum WTP expansion",
+          "Checks marginal cost of the bundle"
+        ],
+        "trap": [
+          "Recommending price matching without checking gross margin erosion"
+        ]
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "hbcv-q1",
+      "topicId": "hbcv-value-stick",
+      "type": "mcq",
+      "question": "In HBCV (Value Stick, WTP\u2013Cost Wedge & Unit Economics), what earns top Examiner's Eye marks?",
+      "options": [
+        "Listing definitions without connecting to the business decision",
+        "Leading with a 1-line thesis, applying the core framework systematically, and quantifying trade-offs",
+        "Skipping assumptions and qualitative risks",
+        "Writing a chronological data dump"
+      ],
+      "answer": 1,
+      "hint": "Think like an MBA examiner: clarity, framework fit, and decision logic.",
+      "explanation": "Leading with an unambiguous thesis backed by structured framework analysis and trade-offs consistently earns full credit."
+    }
+  ]
+}

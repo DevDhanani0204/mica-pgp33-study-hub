@@ -1,0 +1,273 @@
+/* ==========================================================================
+   MICA PGP33 Study Hub — Unified Design Tokens (4 Themes + Math Glow System)
+   Themes: light | dark | emerald (dark green) | sage (light botanical green)
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-math: 'Plus Jakarta Sans', 'Cambria Math', 'STIX Two Math', Georgia, serif;
+
+  --measure-prose: 70ch;
+  --measure-playground: 1120px;
+  --rail-width: 292px;
+  --nav-height: 62px;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 170ms;
+  --dur-med: 280ms;
+
+  /* Daylight Studio (Light) */
+  --bg-canvas: #f8fafd;
+  --bg-surface: #f1f5fa;
+  --bg-surface-high: #e6ecf5;
+  --bg-surface-elevated: #ffffff;
+  --bg-glass: rgba(248, 250, 253, 0.84);
+  --bg-inverse: #11141c;
+
+  --ink-primary: #11141c;
+  --ink-secondary: #3e4554;
+  --ink-muted: #5c6475;
+  --ink-inverse: #ffffff;
+
+  --border-hairline: rgba(17, 20, 28, 0.10);
+  --border-subtle: rgba(17, 20, 28, 0.06);
+  --border-strong: rgba(17, 20, 28, 0.22);
+
+  --accent-primary: #1a58d2;
+  --accent-bright: #3279f9;
+  --accent-soft: rgba(50, 121, 249, 0.10);
+  --accent-border: rgba(50, 121, 249, 0.30);
+  --accent-glow: rgba(50, 121, 249, 0.35);
+  --focus-ring: #2563eb;
+
+  --dot-color: rgba(17, 20, 28, 0.08);
+  --glow-primary: rgba(50, 121, 249, 0.11);
+  --glow-alt: rgba(16, 185, 129, 0.07);
+
+  --feedback-neutral-bg: #eef3fc;
+  --feedback-neutral-border: rgba(50, 121, 249, 0.24);
+  --feedback-success-bg: #ebfaf1;
+  --feedback-success-border: rgba(20, 131, 70, 0.34);
+  --feedback-success-ink: #0f6837;
+  --feedback-error-bg: #fef1f2;
+  --feedback-error-border: rgba(205, 42, 42, 0.34);
+  --feedback-error-ink: #a81c1c;
+  --feedback-retry-bg: #fff8e6;
+  --feedback-retry-ink: #925400;
+
+  --chart-blue: #2563eb;
+  --chart-emerald: #10b981;
+  --chart-amber: #d97706;
+  --chart-rose: #e11d48;
+  --chart-violet: #7c3aed;
+  --chart-grid: rgba(17, 20, 28, 0.08);
+
+  --term-c0: #2563eb;
+  --term-c1: #059669;
+  --term-c2: #d97706;
+  --term-c3: #7c3aed;
+  --term-c4: #db2777;
+  --term-c5: #0891b2;
+
+  --shadow-popover: 0 18px 44px -8px rgba(17, 20, 28, 0.14), 0 4px 12px -2px rgba(17, 20, 28, 0.06);
+  --shadow-card: 0 2px 6px rgba(17, 20, 28, 0.03), 0 12px 28px -12px rgba(17, 20, 28, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #0e1015;
+  --bg-surface: #151821;
+  --bg-surface-high: #1e2330;
+  --bg-surface-elevated: #181c26;
+  --bg-glass: rgba(14, 16, 21, 0.84);
+  --bg-inverse: #f1f5fa;
+
+  --ink-primary: #f2f5fb;
+  --ink-secondary: #b6c0d4;
+  --ink-muted: #8b95ad;
+  --ink-inverse: #0e1015;
+
+  --border-hairline: rgba(226, 232, 240, 0.11);
+  --border-subtle: rgba(226, 232, 240, 0.06);
+  --border-strong: rgba(226, 232, 240, 0.25);
+
+  --accent-primary: #7db3ff;
+  --accent-bright: #5c9eff;
+  --accent-soft: rgba(125, 179, 255, 0.13);
+  --accent-border: rgba(125, 179, 255, 0.34);
+  --accent-glow: rgba(92, 158, 255, 0.45);
+  --focus-ring: #7db3ff;
+
+  --dot-color: rgba(226, 232, 240, 0.09);
+  --glow-primary: rgba(92, 158, 255, 0.14);
+  --glow-alt: rgba(52, 211, 153, 0.09);
+
+  --feedback-neutral-bg: #1b2131;
+  --feedback-neutral-border: rgba(125, 179, 255, 0.26);
+  --feedback-success-bg: rgba(16, 185, 129, 0.15);
+  --feedback-success-border: rgba(52, 211, 153, 0.36);
+  --feedback-success-ink: #6ee7b7;
+  --feedback-error-bg: rgba(244, 63, 94, 0.16);
+  --feedback-error-border: rgba(251, 113, 133, 0.38);
+  --feedback-error-ink: #fda4af;
+  --feedback-retry-bg: rgba(245, 158, 11, 0.16);
+  --feedback-retry-ink: #fcd34d;
+
+  --chart-blue: #7db3ff;
+  --chart-emerald: #34d399;
+  --chart-amber: #fbbf24;
+  --chart-rose: #fb7185;
+  --chart-violet: #c084fc;
+  --chart-grid: rgba(226, 232, 240, 0.09);
+
+  --term-c0: #60a5fa;
+  --term-c1: #34d399;
+  --term-c2: #fbbf24;
+  --term-c3: #c084fc;
+  --term-c4: #f472b6;
+  --term-c5: #22d3ee;
+
+  --shadow-popover: 0 22px 48px -6px rgba(0, 0, 0, 0.65), 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Theme 3: Forest Emerald (Dark Green Editorial) */
+:root[data-theme="emerald"] {
+  --bg-canvas: #06130e;
+  --bg-surface: #0b1d16;
+  --bg-surface-high: #132c22;
+  --bg-surface-elevated: #0e241b;
+  --bg-glass: rgba(6, 19, 14, 0.85);
+  --bg-inverse: #ecfdf5;
+
+  --ink-primary: #ecf8f2;
+  --ink-secondary: #b0d4c3;
+  --ink-muted: #7aa894;
+  --ink-inverse: #06130e;
+
+  --border-hairline: rgba(110, 231, 183, 0.15);
+  --border-subtle: rgba(110, 231, 183, 0.08);
+  --border-strong: rgba(110, 231, 183, 0.34);
+
+  --accent-primary: #34d399;
+  --accent-bright: #10b981;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --accent-border: rgba(52, 211, 153, 0.38);
+  --accent-glow: rgba(52, 211, 153, 0.50);
+  --focus-ring: #34d399;
+
+  --dot-color: rgba(110, 231, 183, 0.10);
+  --glow-primary: rgba(16, 185, 129, 0.18);
+  --glow-alt: rgba(45, 212, 191, 0.10);
+
+  --feedback-neutral-bg: #102a20;
+  --feedback-neutral-border: rgba(52, 211, 153, 0.28);
+  --feedback-success-bg: rgba(16, 185, 129, 0.18);
+  --feedback-success-border: rgba(110, 231, 183, 0.42);
+  --feedback-success-ink: #6ee7b7;
+  --feedback-error-bg: rgba(244, 63, 94, 0.16);
+  --feedback-error-border: rgba(251, 113, 133, 0.38);
+  --feedback-error-ink: #fda4af;
+  --feedback-retry-bg: rgba(245, 158, 11, 0.17);
+  --feedback-retry-ink: #fcd34d;
+
+  --chart-blue: #38bdf8;
+  --chart-emerald: #34d399;
+  --chart-amber: #fbbf24;
+  --chart-rose: #fb7185;
+  --chart-violet: #a78bfa;
+  --chart-grid: rgba(110, 231, 183, 0.11);
+
+  --term-c0: #34d399;
+  --term-c1: #2dd4bf;
+  --term-c2: #fbbf24;
+  --term-c3: #60a5fa;
+  --term-c4: #a78bfa;
+  --term-c5: #fb7185;
+
+  --shadow-popover: 0 22px 48px -6px rgba(0, 12, 8, 0.72), 0 0 24px -4px rgba(52, 211, 153, 0.18);
+  --shadow-card: 0 2px 6px rgba(0, 10, 6, 0.34), 0 14px 32px -12px rgba(0, 10, 6, 0.55);
+}
+
+/* Theme 4: Sage Botanical (Light Green Paper) */
+:root[data-theme="sage"] {
+  --bg-canvas: #f3f8f4;
+  --bg-surface: #e9f2ec;
+  --bg-surface-high: #dce9e0;
+  --bg-surface-elevated: #ffffff;
+  --bg-glass: rgba(243, 248, 244, 0.86);
+  --bg-inverse: #0e261b;
+
+  --ink-primary: #0e2419;
+  --ink-secondary: #2e4d3c;
+  --ink-muted: #52705e;
+  --ink-inverse: #f3f8f4;
+
+  --border-hairline: rgba(14, 38, 27, 0.12);
+  --border-subtle: rgba(14, 38, 27, 0.07);
+  --border-strong: rgba(14, 38, 27, 0.25);
+
+  --accent-primary: #0f7145;
+  --accent-bright: #149159;
+  --accent-soft: rgba(20, 145, 89, 0.11);
+  --accent-border: rgba(20, 145, 89, 0.32);
+  --accent-glow: rgba(20, 145, 89, 0.34);
+  --focus-ring: #0f7145;
+
+  --dot-color: rgba(14, 38, 27, 0.08);
+  --glow-primary: rgba(16, 185, 129, 0.10);
+  --glow-alt: rgba(5, 150, 105, 0.07);
+
+  --feedback-neutral-bg: #e8f5ee;
+  --feedback-neutral-border: rgba(15, 113, 69, 0.25);
+  --feedback-success-bg: #dff5e8;
+  --feedback-success-border: rgba(15, 113, 69, 0.35);
+  --feedback-success-ink: #0b5d38;
+  --feedback-error-bg: #fef1f2;
+  --feedback-error-border: rgba(197, 34, 31, 0.34);
+  --feedback-error-ink: #a51b18;
+  --feedback-retry-bg: #fef7e6;
+  --feedback-retry-ink: #8f5000;
+
+  --chart-blue: #0284c7;
+  --chart-emerald: #0f7145;
+  --chart-amber: #d97706;
+  --chart-rose: #e11d48;
+  --chart-violet: #6d28d9;
+  --chart-grid: rgba(14, 38, 27, 0.08);
+
+  --term-c0: #0f7145;
+  --term-c1: #0284c7;
+  --term-c2: #c2410c;
+  --term-c3: #6d28d9;
+  --term-c4: #be185d;
+  --term-c5: #0d9488;
+
+  --shadow-popover: 0 18px 44px -8px rgba(14, 38, 27, 0.16), 0 4px 12px -2px rgba(14, 38, 27, 0.07);
+  --shadow-card: 0 2px 6px rgba(14, 38, 27, 0.03), 0 12px 28px -12px rgba(14, 38, 27, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+}
