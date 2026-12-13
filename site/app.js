@@ -4,6 +4,8 @@
 
 (function () {
   const BASE_PATH = (window.__BASE_PATH__ || '').replace(/\/$/, '');
+  const ASSET_V = window.__ASSET_V__ || '';
+  const withV = (url) => ASSET_V ? `${url}${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(ASSET_V)}` : url;
   const BASE_URL = 'https://mica-pgp33-study-hub.pages.dev';
 
   const state = {
@@ -87,6 +89,8 @@
     if (low.includes('takt')) return 19;
     if (low.includes('cr =') || low.includes('slack =')) return 20;
     if (low.includes('nrv =')) return 21;
+    if (low.includes('wape')) return 22;
+    if (low.includes('oul') || low.includes('t + l')) return 23;
     return -1;
   }
 
@@ -201,9 +205,9 @@
     sync();
   }
 
-  // ---------------- Data Loading ----------------
+  // ---------------- Data Loading (Cache-Busted) ----------------
   async function loadJson(path) {
-    const res = await fetch(path);
+    const res = await fetch(withV(path));
     if (!res.ok) throw new Error('Failed to load ' + path);
     return res.json();
   }
@@ -451,7 +455,7 @@
         <span>★ Start Here · Sheet & Traps</span>
       </button>
       ${sub.sessionsOverview ? `
-        <button type="button" class="rail-item ${state.currentView === 'sessions-9-16' ? 'active' : ''}" data-rail-view="sessions-9-16">
+        <button type="button" class="rail-item rail-item-priority ${state.currentView === 'sessions-9-16' ? 'active' : ''}" data-rail-view="sessions-9-16">
           <span>📌 Concepts of Sessions 9–16</span>
         </button>` : ''}
 
@@ -566,6 +570,7 @@
             <p>${esc(meta.tagline)}</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px">
               <button type="button" class="pill-btn pill-btn-primary" id="hub-open-oscm">Open OSCM Guide →</button>
+              <button type="button" class="pill-btn pill-btn-accent" id="hub-open-sessions">📌 Sessions 9–16 &amp; Top 10 Topics →</button>
               <button type="button" class="pill-btn pill-btn-secondary" id="hub-open-search">Search All Subjects (/)</button>
             </div>
           </div>
@@ -604,6 +609,8 @@
   function wireHubEvents(root) {
     const btnOscm = $('#hub-open-oscm', root);
     if (btnOscm) btnOscm.onclick = () => navigate({ subject: 'oscm', view: 'start-here' });
+    const btnSess = $('#hub-open-sessions', root);
+    if (btnSess) btnSess.onclick = () => navigate({ subject: 'oscm', view: 'sessions-9-16' });
     const btnSearch = $('#hub-open-search', root);
     if (btnSearch) btnSearch.onclick = openSearchModal;
     $$('[data-enter-course]', root).forEach(b => {
@@ -619,7 +626,10 @@
         <div class="topic-header">
           <div class="topic-meta-row">
             <span class="badge ${sub.status === 'ready' ? 'badge-ready' : 'badge-preview'}">${esc(sub.code)} · Start Here</span>
-            <button type="button" class="pill-btn pill-btn-secondary" id="jump-first-topic">Begin Topic 1 →</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${sub.sessionsOverview ? `<button type="button" class="pill-btn pill-btn-accent" id="jump-sessions-9-16">📌 Concepts of Sessions 9–16 →</button>` : ''}
+              <button type="button" class="pill-btn pill-btn-secondary" id="jump-first-topic">Begin Topic 1 →</button>
+            </div>
           </div>
           <h1>${esc(sub.title)}</h1>
           <p class="topic-subtitle">${esc(sub.subtitle)}</p>
@@ -750,6 +760,8 @@
     $('#jump-first-topic', root).onclick = () => {
       if (topics[0]) navigate({ view: 'topic', topicId: topics[0].id, subtab: 'concept' });
     };
+    const jumpSessBtn = $('#jump-sessions-9-16', root);
+    if (jumpSessBtn) jumpSessBtn.onclick = () => navigate({ view: 'sessions-9-16', topicId: null });
     $$('[data-strip-topic]', root).forEach(b => { b.onclick = () => navigate({ view: 'topic', topicId: b.dataset.stripTopic, subtab: 'concept' }); });
     $$('[data-dt-topic]', root).forEach(b => { b.onclick = () => navigate({ view: 'topic', topicId: b.dataset.dtTopic, subtab: 'concept' }); });
     $$('[data-open-calc]', root).forEach(b => { b.onclick = () => navigate({ view: 'formula-lab' }, `#${b.dataset.openCalc}`); });
@@ -833,7 +845,7 @@
     // Mount animated diagram if on examples or concept tab
     const animMount = $('#anim-mount', root);
     if (animMount && window.StudyDiagrams) {
-      window.StudyDiagrams.mount(animMount, topic.visualId);
+      window.StudyDiagrams.mount(animMount, topic.visualId, topic.startFromZero?.videoIntro || '');
     }
 
     $$('[data-open-sup]', root).forEach(b => {
@@ -847,9 +859,16 @@
     const st = topic.subtabs;
     if (state.currentSubtab === 'concept') {
       const c = st.concept;
+      const z = topic.startFromZero;
       return `
+        ${z ? `
+          <div class="baseline-card prose-section">
+            <span class="micro-label" style="color:var(--feedback-success-ink)">Step 0 · Start From Zero (Real-Life Story — No Prior Background Needed)</span>
+            <p style="margin:0 0 8px"><strong>Everyday Setup:</strong> ${formatProse(z.analogy)}</p>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary)"><strong>Why this matters on the job &amp; exam:</strong> ${formatProse(z.whyCare)}</p>
+          </div>` : ''}
         <div class="feynman-callout prose-section">
-          <span class="micro-label">Role 1 · Feynman First-Principles Intuition</span>
+          <span class="micro-label">Role 1 · Core Rule Summary</span>
           <p style="margin:0">${formatProse(c.feynmanHook)}</p>
         </div>
         <div id="anim-mount"></div>
@@ -1478,8 +1497,14 @@
           btn.className = 'glossary-term';
           btn.textContent = matched;
           btn.dataset.termKey = g.term.toLowerCase();
-          btn.setAttribute('aria-label', `Define ${g.term}`);
-          btn.onclick = (e) => openPopover(e.currentTarget, g, sub);
+          btn.setAttribute('aria-label', `Define ${g.fullForm || g.term}`);
+          btn.onmouseenter = (e) => scheduleHoverPopover(e.currentTarget, g, sub);
+          btn.onmouseleave = () => scheduleHidePopover();
+          btn.onclick = (e) => {
+            clearPopoverTimers();
+            popoverPinned = true;
+            openPopover(e.currentTarget, g, sub, true);
+          };
           frag.appendChild(btn);
           lastIdx = m.index + matched.length;
         }
@@ -1491,10 +1516,39 @@
     });
   }
 
-  // ---------------- Concept Card Popover ----------------
-  function openPopover(anchorEl, g, sub) {
+  // ---------------- Theme-Matched Floating Concept Cloud (Smooth Hover + Click Pin) ----------------
+  let hoverShowTimer = null;
+  let hoverHideTimer = null;
+  let popHideDomTimer = null;
+  let popoverPinned = false;
+
+  function clearPopoverTimers() {
+    if (hoverShowTimer) { clearTimeout(hoverShowTimer); hoverShowTimer = null; }
+    if (hoverHideTimer) { clearTimeout(hoverHideTimer); hoverHideTimer = null; }
+    if (popHideDomTimer) { clearTimeout(popHideDomTimer); popHideDomTimer = null; }
+  }
+
+  function scheduleHoverPopover(anchorEl, g, sub) {
+    if (popoverPinned) return;
+    clearPopoverTimers();
+    hoverShowTimer = setTimeout(() => {
+      openPopover(anchorEl, g, sub, false);
+    }, 150);
+  }
+
+  function scheduleHidePopover() {
+    if (popoverPinned) return;
+    if (hoverShowTimer) { clearTimeout(hoverShowTimer); hoverShowTimer = null; }
+    hoverHideTimer = setTimeout(() => {
+      closePopover(false);
+    }, 260);
+  }
+
+  function openPopover(anchorEl, g, sub, pin = true) {
+    clearPopoverTimers();
+    popoverPinned = pin;
     const pop = $('#term-popover');
-    $('#popover-fullform').textContent = g.fullForm || sub.code;
+    $('#popover-fullform').textContent = `FULL FORM · ${g.fullForm || sub.code}`;
     $('#popover-term-title').textContent = g.term;
     $('#popover-def').textContent = g.definition;
     const fWrap = $('#popover-formula-wrap');
@@ -1504,32 +1558,45 @@
       const pf = $('#popover-formula');
       pf.innerHTML = formatInlineMathHtml(g.formula) + (mIdx >= 0 ? ` <button type="button" class="pill-btn pill-btn-ghost" id="pop-open-anatomy" style="margin-top:6px">Glow Diagram ✦</button>` : '');
       const popBtn = $('#pop-open-anatomy', pf);
-      if (popBtn) popBtn.onclick = () => { closePopover(); openFormulaModal(sub, mIdx); };
+      if (popBtn) popBtn.onclick = () => { closePopover(true); openFormulaModal(sub, mIdx); };
     } else {
       fWrap.hidden = true;
     }
     $('#popover-jump').onclick = () => {
-      closePopover();
+      closePopover(true);
       navigate({ subject: sub.id, view: 'topic', topicId: g.topicId, subtab: 'concept' });
     };
-    $('#popover-web').href = `https://www.google.com/search?q=${encodeURIComponent(g.term + ' operations supply chain explained')}`;
+    $('#popover-web').href = `https://www.google.com/search?q=${encodeURIComponent(g.term + ' ' + (g.fullForm || '') + ' operations supply chain explained')}`;
+
+    pop.onmouseenter = () => clearPopoverTimers();
+    pop.onmouseleave = () => scheduleHidePopover();
 
     pop.hidden = false;
     const rect = anchorEl.getBoundingClientRect();
-    const popW = Math.min(370, window.innerWidth - 24);
+    const popW = Math.min(390, window.innerWidth - 24);
     const left = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
-    const top = (rect.bottom + 240 < window.innerHeight) ? rect.bottom + 8 : Math.max(66, rect.top - 220);
+    const top = (rect.bottom + 250 < window.innerHeight) ? rect.bottom + 8 : Math.max(66, rect.top - 230);
     pop.style.left = `${left}px`;
     pop.style.top = `${top}px`;
-    state.lastFocusEl = anchorEl;
-    $('#popover-close').focus();
+    requestAnimationFrame(() => pop.classList.add('cloud-open'));
+
+    if (pin) {
+      state.lastFocusEl = anchorEl;
+      $('#popover-close').focus();
+    }
   }
 
-  function closePopover() {
+  function closePopover(restoreFocus = true) {
+    clearPopoverTimers();
+    popoverPinned = false;
     const pop = $('#term-popover');
     if (!pop.hidden) {
-      pop.hidden = true;
-      if (state.lastFocusEl && document.contains(state.lastFocusEl)) state.lastFocusEl.focus();
+      pop.classList.remove('cloud-open');
+      popHideDomTimer = setTimeout(() => {
+        popHideDomTimer = null;
+        if (!pop.classList.contains('cloud-open')) pop.hidden = true;
+      }, 240);
+      if (restoreFocus && state.lastFocusEl && document.contains(state.lastFocusEl)) state.lastFocusEl.focus();
     }
   }
 

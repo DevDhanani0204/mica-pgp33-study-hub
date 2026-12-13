@@ -225,7 +225,7 @@ window.StudyDiagrams = (function () {
           label: 'Direct Push',
           dur: 6.5,
           mood: 'neutral',
-          voice: 'In Direct Push, the factory commits sixty P1 and sixty P2 units straight to Market D1 and Market D2 before actual orders arrive.',
+          voice: 'Picture a cold coffee factory making two new flavors, P1 and P2, for two cities before knowing who wants which. In Direct Push, it ships sixty of each flavor straight to Market D1 and Market D2 blind.',
           caption: 'Factory pushes 60 P1 + 60 P2 per market blind before seeing real demand.'
         },
         {
@@ -306,7 +306,7 @@ window.StudyDiagrams = (function () {
     'anim-bullwhip': {
       title: 'Bullwhip Effect Amplification & POS Remedy (Lee et al., 1997)',
       scenes: [
-        { label: 'Retail POS', dur: 5.8, mood: 'neutral', voice: 'At the checkout counter, customer demand stays calm and predictable, fluctuating only about five percent.', caption: 'Consumer demand stays smooth around 100 units/week (±5% ripple).' },
+        { label: 'Retail POS', dur: 6.4, mood: 'neutral', voice: 'Think of one supply chain like a game of telephone from store shelf back to factory. At the checkout counter, shopper demand stays calm, varying only plus or minus five percent.', caption: 'Consumer demand stays smooth around 100 units/week (±5% ripple).' },
         { label: 'Order Batching', dur: 6.2, mood: 'neutral', voice: 'Weekly order batching and local forecast updates stretch those gentle ripples into twenty-five percent swings upstream.', caption: 'Batching and rolling forecasts magnify variance at Retailer and Wholesaler.' },
         { label: 'Factory Whiplash', dur: 6.5, mood: 'warn', voice: 'Add trade promotions and shortage gaming, and factory orders whip violently by plus or minus seventy percent!', caption: 'Shortage gaming + promotions drive huge ±70% upstream order whips.' },
         { label: 'POS + EDLP Cure', dur: 7.0, mood: 'good', voice: 'Sharing live point-of-sale data alongside Everyday Low Pricing collapses upstream whiplash right back near consumer demand.', caption: 'Shared POS telemetry + EDLP flattens factory volatility back down to ±12%.' }
@@ -380,7 +380,7 @@ window.StudyDiagrams = (function () {
     'anim-forecasting': {
       title: 'Exponential Smoothing Race (α = 0.2 vs α = 0.7)',
       scenes: [
-        { label: 'Quiet Periods', dur: 5.5, mood: 'neutral', voice: 'During stable periods near one hundred units, both low alpha zero point two and high alpha zero point seven closely hug actual demand.', caption: 'Steady baseline (t = 1..3): both smoothing factors track ~100 calmly.' },
+        { label: 'Quiet Periods', dur: 6.2, mood: 'neutral', voice: 'Imagine trying to guess next week sales so you neither starve shelves nor waste stock. During quiet weeks near one hundred units, both low alpha zero point two and high alpha zero point seven track steadily.', caption: 'Steady baseline (t = 1..3): both smoothing factors track ~100 calmly.' },
         { label: 'Demand Jump +40', dur: 6.2, mood: 'warn', voice: 'Suddenly actual demand leaps to one hundred forty at period four, creating an immediate forty-unit forecast miss.', caption: 'Period 4 step jump (+40): error e = A − F sparks corrective adjustment.' },
         { label: 'α = 0.7 Sprints', dur: 6.8, mood: 'good', voice: 'High alpha zero point seven closes seventy percent of the gap right away, tracking the new level rapidly.', caption: 'High α = 0.7 leaps 70% toward the step change with minimal lag.' },
         { label: 'Lag vs Noise', dur: 6.5, mood: 'neutral', voice: 'Notice low alpha zero point two lags well behind a structural jump, yet protects against single-week random noise.', caption: 'Exam rule: Low α filters noise; High α adapts quickly to trend/level shifts.' }
@@ -474,7 +474,7 @@ window.StudyDiagrams = (function () {
     'anim-aggplan': {
       title: 'S&OP Chase vs Level Shortage Trap (Practice Q3)',
       scenes: [
-        { label: 'Monthly Demand', dur: 5.5, mood: 'neutral', voice: 'Demand rises from two hundred in July to a two hundred sixty August peak, then settles to one hundred eighty.', caption: 'Forecast profile: July 200 → August 260 Peak → September 180.' },
+        { label: 'Monthly Demand', dur: 6.2, mood: 'neutral', voice: 'Imagine scheduling factory staff for seasonal waves without blowing budget. Demand climbs from two hundred in July to a two hundred sixty August peak, then cools to one hundred eighty.', caption: 'Forecast profile: July 200 → August 260 Peak → September 180.' },
         { label: 'Chase (₹20,000)', dur: 6.2, mood: 'neutral', voice: 'Chase varies hiring and firing from ten to thirteen back to nine workers so output matches demand at zero stock.', caption: 'Chase matches demand exactly (0 inventory) via ₹20,000 hire/layoff spend.' },
         { label: 'Level 11 Trap', dur: 6.8, mood: 'warn', voice: 'Careful! At eleven steady workers making two hundred twenty monthly, July surplus only covers two hundred forty in August, leaving a minus twenty shortage!', caption: 'TRAP: 11 workers builds +20 in July, still hits −20 SHORTAGE in August!' },
         { label: 'Level 12 Fix', dur: 6.8, mood: 'good', voice: 'Adding just one worker to reach twelve level staff makes two hundred forty units monthly, clearing August with zero shortages for seventeen thousand four hundred rupees.', caption: '12 Level workers clears August cleanly at ₹17,400, beating Chase by ₹2,600!' }
@@ -537,7 +537,7 @@ window.StudyDiagrams = (function () {
     'anim-eoq': {
       title: 'EOQ Sawtooth Stock Cycle & Cost Cross-Over',
       scenes: [
-        { label: 'Sawtooth Cycle', dur: 6.2, mood: 'neutral', voice: 'Each order restores stock up to Q, and steady daily demand drains inventory linearly down to zero so average stock stays at Q over two.', caption: 'Live sawtooth cycle: Q arrives cleanly at zero → average cycle stock = Q / 2.' },
+        { label: 'Sawtooth Cycle', dur: 6.8, mood: 'neutral', voice: 'Think of filling your pantry: buy giant packs rarely to save delivery trips, or buy small packs daily to save shelf space. Here each order tops stock to Q and steady demand drains it cleanly to zero.', caption: 'Live sawtooth cycle: Q arrives cleanly at zero → average cycle stock = Q / 2.' },
         { label: 'OC vs HC Curve', dur: 6.5, mood: 'neutral', voice: 'Too-small orders send ordering costs sky-high, while oversized orders bloat carrying costs linearly.', caption: 'Ordering Cost (D·S/Q) drops with Q while Holding Cost (Q·H/2) climbs steadily.' },
         { label: 'Minimum at Q*', dur: 7.0, mood: 'good', voice: 'Exact economic order quantity occurs right where the two cost curves intersect, locking in the lowest total annual cost.', caption: 'Optimal lot Q* sits precisely where Annual Ordering Cost equals Holding Cost!' }
       ],
@@ -623,7 +623,7 @@ window.StudyDiagrams = (function () {
     'anim-riskpool': {
       title: 'Safety Stock Bell Curve & √n Risk Pooling',
       scenes: [
-        { label: '4 Isolated Hubs', dur: 6.0, mood: 'neutral', voice: 'Four separate warehouses each hold seven hundred twelve buffer units to guarantee ninety-five percent service alone.', caption: 'Each regional hub buffers independently: σ = 250/wk over 3 weeks.' },
+        { label: '4 Isolated Hubs', dur: 6.6, mood: 'neutral', voice: 'Imagine four neighborhood bakeries each keeping spare emergency flour for a busy weekend. Alone, each hub holds seven hundred twelve buffer units to guarantee ninety-five percent service.', caption: 'Each regional hub buffers independently: σ = 250/wk over 3 weeks.' },
         { label: '2,849 Total Buffer', dur: 6.0, mood: 'warn', voice: 'Stacking four isolated buffers creates two thousand eight hundred forty-nine total units of safety stock.', caption: 'Linear decentralized sum: 4 × 712 = 2,849 buffer units locked in stock.' },
         { label: 'Square-Root Pooling', dur: 7.2, mood: 'good', voice: 'Because independent variances add while standard deviations scale by the square root of four, pooling cuts total safety stock by fifty percent to one thousand four hundred twenty-five!', caption: 'Centralization divides total SS by √4 = 2 → saves 50% (drops 2,849 → 1,425)!' }
       ],
@@ -690,7 +690,7 @@ window.StudyDiagrams = (function () {
     'anim-transport': {
       title: 'Sea vs Air Pipeline Stock & Cross-Dock Hub O',
       scenes: [
-        { label: '4-Wk Sea Pipeline', dur: 6.2, mood: 'warn', voice: 'Under Ex-Works terms, slow four-week sea shipping holds six hundred units in cycle and pipeline inventory, bleeding holding capital.', caption: 'Slow 4-wk Sea freight drags 400 in-transit + 200 cycle units = 600 avg stock.' },
+        { label: '4-Wk Sea Pipeline', dur: 6.8, mood: 'warn', voice: 'Every week a shipment sits at sea is money frozen inside moving boxes. Under slow four-week sea freight, you hold six hundred units in transit and cycle inventory before it ever sells.', caption: 'Slow 4-wk Sea freight drags 400 in-transit + 200 cycle units = 600 avg stock.' },
         { label: '1-Wk Air Speed', dur: 6.5, mood: 'good', voice: 'Switching to one-week air cuts pipeline and safety stock by seventy-five percent, flipping total cost in favor of air for High and Medium gear!', caption: '1-wk Air slashes avg stock 600 → 150 and beats Sea on High & Medium value!' },
         { label: 'Cross-Dock Hub O', dur: 7.2, mood: 'good', voice: 'And for regional networks, routing three plants through Cross-Dock Hub O drops weekly travel from three thousand seven hundred forty-four down to one thousand two hundred ninety-six kilometers!', caption: 'Studio Session 3: Hub O consolidates loads → wins at ₹164,784/yr total.' }
       ],
@@ -744,7 +744,7 @@ window.StudyDiagrams = (function () {
     'anim-pert': {
       title: 'PERT Forward-Backward Pass & Normal Tail (Session 15.1)',
       scenes: [
-        { label: 'Activity T_E', dur: 6.0, mood: 'neutral', voice: 'Step one converts three-point estimates into expected times T E for nodes A through H.', caption: 'Expected T_E computed via (a + 4m + b) / 6 for every task.' },
+        { label: 'Activity T_E', dur: 6.6, mood: 'neutral', voice: 'Picture planning a product launch where some tasks wait on earlier ones while others run side by side. Step one turns optimistic, likely, and pessimistic guesses into expected times for tasks A through H.', caption: 'Expected T_E computed via (a + 4m + b) / 6 for every task.' },
         { label: 'Forward Pass MAX', dur: 6.5, mood: 'neutral', voice: 'During the forward pass, merge node H compares F at forty against G at twenty-six, taking the maximum of forty for a forty-seven-day project finish.', caption: 'Forward sweep locks project mean μ = 47 days (MAX = 40 at node H).' },
         { label: 'Critical Path', dur: 6.8, mood: 'warn', voice: 'Tracing backward reveals A, B, D, F, H has zero slack—that is our critical path, while C-E-G has fourteen days slack.', caption: 'Critical Path A → B → D → F → H illuminates (Slack = 0; C-E-G = 14 slack).' },
         { label: 'Normal Prob 71.6%', dur: 7.0, mood: 'good', voice: 'Summing variances strictly on the critical path yields standard deviation three point five zero. Finishing after forty-five days holds a seventy-one point six percent probability!', caption: 'Sum CP variances only → σ_CP = 3.50 → P(Duration > 45) = 71.6%!' }
@@ -800,7 +800,7 @@ window.StudyDiagrams = (function () {
     'anim-toc': {
       title: 'Theory of Constraints & WIP Traffic Jam (Practice Q8)',
       scenes: [
-        { label: 'Find Bottleneck', dur: 6.0, mood: 'neutral', voice: 'Prep feeds at one hundred twenty per hour, Cooking handles only seventy-five, and Packing does one hundred. Cooking dictates total restaurant output.', caption: 'Cooking (75/hr) bottlenecks the entire 120 → 75 → 100 service line.' },
+        { label: 'Find Bottleneck', dur: 6.8, mood: 'neutral', voice: 'Picture a busy restaurant assembly line: Prep chops one hundred twenty bowls per hour, Cooking sears only seventy-five, and Packing boxes one hundred. The slowest stove sets restaurant speed!', caption: 'Cooking (75/hr) bottlenecks the entire 120 → 75 → 100 service line.' },
         { label: 'Non-Bottleneck Trap', dur: 6.5, mood: 'warn', voice: 'Watch what happens when you boost Prep to one hundred fifty per hour: work-in-process boxes pile into a red jam before Cooking while output stays frozen at seventy-five!', caption: 'Boosting non-bottleneck Prep to 150/hr stacks red WIP jams with ZERO gain!' },
         { label: 'Elevate Cooking', dur: 7.0, mood: 'good', voice: 'Only elevating the Cooking constraint to one hundred ten clears the jam and lifts output thirty-three percent to one hundred per hour, shifting the bottleneck to Packing!', caption: 'Elevate Cooking (75 → 110) → system throughput surges to 100/hr (+33%)!' }
       ],
@@ -847,7 +847,7 @@ window.StudyDiagrams = (function () {
     'anim-circular': {
       title: 'Reverse Logistics Grading & NRV Waterfall (RMG Session 14)',
       scenes: [
-        { label: 'Scan & Grade', dur: 5.8, mood: 'neutral', voice: 'Returned items glide rapidly into early inspection so time-sensitive resale value does not decay.', caption: 'Fast gatekeeping & grading prevents steep electronics depreciation.' },
+        { label: 'Scan & Grade', dur: 6.4, mood: 'neutral', voice: 'When a shopper returns an eight-thousand-rupee phone, profit depends on how fast you inspect and sort it before electronics lose value. Step one rushes returns through laser grading.', caption: 'Fast gatekeeping & grading prevents steep electronics depreciation.' },
         { label: 'Disposition Tracks', dur: 6.2, mood: 'neutral', voice: 'Returns route dynamically toward the disposition track yielding the highest Net Recovery Value.', caption: 'Compare NRV across Restock, Refurbish, Remanufacture, and Recycle.' },
         { label: '₹5,600 NRV Check', dur: 7.0, mood: 'good', voice: 'From an eight-thousand-rupee resale phone, subtracting four hundred transport, two hundred inspection, fifteen hundred repair, and three hundred packaging yields plus five thousand six hundred rupees Net Recovery Value!', caption: '₹8,000 resale − ₹2,400 recovery costs = +₹5,600 Net Recovery Value!' }
       ],
@@ -922,7 +922,7 @@ window.StudyDiagrams = (function () {
     activePlayers.clear();
   }
 
-  function mount(container, visualId) {
+  function mount(container, visualId, videoIntro = '') {
     stopAll();
     const spec = SPECS[visualId] || SPECS['anim-orientation'];
     const totalDur = spec.scenes.reduce((a, s) => a + s.dur, 0);
@@ -959,6 +959,7 @@ window.StudyDiagrams = (function () {
             <button type="button" class="pill-btn" data-v-fs aria-label="Toggle fullscreen">⛶</button>
           </div>
         </div>
+        ${videoIntro ? `<div class="video-context-brief"><strong>Before You Watch (The Setup):</strong> ${videoIntro}</div>` : ''}
         <div class="anim-canvas-wrap">
           <canvas class="anim-video-canvas" width="840" height="380" role="img" aria-label="${spec.title} animated diagram"></canvas>
         </div>

@@ -7,6 +7,7 @@ const DESIGN_DIR = path.join(ROOT, 'design');
 const DIST_DIR = path.join(ROOT, 'dist');
 const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const BASE_URL = (process.env.SITE_URL || 'https://mica-pgp33-study-hub.pages.dev').replace(/\/$/, '');
+const BUILD_V = Date.now().toString(36);
 
 function esc(str) {
   return String(str ?? '')
@@ -62,11 +63,13 @@ function buildPageHtml(template, { title, description, canonicalPath, jsonLd, bo
     `<div id="app-root"${prerenderTag ? ` data-prerender="${prerenderTag}"` : ''}>\n${stripNoScript(bodyHtml)}\n      </div>\n      <footer`
   );
   if (coursesMetaInline) {
-    out = out.replace('</body>', `<script id="boot-courses" type="application/json">${coursesMetaInline}</script>\n<script>window.__BASE_PATH__=${JSON.stringify(BASE_PATH)};</script>\n</body>`);
+    out = out.replace('</body>', `<script id="boot-courses" type="application/json">${coursesMetaInline}</script>\n<script>window.__BASE_PATH__=${JSON.stringify(BASE_PATH)};window.__ASSET_V__=${JSON.stringify(BUILD_V)};</script>\n</body>`);
   }
   if (railHtml) {
     out = out.replace('<!-- Populated dynamically -->', railHtml);
   }
+  out = out
+    .replace(/(href|src)="(\/design\/tokens\.css|\/styles\.css|\/diagrams\.js|\/calculators\.js|\/app\.js)"/g, `$1="$2?v=${BUILD_V}"`);
   if (BASE_PATH) {
     out = out.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${BASE_PATH}/`);
   }
@@ -218,6 +221,7 @@ function renderTopicPreHtml(c, sub, t) {
         <h1>${esc(t.title)}</h1>
         <p class="topic-subtitle">${esc(t.subtitle)}</p>
       </header>
+      ${t.startFromZero?.analogy ? `<div class="baseline-card"><p><strong>Start From Zero:</strong> ${fmtPre(t.startFromZero.analogy)}</p></div>` : ''}
       <div class="feynman-callout"><p>${fmtPre(con.feynmanHook)}</p></div>
       ${(con.sections || []).map(s => `
         <section class="section-card">

@@ -1842,6 +1842,203 @@
         "symbols": "Restock if Grade A NRV highest; recycle/scrap if all recovery paths negative",
         "when": "Returns disposition decision tables in closed-loop supply chains",
         "calcId": null
+      },
+      {
+        "group": "Forecasting",
+        "name": "Weighted Absolute Percentage Error (WAPE)",
+        "source": "Seminar 4 & Complete Theory Notes",
+        "formula": "WAPE = Σ|A_t − F_t| / ΣA_t",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "WAPE"
+          ],
+          " = ",
+          [
+            "frac",
+            [
+              "row",
+              "Σ |",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "A",
+                  "t"
+                ]
+              ],
+              " − ",
+              [
+                "t",
+                2,
+                [
+                  "sub",
+                  "F",
+                  "t"
+                ]
+              ],
+              "|"
+            ],
+            [
+              "row",
+              "Σ ",
+              [
+                "t",
+                1,
+                [
+                  "sub",
+                  "A",
+                  "t"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "WAPE",
+            "symAst": "WAPE",
+            "role": "Weighted % Error",
+            "desc": "Weights percentage misses by total sales volume so small-quantity months do not inflate % error like MAPE."
+          },
+          {
+            "sym": "A_t",
+            "symAst": [
+              "sub",
+              "A",
+              "t"
+            ],
+            "role": "Actual Demand",
+            "desc": "Actual units sold; summed across all scored periods in the denominator."
+          },
+          {
+            "sym": "F_t",
+            "symAst": [
+              "sub",
+              "F",
+              "t"
+            ],
+            "role": "Forecast",
+            "desc": "Predicted demand for period t."
+          }
+        ],
+        "symbols": "Fixes tiny-volume distortion (Forecast 2 vs Actual 1 = 100% MAPE vs fair volume-weighted share)",
+        "when": "Comparing forecasting models across SKUs or periods with uneven sales volumes",
+        "calcId": "calc-forecast"
+      },
+      {
+        "group": "Safety Stock & Pooling",
+        "name": "Periodic Review Order-Up-To (OUL)",
+        "source": "Session 12–13 & Complete Guide Ch.4",
+        "formula": "OUL = D(T + L) + z × σ_d × √(T + L)",
+        "mathAst": [
+          "row",
+          [
+            "t",
+            0,
+            "OUL"
+          ],
+          " = ",
+          [
+            "t",
+            1,
+            "D"
+          ],
+          "(",
+          [
+            "t",
+            2,
+            "T"
+          ],
+          "+",
+          [
+            "t",
+            3,
+            "L"
+          ],
+          ") + ",
+          [
+            "t",
+            4,
+            "z"
+          ],
+          "·",
+          [
+            "t",
+            5,
+            [
+              "sub",
+              "σ",
+              "d"
+            ]
+          ],
+          "·",
+          [
+            "sqrt",
+            [
+              "row",
+              [
+                "t",
+                2,
+                "T"
+              ],
+              "+",
+              [
+                "t",
+                3,
+                "L"
+              ]
+            ]
+          ]
+        ],
+        "terms": [
+          {
+            "sym": "OUL",
+            "symAst": "OUL",
+            "role": "Order Ceiling",
+            "desc": "Maximum target stock level when warehouse counts happen periodically instead of every unit."
+          },
+          {
+            "sym": "D",
+            "symAst": "D",
+            "role": "Demand / Period",
+            "desc": "Expected weekly or daily demand matching units of T and L."
+          },
+          {
+            "sym": "T",
+            "symAst": "T",
+            "role": "Review Interval",
+            "desc": "Gap between scheduled inventory counts (protection span becomes T + L!)."
+          },
+          {
+            "sym": "L",
+            "symAst": "L",
+            "role": "Lead Time",
+            "desc": "Supplier delivery time after order is triggered."
+          },
+          {
+            "sym": "z",
+            "symAst": "z",
+            "role": "CSL Z-Score",
+            "desc": "Normal Z-value for target Cycle Service Level."
+          },
+          {
+            "sym": "σ_d",
+            "symAst": [
+              "sub",
+              "σ",
+              "d"
+            ],
+            "role": "Demand Std Dev",
+            "desc": "Period standard deviation scaled across √(T + L)."
+          }
+        ],
+        "symbols": "Average order lot = D × T ; requires larger buffer than continuous ROP because stock isn't tracked daily",
+        "when": "Fixed-interval ordering systems (e.g., counted every T = 4 weeks)",
+        "calcId": "calc-safety"
       }
     ],
     "lastHourSheet": [
@@ -2094,6 +2291,44 @@
             {
               "heading": "3. The Decoupling Point & McKinsey Supply Chain Splintering",
               "body": "When total operational lead time (Source → Make → Deliver) exceeds the lead time customers will tolerate, you must hold inventory at a **Decoupling Point**. Upstream of the decoupling point runs **Push** (forecast-driven, built for efficiency); downstream runs **Pull** (order-driven, built for responsiveness). In volatile global markets, McKinsey (2011) recommends **splintering** a monolithic supply chain across a 2×2 of **Weekly Volume × Demand Volatility** (e.g., offshoring stable high-volume SKUs to China while nearshoring volatile SKUs to US/Mexico as make-to-order)."
+            },
+            {
+              "heading": "4. Make-to-Stock to Engineered-to-Order (Push–Pull Spectrum) & Global Choke Points",
+              "body": "Moving the Decoupling Point upstream delays customization until firm orders arrive (`MTS → CTO → MTO → ETO`), trading longer lead time for near-zero finished-goods waste. In international trade, Prof. Siddharth Joshi also emphasizes monitoring Global Maritime Choke Points (**Strait of Hormuz**, **Strait of Malacca**, **Suez Canal**, **Bab el-Mandeb**, **Panama Canal**, **Turkish Straits**) alongside strategic corridors like India's **Chabahar Port** because commodity routes shape corporate and national strategy.",
+              "table": {
+                "headers": [
+                  "Order Model",
+                  "What Waits for Customer Order",
+                  "Speed / Stock Risk",
+                  "Course Example"
+                ],
+                "rows": [
+                  [
+                    "**Make-to-Stock (MTS)**",
+                    "Nothing — shipped straight off finished shelves (Pure Push)",
+                    "Fastest delivery, highest markdown risk",
+                    "Standard New Balance sizes; P3 Classic Coffee"
+                  ],
+                  [
+                    "**Configure-to-Order (CTO)**",
+                    "Final assembly or tinting from standard pre-built modules",
+                    "Short wait, low custom SKU clutter",
+                    "Asian Paints dealer tinting; custom PC configs"
+                  ],
+                  [
+                    "**Make-to-Order (MTO)**",
+                    "Manufacturing begins only after order confirmation (Pull)",
+                    "Moderate wait, zero unsold inventory",
+                    "Custom-fitted New Balance shoes; Benetton late dyeing"
+                  ],
+                  [
+                    "**Engineered-to-Order (ETO)**",
+                    "Engineering design + sourcing + build all wait for order",
+                    "Longest lead time, bespoke asset",
+                    "Custom industrial plant or bridge construction"
+                  ]
+                ]
+              }
             }
           ]
         },
@@ -2128,6 +2363,11 @@
           "q-decoupling-1",
           "q-oe-1"
         ]
+      },
+      "startFromZero": {
+        "analogy": "Imagine a small cold-coffee brand selling three drinks: classic everyday cold coffee (P3, predictable sales every day) and two trendy seasonal flavors (P1 and P2, where customers randomly binge on one flavor one week and switch the next). If you bake or bottle everything in advance using guesses (Push), steady drinks like P3 run cheaply—but trendy flavors P1 & P2 constantly leave one flavor sold out and the other expiring in the trash. Putting one shared cold-storage hub between the factory and the shops lets you keep ingredients flexible until real orders arrive (Pull).",
+        "whyCare": "This first topic answers the foundational question of operations: you should never run every product through the exact same supply chain—cheap, rigid chains destroy uncertain trendy products, while fast, expensive chains ruin razor-thin everyday staples.",
+        "videoIntro": "Meet the characters in this video: A Cold-Coffee maker produces 240 bottles (two trendy flavors, P1 and P2) earning ₹10 profit per bottle sold and losing ₹10 per bottle wasted. Watch why shipping blindly to Markets D1 and D2 turns +₹1,200 expected profit into a −₹400 loss—and how adding one shared Decoupling Hub rescues it to +₹800."
       }
     },
     {
@@ -2182,6 +2422,15 @@
                   ]
                 ]
               }
+            },
+            {
+              "heading": "3. Three Types of Core Competence & Channel Design Overlap (Session 4)",
+              "body": "Supply chain and marketing intersect directly in how companies build durable Core Competencies and structure physical Distribution Channels (Channel Length = layers like Pepsi's tiers; Channel Breadth = Intensive convenience reach vs Selective curated outlets like Benetton).",
+              "bullets": [
+                "**1. Technical / R&D Competence:** Patent-heavy engineering moats (**Boeing, Airbus, Nvidia, Pharma**).",
+                "**2. Process / Supply Chain Competence:** Unbeatable execution efficiency & replenishment (**Walmart, IKEA, DHL, Flipkart**).",
+                "**3. Relationship / Brand Competence:** Emotional brand pull (**HUL, P&G, Lakmé, Starbucks**). Firms usually need strength in at least **2 of 3**; **Apple** excels across all three!"
+              ]
             }
           ]
         },
@@ -2213,6 +2462,11 @@
           "q-bullwhip-1",
           "q-doublemarg-1"
         ]
+      },
+      "startFromZero": {
+        "analogy": "Picture a biscuit shop that normally sells 100 packets a week. One sunny week, families buy 110 packets. The cautious shopkeeper worries shelves might go bare and orders 130 from the distributor. Seeing a jump from 100 to 130, the distributor panics slightly and orders 170 from the wholesaler, who tells the factory to rush 250 packets! Nothing changed with end eaters (+10%), yet the factory builds 150% extra—like a tiny flick of a wrist creating a huge whip at the tip.",
+        "whyCare": "Whenever two companies or two departments (Marketing chasing sales, Purchasing chasing bulk discounts) make decisions separately using local guesses instead of sharing live checkout data, everyone loses money through stockouts, excess warehousing, and price markups (Double Marginalization).",
+        "videoIntro": "Baseline setup: Watch four connected stages—the retail store, retailer warehouse, wholesaler, and factory—each placing weekly replenishment orders upstream. See how a tiny ±5% ripple at the store snowballs into ±70% factory chaos until Point-of-Sale data sharing turns the chaos calm."
       }
     },
     {
@@ -2278,6 +2532,16 @@
                   ]
                 ]
               }
+            },
+            {
+              "heading": "4. WAPE, MFE Bias Check, Train-Test Validation & IPL Stochastic Sourcing",
+              "body": "Your updated OSCM summaries highlight two crucial extensions beyond MAE/MSE/MAPE: Weighted Absolute Percentage Error (`WAPE = Σ|A_t - F_t| / ΣA_t`) and probabilistic planning when forecasts fail.",
+              "bullets": [
+                "**Why WAPE beats MAPE on small numbers:** If Forecast = 2 and Actual = 1, MAPE reports a scary `100%` error for a tiny 1-unit miss. Weighting misses by total sales (`WAPE`) prevents tiny-volume SKUs from distorting accuracy rankings.",
+                "**Mean Forecast Error (MFE):** `MFE = Σ(A_t - F_t) / n` keeps `+` and `−` signs to detect persistent over- or under-forecasting bias.",
+                "**Train-Test Split & 3-Step Seasonal Regression:** Fit models on earlier 3 years (Train), score accuracy on the latest year (Test), pick the lowest MAE/WAPE model; for seasonal products, run trend regression on annual totals first, then split into quarters via historical seasonal % shares.",
+                "**Stochastic Planning (IPL Jersey Example) & Excel Solver:** When demand hinges on uncertain events (like team wins), choose no-loss safe volume (`300` vs probability-weighted `400`) paired with **Dual Sourcing** (cheap long-lead Bangladesh/Sri Lanka base + responsive high-cost Ahmedabad top-up)."
+              ]
             }
           ]
         },
@@ -2317,6 +2581,11 @@
           "q-forecast-1",
           "q-forecast-2"
         ]
+      },
+      "startFromZero": {
+        "analogy": "Driving a business without demand forecasting is like driving while looking only through the side mirrors: if you react too violently to one pothole (smoothing factor α = 0.8), your car swerves wildly over every random bump; if you barely turn the wheel (α = 0.2), you miss a real curve in the road. Good forecasting measures past errors honestly—and knows when a percentage miss like MAPE tricks you (missing a 1-unit sale by 1 unit looks like 100% error even though it is just 1 bottle!).",
+        "whyCare": "Every downstream budget—how many workers to hire, how many boxes to buy, how many trucks to book—starts from one demand forecast, tested on unseen 'test-year' sales rather than memorizing old years.",
+        "videoIntro": "Baseline setup: Sales sit quietly near 100 units per week for three weeks, then jump overnight by +40 units in Period 4. Watch two competing forecasting pens (slow α = 0.2 vs nimble α = 0.7) race to catch reality."
       }
     },
     {
@@ -2412,6 +2681,11 @@
           "q-aggplan-1",
           "q-sop-1"
         ]
+      },
+      "startFromZero": {
+        "analogy": "Think of a school-uniform tailor facing quiet summer months and a huge back-to-school rush. Should the tailor keep a steady small crew stitching uniforms early in summer and stacking boxes (Level plan), hire and lay off extra tailors every single month (Chase plan), or run gentle winter discounts so schools order early and flatten the mountain (Sales & Operations Planning — S&OP)? In S&OP, the CEO stops Marketing from chasing empty sales volume and Supply Chain from chasing cheap unit cost alone, aiming both at total company profit.",
+        "whyCare": "Choosing the wrong medium-term production plan either traps cash in dusty inventory, angers workers through hire-and-fire cycles, or leaves peak-season customers empty-handed.",
+        "videoIntro": "Baseline setup: An appliance factory needs 200 units in July, 260 in August, and 180 in September (each worker makes 20/month). Compare Chase hiring against a fixed 11-worker Level plan that accidentally hits an August −20 shortage trap—and see how 12 workers solve it."
       }
     },
     {
@@ -2448,6 +2722,15 @@
                 "`Q* = √((2 D S)/(i C)) = √((2 D S)/(H))`",
                 "**Golden Property:** At `Q = Q*`, Annual Ordering Cost `((D)/(Q*)S)` **exactly equals** Annual Holding Cost `((Q*)/(2)H)`! (Use this as a built-in exam sanity check.)"
               ]
+            },
+            {
+              "heading": "3. ABC Cycle Counting, Order-Up-To Review Policies & Flat EOQ Curve",
+              "body": "Notice from the complete session decks: EOQ is extraordinarily forgiving (`±5%` total cost curve flatness around `Q*`), and real warehouses combine EOQ with structured inventory tracking policies.",
+              "bullets": [
+                "**ABC Inventory Classification & Cycle Counting:** Class **A** (~10–20% of items, ~70–80% of value → tight `±0.2%` tolerance counts); Class **B** (moderate `±1%`); Class **C** (~50–60% of low-value fasteners → loose `±5%` controls).",
+                "**Continuous Review (`(Q, r)`):** Track stock continuously; reorder fixed lot `Q` whenever Inventory Position (`On-Hand + On-Order − Backorders`) hits Reorder Point `ROP = μ_L + SS`.",
+                "**Periodic Review (`OUL` over `T + L`):** Count every `T` days and order up to `OUL = D(T + L) + z·σ_d·√(T + L)` because stock must survive BOTH review gap `T` AND delivery lead time `L`!"
+              ]
             }
           ]
         },
@@ -2479,6 +2762,11 @@
           "q-eoq-1",
           "q-eoq-2"
         ]
+      },
+      "startFromZero": {
+        "analogy": "Suppose you buy shampoo every month for home. If you order one tiny sachet every single morning, shipping fees eat you alive (high Ordering Cost). If you buy 10 years of shampoo bottles at once, shipping is cheap once—but the bottles fill your bedroom and lock up your cash for a decade (high Holding Cost). Economic Order Quantity (EOQ) simply finds the exact bottle count where those two opposing costs cross cleanly at the lowest total bill.",
+        "whyCare": "Alongside ABC classification (focusing tight cycle counting on high-value A items rather than pennies-worth C screws), EOQ keeps inventory lean without triggering constant PO paperwork—and its flat bottom curve gives managers ±5% breathing room.",
+        "videoIntro": "Baseline setup: Watch warehouse inventory steadily sell down from order size Q to zero (creating the classic sawtooth curve whose average is Q/2), while Ordering Cost and Holding Cost cross right at optimal EOQ (Q*)."
       }
     },
     {
@@ -2529,6 +2817,10 @@
               "heading": "4. Prof. Joshi's 6-Input Framework & Risk Mitigation Rule (Video 4)",
               "body": "In the Risk Pooling lecture, Prof. Joshi gives a 6-step extraction checklist for every centralization problem: (1) Period Demand μ & σ (verify same time unit as lead time!), (2) Unit Cost, (3) Cost of Capital i (decimal), (4) Transport Cost $/unit (Regional vs Central), (5) Cycle Service Level (CSL), and (6) Lead Time L. Real-world India contrast: Boeing centralizes spares in Nagpur (geographic center), whereas auto OEMs run 4 regional hubs (North/South/East/West). **Crucial Managerial Rule:** When centralized vs decentralized costs tie (as in Session 14.2 at $546k vs $546k) or central savings are only marginal, choose **DECENTRALIZED** for supply chain risk mitigation—one flood or strike at a central hub halts the whole nation.",
               "bullets": null
+            },
+            {
+              "heading": "4. Uncertain Lead Time Buffer & Chebyshev vs Normal Curve",
+              "body": "When **both** daily demand AND supplier delivery lead time fluctuate (e.g., Session 12–13 tablet problem: `D = 2,500/day`, `σ_D = 500`, mean `L = 7d`, `σ_L = 7d`), buffer risk explodes (`σ_total = √(L·σ_D² + D²·σ_LT²)` = `17,500`, needing `22,491` buffer units at 90% CSL!). Also note **Chebyshev's Theorem** guarantees at least `1 − 1/k²` data lies within `±k·σ` for *any* weird distribution without contradicting the tighter `68% / 95% / 99.7%` Normal bell curve."
             }
           ]
         },
@@ -2579,7 +2871,12 @@
           "supId": "sup-newsvendor",
           "label": "Absent from slides: Single-Period Newsvendor Model & Fill Rate vs CSL →"
         }
-      ]
+      ],
+      "startFromZero": {
+        "analogy": "Imagine 4 college hostels on opposite corners of campus. Each hostel warden guesses how many guests might need backup umbrellas on a rainy evening and hides 712 spare umbrellas—totaling 2,849 umbrellas across campus. If all 4 hostels share one central umbrella counter at the main gate instead, extra demand in Hostel 1 usually cancels quiet nights in Hostel 3. Because independent randomness scales with the square root of locations (√4 = 2), sharing one pool cuts required umbrellas straight in half (50%) without leaving students wet!",
+        "whyCare": "Safety Stock protects against customer walkouts during replenishment wait times (whether using Continuous ROP triggers or Periodic Order-Up-To checks over T+L)—while Risk Pooling saves massive working capital unless shipping from one central hub slows delivery or creates single-hub disruption risk.",
+        "videoIntro": "Baseline setup: Four separate regional warehouses each carry 712 safety-stock units (2,849 total) to guarantee 95% availability. Watch what happens when all 4 independent pools merge into 1 Central Hub using the √n Square-Root Law."
+      }
     },
     {
       "id": "transport-network",
@@ -2673,6 +2970,11 @@
           "q-transport-1",
           "q-transport-2"
         ]
+      },
+      "startFromZero": {
+        "analogy": "Suppose you order expensive laptops from an overseas factory and pay upfront at their factory gate (Ex-Works terms). While those laptops sit on a slow cargo ship for 4 full weeks, your money is already locked up inside floating boxes—you cannot sell them yet, and you still pay interest on that rolling stock! Sometimes paying extra for a fast 1-week cargo flight or Truck beats cheap Ocean/Rail freight once you count total Pipeline (in-transit) capital + Safety Stock + Direct vs Milk-Run vs Cross-Dock routing.",
+        "whyCare": "Managers routinely pick whichever carrier quotes the lowest freight bill per pound—accidentally losing lakhs in hidden pipeline inventory, excess safety stock, and slow-mode pricing errors.",
+        "videoIntro": "Baseline setup: Compare slow 4-week Sea shipping carrying Q=400 laptops against fast 1-week Air shipping carrying Q=100, then zoom into Studio 3's Cross-Dock Hub O where three factories consolidate freight weekly."
       }
     },
     {
@@ -2779,7 +3081,12 @@
           "supId": "sup-tuckman",
           "label": "Diagram-only slide note: Tuckman's 5-Stage Team Development Model →"
         }
-      ]
+      ],
+      "startFromZero": {
+        "analogy": "Imagine cooking a 3-course Sunday dinner for guests: roasting chicken takes 60 minutes in the oven, chopping salad takes 10 minutes, and boiling soup takes 20 minutes. Even if you chop salad 5 minutes faster, dinner STILL waits 60 minutes for the roast chicken! The roast chicken sits on the Critical Path (zero extra slack), while salad and soup have plenty of slack. CPM handles fixed cooking times; PERT handles uncertain times (Optimistic a, Most Likely m, Pessimistic b) to calculate the odds of serving dinner on time.",
+        "whyCare": "Spending money or rushing non-critical tasks wins zero days on a project schedule—while managing Critical Path risks, WBS work packages, functional conflict, and Groupthink safeguards decides whether a plant launch or software rollout hits its deadline.",
+        "videoIntro": "Baseline setup: An 8-step installation project runs from Task A to Task H with parallel branches. Watch the Forward Pass compute earliest finish times (picking MAX at merges), then trace backward to light up the Critical Path and normal deadline odds."
+      }
     },
     {
       "id": "toc-sequencing",
@@ -2884,7 +3191,12 @@
           "supId": "sup-johnson",
           "label": "Absent from slides: Johnson's 2-Machine Scheduling Rule & Flow Metrics →"
         }
-      ]
+      ],
+      "startFromZero": {
+        "analogy": "Think of an airport security lane: Step 1 checks IDs at 120 passengers/hour, Step 2 scans bags through ONE X-ray tunnel at 75 passengers/hour, and Step 3 lets passengers collect shoes at 100/hour. Hiring faster ID checkers (150/hr) before the X-ray does not clear planes any faster—it just stacks impatient passengers in a traffic jam! Goldratt's Theory of Constraints teaches you to pace the whole airport to the X-ray bottleneck (Drum-Buffer-Rope), widen the X-ray first, and dispatch waiting jobs smartly using rules like SPT or Critical Ratio.",
+        "whyCare": "Whether balancing a food assembly line, load-balancing sewing tables on a shirt floor, or scheduling 6 urgent jobs on one workshop machine, focusing on non-bottlenecks wastes money while the real constraint chokes profit.",
+        "videoIntro": "Baseline setup: Food passes sequentially through Preparation (120/hr), Cooking (75/hr), and Packing (100/hr). Watch work-in-process jam behind Cooking when Prep accelerates—until widening Cooking frees the flow up to Packing."
+      }
     },
     {
       "id": "services-reverse-esg",
@@ -2987,18 +3299,24 @@
           "supId": "sup-queueing",
           "label": "Absent from slides: Quantitative M/M/1 Queueing & Little's Law Formulas →"
         }
-      ]
+      ],
+      "startFromZero": {
+        "analogy": "Unlike soap bars that sit quietly on a warehouse shelf for six months, an unsold hotel room tonight disappears forever once morning comes (IHIP Perishability)—and guests judge quality while standing in your lobby queue! Meanwhile, when online shoppers return smartphones, every week a phone sits ungraded in a warehouse erodes its resale value. Reverse Logistics routes every return fast by Net Recovery Value (Resale minus Freight, Testing, and Repair), while Sustainability (Scope 1–2–3 + Triple Bottom Line) ensures long-run operational resilience.",
+        "whyCare": "Over 70% of modern business roles touch services, customer queues, product returns, or Scope 3 carbon accountability—requiring process redesign instead of simply telling receptionists to smile harder.",
+        "videoIntro": "Baseline setup: A returned smartphone worth ₹8,000 in resale arrives at a triage scanner. Watch rapid grading route it cleanly across Restock, Refurbish, Remanufacture, or Recycling tracks—and count how ₹2,400 in processing leaves ₹5,600 Net Recovery Value."
+      }
     }
   ],
   "glossary": [
     {
       "term": "EOQ",
-      "fullForm": "Economic Order Quantity",
+      "fullForm": "Economic Order Quantity (Optimal Fixed Lot Size)",
       "definition": "The optimal replenishment lot size that minimizes the sum of annual ordering costs and annual inventory holding costs.",
       "formula": "Q* = √(2DS / (iC))",
       "topicId": "eoq-carrying",
       "aliases": [
-        "Economic Order Quantity"
+        "Economic Order Quantity",
+        "Optimal Order Quantity"
       ]
     },
     {
@@ -3015,7 +3333,7 @@
     },
     {
       "term": "Cycle Service Level",
-      "fullForm": "CSL",
+      "fullForm": "Cycle Service Level — CSL",
       "definition": "Probability that all customer demand during a replenishment cycle is met without a stockout (determined by the normal z-score).",
       "formula": "CSL = 1 − (Stockouts/yr ÷ Orders/yr)",
       "topicId": "safety-stock-pooling",
@@ -3026,7 +3344,7 @@
     },
     {
       "term": "Reorder Point",
-      "fullForm": "ROP (R)",
+      "fullForm": "Reorder Point — ROP (R)",
       "definition": "The inventory position threshold at which a new replenishment order must be triggered so stock arrives before depletion.",
       "formula": "ROP = μ_L + SS",
       "topicId": "safety-stock-pooling",
@@ -3128,31 +3446,46 @@
     },
     {
       "term": "MAD",
-      "fullForm": "Mean Absolute Deviation",
+      "fullForm": "Mean Absolute Deviation (Average Error in Physical Units)",
       "definition": "Average absolute forecast error across periods; weights all errors evenly in demand units.",
       "formula": "MAD = Σ|A_t − F_t| / n",
-      "topicId": "forecasting"
+      "topicId": "forecasting",
+      "aliases": [
+        "Mean Absolute Error",
+        "MAE"
+      ]
     },
     {
       "term": "MSE",
-      "fullForm": "Mean Squared Error",
+      "fullForm": "Mean Squared Error (Quadratic Large-Miss Penalty)",
       "definition": "Average of squared forecast errors, heavily penalizing large outlier misses.",
       "formula": "MSE = Σ(A_t − F_t)² / (n − 1)  [or / n]",
-      "topicId": "forecasting"
+      "topicId": "forecasting",
+      "aliases": [
+        "Mean Square Error"
+      ]
     },
     {
       "term": "MAPE",
-      "fullForm": "Mean Absolute Percentage Error",
+      "fullForm": "Mean Absolute Percentage Error (Relative % Miss)",
       "definition": "Scale-free forecast accuracy metric expressing average error as a percentage of actual demand.",
       "formula": "MAPE = (100/n) × Σ(|A_t − F_t| / A_t)",
-      "topicId": "forecasting"
+      "topicId": "forecasting",
+      "aliases": [
+        "Mean Absolute Percent Error"
+      ]
     },
     {
       "term": "S&OP",
-      "fullForm": "Sales and Operations Planning",
+      "fullForm": "Sales and Operations Planning (Joint Profit Alignment)",
       "definition": "Monthly cross-functional process uniting Sales, Marketing, Finance, and Operations over a 3–18 month horizon to balance demand and supply profitably.",
       "formula": null,
-      "topicId": "sop-aggregate"
+      "topicId": "sop-aggregate",
+      "aliases": [
+        "Sales & Operations Planning",
+        "Sales and Operations Planning",
+        "SOP"
+      ]
     },
     {
       "term": "Chase Strategy",
@@ -3191,7 +3524,7 @@
     },
     {
       "term": "CPM",
-      "fullForm": "Critical Path Method",
+      "fullForm": "Critical Path Method (Deterministic Network Scheduling)",
       "definition": "Deterministic network scheduling method using forward and backward passes to determine minimum project duration, activity slack, and the critical path.",
       "formula": "Slack = LS − ES = LF − EF",
       "topicId": "project-cpm-pert",
@@ -3201,7 +3534,7 @@
     },
     {
       "term": "PERT",
-      "fullForm": "Program Evaluation & Review Technique",
+      "fullForm": "Program Evaluation and Review Technique (Three-Point Probabilistic Scheduling)",
       "definition": "Probabilistic scheduling technique using Optimistic (a), Most Likely (m), and Pessimistic (b) time estimates to compute completion probabilities.",
       "formula": "T_E = (a+4m+b)/6 ; σ² = ((b−a)/6)²",
       "topicId": "project-cpm-pert",
@@ -3288,7 +3621,7 @@
     },
     {
       "term": "SPT",
-      "fullForm": "Shortest Processing Time",
+      "fullForm": "Shortest Processing Time (Job Sequencing Rule)",
       "definition": "Dispatching heuristic ordering jobs from shortest to longest processing time; provably minimizes average completion time and WIP.",
       "formula": null,
       "topicId": "toc-sequencing",
@@ -3298,7 +3631,7 @@
     },
     {
       "term": "EDD",
-      "fullForm": "Earliest Due Date",
+      "fullForm": "Earliest Due Date (Job Sequencing Rule)",
       "definition": "Sequencing rule prioritizing jobs with the earliest promised customer deadline; minimizes maximum job lateness.",
       "formula": null,
       "topicId": "toc-sequencing",
@@ -3318,10 +3651,13 @@
     },
     {
       "term": "IHIP",
-      "fullForm": "Intangibility, Heterogeneity, Inseparability, Perishability",
+      "fullForm": "Intangibility, Heterogeneity, Inseparability, Perishability (4 Service Traits)",
       "definition": "The four defining operational characteristics of services that distinguish service delivery from physical manufacturing.",
       "formula": null,
-      "topicId": "services-reverse-esg"
+      "topicId": "services-reverse-esg",
+      "aliases": [
+        "Four IHIP Characteristics"
+      ]
     },
     {
       "term": "Service Triangle",
@@ -3368,12 +3704,13 @@
     },
     {
       "term": "TCO",
-      "fullForm": "Total Cost of Ownership",
+      "fullForm": "Total Cost of Ownership (Lifecycle Financial Cost)",
       "definition": "Full lifecycle financial evaluation spanning upfront capex, operating costs, material/energy savings, disposal, and compliance risk rather than unit purchase price alone.",
       "formula": null,
       "topicId": "services-reverse-esg",
       "aliases": [
-        "Total Cost of Ownership"
+        "Total Cost of Ownership",
+        "Total Landed Cost"
       ]
     },
     {
@@ -3454,7 +3791,7 @@
     },
     {
       "term": "EDLP",
-      "fullForm": "Everyday Low Pricing",
+      "fullForm": "Everyday Low Pricing (Anti-Promotion Stable Price)",
       "topicId": "coordination-bullwhip",
       "aliases": [
         "Everyday Low Pricing"
@@ -3563,7 +3900,7 @@
     },
     {
       "term": "WBS",
-      "fullForm": "Work Breakdown Structure",
+      "fullForm": "Work Breakdown Structure (100% Hierarchical Task Tree)",
       "topicId": "project-cpm-pert",
       "aliases": [
         "Work Breakdown Structure",
@@ -3579,7 +3916,7 @@
     },
     {
       "term": "NGT",
-      "fullForm": "Nominal Group Technique",
+      "fullForm": "Nominal Group Technique (Anti-Groupthink Structured Brainstorming)",
       "topicId": "project-cpm-pert",
       "aliases": [
         "Nominal Group Technique",
@@ -3665,6 +4002,243 @@
       ],
       "definition": "Ending stock equals Opening stock plus Production minus Demand. Negative balances indicate unmet demand (backlog/shortage).",
       "formula": "Inv_end = Inv_begin + Production − Demand"
+    },
+    {
+      "term": "WAPE",
+      "fullForm": "Weighted Absolute Percentage Error",
+      "topicId": "forecasting",
+      "definition": "Divides total absolute unit errors by total sales volume (`Σ|A - F| / ΣA`) so tiny-volume products don't blow up percentage error metrics like MAPE does.",
+      "aliases": [
+        "Weighted Absolute Percent Error"
+      ],
+      "formula": "WAPE = Σ|A_t - F_t| / ΣA_t"
+    },
+    {
+      "term": "MFE",
+      "fullForm": "Mean Forecast Error (Signed Bias Metric)",
+      "topicId": "forecasting",
+      "definition": "Average of raw signed errors (`Σ(A - F) / n`); a consistently positive number warns you under-forecast often, while negative signals chronic over-forecasting.",
+      "aliases": [
+        "Forecast Bias"
+      ],
+      "formula": "MFE = Σ(A_t - F_t) / n"
+    },
+    {
+      "term": "WIP",
+      "fullForm": "Work-in-Process Inventory",
+      "topicId": "toc-sequencing",
+      "definition": "Unfinished units sitting mid-production waiting between stations; excess WIP piles up right in front of the factory bottleneck and ties up cash.",
+      "aliases": [
+        "Work-in-Process",
+        "Work in Process"
+      ]
+    },
+    {
+      "term": "SKU",
+      "fullForm": "Stock Keeping Unit (Unique Variant Code)",
+      "topicId": "strategy-fit",
+      "definition": "A single specific flavor, color, size, or package variant (e.g., Cold Coffee P1 vs P2); more SKUs split demand into noisier streams unless centralized or rationalized.",
+      "aliases": [
+        "SKUs",
+        "SKU rationalization",
+        "SKU complexity"
+      ]
+    },
+    {
+      "term": "MTS",
+      "fullForm": "Make-to-Stock (Forecast-Driven Push Production)",
+      "topicId": "strategy-fit",
+      "definition": "Producing finished goods ahead of time from demand forecasts and holding them on shelves for instant customer pickup.",
+      "aliases": [
+        "Made to Stock",
+        "Make to Stock"
+      ]
+    },
+    {
+      "term": "CTO",
+      "fullForm": "Configure-to-Order (Delayed Final Assembly)",
+      "topicId": "strategy-fit",
+      "definition": "Keeping common core subassemblies ready and customizing/tinting final configuration only after a customer order arrives.",
+      "aliases": [
+        "Configure to Order"
+      ]
+    },
+    {
+      "term": "MTO",
+      "fullForm": "Make-to-Order (Order-Triggered Manufacturing)",
+      "topicId": "strategy-fit",
+      "definition": "Waiting until an actual order lands before manufacturing the item—eliminating unsold markdowns at the cost of customer wait time.",
+      "aliases": [
+        "Made to Order",
+        "Make to Order"
+      ]
+    },
+    {
+      "term": "ETO",
+      "fullForm": "Engineered-to-Order (Custom Design & Build)",
+      "topicId": "strategy-fit",
+      "definition": "Designing and engineering the entire asset from scratch only after winning the customer contract (longest lead time).",
+      "aliases": [
+        "Engineered to Order"
+      ]
+    },
+    {
+      "term": "OUL",
+      "fullForm": "Order-Up-To Level (Periodic Review Ceiling)",
+      "topicId": "safety-stock-pooling",
+      "definition": "Target maximum inventory position used when stock is counted only every T days—sized to cover BOTH review interval T AND lead time L.",
+      "aliases": [
+        "Periodic Review",
+        "Order-Up-To"
+      ],
+      "formula": "OUL = D(T + L) + z · σ · √(T + L)"
+    },
+    {
+      "term": "ABC",
+      "fullForm": "ABC Value-Weighted Inventory Classification",
+      "topicId": "eoq-carrying",
+      "definition": "Splitting inventory into high-value A items (~10–20% count, ~75% spend, tight ±0.2% cycle counts), moderate B items, and low-cost C fasteners.",
+      "aliases": [
+        "Cycle Counting",
+        "ABC Classification"
+      ]
+    },
+    {
+      "term": "SLOB",
+      "fullForm": "Slow-Moving and Obsolete Inventory",
+      "topicId": "eoq-carrying",
+      "definition": "Aged, expired, or unsellable stock gathering dust in warehouses after demand shifts or shelf-life runs out.",
+      "aliases": [
+        "SLOBs"
+      ]
+    },
+    {
+      "term": "MRO",
+      "fullForm": "Maintenance, Repair, and Operations Supplies",
+      "topicId": "eoq-carrying",
+      "definition": "Spare parts, lubricants, tools, and machine upkeep supplies kept to prevent factory downtime rather than sold directly to end buyers.",
+      "aliases": [
+        "Spare Parts"
+      ]
+    },
+    {
+      "term": "MOQ",
+      "fullForm": "Minimum Order Quantity",
+      "topicId": "eoq-carrying",
+      "definition": "Smallest batch a supplier will let you purchase per order—forcing you either to buy more than EOQ or negotiate split runs.",
+      "aliases": [
+        "Minimum Order"
+      ]
+    },
+    {
+      "term": "AON",
+      "fullForm": "Activity-on-Node (CPM/PERT Network Diagram)",
+      "topicId": "project-cpm-pert",
+      "definition": "Project map where rectangular nodes represent tasks (`[ES | D | EF]`) and connecting arrows show strict precedence dependencies.",
+      "aliases": [
+        "Activity-on-Node"
+      ]
+    },
+    {
+      "term": "ES / EF",
+      "fullForm": "Early Start & Early Finish Times (Forward Pass)",
+      "topicId": "project-cpm-pert",
+      "definition": "Earliest calendar dates an activity can start and end (`EF = ES + D`); when paths merge, next ES takes the MAX incoming EF.",
+      "aliases": [
+        "Early Start",
+        "Early Finish",
+        "ES",
+        "EF"
+      ],
+      "formula": "EF = ES + D"
+    },
+    {
+      "term": "LS / LF",
+      "fullForm": "Late Start & Late Finish Times (Backward Pass)",
+      "topicId": "project-cpm-pert",
+      "definition": "Latest dates a task can slip to without delaying the whole project deadline (`LS = LF - D`); when bursting backward, LF takes MIN outgoing LS.",
+      "aliases": [
+        "Late Start",
+        "Late Finish",
+        "LS",
+        "LF"
+      ],
+      "formula": "LS = LF - D"
+    },
+    {
+      "term": "EPR",
+      "fullForm": "Extended Producer Responsibility",
+      "topicId": "services-reverse-esg",
+      "definition": "Environmental law making electronics and packaging manufacturers legally responsible for safe collection, recycling, and disposal after consumer use.",
+      "aliases": [
+        "Extended Producer Responsibility"
+      ]
+    },
+    {
+      "term": "RMA",
+      "fullForm": "Return Merchandise Authorization",
+      "topicId": "services-reverse-esg",
+      "definition": "Gatekeeper ticket issued to track customer reason codes and validate return eligibility before paid reverse freight leaves the buyer's home.",
+      "aliases": [
+        "Return Authorization"
+      ]
+    },
+    {
+      "term": "NPD",
+      "fullForm": "New Product Development",
+      "topicId": "project-cpm-pert",
+      "definition": "Cross-functional project taking a brand-new product from design through testing to commercial launch under uncertain PERT timelines.",
+      "aliases": [
+        "New Product Launch"
+      ]
+    },
+    {
+      "term": "PMS",
+      "fullForm": "Property Management System",
+      "topicId": "services-reverse-esg",
+      "definition": "Core hotel operations software connecting housekeeping room-status updates with front-desk check-in and dining welcome services.",
+      "aliases": [
+        "Cloud PMS"
+      ]
+    },
+    {
+      "term": "OEM",
+      "fullForm": "Original Equipment Manufacturer",
+      "topicId": "safety-stock-pooling",
+      "definition": "Company building finished vehicles, electronics, or equipment whose brand stands behind factory spare-parts specs.",
+      "aliases": [
+        "OEM specs"
+      ]
+    },
+    {
+      "term": "FTL / LTL",
+      "fullForm": "Full Truckload vs Less-Than-Truckload Freight",
+      "topicId": "transport-network",
+      "definition": "Hiring an entire truck exclusively (cheaper per pound when filled) versus sharing space with other shippers on partial shipments.",
+      "aliases": [
+        "FTL",
+        "LTL",
+        "Full Truckload"
+      ]
+    },
+    {
+      "term": "Core Competence",
+      "fullForm": "Strategic Capability Moat (Technical, Process, or Brand)",
+      "topicId": "coordination-bullwhip",
+      "definition": "What a firm does uniquely well—Technical R&D (Boeing/Nvidia), Process/SC execution (Walmart/IKEA), or Consumer Brand Relationship (Starbucks/HUL).",
+      "aliases": [
+        "Core Competencies"
+      ]
+    },
+    {
+      "term": "Choke Points",
+      "fullForm": "Global Maritime Logistics Bottlenecks",
+      "topicId": "strategy-fit",
+      "definition": "Six narrow sea lanes carrying massive world oil & container flows (Hormuz, Malacca, Suez, Bab el-Mandeb, Panama, Turkish Straits) where disruptions ripple worldwide.",
+      "aliases": [
+        "Global Choke Points",
+        "Chabahar"
+      ]
     }
   ],
   "calculators": [

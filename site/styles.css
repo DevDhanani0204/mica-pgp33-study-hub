@@ -386,6 +386,12 @@ code, pre, .mono, .tabular {
   border-color: var(--accent-border);
   font-weight: 600;
 }
+.rail-item-priority {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
 
 .rail-code {
   font-family: var(--font-mono);
@@ -712,33 +718,64 @@ code, pre, .mono, .tabular {
 }
 .data-table tr:last-child td { border-bottom: none; }
 
-/* Auto-linked Glossary Terms */
+/* Auto-linked Glossary Terms & Theme-Matched Hover Concept Cloud */
 .glossary-term {
   appearance: none;
   border: none;
-  background: transparent;
-  padding: 0 1px;
+  background: color-mix(in srgb, var(--accent-soft) 80%, transparent);
+  padding: 1px 6px;
+  margin: 0 1px;
   font: inherit;
   color: var(--accent-primary);
-  border-bottom: 1.5px dotted var(--accent-border);
+  border-bottom: 1.5px dotted var(--accent-primary);
   cursor: pointer;
   font-weight: 600;
-  border-radius: 3px;
+  border-radius: 6px;
+  transition: background 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 180ms var(--ease-out);
 }
-.glossary-term:hover {
+.glossary-term:hover,
+.glossary-term:focus-visible {
   background: var(--accent-soft);
+  box-shadow: 0 0 12px -2px var(--accent-glow);
 }
 
-/* Floating Concept Card Popover */
+/* Floating Theme-Matched Concept Cloud */
 .term-popover {
   position: fixed;
   z-index: 1100;
-  width: min(370px, calc(100vw - 24px));
+  width: min(390px, calc(100vw - 24px));
   padding: var(--space-5);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface-elevated);
-  box-shadow: var(--shadow-popover);
+  border: 1.5px solid var(--accent-border);
+  background: color-mix(in srgb, var(--bg-surface-elevated) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-popover), 0 0 28px -8px var(--accent-glow);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+.term-popover:not([hidden]).cloud-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.baseline-card {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--feedback-success-border);
+  background: color-mix(in srgb, var(--feedback-success-bg) 65%, var(--bg-surface-elevated));
+  margin-bottom: var(--space-5);
+  max-width: var(--measure-prose);
+}
+.video-context-brief {
+  padding: 12px 18px;
+  background: color-mix(in srgb, var(--feedback-neutral-bg) 75%, var(--bg-surface));
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
 }
 .popover-head {
   display: flex;
