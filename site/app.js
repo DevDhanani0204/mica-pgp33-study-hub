@@ -50,8 +50,8 @@
       .replace(/\^(\*|[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
   }
 
-  function formatInlineMathHtml(rawExpr) {
-    let s = esc(rawExpr || '');
+  function formatInlineMathHtml(rawExpr, alreadyEscaped = false) {
+    let s = alreadyEscaped ? String(rawExpr || '') : esc(rawExpr || '');
     // Handle nested ((b - a)/(6))^2 cleanly BEFORE outer slashes
     s = s.replace(/\(\(([^()]+)\)\s*\/\s*\(([^()]+)\)\)\^([0-9a-zA-Z*]+)/g,
       '<span class="m-op">(</span><span class="m-frac"><span class="m-num">$1</span><span class="m-bar"></span><span class="m-den">$2</span></span><span class="m-op">)</span><sup>$3</sup>');
@@ -119,7 +119,7 @@
     s = s.replace(/`([^`]+)`/g, (_, inner) => {
       const idx = codeTokens.length;
       const mIdx = matchFormulaIndex(inner);
-      const mathHtml = formatInlineMathHtml(inner);
+      const mathHtml = formatInlineMathHtml(inner, true);
       const rendered = mIdx >= 0
         ? `<button type="button" class="inline-formula-btn" data-open-formula-idx="${mIdx}" title="Open interactive glowing term breakdown"><span class="math-inline-body">${mathHtml}</span><span class="f-pill-dot" aria-hidden="true">✦</span></button>`
         : `<span class="inline-math">${mathHtml}</span>`;
@@ -849,7 +849,7 @@
     // Mount animated diagram if on examples or concept tab
     const animMount = $('#anim-mount', root);
     if (animMount && window.StudyDiagrams) {
-      window.StudyDiagrams.mount(animMount, topic.visualId, topic.videoSetup || topic.startFromZero?.videoIntro || '');
+      window.StudyDiagrams.mount(animMount, topic.visualId, topic.videoSetup || topic.startFromZero?.videoIntro || '', formatProse);
     }
 
     $$('[data-open-sup]', root).forEach(b => {

@@ -925,7 +925,7 @@ window.StudyDiagrams = (function () {
         lines: [
           'Each task gives 3 durations (a, m, b): A(4,6,8), B(5,7,15 | A), C(4,8,12 | A), D(10,18,26 | B)',
           'Bottom & end tasks: E(8,9,16 | C), F(4,8,12 | D), G(1,2,3 | E), and merge H(6,7,8 | F,G)',
-          'Expected Task Time T_E = (a + 4m + b)/6  |  Task Variance σ² = ((b − a)/6)²',
+          'Expected Task Time Tₑ = (a + 4m + b)/6  |  Task Variance σ² = ((b − a)/6)²',
           'Warning: Sum variances ONLY along the zero-slack Critical Path!'
         ],
         question: 'Find expected project completion, Critical Path, and P(NOT finishing within 45 days)!',
@@ -933,10 +933,10 @@ window.StudyDiagrams = (function () {
         caption: 'Question Setup: 8 tasks A–H (3-point times a, m, b) merging into H → find CP & P(>45d).'
       },
       scenes: [
-        { label: 'Activity T_E', dur: 6.6, mood: 'neutral', voice: 'Picture planning a product launch where some tasks wait on earlier ones while others run side by side. Step one turns optimistic, likely, and pessimistic guesses into expected times for tasks A through H.', caption: 'Expected T_E computed via (a + 4m + b) / 6 for every task.' },
+        { label: 'Activity Tₑ', dur: 6.6, mood: 'neutral', voice: 'Picture planning a product launch where some tasks wait on earlier ones while others run side by side. Step one turns optimistic, likely, and pessimistic guesses into expected times for tasks A through H.', caption: 'Expected Tₑ computed via (a + 4m + b) / 6 for every task.' },
         { label: 'Forward Pass MAX', dur: 6.5, mood: 'neutral', voice: 'During the forward pass, merge node H compares F at forty against G at twenty-six, taking the maximum of forty for a forty-seven-day project finish.', caption: 'Forward sweep locks project mean μ = 47 days (MAX = 40 at node H).' },
         { label: 'Critical Path', dur: 6.8, mood: 'warn', voice: 'Tracing backward reveals A, B, D, F, H has zero slack—that is our critical path, while C-E-G has fourteen days slack.', caption: 'Critical Path A → B → D → F → H illuminates (Slack = 0; C-E-G = 14 slack).' },
-        { label: 'Normal Prob 71.6%', dur: 7.0, mood: 'good', voice: 'Summing variances strictly on the critical path yields standard deviation three point five zero. Finishing after forty-five days holds a seventy-one point six percent probability!', caption: 'Sum CP variances only → σ_CP = 3.50 → P(Duration > 45) = 71.6%!' }
+        { label: 'Normal Prob 71.6%', dur: 7.0, mood: 'good', voice: 'Summing variances strictly on the critical path yields standard deviation three point five zero. Finishing after forty-five days holds a seventy-one point six percent probability!', caption: 'Sum CP variances only → σ(CP) = 3.50 → P(Duration > 45) = 71.6%!' }
       ],
       render(ctx, w, h, sceneIdx, sp, totalT, P) {
         drawGridBg(ctx, w, h, P);
@@ -970,15 +970,15 @@ window.StudyDiagrams = (function () {
           const litForward = sceneIdx >= 1 && (sceneIdx > 1 || n.x <= waveX);
           const isCp = n.cp && sceneIdx >= 2;
           const col = isCp ? P.rose : litForward ? P.blue : P.border;
-          drawNode(ctx, n.x, n.y, 96, 66, `${n.id} (${n.d}d)`, litForward ? `${n.es} → ${n.ef}` : `T_E=${n.d}`, '', col, isCp ? P.errorBg : P.card, col, P);
+          drawNode(ctx, n.x, n.y, 96, 66, `${n.id} (${n.d}d)`, litForward ? `${n.es} → ${n.ef}` : `Tₑ=${n.d}`, '', col, isCp ? P.errorBg : P.card, col, P);
         });
 
         if (sceneIdx === 3) {
           roundRect(ctx, 680, 64, 134, 240, 16);
           ctx.fillStyle = P.successBg; ctx.fill(); ctx.strokeStyle = P.green; ctx.lineWidth = 2; ctx.stroke();
           ctx.fillStyle = P.green; ctx.font = `700 13px ${P.mono}`; ctx.textAlign = 'center';
-          ctx.fillText('μ_CP = 47', 747, 118);
-          ctx.fillText('σ_CP = 3.50', 747, 148);
+          ctx.fillText('μ(CP) = 47', 747, 118);
+          ctx.fillText('σ(CP) = 3.50', 747, 148);
           ctx.fillText('Z = −0.57', 747, 184);
           ctx.font = `800 17px ${P.mono}`;
           ctx.fillText('P = 71.6%', 747, 232);
@@ -1141,7 +1141,7 @@ window.StudyDiagrams = (function () {
     activePlayers.clear();
   }
 
-  function mount(container, visualId, videoSetup = null) {
+  function mount(container, visualId, videoSetup = null, fmtFn = null) {
     stopAll();
     const baseSpec = SPECS[visualId] || SPECS['anim-orientation'];
     const scenes = baseSpec.intro ? [{ ...baseSpec.intro, isIntro: true }, ...baseSpec.scenes] : baseSpec.scenes;
@@ -1151,25 +1151,26 @@ window.StudyDiagrams = (function () {
     let acc = 0;
     for (const s of spec.scenes) { sceneStarts.push(acc); acc += s.dur; }
 
+    const fmt = typeof fmtFn === 'function' ? fmtFn : (s => String(s || ''));
     let setupHtml = '';
     if (videoSetup && typeof videoSetup === 'object') {
-      const givensHtml = (videoSetup.givens || []).map(g => `<li>${g}</li>`).join('');
+      const givensHtml = (videoSetup.givens || []).map(g => `<li>${fmt(g)}</li>`).join('');
       const tbl = videoSetup.table
-        ? `<div class="data-table-wrap" style="margin:8px 0"><table class="data-table"><thead><tr>${videoSetup.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${videoSetup.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+        ? `<div class="data-table-wrap" style="margin:8px 0"><table class="data-table"><thead><tr>${videoSetup.table.headers.map(h => `<th>${fmt(h)}</th>`).join('')}</tr></thead><tbody>${videoSetup.table.rows.map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
         : '';
       setupHtml = `
-        <div class="video-context-brief">
+        <div class="video-context-brief prose-section">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-            <span class="micro-label" style="margin:0;color:var(--accent-primary)">Problem Context For This Video (Self-Contained)</span>
+            <span class="micro-label" style="margin:0;color:var(--accent-primary)">Full Problem Statement &amp; Data Table</span>
           </div>
-          <strong style="display:block;margin-bottom:4px;font-size:0.96rem">${videoSetup.title || ''}</strong>
-          <p style="margin:0 0 8px">${videoSetup.story || ''}</p>
+          <strong style="display:block;margin-bottom:6px;font-size:0.98rem">${fmt(videoSetup.title || '')}</strong>
+          <p style="margin:0 0 8px;white-space:pre-line">${fmt(videoSetup.story || '')}</p>
           ${givensHtml ? `<ul style="margin:0 0 8px;padding-left:18px;font-size:0.86rem;color:var(--ink-secondary)">${givensHtml}</ul>` : ''}
           ${tbl}
-          <p style="margin:6px 0 0;color:var(--ink-primary)"><strong>Question to Solve:</strong> ${videoSetup.question || ''}</p>
+          <p style="margin:8px 0 0;color:var(--ink-primary)"><strong>Question to Solve:</strong> ${fmt(videoSetup.question || '')}</p>
         </div>`;
     } else if (videoSetup) {
-      setupHtml = `<div class="video-context-brief"><strong>Before You Watch (The Setup):</strong> ${videoSetup}</div>`;
+      setupHtml = `<div class="video-context-brief prose-section"><strong>Before You Watch (The Setup):</strong> ${fmt(videoSetup)}</div>`;
     }
 
     const st = {
