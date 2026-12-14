@@ -503,20 +503,17 @@
   async function render() {
     renderTopSwitcher();
     const root = $('#app-root');
+    document.body.classList.toggle('on-hub', state.currentView === 'hub');
     if (state.currentView === 'hub') {
+      $('#topic-rail').innerHTML = '';
       if (root.dataset.prerender === 'hub') {
         root.removeAttribute('data-prerender');
         wireHubEvents(root);
       } else {
         renderHub(root);
       }
-      // Warm OSCM rail/cache lazily after TTI window
-      setTimeout(() => {
-        ensureSubject(state.currentSubject).then(sub => {
-          if (state.currentView === 'hub') renderLeftRail(sub);
-          updateSeoMeta(sub);
-        });
-      }, 3200);
+      // The hub has no subject selected, so no topic rail is shown; warm the cache only
+      setTimeout(() => { ensureSubject(state.currentSubject).then(sub => { if (state.currentView === 'hub') updateSeoMeta(sub); }); }, 3200);
       return;
     }
 

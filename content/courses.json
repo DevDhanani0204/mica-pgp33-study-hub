@@ -49,10 +49,10 @@
       "shortTitle": "Semiotics",
       "faculty": "MICA PGP33 Faculty",
       "status": "ready",
-      "statusLabel": "Syllabus Shell · Ready for Slides",
+      "statusLabel": "Complete · Exam room live",
       "icon": "assets/subject-semiotics.png",
       "accent": "#7c3aed",
-      "summary": "Signs, signifiers, cultural codes, mythologies, and decoding brand & consumer meaning systems. Ready for readings, ads, and visual case extraction.",
+      "summary": "Ten exhibits from the study guide and class notes, a decoding-lens street scene, all three sample-paper questions solved in plain language with narrated films on why each answer is written that way, and the study guide and paper with every concept clickable.",
       "plannedModules": [
         "Saussure & Peirce: Signifier, Signified, Icon/Index/Symbol",
         "Denotation, Connotation & Barthesian Myth",
@@ -60,11 +60,11 @@
         "Applied Brand & Advertising Decoding"
       ],
       "stats": {
-        "topics": 1,
-        "formulas": 4,
-        "cases": 1,
-        "quizzes": 2,
-        "videos": 0
+        "topics": 10,
+        "formulas": 0,
+        "cases": 3,
+        "quizzes": 16,
+        "videos": 3
       },
       "guideUrl": "/semiotics/"
     },
@@ -75,7 +75,7 @@
       "shortTitle": "CBMD",
       "faculty": "MICA PGP33 Faculty",
       "status": "ready",
-      "statusLabel": "Narrated lessons · going live",
+      "statusLabel": "Complete · 12 narrated lessons",
       "icon": "assets/subject-cbmd.png",
       "accent": "#9b2c4a",
       "summary": "Every concept from the 8-page reference sheet and Prof. Dugar's class pointers, explained from zero: narrated read-along lessons, glowing mind maps, framework diagrams, and both source PDFs with every concept clickable.",
@@ -86,11 +86,11 @@
         "Social Influence & Cultural Consumption"
       ],
       "stats": {
-        "topics": 1,
-        "formulas": 4,
-        "cases": 1,
-        "quizzes": 2,
-        "videos": 0
+        "topics": 12,
+        "formulas": 0,
+        "cases": 0,
+        "quizzes": 0,
+        "videos": 12
       },
       "guideUrl": "/cbmd/"
     },
