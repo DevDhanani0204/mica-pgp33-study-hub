@@ -37,7 +37,7 @@ window.CBMD_CHAPTERS = [
   "title": "Learning",
   "blurb": "Classical, operant and observational learning, cognitive learning, involvement.",
   "color": "#2eb5b0",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c05",
@@ -93,6 +93,6 @@ window.CBMD_CHAPTERS = [
   "title": "The consumer decision journey",
   "blurb": "Five stages, consideration sets, EA = PV − PR, decision rules, Howard–Sheth, diffusion.",
   "color": "#5dbb63",
-  "audio": false
+  "audio": true
  }
 ];
