@@ -79,7 +79,7 @@
   }
   async function chapter(id) {
     const meta = CH.find(c => c.id === id); if (!meta) return home();
-    document.body.classList.add('lesson'); document.body.style.setProperty('--acc', meta.color);
+    document.body.classList.add('lesson'); document.body.style.setProperty('--acc', meta.color); document.body.style.setProperty('--acc-ink', meta.ink || '#0f2e33');
     rail(id);
     const ch = await getJSON(`content/${id}.json`); if (!ch) { $('#main').innerHTML = '<p>Could not load this chapter.</p>'; return; }
     const rd = meta.audio ? await getJSON(`content/${id}.read.json`) : null;
@@ -87,9 +87,10 @@
     const R = {}; if (rd) rd.blocks.forEach(x => { R[x.i + ':' + (x.li == null ? '' : x.li)] = x.s; });
     const txt = (i, li, raw) => { const s = R[i + ':' + (li == null ? '' : li)]; return s ? sentHTML(s) : md(raw); };
     const idx = CH.indexOf(meta);
-    let h = `<article class="chap" style="--acc:${meta.color}"><header class="band"><div class="bn" aria-hidden="true">${meta.n}</div><div class="k">Lesson ${meta.n} of ${CH.length - 1}</div><h1>${txt(0, null, ch.title)}</h1>${ch.lede ? `<p class="lede">${txt(1, null, ch.lede)}</p>` : ''}`;
+    const dd = (window.CBMD_DOODLES || []).find(d => d.ch === id);
+    let h = `<header class="cover"><div class="cv-in"><div class="bn" aria-hidden="true">${meta.n}</div>${dd ? `<svg class="cv-dd" viewBox="0 0 64 64" aria-hidden="true">${dd.svg}</svg>` : ''}<div class="k">Lesson ${meta.n} of ${CH.length - 1}</div><h1>${txt(0, null, ch.title)}</h1>${ch.lede ? `<p class="lede">${txt(1, null, ch.lede)}</p>` : ''}`;
     h += rd ? `<button class="playbig" type="button">▶ Listen and read along <small style="font-weight:500">· ${Math.round(rd.dur / 60)} min</small></button>` : `<p class="audnote">The narration for this lesson is being recorded and will appear here shortly. You can read it now.</p>`;
-    h += `</header>`;
+    h += `</div></header><article class="chap">`;
     if (ch.map) h += mindmap(ch.map);
     blocks.forEach((b, i) => {
       if (i < (ch.lede ? 2 : 1)) return;
@@ -187,15 +188,15 @@
     rail(''); setupPlayer(null);
     const D = window.CBMD_DOODLES || [];
     $('#main').innerHTML = `<div class="home"><section class="hero"><h1>Why people buy what they buy</h1><p class="in">Consumer Behaviour &amp; Marketing Decisions, explained from zero. Hover over a doodle to peek inside an idea, or start with Lesson 0 to learn how to use your reference sheet in the exam.</p>
-      <div class="field" aria-label="Ideas in this course">${D.map((d, i) => `<button class="dd" data-i="${i}" style="--c:${d.c};left:${d.x}%;top:${d.y}%;--r:${d.r}deg;animation-delay:${-i * 1.3}s" aria-label="${esc(d.t)}"><svg viewBox="0 0 64 64" aria-hidden="true">${d.svg}</svg><span>${esc(d.t)}</span></button>`).join('')}<div class="peek" hidden></div></div></section>
-      <h2 class="lh">All lessons</h2><div class="grid">${CH.map(c => `<a class="card" style="--c:${c.color}" href="#/c/${c.id}"><b>Lesson ${c.n}${c.audio ? ' · narrated' : ''}</b><span>${esc(c.title)}</span><small>${esc(c.blurb || '')}</small></a>`).join('')}
+      <div class="field" aria-label="Ideas in this course">${D.map((d, i) => `<button class="dd" data-i="${i}" style="--c:${(CH.find(c => c.id === d.ch) || {}).color || d.c};left:${d.x}%;top:${d.y}%;--r:${d.r}deg;animation-delay:${-i * 1.3}s" aria-label="${esc(d.t)}"><svg viewBox="0 0 64 64" aria-hidden="true">${d.svg}</svg><span>${esc(d.t)}</span></button>`).join('')}<div class="peek" hidden></div></div></section>
+      <h2 class="lh">All lessons</h2><div class="grid">${CH.map(c => `<a class="card tile" style="--c:${c.color};--ci:${c.ink}" href="#/c/${c.id}"><b>Lesson ${c.n}${c.audio ? ' · narrated' : ''}</b><span>${esc(c.title)}</span><small>${esc(c.blurb || '')}</small></a>`).join('')}
       <a class="card" style="--c:#9b2c4a" href="#/sheet"><b>Source</b><span>Your reference sheet, clickable</span><small>All 8 pages as printed, every concept linked to its lesson.</small></a>
       <a class="card" style="--c:#9b2c4a" href="#/pointers"><b>Source</b><span>Prof. Dugar's class pointers</span><small>All 22 pages, every concept linked to its lesson.</small></a></div></div>`;
     const field = $('.field'), peek = $('.peek', field); let open = -1, hideT = 0;
     const show = i => {
       clearTimeout(hideT); if (open === i) return; open = i; const d = D[i]; const ch = CH.find(c => c.id === d.ch);
       const btn = $(`.dd[data-i="${i}"]`, field);
-      peek.style.setProperty('--c', d.c);
+      peek.style.setProperty('--c', (ch && ch.color) || d.c);
       peek.innerHTML = `<div class="pt">${esc(d.t)}</div><p class="ty" aria-live="polite"></p><div class="chips"></div>${ch ? `<a class="go" href="#/c/${ch.id}">Open lesson ${ch.n} →</a>` : ''}`;
       peek.hidden = false;
       const fr = field.getBoundingClientRect(), br = btn.getBoundingClientRect(), pw = Math.min(330, fr.width - 20);
@@ -228,8 +229,8 @@
   }
   window.addEventListener('hashchange', route);
   window.addEventListener('resize', () => $$('.mm').forEach(wire));
-  const thm = $('.thm'); const setT = d => { document.documentElement.dataset.theme = d ? 'dark' : ''; thm.textContent = d ? '☀' : '☾'; thm.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
-  setT(store.get('theme', '') === 'dark'); thm.onclick = () => { const d = document.documentElement.dataset.theme !== 'dark'; store.set('theme', d ? 'dark' : ''); setT(d); };
+  const thm = $('.thm'); const setT = l => { document.documentElement.dataset.theme = l ? 'light' : ''; thm.textContent = l ? '☾' : '☀'; thm.setAttribute('aria-label', l ? 'Switch to dark mode' : 'Switch to light mode'); };
+  setT(store.get('mode', '') === 'light'); thm.onclick = () => { const l = document.documentElement.dataset.theme !== 'light'; store.set('mode', l ? 'light' : ''); setT(l); };
   $('.menu').onclick = () => { const o = document.body.classList.toggle('nav'); $('.menu').setAttribute('aria-expanded', o); };
   route();
 })();
