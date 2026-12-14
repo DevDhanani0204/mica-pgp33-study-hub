@@ -62,9 +62,35 @@ HB.wb["s15"] = [
     "so": "So, ROIC fell from 14.8% to 12.9% because capital grew much faster than profit."
    },
    {
+    "t": "Find why ROIC fell: margin and capital turns",
+    "s": [
+     "ROIC is made of two parts multiplied together: the NOPAT margin (how many paise of after-tax profit we keep from each rupee of sales) and capital turns (how many rupees of sales each rupee of capital produces).",
+     "If we check both parts for FY24 and FY26, we can see which one caused the fall.",
+     "Revenue grew 13.6% (from ₹44,000 Cr to ₹50,000 Cr), but NOPAT grew only 4.9%, so the margin shrank. Capital grew 20.7%, faster than revenue, so each rupee of capital produced fewer sales."
+    ],
+    "calc": "NOPAT margin: FY24 4,290 ÷ 44,000 = 9.75%;  FY26 4,500 ÷ 50,000 = 9.0%\nCapital turns: FY24 44,000 ÷ 29,000 = 1.52×;  FY26 50,000 ÷ 35,000 = 1.43×\nROIC check: FY24 9.75% × 1.52 = 14.8%;  FY26 9.0% × 1.43 = 12.9%",
+    "from": [
+     [
+      "4,290 and 4,500",
+      "are NOPAT for FY24 and FY26 from Exhibit 1"
+     ],
+     [
+      "44,000 and 50,000",
+      "are revenue for FY24 and FY26 from Exhibit 1"
+     ],
+     [
+      "29,000 and 35,000",
+      "are invested capital for FY24 and FY26 from Exhibit 1"
+     ]
+    ],
+    "so": "So, both parts got worse: the group keeps less profit from each rupee of sales, and it needs more capital for each rupee of sales."
+   },
+   {
     "t": "Find what happened to economic profit",
     "s": [
-     "Economic profit is NOPAT minus 10% of invested capital."
+     "Economic profit is the profit left after paying a 10% yearly charge for all the money tied up in the business.",
+     "The charge is 10% of invested capital: 10% of ₹29,000 Cr is ₹2,900 Cr in FY24, and 10% of ₹35,000 Cr is ₹3,500 Cr in FY26.",
+     "We subtract each charge from that year's NOPAT."
     ],
     "calc": "FY24: 4,290 − 2,900 = 1,390\nFY26: 4,500 − 3,500 = 1,000\nChange = (1,000 − 1,390) ÷ 1,390 = −28%",
     "from": [
@@ -76,7 +102,7 @@ HB.wb["s15"] = [
     "so": "So, economic profit fell by <mark>28%</mark>, from ₹1,390 Cr to ₹1,000 Cr."
    }
   ],
-  "answer": "Capital is growing faster than profit: invested capital rose <mark>20.7%</mark> while NOPAT rose only 4.9%. ROIC fell from 14.8% to 12.9%, and economic profit fell 28% from ₹1,390 Cr to ₹1,000 Cr. Growth is using more capital for less return."
+  "answer": "Capital is growing faster than profit: invested capital rose <mark>20.7%</mark> while NOPAT rose only 4.9%. Both parts of ROIC weakened: the NOPAT margin fell from 9.75% to 9.0%, and capital turns fell from 1.52× to 1.43×. So ROIC fell from 14.8% to 12.9%, and economic profit fell 28%, from ₹1,390 Cr to ₹1,000 Cr. The group is growing in a way that creates less value each year."
  },
  {
   "find": "We need to find each division's capital turns, economic profit, and its share of group capital compared with its share of EBIT.",
@@ -154,10 +180,34 @@ HB.wb["s15"] = [
      ]
     ],
     "so": "So, Infrastructure uses 45.7% of the capital and earns only 5.5% of the EBIT."
+   },
+   {
+    "t": "Connect the divisions to the group total",
+    "s": [
+     "The four divisions' EBIT adds up to ₹6,520 Cr, but the group's EBIT in Exhibit 1 is only ₹6,000 Cr. The difference of ₹520 Cr is the cost of running the head office, called corporate cost.",
+     "After 25% tax, that corporate cost reduces NOPAT by ₹390 Cr, and so it also reduces economic profit by ₹390 Cr.",
+     "The four divisions' economic profit adds up to ₹1,390 Cr. Taking away the ₹390 Cr gives the group figure of ₹1,000 Cr from Exhibit 1, so our division numbers agree with the group."
+    ],
+    "calc": "Corporate cost = 6,520 − 6,000 = 520\nAfter tax = 520 × 0.75 = 390\nDivisional EP = 1,260 + 660 + 800 − 1,330 = 1,390\nGroup EP = 1,390 − 390 = 1,000",
+    "from": [
+     [
+      "6,520",
+      "is the sum of the four EBIT figures in Exhibit 2"
+     ],
+     [
+      "6,000",
+      "is group EBIT for FY26 in Exhibit 1"
+     ],
+     [
+      "1,000",
+      "is group economic profit for FY26 in Exhibit 1"
+     ]
+    ],
+    "so": "So, the division figures add up to the group's ₹1,000 Cr once the ₹390 Cr after-tax head-office cost is taken off."
    }
   ],
   "answer": "Turns: Consumer, B2B and Digital 2.0×; Infrastructure <mark>0.75×</mark>. EP: Consumer ₹1,260 Cr, B2B ₹660 Cr, Digital ₹800 Cr, Infrastructure <mark>−₹1,330 Cr</mark>. Infrastructure holds 45.7% of capital and earns 5.5% of EBIT.",
-  "check": "Check: 1,260 + 660 + 800 − 1,330 = 1,390, the divisional EP before corporate cost."
+  "check": "Check: 2,160 + 1,260 + 1,200 + 270 = 4,890 of divisional NOPAT; 4,890 − 390 = 4,500, which is group NOPAT in Exhibit 1."
  },
  {
   "find": "We need to say where NexaGroup creates value and where its capital is trapped.",
@@ -219,6 +269,25 @@ HB.wb["s15"] = [
      "Infrastructure capacity expansion earns 7% on ₹3,000 Cr, which is below the 10% WACC."
     ],
     "so": "So, none of the money goes to Infrastructure."
+   },
+   {
+    "t": "Rank the options by value per rupee",
+    "s": [
+     "When money is limited, we should fund first the ideas that create the most economic profit for each rupee they need. We divide each option's Year 3 economic profit by its investment.",
+     "B2B cross-sell creates 72.5 paise of economic profit a year for every rupee invested, the best of all. Tier 2/3 cities create only 14 paise per rupee, the lowest of the value-creating options, so it would be the first to drop if money ran short."
+    ],
+    "calc": "B2B cross-sell 217.5 ÷ 300 = 0.725\nAI suite 575 ÷ 1,000 = 0.575\nPremium range 175 ÷ 500 = 0.35\nGeographic expansion 450 ÷ 1,500 = 0.30\nTier 2/3 cities 210 ÷ 1,500 = 0.14\nInfrastructure capacity −90 ÷ 3,000 = −0.03",
+    "from": [
+     [
+      "217.5, 575, 175, 450, 210, −90",
+      "are the Year 3 economic profit figures from Analytical exercise 2"
+     ],
+     [
+      "300, 1,000, 500, 1,500, 3,000",
+      "are the investments in Exhibit 4"
+     ]
+    ],
+    "so": "So, the order is B2B cross-sell, AI suite, premium range, geographic expansion and then Tier 2/3 cities, with Infrastructure capacity last because it loses value."
    },
    {
     "t": "Add up the value-creating options",
@@ -283,14 +352,17 @@ HB.wb["s15"] = [
     "t": "Learn the four measures",
     "s": [
      "Margin is extra EBIT divided by extra revenue. NOPAT is extra EBIT times 0.75.",
-     "ROIC is NOPAT divided by the investment. Economic profit is NOPAT minus 10% of the investment."
+     "ROIC is NOPAT divided by the investment. Economic profit is NOPAT minus 10% of the investment.",
+     "We use Year 3 figures, when each initiative has reached its full size."
     ],
     "so": "So, each initiative needs four short sums."
    },
    {
     "t": "Consumer: Tier 2/3 cities",
     "s": [
-     "We apply the four sums to this initiative."
+     "Consumer's Tier 2/3 cities needs ₹1,500 Cr of investment and, by Year 3, adds ₹4,000 Cr of revenue and ₹480 Cr of EBIT (Exhibit 4).",
+     "Margin: every ₹100 of new sales brings ₹12 of EBIT. NOPAT: after 25% tax, ₹360 Cr of the ₹480 Cr is left.",
+     "ROIC: ₹360 Cr on ₹1,500 Cr is 24%, which is above the 10% cost of money. Economic profit: the money costs 10% of ₹1,500 Cr, which is ₹150 Cr a year, so ₹360 Cr − ₹150 Cr leaves ₹210 Cr."
     ],
     "calc": "Margin = 480 ÷ 4,000 = 12%\nNOPAT = 480 × 0.75 = 360\nROIC = 360 ÷ 1,500 = 24%\nEP = 360 − 150 = 210",
     "so": "So, Tier 2/3 adds ₹210 Cr of EP."
@@ -298,7 +370,9 @@ HB.wb["s15"] = [
    {
     "t": "Consumer: premium range",
     "s": [
-     "We apply the four sums to this initiative."
+     "Consumer's premium product range needs ₹500 Cr of investment and, by Year 3, adds ₹1,500 Cr of revenue and ₹300 Cr of EBIT (Exhibit 4).",
+     "Margin: every ₹100 of new sales brings ₹20 of EBIT. NOPAT: after 25% tax, ₹225 Cr of the ₹300 Cr is left.",
+     "ROIC: ₹225 Cr on ₹500 Cr is 45%, which is above the 10% cost of money. Economic profit: the money costs 10% of ₹500 Cr, which is ₹50 Cr a year, so ₹225 Cr − ₹50 Cr leaves ₹175 Cr."
     ],
     "calc": "Margin = 300 ÷ 1,500 = 20%\nNOPAT = 300 × 0.75 = 225\nROIC = 225 ÷ 500 = 45%\nEP = 225 − 50 = 175",
     "so": "So, the premium range adds ₹175 Cr of EP."
@@ -306,7 +380,9 @@ HB.wb["s15"] = [
    {
     "t": "B2B: cross-sell",
     "s": [
-     "We apply the four sums to this initiative."
+     "B2B's cross-sell needs ₹300 Cr of investment and, by Year 3, adds ₹1,500 Cr of revenue and ₹330 Cr of EBIT (Exhibit 4).",
+     "Margin: every ₹100 of new sales brings ₹22 of EBIT. NOPAT: after 25% tax, ₹247.5 Cr of the ₹330 Cr is left.",
+     "ROIC: ₹247.5 Cr on ₹300 Cr is 82.5%, which is above the 10% cost of money. Economic profit: the money costs 10% of ₹300 Cr, which is ₹30 Cr a year, so ₹247.5 Cr − ₹30 Cr leaves ₹217.5 Cr."
     ],
     "calc": "Margin = 330 ÷ 1,500 = 22%\nNOPAT = 330 × 0.75 = 247.5\nROIC = 247.5 ÷ 300 = 82.5%\nEP = 247.5 − 30 = 217.5",
     "so": "So, cross-sell adds ₹217.5 Cr of EP and has the highest ROIC, <mark>82.5%</mark>."
@@ -314,7 +390,9 @@ HB.wb["s15"] = [
    {
     "t": "Digital: AI product suite",
     "s": [
-     "We apply the four sums to this initiative."
+     "Digital's AI product suite needs ₹1,000 Cr of investment and, by Year 3, adds ₹3,000 Cr of revenue and ₹900 Cr of EBIT (Exhibit 4).",
+     "Margin: every ₹100 of new sales brings ₹30 of EBIT. NOPAT: after 25% tax, ₹675 Cr of the ₹900 Cr is left.",
+     "ROIC: ₹675 Cr on ₹1,000 Cr is 67.5%, which is above the 10% cost of money. Economic profit: the money costs 10% of ₹1,000 Cr, which is ₹100 Cr a year, so ₹675 Cr − ₹100 Cr leaves ₹575 Cr."
     ],
     "calc": "Margin = 900 ÷ 3,000 = 30%\nNOPAT = 900 × 0.75 = 675\nROIC = 675 ÷ 1,000 = 67.5%\nEP = 675 − 100 = 575",
     "so": "So, the AI suite adds the most EP, <mark>₹575 Cr</mark>."
@@ -322,7 +400,9 @@ HB.wb["s15"] = [
    {
     "t": "Digital: geographic expansion",
     "s": [
-     "We apply the four sums to this initiative."
+     "Digital's geographic expansion needs ₹1,500 Cr of investment and, by Year 3, adds ₹4,000 Cr of revenue and ₹800 Cr of EBIT (Exhibit 4).",
+     "Margin: every ₹100 of new sales brings ₹20 of EBIT. NOPAT: after 25% tax, ₹600 Cr of the ₹800 Cr is left.",
+     "ROIC: ₹600 Cr on ₹1,500 Cr is 40%, which is above the 10% cost of money. Economic profit: the money costs 10% of ₹1,500 Cr, which is ₹150 Cr a year, so ₹600 Cr − ₹150 Cr leaves ₹450 Cr."
     ],
     "calc": "Margin = 800 ÷ 4,000 = 20%\nNOPAT = 800 × 0.75 = 600\nROIC = 600 ÷ 1,500 = 40%\nEP = 600 − 150 = 450",
     "so": "So, geographic expansion adds ₹450 Cr of EP."
@@ -330,7 +410,9 @@ HB.wb["s15"] = [
    {
     "t": "Infrastructure: capacity expansion",
     "s": [
-     "We apply the four sums to this initiative."
+     "Infrastructure's capacity expansion needs ₹3,000 Cr of investment and, by Year 3, adds ₹3,500 Cr of revenue and ₹280 Cr of EBIT (Exhibit 4).",
+     "Margin: every ₹100 of new sales brings ₹8 of EBIT. NOPAT: after 25% tax, ₹210 Cr of the ₹280 Cr is left.",
+     "ROIC: ₹210 Cr on ₹3,000 Cr is 7%, which is below the 10% cost of money. Economic profit: the money costs 10% of ₹3,000 Cr, which is ₹300 Cr a year, so ₹210 Cr − ₹300 Cr leaves minus ₹90 Cr."
     ],
     "calc": "Margin = 280 ÷ 3,500 = 8%\nNOPAT = 280 × 0.75 = 210\nROIC = 210 ÷ 3,000 = 7%\nEP = 210 − 300 = −90",
     "so": "So, capacity expansion earns 7%, below the 10% WACC, and <mark>reduces EP by ₹90 Cr</mark>."
@@ -427,7 +509,8 @@ HB.wb["s15"] = [
     "t": "Sort them",
     "s": [
      "Procurement, shared services, portfolio simplification and automation change how the group buys, works and sells for good, and they pay back quickly.",
-     "Infrastructure workforce restructuring cuts cost inside a business that still would not earn its WACC afterwards."
+     "Infrastructure workforce restructuring cuts cost inside a business that still would not earn its WACC afterwards.",
+     "There is a second reason to be careful. If NexaGroup sells Infrastructure, as the plan suggests, spending ₹500 Cr to restructure its workforce first would mostly help the buyer, not NexaGroup's shareholders."
     ],
     "so": "So, the first four are genuine value creation, and the Infrastructure cut is closer to short-term cost cutting."
    }
@@ -586,9 +669,28 @@ HB.wb["s15"] = [
     ],
     "calc": "FY26: 50,000 ÷ 35,000 = 1.43×\nFY29: 46,500 ÷ 21,800 = 2.13×",
     "so": "So, capital efficiency improves from 1.43× to <mark>2.13×</mark>."
+   },
+   {
+    "t": "Check that ROIC rises because of both parts",
+    "s": [
+     "ROIC equals NOPAT margin times capital turns, so if both parts improve, ROIC must improve too.",
+     "The NOPAT margin is the EBIT margin times 0.75. It rises from 9.0% to 13.0%, and capital turns rise from 1.43× to 2.13×."
+    ],
+    "calc": "FY26: 9.0% × 1.43 = 12.9%\nFY29: (8,070 × 0.75 ÷ 46,500) = 13.0%;  13.0% × 2.13 = 27.8%",
+    "from": [
+     [
+      "8,070 and 46,500",
+      "are FY29 EBIT and revenue from Exercise 2"
+     ],
+     [
+      "1.43 and 2.13",
+      "are the capital turns from Step 2"
+     ]
+    ],
+    "so": "So, ROIC more than doubles, from 12.9% to 27.8%, because the plan improves both the margin and the use of capital."
    }
   ],
-  "answer": "Yes. EBIT margin rises from 12.0% to <mark>17.4%</mark>, and capital turns rise from 1.43× to <mark>2.13×</mark>."
+  "answer": "Yes. EBIT margin rises from 12.0% to <mark>17.4%</mark>, and capital turns rise from 1.43× to <mark>2.13×</mark>. Because ROIC is margin × turns, both improvements together lift ROIC from 12.9% to 27.8%."
  },
  {
   "find": "We need to fill in revenue, EBIT, EBIT margin, NOPAT, invested capital, ROIC and economic profit for FY27, FY28 and FY29.",
@@ -742,9 +844,36 @@ HB.wb["s15"] = [
     ],
     "calc": "10×: 80,700 − 72,000 = 8,700\n12×: 96,840 − 72,000 = 24,840\n14×: 1,12,980 − 72,000 = 40,980",
     "so": "So, the uplift is ₹8,700, ₹24,840 or ₹40,980 Cr, and shareholders also get ₹12,000 Cr of sale proceeds."
+   },
+   {
+    "t": "Find the total gain for shareholders",
+    "s": [
+     "The uplift compares the company's value in FY29 with FY26, but two other amounts also matter to shareholders.",
+     "They receive ₹12,000 Cr of cash from selling Infrastructure, and the plan spends ₹2,800 Cr of growth capital and a ₹150 Cr one-off procurement cost. To be fair, we add the cash received and take away the money spent."
+    ],
+    "calc": "At 12×: 24,840 + 12,000 − 2,800 − 150 = 33,890",
+    "from": [
+     [
+      "24,840",
+      "is the uplift at 12× from Step 3"
+     ],
+     [
+      "12,000",
+      "is the sale price of Infrastructure from Exhibit 6"
+     ],
+     [
+      "2,800",
+      "is the growth capital from Exhibit 4 (1,000 + 1,500 + 300)"
+     ],
+     [
+      "150",
+      "is the one-off procurement cost from Exhibit 5"
+     ]
+    ],
+    "so": "So, at an unchanged 12× multiple, shareholders are about ₹33,890 Cr better off once the sale cash and the money spent are both counted."
    }
   ],
-  "answer": "FY26 EV = ₹72,000 Cr. FY29 EV = ₹80,700 / <mark>₹96,840</mark> / ₹1,12,980 Cr at 10× / 12× / 14×, an uplift of ₹8,700 / <mark>₹24,840</mark> / ₹40,980 Cr, plus ₹12,000 Cr of sale proceeds."
+  "answer": "FY26 EV = ₹72,000 Cr. FY29 EV = ₹80,700 / <mark>₹96,840</mark> / ₹1,12,980 Cr at 10× / 12× / 14×, an uplift of ₹8,700 / <mark>₹24,840</mark> / ₹40,980 Cr, plus ₹12,000 Cr of sale proceeds. Counting the sale cash and the ₹2,950 Cr spent, shareholders gain about <b>₹33,890 Cr</b> at 12×."
  },
  {
   "find": "We need to split the value created into the part from a better business and the part from a higher multiple.",
@@ -832,10 +961,10 @@ HB.wb["s15"] = [
    {
     "t": "Set the order of work",
     "s": [
-     "In Year 1, the group starts procurement and B2B cross-sell because they are quick and need little capital, begins the Infrastructure sale, and launches the AI suite.",
-     "In Years 2 and 3, it adds geographic expansion as Digital's capability grows."
+     "In Year 1, the group starts procurement consolidation and B2B cross-sell, because they are quick and need little capital, and it begins the sale of Infrastructure.",
+     "Also in Year 1, it invests in the AI suite and the geographic expansion. Their sales build up over three years, reaching full size in Year 3, which is how the FY27 to FY29 projection is built."
     ],
-    "so": "So, the quick wins come first and the larger Digital bet follows."
+    "so": "So, the quick wins and the Digital investments start in Year 1, and the Digital benefits grow over Years 2 and 3."
    },
    {
     "t": "Name the risks",

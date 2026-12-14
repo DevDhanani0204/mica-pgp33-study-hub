@@ -222,7 +222,8 @@ HB.wb["s5"] = [
     "t": "Choose the measure that matters most",
     "s": [
      "LTV ÷ CAC matters most because it puts the money coming in from a customer next to the money spent to get that customer. Payback is a useful second check because it shows how long the money is tied up."
-    ]
+    ],
+    "so": "So, LTV ÷ CAC is the main measure, and payback is the check on timing."
    }
   ],
   "answer": "Yes, but only modestly. Each new customer creates value (LTV ₹28,800 against CAC ₹12,000, payback 10 months of a 24-month life), but <mark>2.4× is below the 3× benchmark</mark>. LTV ÷ CAC is the measure that matters most, with payback as a check."
@@ -393,12 +394,14 @@ HB.wb["s5"] = [
     "t": "Decide if growth is becoming more or less attractive",
     "s": [
      "Each new rupee of marketing buys fewer customers than the one before, so the marginal CAC rises. Growth is therefore becoming less attractive."
-    ]
+    ],
+    "so": "So, growth is becoming less attractive, because each extra rupee of marketing wins fewer customers."
    },
    {
     "t": "Find where acquisition stops creating value",
     "s": [
-     "A customer stops creating any value when its cost equals its lifetime value. If we use the 3× benchmark instead, we divide the LTV by 3."
+     "A customer stops creating any value when its cost equals its lifetime value. If we use the 3× benchmark instead, we divide the LTV by 3.",
+     "Today's average CAC is ₹12,000, which is already above ₹9,600. So even today LearnFast does not meet the 3× target, and adding more expensive customers moves it further away."
     ],
     "calc": "Break-even CAC = LTV = ₹28,800\nCAC at the 3× benchmark = 28,800 ÷ 3 = ₹9,600",
     "from": [
@@ -553,7 +556,8 @@ HB.wb["s5"] = [
     "t": "Compare the return per rupee",
     "s": [
      "Professionals return 2.88× against 2.16× for students, so each rupee of marketing also works harder in Segment B."
-    ]
+    ],
+    "so": "So, Segment B also gives a better return on each rupee of marketing."
    },
    {
     "t": "Compare the risk",
@@ -695,7 +699,8 @@ HB.wb["s5"] = [
     "t": "Compare pricing with buying more customers",
     "s": [
      "A price rise improves every customer at no extra acquisition cost. Buying extra customers costs ₹20,000 each and returns only 1.44×. Improving each customer is therefore the stronger lever here."
-    ]
+    ],
+    "so": "So, raising the price is the stronger lever than buying more customers here."
    },
    {
     "t": "Explain what this says about pricing power",
@@ -708,7 +713,8 @@ HB.wb["s5"] = [
       "₹1,800 and ₹1,500",
       "are the new and current fees"
      ]
-    ]
+    ],
+    "so": "So, a 20% price rise that loses only 4 months of customer life shows that LearnFast has some pricing power."
    }
   ],
   "answer": "<mark>Yes, the price increase is attractive:</mark> LTV rises to ₹30,000 and payback falls to 8 months. Raising price improves every customer at no extra CAC, which is worth more than buying extra customers at a marginal ₹20,000 each. Keeping most customers after a 20% price rise is evidence of pricing power."
@@ -771,6 +777,29 @@ HB.wb["s5"] = [
     "so": "So, growth adds customers that barely pay back."
    },
    {
+    "t": "Option 1, growth: value for one year of extra customers",
+    "s": [
+     "The growth plan wins 30,000 extra customers a year. Each one brings ₹28,800 over its life and costs ₹20,000 to win, so each leaves ₹8,800.",
+     "Across 30,000 customers that is about ₹26.4 Cr of value. But it needs ₹60 Cr of extra marketing every year, and it returns only 1.44× on that money, far below the 3× usually needed to also cover fixed costs and the wait for the money."
+    ],
+    "calc": "Value per extra customer = 28,800 − 20,000 = ₹8,800\nValue for 30,000 customers = 8,800 × 30,000 = ₹26,40,00,000 = ₹26.4 Cr",
+    "from": [
+     [
+      "28,800",
+      "is the LTV from Analytical Exercise 1"
+     ],
+     [
+      "20,000",
+      "is the marginal CAC from Analytical Exercise 2"
+     ],
+     [
+      "30,000",
+      "is 80,000 − 50,000 new customers from Exhibit 2"
+     ]
+    ],
+    "so": "So, growth adds about ₹26.4 Cr a year, but at a thin 1.44× return on ₹60 Cr of extra spending, so a small rise in CAC or fall in lifetime would wipe it out."
+   },
+   {
     "t": "Option 2, retention: find the new LTV",
     "s": [
      "If customers stay 36 months instead of 24, each still gives ₹1,200 a month."
@@ -797,7 +826,7 @@ HB.wb["s5"] = [
     "s": [
      "Each customer gains ₹43,200 − ₹28,800 = ₹14,400. For a group of 50,000 new customers this is ₹72 crore, against a cost of ₹20 crore a year."
     ],
-    "calc": "Gain = (43,200 − 28,800) × 50,000 = 14,400 × 50,000 = ₹72,00,00,000 = ₹72 Cr",
+    "calc": "Gain = (43,200 − 28,800) × 50,000 = 14,400 × 50,000 = ₹72,00,00,000 = ₹72 Cr\nNet gain after the programme cost = 72 − 20 = ₹52 Cr a year",
     "from": [
      [
       "₹43,200 and ₹28,800",
@@ -808,12 +837,13 @@ HB.wb["s5"] = [
       "is one year's new customers"
      ]
     ],
-    "so": "So, retention adds about ₹72 Cr per yearly group for ₹20 Cr a year."
+    "so": "So, retention adds about ₹72 Cr per yearly group for ₹20 Cr a year, a net gain of about ₹52 Cr, and it also helps customers LearnFast already has."
    },
    {
     "t": "Option 3, pricing: value for one yearly group",
     "s": [
-     "With the price rise, LTV is ₹30,000, the ratio is 2.5× and payback is 8 months (from Analytical Exercise 4). Each customer gains ₹1,200."
+     "With the price rise, LTV is ₹30,000, the ratio is 2.5× and payback is 8 months (from Analytical Exercise 4). Each customer gains ₹1,200.",
+     "The price rise needs no extra spending, so all of the ₹6 Cr is a gain, and it applies to every customer who pays the new price, not only the new ones."
     ],
     "calc": "Gain = (30,000 − 28,800) × 50,000 = 1,200 × 50,000 = ₹6,00,00,000 = ₹6 Cr",
     "from": [
@@ -829,7 +859,7 @@ HB.wb["s5"] = [
     "so": "So, pricing adds about ₹6 Cr per yearly group."
    }
   ],
-  "answer": "Growth: LTV ₹28,800, marginal <b>1.44×</b>, payback 16.7 months. Retention: LTV <b>₹43,200</b>, <mark>3.6×</mark>, payback 10 months, about <b>+₹72 Cr</b> per yearly group for ₹20 Cr a year. Pricing: LTV <b>₹30,000</b>, 2.5×, payback 8 months, about <b>+₹6 Cr</b> per yearly group."
+  "answer": "Growth: LTV ₹28,800, marginal <b>1.44×</b>, payback 16.7 months, about +₹26.4 Cr a year for ₹60 Cr of extra spend. Retention: LTV <b>₹43,200</b>, <mark>3.6×</mark>, payback 10 months, about <b>+₹72 Cr</b> per yearly group for ₹20 Cr a year (net about ₹52 Cr). Pricing: LTV <b>₹30,000</b>, 2.5×, payback 8 months, about <b>+₹6 Cr</b> per yearly group with no extra spending."
  },
  {
   "find": "We need to recommend a strategy to the board and choose the one measure to track.",
@@ -854,21 +884,25 @@ HB.wb["s5"] = [
    {
     "t": "Rank the three options by value",
     "s": [
-     "Retention adds the most value, about ₹72 Cr per yearly group for ₹20 Cr a year. Pricing adds about ₹6 Cr. Extra acquisition adds customers that barely repay their cost."
+     "Retention adds the most value: about ₹72 Cr per yearly group for ₹20 Cr a year, a net gain of about ₹52 Cr, and its LTV ÷ CAC of 3.6× is the only one above the 3× target.",
+     "Acquisition adds about ₹26.4 Cr a year, which is more than pricing in rupees, but it needs ₹60 Cr of extra marketing every year and returns only 1.44×, so it carries the most risk and the thinnest safety margin.",
+     "Pricing adds about ₹6 Cr per yearly group with no extra spending, raises LTV ÷ CAC to 2.5× and shortens payback to 8 months."
     ],
-    "so": "So, the order is retention, then pricing, then acquisition."
+    "so": "So, judged by value for each rupee spent and by risk, the order is retention, then pricing, then acquisition."
    },
    {
     "t": "Turn the ranking into a plan",
     "s": [
      "First, fund the retention programme now, because it improves every customer, including those already acquired. Second, test the price rise on new customers to confirm how many cancel. Third, cap marketing spend at the point where marginal LTV ÷ CAC falls below about 3×."
-    ]
+    ],
+    "so": "So, the plan is: retention first, a tested price rise second, and acquisition spending capped."
    },
    {
     "t": "Choose one measure to track",
     "s": [
      "LTV ÷ CAC for the marginal customer is the best single measure, because it shows whether the next rupee of marketing still earns more than it costs."
-    ]
+    ],
+    "so": "So, the Board should track LTV ÷ CAC for the marginal customer."
    }
   ],
   "answer": "<mark>Pursue retention first</mark>, then test pricing, and limit acquisition. Retention creates the most value, then pricing, then acquisition. If only one measure can be tracked, it should be <b>LTV ÷ CAC on the marginal customer</b>."
