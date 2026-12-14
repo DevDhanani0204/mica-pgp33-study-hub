@@ -104,18 +104,23 @@
         <button type="button" class="hr-btn hr-sw" data-hr-switch><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Switch subject</button>
         <button type="button" class="hr-btn" data-hr-search>Search everything <kbd>/</kbd></button>
         <button type="button" class="hr-btn hr-mode" data-hr-mode aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
-      <section class="hr-intro"><h1>Five subjects. Five rooms.</h1><p>MICA PGP33, Term II. Every subject has its own room, built around how that subject thinks. Walk into one, or just name what you’re stuck on.</p>${finderHTML('cfh')}</section>
+      <section class="hr-intro"><h1>Five subjects. Five rooms.</h1><p>MICA PGP33, Term II. Every subject has its own room, built around how that subject thinks. Each door opens with a small task from that subject. Or skip the doors and name the concept you’re stuck on.</p>${finderHTML('cfh')}</section>
       <section class="rooms" aria-label="Subjects">${ids.map((id, i) => { const c = C(id), R = ROOM[id]; const ready = c.status === 'ready';
         return `<a class="room${id === 'semiotics' ? ' open' : ''}" href="${c.guideUrl ? BASE + c.guideUrl : '#' + id}" data-room="${id}" style="--rb:${R.bg};--ri:${R.ink};--ra:${R.acc}" aria-label="${esc(c.code)}: ${esc(c.title)}">
           <span class="rm-sign"><svg viewBox="0 0 64 64" aria-hidden="true">${MARK[id]}</svg></span>
           <span class="rm-code">${esc(c.shortTitle || c.code)}</span>
-          <span class="rm-body"><small>${esc(R.world)}${ready ? '' : ' · preview'}</small><b>${esc(c.title.split(':').pop().trim())}</b><span class="rm-line">${esc(R.line)}</span>${motif(id)}<span class="rm-go">${ready ? 'Enter the room' : 'Look around'}</span></span></a>`; }).join('')}</section>
+          <span class="rm-body"><small>${esc(R.world)}${ready ? '' : ' · preview'}</small><b>${esc(c.title.split(':').pop().trim())}</b><span class="rm-line">${esc(R.line)}</span>${motif(id)}<span class="rm-go">Open the door</span></span></a>`; }).join('')}</section>
       <footer class="hr-foot">Built for the PGP33 Term II end-semester exams. Each room has its own light and dark mode.</footer></div>`;
     const rooms = $$('.room', root);
     rooms.forEach(r => {
       const open = () => rooms.forEach(x => x.classList.toggle('open', x === r));
       r.addEventListener('mouseenter', open); r.addEventListener('focus', open);
-      r.addEventListener('click', e => { if (matchMedia('(max-width: 760px)').matches && !r.classList.contains('open')) { e.preventDefault(); open(); return; } if (!r.getAttribute('href').startsWith('#')) return; e.preventDefault(); api.enter(r.dataset.room); });
+      r.addEventListener('click', e => {
+        e.preventDefault();
+        if (matchMedia('(max-width: 760px)').matches && !r.classList.contains('open')) { open(); return; }
+        const id = r.dataset.room, href = r.getAttribute('href');
+        if (window.HubDoors) window.HubDoors.open(id, href, () => api.enter(id)); else if (href.startsWith('#')) api.enter(id); else location.href = href;
+      });
     });
     wireFinder($('#cfh', root), meta);
     $('[data-hr-switch]', root).onclick = () => openFinder(meta);
