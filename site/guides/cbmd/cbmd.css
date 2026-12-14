@@ -264,3 +264,92 @@ body.lesson .top{background:color-mix(in srgb,var(--acc) 8%,rgba(228,226,219,.95
 body.lesson .rail a.on{background:color-mix(in srgb,var(--acc) 80%,#101214);color:#fff}
 body.lesson .rail a.on b,body.lesson .rail a.on .aud{color:rgba(255,255,255,.8)}
 body.lesson .player{background:color-mix(in srgb,var(--acc) 6%,rgba(246,245,241,.97))}
+/* ================= Deep teal studio (default) ================= */
+:root{--bg:#0f2e33;--bg2:#0c2629;--panel:#143a40;--line:#24525a;--ink:#eaf2ef;--ink2:#c3d6d2;--ink3:#8fb0ab;--acc:#7fd1c7;--acc-ink:#0f2e33;--amber:#f2a541}
+body,body.lesson{background:var(--bg);color:var(--ink)}
+a{color:#7fd1c7}
+:focus-visible{outline:3px solid var(--amber)}
+.top,body.lesson .top{background:rgba(12,38,41,.94);border-bottom:1px solid var(--line)}
+.brand .dot{background:var(--amber);box-shadow:none}
+.tabs a{color:var(--ink2)}
+.tabs a.on,body.lesson .tabs a.on{background:var(--ink);color:var(--bg)}
+.swb{background:var(--amber);color:#0f2e33}.swb:hover{background:#ffb95c}
+.thm{border-color:var(--ink2);color:var(--ink)}
+.hub{color:var(--ink3);border-color:var(--line)}
+.rail,body.lesson .rail{background:var(--bg2);border-right:1px solid var(--line)}
+.rail a{color:var(--ink2)} .rail a:hover{background:var(--panel)}
+.rail a.on,body.lesson .rail a.on{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+body.lesson .rail a.on b,body.lesson .rail a.on .aud{color:var(--acc-ink)}
+.rail a .aud{color:var(--amber)}
+.rail h4{color:var(--ink3)}
+/* full-bleed cover */
+.cover{position:relative;overflow:hidden;margin:-28px -40px 34px;padding:58px 40px 46px;background:var(--acc);color:var(--acc-ink)}
+.cv-in{position:relative;max-width:820px;margin:0 auto}
+.cover .bn{position:absolute;right:-10px;top:-70px;font:800 260px/1 var(--f-ui);color:color-mix(in srgb,var(--acc-ink) 12%,transparent);pointer-events:none}
+.cover .cv-dd{position:absolute;right:150px;bottom:-30px;width:150px;height:150px;fill:none;stroke:color-mix(in srgb,var(--acc-ink) 35%,transparent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cover .cv-dd .f{fill:color-mix(in srgb,var(--acc-ink) 35%,transparent)}
+.cover .k{position:relative;font:800 14px var(--f-ui);color:var(--acc-ink)}
+.cover h1{position:relative;font:800 clamp(36px,5vw,58px)/1.02 var(--f-ui);letter-spacing:-.02em;margin:8px 0 16px;color:var(--acc-ink)!important;max-width:680px}
+.cover .lede{position:relative;font:500 20px/1.6 var(--f-read);color:color-mix(in srgb,var(--acc-ink) 85%,var(--acc));max-width:700px;margin:0 0 22px}
+.cover .audnote{position:relative;color:var(--acc-ink)}
+.cover .playbig,body.lesson .cover .playbig{position:relative;background:var(--acc-ink);color:var(--acc);box-shadow:none;margin:0}
+.cover .s:hover{background:color-mix(in srgb,var(--acc-ink) 10%,transparent)}
+.cover .s.cur{background:color-mix(in srgb,var(--acc-ink) 14%,transparent)!important}
+.cover .w.cur,body.lesson .cover .w.cur{background:var(--acc-ink);color:var(--acc);box-shadow:0 0 0 2px var(--acc-ink)}
+/* reading */
+.chap p,.chap li{color:var(--ink)}
+.chap b,.chap strong{color:#fff}
+.chap h2,body.lesson .chap h2{color:var(--acc)}
+.chap h2::before{background:var(--acc)}
+.s:hover{background:rgba(234,242,239,.05)}
+.s.cur,body.lesson .s.cur{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.w.cur,body.lesson .w.cur{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 2px var(--acc)}
+.w.cur b{color:var(--acc-ink)}
+.box.eg{background:rgba(184,224,107,.08);border-color:rgba(184,224,107,.35)} .box.eg .bt{color:#b8e06b}
+.box.exam{background:rgba(242,165,65,.09);border-color:rgba(242,165,65,.45)} .box.exam .bt{color:#f2a541}
+.box.note{background:rgba(167,180,255,.08);border-color:rgba(167,180,255,.38)} .box.note .bt{color:#a7b4ff}
+.tbl th,body.lesson .tbl th{color:var(--acc);border-bottom-color:var(--acc)}
+.tbl td{color:var(--ink2);border-bottom-color:var(--line)} .tbl td:first-child{color:var(--ink)}
+.fig,.mm{background:#0a2226!important;border-color:var(--line)}
+.fig .flow .st,.fig .pyr div,.fig .mx .cell,.fig .cols .cl,.mm-root,.mm-b,.mm-l span{background:#0f2e33}
+/* player */
+.player,body.lesson .player{background:rgba(12,38,41,.97);border-top:3px solid var(--acc);box-shadow:none}
+.player button{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.player .pp,body.lesson .player .pp{background:var(--acc);color:var(--acc-ink)}
+.player input[type=range],body.lesson .player input[type=range]{accent-color:var(--acc)}
+.player select{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.player .time,.player label{color:var(--ink2)}
+/* landing */
+.hero h1{color:var(--ink)} .home p.in{color:var(--ink2)}
+.field{height:620px;background:radial-gradient(circle at 18% 30%,rgba(242,165,65,.10) 0,transparent 32%),radial-gradient(circle at 80% 25%,rgba(127,209,199,.12) 0,transparent 32%),radial-gradient(circle at 40% 85%,rgba(231,111,81,.10) 0,transparent 30%),var(--bg2);border:1px dashed var(--line)}
+.dd svg{width:108px;height:108px;stroke-width:2.8}
+.dd span{font-size:15px;color:var(--ink2)}
+.peek{background:var(--panel)}
+.peek .ty{color:var(--ink)} .peek .chips span{background:color-mix(in srgb,var(--c) 22%,var(--panel));color:var(--ink)}
+.peek .go{background:var(--c);color:#0f2e33}
+.lh{color:var(--ink)}
+.card{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.card.tile{background:var(--c);border:0;color:var(--ci)}
+.card.tile b{color:var(--ci)} .card.tile small{color:color-mix(in srgb,var(--ci) 80%,var(--c))}
+.card.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+/* docs, popups, switcher */
+.docs h1{color:var(--ink)} .docs .sub,.zoom{color:var(--ink2)}
+.zoom button{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.pop{background:var(--panel);border-color:var(--amber);color:var(--ink2)} .pop h5{color:var(--ink)}
+.pop .eg{background:rgba(184,224,107,.08);border-color:rgba(184,224,107,.35);color:var(--ink)} .pop .eg b{color:#b8e06b}
+.pop a.go{background:var(--amber);color:#0f2e33}
+.sw{background:var(--panel);color:var(--ink)}
+.sw-o a{border-color:var(--line);color:var(--ink)}
+.sw-l{background:var(--bg2);color:var(--ink);border-color:var(--line)}
+.sw-o a:hover,.sw-o a:focus-visible{border-color:var(--amber)}
+.sw-o a:hover .sw-l{background:var(--amber);color:#0f2e33}
+/* light variant */
+[data-theme=light]{--bg:#eef4f2;--bg2:#e0ebe8;--panel:#ffffff;--line:#c3d5d1;--ink:#0f2e33;--ink2:#2f5257;--ink3:#5d7c80}
+[data-theme=light] .top,[data-theme=light] body.lesson .top{background:rgba(224,235,232,.95)}
+[data-theme=light] .player,[data-theme=light] body.lesson .player{background:rgba(255,255,255,.97)}
+[data-theme=light] a{color:#0f6b66}
+[data-theme=light] .chap b{color:#0f2e33}
+[data-theme=light] .chap h2,[data-theme=light] body.lesson .chap h2{color:color-mix(in srgb,var(--acc) 45%,#0f2e33)}
+[data-theme=light] .box.eg .bt{color:#4f7a12} [data-theme=light] .box.exam .bt{color:#9a5a00} [data-theme=light] .box.note .bt{color:#3d4bb0}
+[data-theme=light] .tbl th{color:#0f2e33}
+@media (max-width:900px){.cover{margin:-20px -16px 26px;padding:40px 18px 32px}.cover .bn{font-size:170px;top:-40px}.cover .cv-dd{display:none}.field{height:auto}.dd svg{width:64px;height:64px}}
