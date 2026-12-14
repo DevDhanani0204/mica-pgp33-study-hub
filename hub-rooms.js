@@ -1,0 +1,125 @@
+/* Study Hub landing: five rooms, one per subject, each painted in its own subject's world,
+   plus a concept finder: type any concept and land on it in the right subject. */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const BASE = (window.__BASE_PATH__ || (location.pathname.match(/^\/mica-pgp33-study-hub/) ? '/mica-pgp33-study-hub' : '')).replace(/\/$/, '');
+
+  const SIGN = {
+    oscm: '<path d="M38 22 A16 16 0 1 0 38 40"/><path d="M30 16 l9 6 l-5 9"/>',
+    hbcv: '<text x="14" y="44" font-size="34" font-weight="700" fill="currentColor" stroke="none" font-family="Instrument Sans,Inter,sans-serif">₹</text><path d="M36 40 L50 24 M42 24 h8 v8"/>',
+    semiotics: '<text x="32" y="50" text-anchor="middle" font-size="54" fill="currentColor" stroke="none" font-family="Instrument Serif,Georgia,serif">“”</text>',
+    cbmd: '<path d="M18 26 h28 l-3 24 h-22z"/><path d="M25 26 q0 -12 7 -12 q7 0 7 12"/>',
+    scsd: '<path d="M14 48 h36"/><path d="M20 48 v-12 M32 48 v-24 M44 48 v-17"/>'
+  };
+  const ROOM = {
+    oscm: { bg: '#12355B', ink: '#EAF2FF', acc: '#FFD23F', world: 'Factory blueprint', line: 'Follow the flow from supplier to shelf. Find the bottleneck, size the lot, cut the bullwhip.' },
+    hbcv: { bg: '#EEF1E8', ink: '#1F4D3A', acc: '#5B4B8A', world: 'Banknote', line: 'Profit is not value. A business is worth more only when returns beat the cost of capital.' },
+    semiotics: { bg: '#140E0D', ink: '#EDE6DF', acc: '#C8322A', world: 'Darkroom', line: 'Nothing means only what it shows. Decode signs, codes and the myths they make feel natural.' },
+    cbmd: { bg: '#0f2e33', ink: '#eaf2ef', acc: '#f2a541', world: 'Deep teal studio', line: 'Why people buy what they buy, from first impressions to the decision journey.' },
+    scsd: { bg: '#2B2B2E', ink: '#E7E5E1', acc: '#9AA0A6', world: 'Being set up', line: 'This room is still being furnished. The syllabus shell is ready to look around.' }
+  };
+  const ORDER = ['oscm', 'hbcv', 'semiotics', 'cbmd', 'scsd'];
+
+  function motif(id) {
+    if (id === 'oscm') return `<svg class="mo" viewBox="0 0 320 200" aria-hidden="true"><defs><pattern id="bpg" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#EAF2FF" stroke-opacity=".12"/></pattern></defs><rect width="320" height="200" fill="url(#bpg)"/>
+      <g fill="none" stroke="#EAF2FF" stroke-width="1.6"><rect x="14" y="80" width="54" height="40"/><rect x="96" y="80" width="54" height="40"/><rect x="178" y="80" width="54" height="40" stroke="#FFD23F" class="bn"/><rect x="260" y="80" width="46" height="40"/>
+      <path d="M68 100h28M150 100h28M232 100h28" marker-end="url(#ar)"/><path d="M14 140h292" stroke-dasharray="3 4" stroke-opacity=".6"/><path d="M14 136v8M306 136v8" stroke-opacity=".6"/></g>
+      <g font-family="ui-monospace,monospace" font-size="9" fill="#EAF2FF"><text x="22" y="104">RAW</text><text x="104" y="104">CUT</text><text x="186" y="104" fill="#FFD23F">ASSY ⚠</text><text x="266" y="104">SHIP</text><text x="120" y="152" fill-opacity=".7">LEAD TIME 14 D</text></g>
+      <circle r="4" fill="#FFD23F" class="dot"><animateMotion dur="5s" repeatCount="indefinite" path="M40 100 H285"/></circle></svg>`;
+    if (id === 'hbcv') { let r = ''; for (let i = 0; i < 18; i++) r += `<ellipse cx="160" cy="100" rx="70" ry="26" transform="rotate(${i * 10} 160 100)"/>`; return `<svg class="mo" viewBox="0 0 320 200" aria-hidden="true"><rect x="10" y="20" width="300" height="160" rx="10" fill="none" stroke="#1F4D3A" stroke-width="2"/><rect x="18" y="28" width="284" height="144" rx="6" fill="none" stroke="#5B4B8A" stroke-opacity=".5"/><g fill="none" stroke="#1F4D3A" stroke-opacity=".45" stroke-width=".8">${r}</g><circle cx="160" cy="100" r="22" fill="#EEF1E8" stroke="#5B4B8A"/><text x="160" y="107" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#1F4D3A">₹</text><text x="290" y="58" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#5B4B8A">40</text><text x="30" y="160" font-family="ui-monospace,monospace" font-size="9" fill="#1F4D3A">ROIC 12% · WACC 10% · SPREAD +2</text></svg>`; }
+    if (id === 'semiotics') return `<svg class="mo" viewBox="0 0 320 200" aria-hidden="true"><g fill="#3a2b2b"><rect x="20" y="70" width="70" height="130"/><rect x="110" y="100" width="90" height="100"/><rect x="220" y="60" width="80" height="140"/></g><rect x="236" y="78" width="48" height="30" fill="#EDE6DF" opacity=".3"/><circle cx="58" cy="44" r="8" fill="#ff3b30" opacity=".5"/><circle cx="150" cy="96" r="56" fill="#C8322A" fill-opacity=".14" stroke="#C8322A" stroke-width="3"/><path d="M190 136 l26 26" stroke="#C8322A" stroke-width="8" stroke-linecap="round"/><text x="150" y="92" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="22" fill="#F2C46B">Love</text><text x="150" y="110" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#EDE6DF">a red flower</text></svg>`;
+    if (id === 'cbmd') return `<svg class="mo" viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M50 120 h40 l-4 34 h-32z M60 120 q0 -16 10 -16 q10 0 10 16" stroke="#f2a541"/><circle cx="160" cy="80" r="26" stroke="#7fd1c7"/><path d="M148 76 q12 -10 24 0 M150 90 q10 8 20 0" stroke="#7fd1c7"/><path d="M230 60 l14 30 l-30 0z M244 110 a16 16 0 1 0 1 0" stroke="#c9a7ff"/><path d="M90 60 q30 -30 60 0" stroke="#e76f51" stroke-dasharray="4 5"/></g><rect x="110" y="140" width="150" height="34" rx="8" fill="#143a40" stroke="#24525a"/><text x="122" y="162" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#eaf2ef">Why did I buy that? ▍</text></svg>`;
+    return `<svg class="mo" viewBox="0 0 320 200" aria-hidden="true"><defs><pattern id="sch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="#9AA0A6" stroke-opacity=".25"/></pattern></defs><rect x="20" y="30" width="280" height="140" fill="url(#sch)" stroke="#9AA0A6" stroke-opacity=".5" stroke-dasharray="5 5"/><g fill="#9AA0A6" fill-opacity=".55"><rect x="80" y="110" width="30" height="40"/><rect x="130" y="80" width="30" height="70"/><rect x="180" y="96" width="30" height="54"/></g></svg>`;
+  }
+
+  /* ---------- concept finder ---------- */
+  let CONCEPTS = null;
+  async function concepts() {
+    if (CONCEPTS) return CONCEPTS;
+    try { const r = await fetch(`${BASE}/content/concepts.json`); CONCEPTS = await r.json(); } catch (e) { CONCEPTS = []; }
+    return CONCEPTS;
+  }
+  const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function score(q, item) {
+    const n = item._n || (item._n = norm(item.n)); if (!q) return 0;
+    if (n === q) return 100; if (n.startsWith(q)) return 80 - n.length * 0.05;
+    const i = n.indexOf(q); if (i >= 0) return 60 - i * 0.3;
+    const qw = q.split(' '); let hit = 0; for (const w of qw) if (w.length > 1 && n.includes(w)) hit++;
+    if (hit) return 30 * hit / qw.length;
+    let j = 0; for (const ch of n) if (ch === q[j]) j++; return j === q.length ? 12 - n.length * 0.05 : 0;
+  }
+  function go(item) {
+    if (item.u.startsWith('#')) { location.hash = item.u; if (window.__hubNavigate) window.__hubNavigate(item.u); }
+    else location.href = `${BASE}/${item.u}`;
+  }
+  function finderHTML(id) {
+    return `<div class="cf" id="${id}"><label class="cf-l" for="${id}-in">Name a concept and I’ll take you to it</label><div class="cf-box"><input id="${id}-in" type="text" autocomplete="off" spellcheck="false" placeholder="bullwhip, punctum, ROIC, heuristics…" role="combobox" aria-expanded="false" aria-controls="${id}-res" aria-autocomplete="list"><span class="cf-k" aria-hidden="true">↵</span></div><ul class="cf-res" id="${id}-res" role="listbox" hidden></ul><p class="cf-msg" aria-live="polite"></p></div>`;
+  }
+  function wireFinder(box, meta) {
+    const inp = $('input', box), res = $('.cf-res', box), msg = $('.cf-msg', box); let list = [], sel = 0;
+    const name = id => (meta.courses.find(c => c.id === id) || {}).shortTitle || id.toUpperCase();
+    const draw = () => {
+      res.hidden = !list.length; inp.setAttribute('aria-expanded', String(!!list.length));
+      res.innerHTML = list.map((x, i) => { const R = ROOM[x.s] || ROOM.scsd; return `<li role="option" id="${box.id}-o${i}" aria-selected="${i === sel}" data-i="${i}" style="--rb:${R.bg};--ri:${R.ink};--ra:${R.acc}"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${SIGN[x.s] || ''}</g></svg><span><b>${esc(x.n)}</b><small>${esc(x.h)}</small></span><em>${esc(name(x.s))}</em></li>`; }).join('');
+      if (list.length) inp.setAttribute('aria-activedescendant', `${box.id}-o${sel}`);
+      $$('li', res).forEach(li => { li.onmousedown = e => { e.preventDefault(); go(list[+li.dataset.i]); }; });
+    };
+    inp.addEventListener('input', async () => {
+      const C = await concepts(), q = norm(inp.value);
+      let sc = q.length < 2 ? [] : C.map(x => [score(q, x), x]).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]);
+      if (sc.length && sc[0][0] >= 30) sc = sc.filter(a => a[0] >= 30);
+      list = sc.slice(0, 7).map(a => a[1]);
+      sel = 0; draw(); msg.textContent = q.length >= 2 && !list.length ? 'No concept by that name yet. Try a shorter word, or a related idea.' : '';
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' && list.length) { e.preventDefault(); sel = (sel + 1) % list.length; draw(); }
+      else if (e.key === 'ArrowUp' && list.length) { e.preventDefault(); sel = (sel - 1 + list.length) % list.length; draw(); }
+      else if (e.key === 'Enter' && list[sel]) { e.preventDefault(); go(list[sel]); }
+      else if (e.key === 'Escape') { list = []; draw(); }
+    });
+    inp.addEventListener('blur', () => setTimeout(() => { res.hidden = true; }, 120));
+    inp.addEventListener('focus', () => { if (list.length) res.hidden = false; });
+    concepts();
+  }
+  function openFinder(meta) {
+    if ($('.cf-modal')) return;
+    const m = document.createElement('div'); m.className = 'cf-modal';
+    m.innerHTML = `<div class="cf-card" role="dialog" aria-modal="true" aria-label="Switch subject by concept"><button class="cf-x" type="button" aria-label="Close">×</button><h2>Where to?</h2><p>Type any concept from any subject. You’ll land right on it.</p>${finderHTML('cfm')}</div>`;
+    document.body.appendChild(m);
+    const close = () => { m.remove(); document.removeEventListener('keydown', k); }; const k = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', k); $('.cf-x', m).onclick = close; m.onclick = e => { if (e.target === m) close(); };
+    wireFinder($('#cfm', m), meta); $('#cfm-in', m).focus();
+  }
+
+  /* ---------- the rooms ---------- */
+  function render(root, meta, api) {
+    const C = id => meta.courses.find(c => c.id === id) || { id, code: id.toUpperCase(), title: id, stats: {} };
+    const ids = ORDER.filter(id => meta.courses.some(c => c.id === id));
+    let light = false; try { light = localStorage.getItem('hub-mode') === 'light'; } catch (_) { }
+    document.body.classList.toggle('hub-light', light);
+    root.innerHTML = `<div class="hr${light ? ' light' : ''}">
+      <header class="hr-top"><a class="hr-brand" href="#hub"><span></span>PGP33 Study Hub</a><span class="hr-sp"></span>
+        <button type="button" class="hr-btn hr-sw" data-hr-switch><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Switch subject</button>
+        <button type="button" class="hr-btn" data-hr-search>Search everything <kbd>/</kbd></button>
+        <button type="button" class="hr-btn hr-mode" data-hr-mode aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
+      <section class="hr-intro"><h1>Five subjects. Five rooms.</h1><p>MICA PGP33, Term II. Every subject has its own room, built around how that subject thinks. Walk into one, or just name what you’re stuck on.</p>${finderHTML('cfh')}</section>
+      <section class="rooms" aria-label="Subjects">${ids.map((id, i) => { const c = C(id), R = ROOM[id]; const ready = c.status === 'ready';
+        return `<a class="room${id === 'semiotics' ? ' open' : ''}" href="${c.guideUrl ? BASE + c.guideUrl : '#' + id}" data-room="${id}" style="--rb:${R.bg};--ri:${R.ink};--ra:${R.acc}" aria-label="${esc(c.code)}: ${esc(c.title)}">
+          <span class="rm-sign"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${SIGN[id]}</g></svg></span>
+          <span class="rm-code">${esc(c.shortTitle || c.code)}</span>
+          <span class="rm-body"><small>${esc(R.world)}${ready ? '' : ' · preview'}</small><b>${esc(c.title.split(':').pop().trim())}</b><span class="rm-line">${esc(R.line)}</span>${motif(id)}<span class="rm-go">${ready ? 'Enter the room' : 'Look around'}</span></span></a>`; }).join('')}</section>
+      <footer class="hr-foot">Built for the PGP33 Term II end-semester exams. Each room has its own light and dark mode.</footer></div>`;
+    const rooms = $$('.room', root);
+    rooms.forEach(r => {
+      const open = () => rooms.forEach(x => x.classList.toggle('open', x === r));
+      r.addEventListener('mouseenter', open); r.addEventListener('focus', open);
+      r.addEventListener('click', e => { if (matchMedia('(max-width: 760px)').matches && !r.classList.contains('open')) { e.preventDefault(); open(); return; } if (!r.getAttribute('href').startsWith('#')) return; e.preventDefault(); api.enter(r.dataset.room); });
+    });
+    wireFinder($('#cfh', root), meta);
+    $('[data-hr-switch]', root).onclick = () => openFinder(meta);
+    $('[data-hr-search]', root).onclick = api.search;
+    $('[data-hr-mode]', root).onclick = () => { const hr = $('.hr', root), l = !hr.classList.contains('light'); hr.classList.toggle('light', l); document.body.classList.toggle('hub-light', l); try { localStorage.setItem('hub-mode', l ? 'light' : 'dark'); } catch (_) { } };
+  }
+  window.HubRooms = { render, openFinder, wireFinder, finderHTML };
+})();
