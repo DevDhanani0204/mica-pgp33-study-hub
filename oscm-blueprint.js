@@ -50,57 +50,51 @@
     if (on && !$('#bp-tools')) {
       const acts = $('.topbar-actions'); if (!acts) return;
       const d = document.createElement('div'); d.id = 'bp-tools'; d.className = 'bp-tools';
-      d.innerHTML = `<button type="button" class="bp-btn" id="bp-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h11V7H3z M14 11h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg><span>Switch subject</span></button><div class="bp-seg" id="bp-mode" role="group" aria-label="Theme"><span class="bp-seg-l">Theme</span><button type="button" data-m="" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 9h18 M9 3v18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Blueprint</button><button type="button" data-m="print" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Print</button></div><a class="bp-all" href="#hub">All subjects</a>`;
+      d.innerHTML = `<button type="button" class="bp-btn" id="bp-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h10M3 12h16M3 18h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Switch subject</span></button><div class="bp-seg" id="bp-mode" role="group" aria-label="Theme"><span class="bp-seg-l">Theme</span><button type="button" data-m="" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 9h18 M9 3v18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Blueprint</button><button type="button" data-m="print" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Print</button></div><a class="bp-all" href="#hub">All subjects</a>`;
       acts.appendChild(d);
       $('#bp-route').onclick = route; document.querySelectorAll('#bp-mode button').forEach(x => x.onclick = () => mode(x.dataset.m));
     }
     if (on) mode();
   }
 
-  /* ---------- Route the shipment ---------- */
-  const SIGN = {
-    oscm: '<path d="M30 16 A13 13 0 1 0 30 30"/><path d="M24 11 l7 5 l-4 7"/>',
-    hbcv: '<text x="4" y="36" font-size="32" font-weight="700" fill="currentColor" stroke="none" font-family="IBM Plex Sans,sans-serif">₹</text><path d="M26 32 L40 17 M33 17 h7 v7"/>',
-    semiotics: '<text x="23" y="56" text-anchor="middle" font-size="66" fill="currentColor" stroke="none" font-family="Georgia,serif">“”</text>',
-    cbmd: '<path d="M12 18 h22 l-3 19 h-16z"/><path d="M18 18 q0 -9 5 -9 q5 0 5 9"/>',
-    scsd: '<path d="M10 36 h26"/><path d="M15 36 v-9 M23 36 v-18 M31 36 v-13"/>'
-  };
-  const DEP = [
-    { id: 'oscm', x: 150, y: 250, here: true },
-    { id: 'hbcv', x: 470, y: 90, go: '/hbcv/', path: 'M150 250 C 260 250, 300 90, 470 90' },
-    { id: 'semiotics', x: 690, y: 230, go: '/semiotics/', path: 'M150 250 C 330 330, 520 230, 690 230' },
-    { id: 'cbmd', x: 520, y: 370, go: '/cbmd/', path: 'M150 250 C 260 380, 380 370, 520 370' },
-    { id: 'scsd', x: 760, y: 70, go: '#scsd', path: 'M150 250 C 400 180, 560 70, 760 70' }
+  /* ---------- Schedule the next job: subject switcher (no signs, no names) ---------- */
+  const JOBS = [
+    { id: 'J1', go: '/cbmd/', t: 'Audit why shoppers picked one brand over another', h: 3 },
+    { id: 'J2', go: '/semiotics/', t: 'Decode the meanings on a billboard and a label', h: 2 },
+    { id: 'J3', go: '/hbcv/', t: 'Value a business: do its returns beat the cost of capital?', h: 4 },
+    { id: 'J4', go: '#scsd', t: 'Turn a findings deck into a story the board acts on', h: 1.5 }
   ];
   function route() {
     if ($('.rt-wrap')) return;
     const w = document.createElement('div'); w.className = 'rt-wrap';
-    w.innerHTML = `<div class="rt-card" role="dialog" aria-modal="true" aria-label="Switch subject: route the shipment"><button class="rt-x" type="button" aria-label="Close">×</button>
-      <h2>Route the shipment</h2><p>Your truck is loaded at this depot. Pick where it should deliver next.</p>
-      <svg class="rt-map" viewBox="0 0 860 440"><defs><pattern id="rtg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="gl"/></pattern></defs><rect width="860" height="440" fill="url(#rtg)"/>
-        ${DEP.filter(d => d.path).map(d => `<path class="rd" data-rd="${d.id}" d="${d.path}"/>`).join('')}
-        ${DEP.map(d => `<g class="dp${d.here ? ' here' : ''}" data-dp="${d.id}" ${d.here ? '' : 'tabindex="0" role="button"'} aria-label="${d.here ? 'You are here' : 'Deliver to this depot'}" transform="translate(${d.x - 30},${d.y - 30})"><rect width="60" height="60" rx="8"/><g class="sg" transform="translate(7,7)">${SIGN[d.id]}</g>${d.here ? '<text x="30" y="80" text-anchor="middle">you are here</text>' : ''}</g>`).join('')}
-        <g class="truck" transform="translate(150,300)"><g transform="translate(-16,-10)"><rect width="22" height="16" rx="2"/><path d="M22 5h7l4 5v6h-11z"/><circle cx="7" cy="18" r="3"/><circle cx="26" cy="18" r="3"/></g></g></svg>
-      <small>Signs only. Hover a depot to see the road; click to dispatch.</small></div>`;
+    const max = Math.max(...JOBS.map(j => j.h));
+    w.innerHTML = `<div class="rt-card jb" role="dialog" aria-modal="true" aria-label="Switch subject: schedule the next job" tabindex="-1"><button class="rt-x" type="button" aria-label="Close">×</button>
+      <h2>Schedule the next job</h2><p>The line is idle. Four jobs are waiting in the queue. Drag one into the machine, or press Run, and the plant switches to it.</p>
+      <div class="jb-now" aria-live="polite"><span class="jb-l">Machine M1</span><div class="jb-slot">Idle · drop a job here</div></div>
+      <ol class="jb-q">${JOBS.map((j, i) => `<li class="jb-row" draggable="true" data-i="${i}"><span class="jb-id">${j.id}</span><span class="jb-t">${esc(j.t)}</span><span class="jb-bar"><i style="width:${j.h / max * 100}%"></i></span><span class="jb-h">${j.h} h</span><button type="button" class="jb-run">Run</button></li>`).join('')}</ol>
+      <small>Hint from topic 4.2: shortest processing time first keeps the queue moving. Here, any order is fine.</small></div>`;
     document.body.appendChild(w);
     const close = () => { w.remove(); document.removeEventListener('keydown', k); }; const k = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', k); $('.rt-x', w).onclick = close; w.onclick = e => { if (e.target === w) close(); };
-    const truck = $('.truck', w); let busy = false;
-    DEP.filter(d => !d.here).forEach(d => {
-      const g = w.querySelector(`[data-dp="${d.id}"]`), rd = w.querySelector(`[data-rd="${d.id}"]`);
-      const hi = on => rd.classList.toggle('on', on);
-      g.addEventListener('mouseenter', () => hi(true)); g.addEventListener('mouseleave', () => hi(false)); g.addEventListener('focus', () => { if (g.matches(':focus-visible')) hi(true); }); g.addEventListener('blur', () => hi(false));
-      const dispatch = () => {
-        if (busy) return; busy = true; hi(true);
-        const dest = d.go.startsWith('#') ? () => { close(); location.hash = d.go; } : () => { location.href = BASE + d.go; };
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return dest();
-        const L = rd.getTotalLength(), t0 = performance.now(), D = 1100;
-        const step = now => { const p = Math.min(1, (now - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; const a = rd.getPointAtLength(e * L), b = rd.getPointAtLength(Math.min(L, e * L + 1)); const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; truck.setAttribute('transform', `translate(${a.x},${a.y}) rotate(${ang})`); if (p < 1) requestAnimationFrame(step); else setTimeout(dest, 150); };
-        requestAnimationFrame(step);
-      };
-      g.addEventListener('click', dispatch); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dispatch(); } });
+    const slot = $('.jb-slot', w); let busy = false;
+    const run = i => {
+      if (busy) return; busy = true; const j = JOBS[i], row = w.querySelector(`.jb-row[data-i="${i}"]`);
+      const dest = j.go.startsWith('#') ? () => { close(); location.hash = j.go; } : () => { location.href = BASE + j.go; };
+      row.classList.add('gone');
+      slot.innerHTML = `<b>${j.id}</b> <span>${esc(j.t)}</span><span class="jb-prog"><i></i></span><em>Running</em>`; slot.classList.add('on');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return dest();
+      requestAnimationFrame(() => requestAnimationFrame(() => $('.jb-prog i', slot).style.width = '100%'));
+      setTimeout(() => { $('em', slot).textContent = 'Done'; }, 1150); setTimeout(dest, 1400);
+    };
+    w.querySelectorAll('.jb-row').forEach(r => {
+      r.querySelector('.jb-run').onclick = () => run(+r.dataset.i);
+      r.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', r.dataset.i); r.classList.add('drag'); });
+      r.addEventListener('dragend', () => r.classList.remove('drag'));
     });
-    $('.rt-card', w).setAttribute('tabindex', '-1'); $('.rt-card', w).focus({ preventScroll: true });
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+    slot.addEventListener('drop', e => { e.preventDefault(); slot.classList.remove('over'); const i = e.dataTransfer.getData('text/plain'); if (i !== '') run(+i); });
+    $('.rt-card', w).focus({ preventScroll: true });
   }
   window.OSCMBlueprint = { hero, wireHero, apply, route };
 })();
