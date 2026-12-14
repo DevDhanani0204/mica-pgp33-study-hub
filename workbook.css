@@ -1,0 +1,52 @@
+/* Shared workbook template. Uses whichever palette the page defines (hub tokens or HBCV tokens). */
+.wb{
+  --wb-ink: var(--ink, var(--ink-primary, #17201c));
+  --wb-ink2: var(--ink2, var(--ink-secondary, #3d4a44));
+  --wb-mute: var(--ink3, var(--ink-muted, #66746d));
+  --wb-paper: var(--sheet, var(--bg-surface-elevated, #fff));
+  --wb-rule: var(--rule, var(--border-hairline, #d3dbd5));
+  --wb-line: color-mix(in srgb, var(--wb-rule) 55%, transparent);
+  --wb-good: var(--green, var(--chart-emerald, #0b7a55));
+  --wb-good-soft: var(--green-soft, var(--feedback-success-bg, #e1f1e9));
+  --wb-good-ink: var(--green-ink, var(--feedback-success-ink, #075c40));
+  --wb-hi: var(--brass-soft, var(--feedback-retry-bg, #fff4d6));
+  --wb-hi-ink: var(--brass-ink, var(--feedback-retry-ink, #6f520b));
+  --wb-blue: var(--blue, var(--accent-primary, #2756a6));
+  --wb-blue-soft: var(--blue-soft, var(--accent-soft, #e4ecf8));
+  font-size: 17px; line-height: 1.75; color: var(--wb-ink); margin: 12px 0;
+}
+.wb p{margin:0 0 8px;max-width:78ch}
+.wb mark{background:var(--wb-hi);color:var(--wb-hi-ink);padding:1px 4px;border-radius:4px;font-weight:600}
+.wb b{font-weight:700}
+.wb-tag{font-weight:800;font-size:13px;letter-spacing:.01em;color:var(--wb-mute);margin-bottom:6px}
+.wb-story{background:var(--wb-paper);border:1px solid var(--wb-rule);border-radius:14px;padding:14px 18px 8px;
+  background-image:repeating-linear-gradient(transparent 0 29px,var(--wb-line) 29px 30px);background-position:0 6px}
+.wb-find{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 16px;border-radius:14px;background:var(--wb-blue-soft);border:1px solid color-mix(in srgb,var(--wb-blue) 30%,transparent)}
+.wb-find p{margin:0}
+.wb-ico{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--wb-blue);color:#fff}
+.wb-given{margin:12px 0;border:1px solid var(--wb-rule);border-radius:14px;overflow:hidden;background:var(--wb-paper)}
+.wb-given .wb-tag{padding:10px 14px 0}
+.wb-given table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.wb-given th,.wb-given td{text-align:left;padding:8px 14px;border-top:1px solid var(--wb-rule);vertical-align:top}
+.wb-given th{font-size:13px;color:var(--wb-mute);font-weight:700}
+.wb-given .wb-val{font-weight:800;white-space:nowrap;color:var(--wb-ink)}
+.wb-solution{display:grid;gap:12px}
+.wb-step{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 16px;border:1px solid var(--wb-rule);border-radius:14px;background:var(--wb-paper);
+  background-image:repeating-linear-gradient(transparent 0 29px,var(--wb-line) 29px 30px);background-position:0 44px;position:relative}
+.wb-step::before{content:"";position:absolute;left:60px;top:0;bottom:0;width:1px;background:color-mix(in srgb,#d9534f 35%,transparent)}
+.wb-num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;background:var(--wb-ink);color:var(--wb-paper)}
+.wb-body{padding-left:10px}
+.wb-body h5{margin:4px 0 6px;font-size:17px;font-weight:800;line-height:1.35}
+.wb-calc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;padding:10px 14px;border-radius:10px;background:var(--wb-hi);border:1px dashed color-mix(in srgb,var(--wb-hi-ink) 40%,transparent)}
+.wb-calc-l{font-size:12.5px;font-weight:800;color:var(--wb-hi-ink)}
+.wb-calc code{font-family:var(--f-mono, var(--font-mono, ui-monospace, Menlo, monospace));font-size:16.5px;font-weight:700;background:none;border:0;padding:0;color:var(--wb-ink);white-space:pre-wrap}
+.wb-from{list-style:none;margin:6px 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.wb-from li{font-size:14px;line-height:1.4;padding:5px 10px;border-radius:999px;background:var(--wb-blue-soft);color:var(--wb-ink2)}
+.wb-from li b{color:var(--wb-blue);margin-right:2px}
+.wb-so{font-weight:600;color:var(--wb-good-ink)}
+.wb-answer{padding:14px 18px;border-radius:14px;background:var(--wb-good-soft);border:1.5px solid color-mix(in srgb,var(--wb-good) 45%,transparent)}
+.wb-answer .wb-tag{color:var(--wb-good-ink)}
+.wb-answer p{margin:0;font-size:17.5px;font-weight:600;color:var(--wb-good-ink)}
+.wb-check{padding:12px 16px;border-radius:14px;border:1px dashed var(--wb-rule)}
+.wb-check p{margin:0;color:var(--wb-ink2)}
+@media (max-width:620px){.wb{font-size:16px}.wb-step{grid-template-columns:32px 1fr;padding:12px}.wb-num{width:30px;height:30px;font-size:14px}.wb-step::before{left:48px}.wb-given th:nth-child(3),.wb-given td:nth-child(3){display:none}}
