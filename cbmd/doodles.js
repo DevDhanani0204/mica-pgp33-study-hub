@@ -1,0 +1,27 @@
+/* Hand-drawn doodles for the CBMD landing page. Each opens a card that types a line and pops in related ideas. */
+window.CBMD_DOODLES = [
+ {k:'eye', ch:'c03', c:'#2eb5b0', x:8, y:18, r:-6, t:'Perception', line:"We don't see the world as it is. We see it as we expect it to be.", chips:['Absolute threshold','JND','Figure and ground','Schema'],
+  svg:'<path d="M6 32c8-12 18-18 26-18s18 6 26 18c-8 12-18 18-26 18S14 44 6 32z"/><circle cx="32" cy="32" r="9"/><circle cx="35" cy="29" r="2.5" class="f"/>'},
+ {k:'heart', ch:'c02', c:'#ff6f61', x:30, y:8, r:5, t:'Emotion', line:'Every decision has a feeling inside it, even the ones that look rational.', chips:['Plutchik’s wheel','Arousal','Hidden motives'],
+  svg:'<path d="M32 54C12 40 6 30 9 20c3-9 15-11 23-2 8-9 20-7 23 2 3 10-3 20-23 34z"/><path d="M18 22c2-4 6-5 9-3" />'},
+ {k:'ladder', ch:'c02', c:'#ff6f61', x:52, y:20, r:-3, t:'Motivation', line:'A need is simply the gap between where you are and where you want to be.', chips:['Need gap','Maslow','Murray','Push and pull'],
+  svg:'<path d="M32 6L56 56H8z"/><path d="M20 32h24M14 44h36M26 20h12"/>'},
+ {k:'bell', ch:'c04', c:'#2eb5b0', x:74, y:9, r:8, t:'Learning', line:'Ring the bell often enough, and the brand alone brings the smile.', chips:['Classical conditioning','Rewards','Watching others'],
+  svg:'<path d="M14 46c4-4 4-10 4-18a14 14 0 0 1 28 0c0 8 0 14 4 18z"/><path d="M27 50a5 5 0 0 0 10 0M32 10V6M52 18l4-3M12 18l-4-3"/>'},
+ {k:'bulb', ch:'c05', c:'#2eb5b0', x:88, y:30, r:-8, t:'Memory', line:"A brand doesn't live on the shelf. It lives in a web of memories.", chips:['Recall','Recognition','Retrieval cues'],
+  svg:'<path d="M22 40c-6-5-9-11-8-18a18 18 0 0 1 36 0c1 7-2 13-8 18v6H22z"/><path d="M24 52h16M27 58h10M27 30l5 6 5-6"/>'},
+ {k:'scale', ch:'c06', c:'#8e7cf0', x:12, y:52, r:4, t:'Attitude', line:"Liking a brand isn't the same as buying it. Something else has to tip the scale.", chips:['Think, feel, do','What others think','Can I actually buy it?'],
+  svg:'<path d="M32 10v44M18 54h28M10 20h44"/><path d="M10 20l-6 14h12zM54 20l-6 14h12z"/><circle cx="32" cy="10" r="3" class="f"/>'},
+ {k:'mask', ch:'c07', c:'#8e7cf0', x:34, y:44, r:-5, t:'Personality and self', line:'We buy brands that look like the person we hope to become.', chips:['Brand personality','Ideal self','Archetypes'],
+  svg:'<path d="M8 18c16-6 32-6 48 0 0 18-8 32-24 36C16 50 8 36 8 18z"/><path d="M18 28c3-2 7-2 10 0M36 28c3-2 7-2 10 0M24 42c5 3 11 3 16 0"/>'},
+ {k:'people', ch:'c08', c:'#9b2c4a', x:58, y:52, r:6, t:'Groups and family', line:'Most choices are made with an invisible audience watching.', chips:['Reference groups','Opinion leaders','Who decides at home?'],
+  svg:'<circle cx="20" cy="20" r="7"/><circle cx="44" cy="20" r="7"/><circle cx="32" cy="30" r="6"/><path d="M8 52c0-10 6-16 12-16s9 3 10 6M56 52c0-10-6-16-12-16s-9 3-10 6M22 56c0-8 4-14 10-14s10 6 10 14"/>'},
+ {k:'stairs', ch:'c09', c:'#9b2c4a', x:80, y:62, r:-4, t:'Social class', line:"Class isn't only what you have. It's how you live, speak and choose.", chips:['NCCS and ISEC','Moving up','Status symbols'],
+  svg:'<path d="M6 56h14V44h12V32h12V20h14"/><path d="M48 8l4 6 7 1-5 5 1 7-7-3-6 3 1-7-5-5 7-1z"/>'},
+ {k:'cup', ch:'c10', c:'#f4b32e', x:22, y:78, r:7, t:'Culture', line:'Culture quietly decides what feels normal: what we eat, gift and celebrate.', chips:['Hofstede','Indian values','Festivals'],
+  svg:'<path d="M10 26h36v10a18 18 0 0 1-36 0z"/><path d="M46 30h4a6 6 0 0 1 0 12h-6M8 58h44"/><path d="M22 18c-2-4 2-6 0-10M32 18c-2-4 2-6 0-10"/>'},
+ {k:'bag', ch:'c11', c:'#5dbb63', x:46, y:80, r:-6, t:'Decision journey', line:'Every purchase is a journey, and very few journeys are straight lines.', chips:['Shortlist','Value minus risk','Second thoughts'],
+  svg:'<path d="M12 22h40l-4 34H16z"/><path d="M24 26v-8a8 8 0 0 1 16 0v8"/><path d="M26 40l5 5 9-10"/>'},
+ {k:'phone', ch:'c01', c:'#2eb5b0', x:70, y:84, r:5, t:'Consumers and algorithms', line:'Today the algorithm often learns your taste before you put it into words.', chips:['Plural consumer','Access over ownership','AI and the self'],
+  svg:'<rect x="18" y="6" width="28" height="52" rx="5"/><path d="M28 52h8"/><path d="M24 20h16M24 28h10M24 36h14" />'}
+];
