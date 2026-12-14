@@ -1,0 +1,23 @@
+{"id":"s02","title":"Combination, connotation and myth",
+"lede":"Signs rarely work alone. They are combined into sequences and chosen from alternatives, they carry meanings beyond the literal, and when those meanings are repeated enough, they start to feel like common sense. This exhibit covers syntagm and paradigm, denotation and connotation, and Roland Barthes' idea of myth.",
+"map":{"t":"How signs build meaning","c":[
+ {"t":"Syntagm and paradigm","go":"syntagmatic-and-paradigmatic-relations","c":["what is placed together","what could have been chosen"]},
+ {"t":"Denotation","go":"denotation-and-connotation","c":["literal meaning","what is shown"]},
+ {"t":"Connotation","go":"denotation-and-connotation","c":["cultural associations","shaped by codes"]},
+ {"t":"Myth","go":"barthes-myth-and-the-naturalised","c":["meaning made to feel natural","not a lie","whose worldview?"]}]},
+"blocks":[
+{"h":"Syntagmatic and paradigmatic relations","id":"syntagmatic-and-paradigmatic-relations"},
+{"p":"Signs work along two dimensions at once. The **syntagmatic** dimension is about **combination**: how signs are arranged together in a sequence or a layout. 'The cat sat on the mat' is a syntagm because the words combine in a particular order. In an ad, the product, the model, the background and the tagline together form one composition."},
+{"p":"The **paradigmatic** dimension is about **selection**: the set of alternatives from which one sign was chosen. 'Cat' could have been 'dog', 'child' or 'bird'. In an ad, the brand chose a celebrity rather than an ordinary person, a sunset rather than a city street."},
+{"note":"Syntagmatic is what is placed together. Paradigmatic is what could have been chosen instead."},
+{"p":"Paradigmatic thinking is powerful in exams because it makes you ask why this sign was chosen. A luxury watch shown on a cricketer, a chief executive or a mountaineer creates three different meanings, even though the watch is the same. Swapping one element, which is called a **commutation test**, reveals what that element contributes."},
+{"h":"Denotation and connotation","id":"denotation-and-connotation"},
+{"p":"**Denotation** is the relatively direct, literal meaning of a sign: what is visibly or explicitly there. **Connotation** is the extra layer of cultural, emotional or ideological associations that the sign carries."},
+{"table":{"head":["Level","Question to ask","A red rose"],"rows":[["Denotation","What is literally shown or said?","A red flower with petals and a stem."],["Connotation","What associations does it carry here?","Romance, love, passion, Valentine's Day, an apology."]]}},
+{"p":"Connotations are not just personal opinions. They are shaped by shared cultural codes, history, media and repeated representation, which is why a whole class can agree that a rose means romance. But they are not guaranteed to be the same for every audience: in a funeral wreath, the same rose means grief."},
+{"h":"Barthes: myth and the naturalised","id":"barthes-myth-and-the-naturalised"},
+{"p":"Roland Barthes took connotation one step further. When the connotations of everyday images are repeated again and again, they add up to a **myth**. For Barthes, a myth is not a false story. It is a culturally produced meaning that makes a particular worldview look **natural**, obvious or simply common sense."},
+{"table":{"head":["What you see","Possible connotation","The wider myth"],"rows":[["A luxury car on an empty mountain road","Freedom, control, individuality","Success means independence and personal escape."],["A spotless kitchen with a smiling mother","Care, cleanliness, competence","Household work naturally belongs to women."],["A rugged man in outdoor clothing","Strength, adventure, self-reliance","Masculinity means toughness and independence."]]}},
+{"p":"The key move in a strong answer is not to stop at 'this image represents freedom'. Push further: whose idea of freedom is this? What assumptions make that link feel natural? Who is included, and who is left out?"},
+{"eg":"Barthes' own example was a magazine cover showing a young Black soldier in French uniform saluting the flag. Denotation: a soldier salutes. Connotation: loyalty and pride. Myth: France is a great empire whose subjects serve it willingly, with colonialism made to look natural and fair."},
+{"exam":"Use myth whenever a question asks what ideas are 'produced and naturalised', as the Bharat Mata question does. Write it in three moves: the sign, the connotation, then the myth it naturalises, followed by who benefits from that myth and who is left out. MCQ pairs: syntagmatic versus paradigmatic, denotation versus connotation, and myth as naturalised meaning rather than a lie."}]}

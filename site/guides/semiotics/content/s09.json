@@ -1,0 +1,159 @@
+{
+"id": "s09",
+"title": "The semiotic square, and putting it all together",
+"lede": "Binary oppositions are useful but blunt. Algirdas Greimas' semiotic square turns one opposition into four positions, which makes it a powerful tool for mapping a market and finding a gap. This exhibit explains the square and then walks through a full worked analysis that uses every tool together.",
+"map": {
+"t": "Integrating the tools",
+"c": [
+{
+"t": "The semiotic square",
+"go": "greimas-semiotic-square",
+"c": [
+"S1 vs S2",
+"not-S1, not-S2",
+"four positions"
+]
+},
+{
+"t": "Using the square",
+"go": "using-the-square-in-a-brand-question",
+"c": [
+"map competitors",
+"find the empty corner"
+]
+},
+{
+"t": "Worked analysis",
+"go": "a-worked-analysis-an-e-scooter-ad",
+"c": [
+"describe → myth",
+"checklist",
+"audience, conclusion"
+]
+}
+]
+},
+"blocks": [
+{
+"h": "Greimas' semiotic square",
+"id": "greimas-semiotic-square"
+},
+{
+"p": "Start with a **binary opposition**, a pair of contrary terms such as **creative** and **analytical**. Greimas noticed that each term also has a **contradiction**, its simple negation: **not-creative** and **not-analytical**. Placing all four on a square reveals positions that a simple binary hides."
+},
+{
+"fig": {
+"type": "matrix",
+"title": "The semiotic square, using the class example",
+"cols": [
+"S1: Creative",
+"S2: Analytical"
+],
+"rows": [
+"Contraries",
+"Contradictions"
+],
+"cells": [
+[
+[
+"Creative",
+"artists, designers, makers"
+],
+[
+"Analytical",
+"engineers, accountants, strategists"
+]
+],
+[
+[
+"Not-analytical",
+"intuitive, playful, gut-led"
+],
+[
+"Not-creative",
+"routine, procedural, rule-following"
+]
+]
+]
+}
+},
+{
+"p": "The interesting positions are the **combinations**. Creative and analytical together is a 'complex' term: the designer-engineer or the strategic storyteller. Neither creative nor analytical is a 'neutral' term: the person following a process without thinking. Each combination can be a real identity, a type of brand or a gap in a market."
+},
+{
+"note": "The square does not just add more labels. It shows that meaning is organised as a system of relations, which is Saussure's insight about difference taken one step further."
+},
+{
+"h": "Using the square in a brand question",
+"id": "using-the-square-in-a-brand-question"
+},
+{
+"ol": [
+"Pick the central opposition in the category, such as tradition against modernity, or indulgence against health.",
+"Write out the two negations.",
+"Place existing brands in the four corners according to the signs they use.",
+"Look for the **empty corner** or the under-used combination: that is a positioning opportunity.",
+"Support each placement with specific signs from the brands' packs, ads or names."
+]
+},
+{
+"eg": "Snacks in India. Indulgent: chips and namkeen. Healthy: millet and protein bars. Not-healthy-but-not-indulgent: plain biscuits, which feel functional. Both healthy and indulgent: the 'guilt-free treat', a corner that baked chips, dark chocolate with seeds and makhana brands now race to claim."
+},
+{
+"h": "A worked analysis: an e-scooter ad",
+"id": "a-worked-analysis-an-e-scooter-ad"
+},
+{
+"p": "Your study guide closes with a mini-analysis of an imaginary electric scooter ad: a young woman rides through a bright, clean city at dawn; the colours are white, teal and soft sunlight; the slogan reads 'Move freely. Leave lightly.' Here is how the tools fit together."
+},
+{
+"table": {
+"head": [
+"Step",
+"What you write"
+],
+"rows": [
+[
+"Describe and denote",
+"A young woman rides an electric scooter through a quiet, clean city street at sunrise."
+],
+[
+"Signifiers",
+"The scooter, the empty street, the dawn light, white and teal, the slogan."
+],
+[
+"Peirce",
+"The scooter in the photo is an icon. The clean air and quiet streets act as an index of no fumes. Teal as 'eco' is a symbol."
+],
+[
+"Connotation",
+"Independence, modernity, calm, environmental responsibility."
+],
+[
+"Codes and oppositions",
+"Freedom against congestion; clean against polluted; light against heavy; new against old."
+],
+[
+"Barthes' messages",
+"Linguistic: 'Move freely' anchors the image to independence, while 'Leave lightly' anchors it to sustainability."
+],
+[
+"Myth",
+"Personal consumption can solve environmental problems, and individual freedom is naturally compatible with sustainability."
+],
+[
+"Audience",
+"Urban young professionals may read aspiration. Others may notice that real cities are not empty, or that the scooter is out of reach."
+],
+[
+"Conclusion",
+"The ad sells a lifestyle identity more than a vehicle, by making eco-friendly freedom look natural and effortless."
+]
+]
+}
+},
+{
+"exam": "This table is the blueprint for every long answer. Write it as connected paragraphs rather than a table, keep one clear claim per paragraph, and end with a conclusion that names the overall myth. When a question invites it, add a semiotic square to show positioning: it is quick to draw and examiners notice it."
+}
+]
+}

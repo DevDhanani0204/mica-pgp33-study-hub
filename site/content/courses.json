@@ -48,7 +48,7 @@
       "title": "Semiotics",
       "shortTitle": "Semiotics",
       "faculty": "MICA PGP33 Faculty",
-      "status": "preview",
+      "status": "ready",
       "statusLabel": "Syllabus Shell · Ready for Slides",
       "icon": "assets/subject-semiotics.png",
       "accent": "#7c3aed",
@@ -65,7 +65,8 @@
         "cases": 1,
         "quizzes": 2,
         "videos": 0
-      }
+      },
+      "guideUrl": "/semiotics/"
     },
     {
       "id": "cbmd",
