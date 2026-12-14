@@ -1681,3 +1681,9 @@ code, pre, .mono, .tabular {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
 }
+
+/* Hub: no subject is selected, so the topic rail is hidden and the hub uses the full width */
+body.on-hub .workspace-shell, body:has(#app-root[data-prerender="hub"]) .workspace-shell { grid-template-columns: minmax(0, 1fr); }
+body.on-hub .topic-rail, body:has(#app-root[data-prerender="hub"]) .topic-rail { display: none; }
+body.on-hub #rail-toggle, body.on-hub .rail-toggle { display: none; }
+body.on-hub #mobile-rail-toggle { display: none !important; }

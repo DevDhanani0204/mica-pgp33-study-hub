@@ -272,7 +272,7 @@
     const q = E.find(x => x.id === which) || E[0];
     let h = `<div class="exam">${head}${tabs}<div class="qcard"><div class="qn">Question ${q.n} · from the sample paper</div><p>${esc(q.q)}</p></div>`;
     if (q.imgs.length) h += `<div class="qimgs${q.imgs.length === 1 ? ' one' : ''}">${q.imgs.map(([src, cap]) => `<figure><img src="${src}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
-    h += `<h2 class="exh2">Why we wrote it this way</h2><p class="hint">A short film that walks through every move in the answer, and the reason for it. Captions only for now.</p><div class="vp" id="vp"></div>`;
+    h += `<h2 class="exh2">Why we wrote it this way</h2><p class="hint">A short narrated film that walks through every move in the answer, and the reason for it. Captions are on; turn them off with CC.</p><div class="vp" id="vp"></div>`;
     h += `<h2 class="exh2">The model answer</h2><p class="hint">Underlined words are concepts: tap one for a quick definition and a link to its exhibit. Use the outline to jump around.</p>`;
     h += `<div class="plan">${q.answer.map((a, i) => `<button type="button" data-p="${i}">${esc(a.k)}</button>`).join('')}</div><div class="ans">`;
     q.answer.forEach((a, i) => { const sc = q.video.findIndex(v => v.para === i); h += `<div class="ap" id="ap${i}"><div class="ak">${esc(a.k)}${sc >= 0 ? `<button type="button" data-sc="${sc}">Why this paragraph?</button>` : ''}</div><p>${mdT(a.p)}</p></div>`; });
@@ -287,14 +287,23 @@
     window.scrollTo(0, 0);
   }
   function scenePlayer(el, q) {
-    const V = q.video, words = s => s.split(/\s+/).length, dur = v => Math.max(6, words(v.why) * 0.36) + 1.4;
+    const V = q.video, AU = (window.SEM_EXAM_AUDIO || {})[q.id];
+    const words = s => s.split(/\s+/).length;
+    const adur = i => AU && AU[i] ? AU[i] : 0;
+    const dur = i => AU && AU[i] ? AU[i] + 0.9 : Math.max(6, words(V[i].why) * 0.36) + 1.4;
     el.innerHTML = `<div class="stage"><div class="lft"><div class="mvn"></div><h3 class="mv"></h3></div><div class="rgt"><div class="sheet">${q.answer.map((a, i) => `<div class="ln" data-i="${i}"><i></i>${esc(a.k)}</div>`).join('')}</div><div class="quote"></div></div><div class="cap" aria-live="polite"></div><button class="big" type="button" aria-label="Play the film"><span>▶</span></button></div>
       <div class="bar"><button class="vpp" type="button" aria-label="Play">▶</button><button class="vb" type="button" aria-label="Previous move">◀◀</button><button class="vf" type="button" aria-label="Next move">▶▶</button><div class="segs" role="group" aria-label="Moves">${V.map((v, i) => `<i data-i="${i}" title="Move ${i + 1}"><b></b></i>`).join('')}</div><span class="tm"></span>
       <select aria-label="Speed">${[0.75, 1, 1.25, 1.5, 2, 2.5, 3].map(s => `<option value="${s}"${s === +store.get('vspeed', 1) ? ' selected' : ''}>${s}×</option>`).join('')}</select><button class="cc on" type="button" aria-pressed="true" aria-label="Captions">CC</button><button class="fs" type="button" aria-label="Full screen">⛶</button></div>`;
-    const st = { i: 0, t: 0, play: false, raf: 0, last: 0, sp: +store.get('vspeed', 1) };
+    const st = { i: 0, t: 0, play: false, raf: 0, last: 0, sp: +store.get('vspeed', 1), au: null };
     const mv = $('.mv', el), mvn = $('.mvn', el), cap = $('.cap', el), quote = $('.quote', el), segs = $$('.segs i', el), pp = $('.vpp', el), big = $('.big', el), tm = $('.tm', el);
-    const total = V.reduce((a, v) => a + dur(v), 0);
+    const total = V.reduce((a, v, i) => a + dur(i), 0);
     const fmtT = s => `${(s / 60) | 0}:${String((s | 0) % 60).padStart(2, '0')}`;
+    const loadAudio = i => {
+      if (st.au) { st.au.pause(); st.au = null; }
+      if (!AU) return;
+      const a = new Audio(`audio/exam/${q.id}-${String(i).padStart(2, '0')}.mp3`); a.preload = 'auto'; a.preservesPitch = true; a.playbackRate = st.sp; st.au = a;
+      const nx = V[i + 1] ? new Audio(`audio/exam/${q.id}-${String(i + 1).padStart(2, '0')}.mp3`) : null; if (nx) nx.preload = 'auto';
+    };
     const show = i => {
       const v = V[i], a = q.answer[v.para];
       mv.classList.remove('in'); quote.classList.remove('in');
@@ -302,30 +311,37 @@
       $$('.ln', el).forEach(l => { const k = +l.dataset.i; l.classList.toggle('on', k === v.para); l.classList.toggle('done', k < v.para); });
       segs.forEach((s, k) => { s.classList.toggle('done', k < i); $('b', s).style.width = k < i ? '100%' : '0'; });
       $$('.ap').forEach(p => p.classList.toggle('lit', p.id === 'ap' + v.para));
+      loadAudio(i);
     };
     const render = () => {
-      const v = V[st.i], d = dur(v), n = Math.min(v.why.length, Math.floor(st.t / (d * 0.72) * v.why.length));
-      cap.textContent = v.why.slice(0, Math.max(n, st.play || st.t > 0 ? n : v.why.length));
+      const v = V[st.i], d = dur(st.i);
+      let f;
+      if (AU) { const ad = adur(st.i), lead = v.move.length / (v.move.length + v.why.length + 2); f = (st.t / ad - lead) / (1 - lead); }
+      else f = st.t / (d * 0.72);
+      const n = Math.max(0, Math.min(v.why.length, Math.floor(f * v.why.length)));
+      cap.textContent = (st.play || st.t > 0) ? v.why.slice(0, n) : v.why;
       $('b', segs[st.i]).style.width = Math.min(100, st.t / d * 100) + '%';
-      const el2 = V.slice(0, st.i).reduce((a, x) => a + dur(x), 0) + st.t; tm.textContent = `${fmtT(el2)} / ${fmtT(total)}`;
+      const el2 = V.slice(0, st.i).reduce((a, x, k) => a + dur(k), 0) + st.t; tm.textContent = `${fmtT(el2)} / ${fmtT(total)}`;
     };
     const ui = () => { pp.textContent = st.play ? '❚❚' : '▶'; pp.setAttribute('aria-label', st.play ? 'Pause' : 'Play'); big.hidden = st.play || st.t > 0 || st.i > 0; };
     const tick = ts => {
-      if (!st.play) return; const dt = st.last ? (ts - st.last) / 1000 : 0; st.last = ts; st.t += dt * st.sp;
-      if (st.t >= dur(V[st.i])) { if (st.i < V.length - 1) { st.i++; st.t = 0; show(st.i); } else { st.t = dur(V[st.i]); st.play = false; render(); ui(); return; } }
+      if (!st.play) return; const dt = st.last ? (ts - st.last) / 1000 : 0; st.last = ts;
+      if (st.au && !st.au.ended && st.t < adur(st.i)) st.t = Math.max(st.t, st.au.currentTime); else st.t += dt * st.sp;
+      if (st.t >= dur(st.i)) { if (st.i < V.length - 1) { st.i++; st.t = 0; show(st.i); startAudio(); } else { st.t = dur(st.i); st.play = false; render(); ui(); return; } }
       render(); st.raf = requestAnimationFrame(tick);
     };
-    const play = () => { if (st.i === V.length - 1 && st.t >= dur(V[st.i])) { st.i = 0; st.t = 0; show(0); } st.play = true; st.last = 0; ui(); st.raf = requestAnimationFrame(tick); };
-    const pause = () => { st.play = false; cancelAnimationFrame(st.raf); ui(); };
+    const startAudio = () => { if (st.au) { st.au.playbackRate = st.sp; if (st.t < adur(st.i)) { try { st.au.currentTime = st.t; } catch (e) { } st.au.play().catch(() => { }); } } };
+    const play = () => { if (st.i === V.length - 1 && st.t >= dur(st.i)) { st.i = 0; st.t = 0; show(0); } st.play = true; st.last = 0; ui(); startAudio(); st.raf = requestAnimationFrame(tick); };
+    const pause = () => { st.play = false; cancelAnimationFrame(st.raf); if (st.au) st.au.pause(); ui(); };
     const seek = (i, p) => { st.i = Math.max(0, Math.min(V.length - 1, i)); st.t = 0; show(st.i); render(); if (p) play(); else ui(); };
     pp.onclick = () => st.play ? pause() : play(); big.onclick = play;
     $('.vb', el).onclick = () => seek(st.t > 1.5 ? st.i : st.i - 1, st.play); $('.vf', el).onclick = () => seek(st.i + 1, st.play);
     segs.forEach(s => s.onclick = () => seek(+s.dataset.i, st.play));
-    $('select', el).onchange = e => { st.sp = +e.target.value; store.set('vspeed', st.sp); };
+    $('select', el).onchange = e => { st.sp = +e.target.value; store.set('vspeed', st.sp); if (st.au) st.au.playbackRate = st.sp; };
     const cc = $('.cc', el); cc.onclick = () => { const on = !cc.classList.contains('on'); cc.classList.toggle('on', on); cc.setAttribute('aria-pressed', on); cap.hidden = !on; };
     $('.fs', el).onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); };
     el.tabIndex = 0; el.onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); st.play ? pause() : play(); } if (e.key === 'ArrowRight') seek(st.i + 1, st.play); if (e.key === 'ArrowLeft') seek(st.i - 1, st.play); };
-    show(0); mv.textContent = V[0].move; mv.classList.add('in'); render(); cap.textContent = 'Press play to watch the reasoning, one move at a time.'; ui();
+    show(0); mv.textContent = V[0].move; mv.classList.add('in'); render(); cap.textContent = AU ? 'Press play to hear the reasoning, one move at a time.' : 'Press play to watch the reasoning, one move at a time.'; ui();
     return { stop: () => { pause(); $$('.ap').forEach(p => p.classList.remove('lit')); }, seek };
   }
   function mcq(top) {
