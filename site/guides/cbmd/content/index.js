@@ -20,8 +20,8 @@ window.CBMD_CHAPTERS = [
   "n": 2,
   "title": "Motivation and emotion",
   "blurb": "Need gap, drive, push and pull, Maslow, Murray, Plutchik, hidden motives.",
-  "color": "#ff6f61",
-  "audio": false
+  "color": "#e0712f",
+  "audio": true
  },
  {
   "id": "c03",
@@ -29,7 +29,7 @@ window.CBMD_CHAPTERS = [
   "title": "Sensation and perception",
   "blurb": "Thresholds, JND, sensory adaptation, attention, Gestalt, schema, semiotics.",
   "color": "#2eb5b0",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c04",

@@ -79,6 +79,7 @@
   }
   async function chapter(id) {
     const meta = CH.find(c => c.id === id); if (!meta) return home();
+    document.body.classList.add('lesson'); document.body.style.setProperty('--acc', meta.color);
     rail(id);
     const ch = await getJSON(`content/${id}.json`); if (!ch) { $('#main').innerHTML = '<p>Could not load this chapter.</p>'; return; }
     const rd = meta.audio ? await getJSON(`content/${id}.read.json`) : null;
@@ -86,7 +87,7 @@
     const R = {}; if (rd) rd.blocks.forEach(x => { R[x.i + ':' + (x.li == null ? '' : x.li)] = x.s; });
     const txt = (i, li, raw) => { const s = R[i + ':' + (li == null ? '' : li)]; return s ? sentHTML(s) : md(raw); };
     const idx = CH.indexOf(meta);
-    let h = `<article class="chap" style="--acc:${meta.color}"><header><div class="k">Lesson ${meta.n} of ${CH.length - 1}</div><h1>${txt(0, null, ch.title)}</h1>${ch.lede ? `<p class="lede">${txt(1, null, ch.lede)}</p>` : ''}`;
+    let h = `<article class="chap" style="--acc:${meta.color}"><header class="band"><div class="bn" aria-hidden="true">${meta.n}</div><div class="k">Lesson ${meta.n} of ${CH.length - 1}</div><h1>${txt(0, null, ch.title)}</h1>${ch.lede ? `<p class="lede">${txt(1, null, ch.lede)}</p>` : ''}`;
     h += rd ? `<button class="playbig" type="button">▶ Listen and read along <small style="font-weight:500">· ${Math.round(rd.dur / 60)} min</small></button>` : `<p class="audnote">The narration for this lesson is being recorded and will appear here shortly. You can read it now.</p>`;
     h += `</header>`;
     if (ch.map) h += mindmap(ch.map);
@@ -137,7 +138,7 @@
       const t = a.currentTime;
       let lo = 0, hi = P.sents.length - 1, k = -1;
       while (lo <= hi) { const m = (lo + hi) >> 1; if (P.sents[m].a <= t) { k = m; lo = m + 1; } else hi = m - 1; }
-      const s = k >= 0 && t <= P.sents[k].b + 0.25 ? P.sents[k] : null;
+      const s = k >= 0 && t <= P.sents[k].b + 0.25 && (!a.paused || t > 0.05) ? P.sents[k] : null;
       if (s !== P.cs) { if (P.cs) P.cs.el.classList.remove('cur'); P.cs = s; if (s) { s.el.classList.add('cur'); if (fol.checked && !a.paused) { const r = s.el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 110) s.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } } }
       let w = null; if (s) { for (const x of s.w) { if (x.t <= t) w = x; else break; } }
       if (w !== P.cw) { if (P.cw) P.cw.el.classList.remove('cur'); P.cw = w; if (w) w.el.classList.add('cur'); }
@@ -151,6 +152,7 @@
 
   /* ---------- source documents with clickable concepts ---------- */
   async function doc(which) {
+    document.body.classList.remove('lesson'); document.body.style.removeProperty('--acc');
     rail(which); setupPlayer(null);
     const D = which === 'sheet' ? { t: 'Your 8-page reference sheet', f: 'docs/sheet', pdf: 'docs/CBMD-reference-sheet.pdf', n: 8, sub: 'Exactly as you printed it. Every highlighted concept is clickable: you get a short explanation, a quick example and a link to its full lesson.' }
       : { t: "Prof. Anurag Dugar: pointers to class discussions", f: 'docs/pointers', pdf: 'docs/CBMD-class-pointers.pdf', n: 22, sub: 'The original Section A document, page by page. Every highlighted concept is clickable and opens its lesson.' };
@@ -181,6 +183,7 @@
   /* ---------- home: doodle field ---------- */
   let typer = 0;
   function home() {
+    document.body.classList.remove('lesson'); document.body.style.removeProperty('--acc');
     rail(''); setupPlayer(null);
     const D = window.CBMD_DOODLES || [];
     $('#main').innerHTML = `<div class="home"><section class="hero"><h1>Why people buy what they buy</h1><p class="in">Consumer Behaviour &amp; Marketing Decisions, explained from zero. Hover over a doodle to peek inside an idea, or start with Lesson 0 to learn how to use your reference sheet in the exam.</p>
