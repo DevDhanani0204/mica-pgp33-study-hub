@@ -44,11 +44,18 @@ body.subj-oscm .bp-tools { display: flex; }
 .bp-btn:hover { border-color: var(--accent-primary); }
 #bp-route { border-color: #FFD23F; }
 body.bp-print #bp-route { border-color: #C98A00; }
+.bp-seg { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; font: 600 12.5px var(--font-mono); }
+.bp-seg-l { padding: 0 8px; color: var(--ink-muted); border-right: 1px solid var(--border-hairline); height: 100%; display: flex; align-items: center; }
+.bp-seg button { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; border: 0; background: transparent; color: var(--ink-secondary); font: inherit; cursor: pointer; }
+.bp-seg button svg { width: 15px; height: 15px; }
+.bp-seg button[aria-pressed="true"] { background: var(--accent-primary); color: var(--ink-inverse); }
+body.bp-print .bp-seg button[aria-pressed="true"] { background: #12355B; color: #fff; }
 .bp-all { font: 600 13px var(--font-mono); color: var(--ink-muted); text-decoration: none; white-space: nowrap; }
-@media (max-width: 1100px) { .bp-btn span, .bp-all { display: none; } }
+@media (max-width: 1100px) { .bp-btn span, .bp-all, .bp-seg-l { display: none; } }
 
 /* landing hero: the plant drawing */
-.bp-hero { margin: 0 0 32px; }
+.bp-hero { margin: 0 0 32px; min-height: calc(100vh - var(--nav-height, 62px) - 40px); display: flex; flex-direction: column; justify-content: center; }
+.bp-sheet { flex: 0 1 auto; }
 .bp-k { margin: 0 0 6px; font: 600 12.5px var(--font-mono); color: var(--accent-primary); }
 body.bp-print .bp-k { color: #8A6100; }
 .bp-hero h1 { margin: 0; font: 600 clamp(30px, 3.6vw, 46px)/1.05 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; }
