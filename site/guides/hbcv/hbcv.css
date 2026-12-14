@@ -446,3 +446,37 @@ details.tree .leaf a{font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{.rail,.topbar,.tabs,.ask-fab,.play,.viz-ctl{display:none!important}.app{display:block}.sol[hidden]{display:block!important}body::before{display:none}}
+/* Video buttons: case header group and one per question */
+.plays{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:56%}
+.plays .play:not(:last-child){background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.plays .play:not(:last-child):hover{background:var(--green-soft);box-shadow:inset 0 0 0 1.5px var(--green)}
+.q-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.play.sm{padding:8px 14px 8px 10px;font-size:13.5px;background:var(--green);color:#fff}
+.play.sm:hover{background:var(--green-ink)}
+.q .sv{margin:12px 0 4px}
+/* Prose lines in the video's working panel */
+.sv-line.p{font:500 15px/1.55 var(--f-ui);white-space:normal}
+.sv-line.h + .sv-line.p{margin-top:2px}
+.sv-line.v.p{font-weight:700}
+.sv-line b{font-family:var(--f-ui)}
+/* Board: a whole-panel table that fills in, used for projections */
+.sv-board{animation:svin .35s var(--ease)}
+.sv-board table{width:100%;border-collapse:collapse;font:500 14px/1.35 var(--f-mono)}
+.sv-board th,.sv-board td{padding:6px 8px;border-bottom:1px solid var(--rule2);text-align:right;white-space:nowrap}
+.sv-board th:first-child,.sv-board td:first-child{text-align:left;font-family:var(--f-ui);font-weight:600}
+.sv-board thead th{font:700 13px/1.2 var(--f-ui);color:var(--ink3);border-bottom:1.5px solid var(--ink)}
+.sv-board td.new{background:var(--brass-soft);box-shadow:inset 0 0 0 2px var(--brass);font-weight:700;animation:litpulse 1.6s var(--ease) 1}
+.sv-board td.blank{color:var(--ink3)}
+.sv-board .calc{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--sheet2);font:600 14.5px/1.6 var(--f-mono);white-space:pre-wrap}
+.sv-board .note{margin-top:10px;font:500 14.5px/1.5 var(--f-ui);color:var(--ink2)}
+.sv-board .bars{display:grid;gap:6px;margin-top:8px}
+@media (max-width:760px){.plays{max-width:none;justify-content:flex-start}.case-h{flex-wrap:wrap}}
+/* Player layout: fixed stage height so panels scroll inside it and never cover the caption or controls */
+.sv-stage{height:min(64vh,540px);max-height:none;grid-template-rows:minmax(0,1fr);overflow:hidden;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.sv-ex,.sv-work{position:relative;height:100%;overscroll-behavior:contain}
+.sv-ex .tw{overflow-x:auto}
+.sv-ex td,.sv-ex th{padding:6px 8px!important;font-size:13px!important;line-height:1.3!important}
+.sv-ex .exh>b{font-size:13.5px}
+.sv-cap{max-height:9.5em;overflow:auto}
+.sv:fullscreen .sv-stage{height:auto;flex:1}
+@media (max-width:760px){.sv-stage{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto}.sv-ex{max-height:200px}.sv-work{max-height:46vh}}
