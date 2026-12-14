@@ -372,7 +372,7 @@
     });
     return steps;
   }
-  const secsFor = s => Math.max(3.6, plain(s.cap || '').split(' ').length * 0.42 + (s.l ? s.l.length * 0.5 : 0));
+  const secsFor = s => { const w = plain(s.say != null ? s.say : (HB.lighten ? HB.lighten(s.cap || '') : s.cap || '')).split(' ').length; return Math.max(3.6, w * 0.4 + (s.l ? s.l.length * 0.9 : 0)); };
   const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   HB.videoLength = c => videoSteps(c).reduce((a, s) => a + secsFor(s), 0);
   let liveVideo = null;
@@ -392,6 +392,7 @@
     return `<button class="play${cls ? ' ' + cls : ''}" data-video="${key}" aria-label="${esc(label)} (narrated video)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${label} <small>${fmtT(t)}</small></button>`;
   }
   HB.vidBtn = vidBtn;
+  HB.stepsFor = stepsFor;
   // find exhibit cells whose value matches numbers used in a line of working
   const normN = x => String(x).replace(/<[^>]+>/g, '').replace(/[₹£$,%×x\s]|Cr|months?|\+/gi, '').replace(/^−/, '-');
   function autoLit(c, text) {
@@ -402,31 +403,55 @@
   }
   function qSteps(c, i) {
     const wb = HB.wb[c.id][i]; const q = c.qs[i]; const n = i + 1; const S = [];
-    S.push({ ch: 'Q' + n, clear: true, cap: 'Question ' + n + '. ' + plain(q.q), l: [['Question ' + n, 'h'], [q.q, 'p']] });
+    S.push({ ch: 'Q' + n, clear: true, cap: 'Question ' + n + '. ' + plain(q.q), say: 'Question ' + n + '. ' + (lighten(q.q) || 'Read the question on the board.'), l: [['Question ' + n, 'h'], [q.q, 'p']] });
     ((HB.vidIdea && HB.vidIdea[c.id] && HB.vidIdea[c.id][i]) || []).forEach((x, xi) => S.push({ ch: xi ? null : 'The idea', ...x }));
     if (wb.find) S.push({ ch: 'Find', cap: wb.find, l: [['What we need to find', 'h'], [wb.find, 'p']] });
-    (wb.given || []).forEach((g, gi) => S.push({ ch: gi ? null : 'What we know', cap: (gi ? '' : 'First, the facts we use. ') + `${g[0]}: ${g[1]}. ${g[2] || ''}`, lit: autoLit(c, g[1]), l: [[(gi ? '' : '<b>What we know</b>\n') + `${g[0]} = ${g[1]}`]] }));
+    const G = wb.given || [];
+    if (G.length) {
+      const names = G.map(g => plain(g[0]).replace(/;/g, ' and'));
+      const lit = [].concat(...G.map(g => autoLit(c, g[1]) || [])).slice(0, 10);
+      S.push({ ch: 'What we know', cap: G.map(g => `${g[0]}: ${g[1]}. ${g[2] || ''}`).join(' '), say: `First, let us collect what we know from the case. We need ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]}. You can see each value, and the exhibit it comes from, on the board.`, lit: lit.length ? lit : null, l: [['What we know', 'h']].concat(G.map(g => [`${g[0]} = ${g[1]}`])) });
+    }
     (wb.steps || []).forEach((st, k) => {
-      S.push({ ch: 'Step ' + (k + 1), cap: `Step ${k + 1}. ${st.t}. ` + (st.s || []).join(' '), lit: st.calc ? autoLit(c, st.calc) : null, l: [[`Step ${k + 1}: ${st.t}`, 'h']].concat((st.s || []).map(x => [x, 'p'])) });
-      if (st.calc) { const L = st.calc.split('\n'); const fr = (st.from || []).map(f => `${f[0]} ${f[1]}`).join('. '); S.push({ cap: 'Here is the working. ' + L.join('. ') + '.' + (fr ? ' Where do these numbers come from? ' + fr + '.' : ''), lit: autoLit(c, st.calc), l: L.map(x => [x]) }); }
+      S.push({ ch: 'Step ' + (k + 1), cap: `Step ${k + 1}. ${st.t}. ` + (st.s || []).join(' '), say: `Step ${k + 1}. ${st.t}. ` + lighten((st.s || []).join(' '), st.calc ? 3 : 4), lit: st.calc ? autoLit(c, st.calc) : null, l: [[`Step ${k + 1}: ${st.t}`, 'h']].concat((st.s || []).map(x => [x, 'p'])) });
+      if (st.calc) { const L = st.calc.split('\n'); const fr = (st.from || []).map(f => `${f[0]} ${f[1]}`).join('. '); S.push({ cap: L.join('  ·  ') + (fr ? '  ·  Where the numbers come from: ' + fr + '.' : ''), say: ['Now follow the working on the board, one line at a time.', 'Here is how the numbers work out. Take a moment to read each line.', 'Watch the working build up on the board.'][k % 3] + (fr ? ' Every number comes from the case or from an earlier step, as the note below shows.' : ''), lit: autoLit(c, st.calc), l: L.map(x => [x]) }); }
       if (st.so) S.push({ cap: st.so, l: [[st.so, 'v p']] });
     });
-    S.push({ ch: 'Answer', cap: 'So the answer is: ' + plain(wb.answer), l: [['Answer', 'h'], [wb.answer, 'v p']] });
-    if (wb.check) S.push({ cap: wb.check, l: [[wb.check, 'p']] });
+    S.push({ ch: 'Answer', cap: 'So the answer is: ' + plain(wb.answer), say: (() => { const full = splitS(plain(wb.answer)), lt = lighten(wb.answer, 4); return 'So, here is the answer. ' + (splitS(lt).length < full.length ? 'The complete answer, with every figure, is on the board. ' : '') + lt; })(), l: [['Answer', 'h'], [wb.answer, 'v p']] });
+    if (wb.check) S.push({ cap: wb.check, say: 'Finally, a quick check, shown on the board, tells us the answer adds up.', l: [[wb.check, 'p']] });
     return S;
   }
   // words the speech engine reads badly
-  const SAY = [[/₹\s?/g, 'rupees '], [/£\s?/g, 'pounds '], [/\bCr\b/g, 'crore'], [/(\d)×/g, '$1 times'], [/×/g, ' times '], [/÷/g, ' divided by '], [/−/g, ' minus '], [/=/g, ' equals '], [/→/g, ' to '], [/(\d)%/g, '$1 percent'], [/\bFY(\d\d)/g, 'F Y $1'], [/\bEP\b/g, 'E P'], [/\bEV\b/g, 'E V'], [/\bIC\b/g, 'I C'], [/\bNOPAT\b/g, 'no-pat'], [/\bWACC\b/g, 'wack'], [/\bEBITDA\b/g, 'E bit D A'], [/\bEBIT\b/g, 'E bit'], [/\bCAC\b/g, 'C A C'], [/\bLTV\b/g, 'L T V'], [/\bROIC\b/g, 'R O I C'], [/\bB2B\b/g, 'B to B'], [/(\d),(?=\d)/g, '$1'], [/\s\/\s/g, ', ']];
+  const SAY = [[/₹\s?/g, 'rupees '], [/£\s?/g, 'pounds '], [/\bCr\b/g, 'crore'], [/(\d)×/g, '$1 times'], [/×/g, ' times '], [/÷/g, ' divided by '], [/−/g, ' minus '], [/=/g, ' equals '], [/→/g, ' to '], [/(\d)%/g, '$1 percent'], [/\bFY(\d\d)/g, 'F Y $1'], [/\bEP\b/g, 'E P'], [/\bEV\b/g, 'E V'], [/\bIC\b/g, 'I C'], [/\bNOPAT\b/g, 'no pat'], [/\bWACC\b/g, 'wack'], [/\bEBITDA\b/g, 'ee-bit-dah'], [/\bEBIT\b/g, 'ee-bit'], [/\bCAC\b/g, 'C A C'], [/\bLTV\b/g, 'L T V'], [/\bROIC\b/g, 'R O I C'], [/\bB2B\b/g, 'B to B'], [/(\d),(?=\d)/g, '$1'], [/\s\/\s/g, ', '], [/\s+/g, ' ']];
   const sayText = t => SAY.reduce((a, [r, b]) => a.replace(r, b), plain(t));
+  // Keep speech light: drop bracketed figures and sentences that are mostly a list of numbers
+  const splitS = t => t.split(/(?<=[.?])\s+(?=[A-Z₹("'0-9])/).map(x => x.trim()).filter(Boolean);
+  const nNums = x => (x.match(/\d[\d,]*(?:\.\d+)?/g) || []).length;
+  function lighten(t, max) {
+    const sents = splitS(plain(t).replace(/\s*\([^)]*\d[^)]*\)/g, '').replace(/\s+([.,;:])/g, '$1'));
+    const keep = sents.filter(x => nNums(x) <= (max || 4));
+    return keep.join(' ');
+  }
+  HB.lighten = lighten;
+  function chunks(t) { // whole sentences, joined up to ~220 characters, so the voice flows
+    const sents = splitS(t); const out = []; let cur = '';
+    sents.forEach(x => { x = x.trim(); if (!x) return; if (cur && (cur + ' ' + x).length > 220) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; });
+    if (cur) out.push(cur); return out;
+  }
+  HB.sayChunks = t => chunks(t);
   function speak(text, rate, onSay) {
     try { speechSynthesis.cancel(); } catch (e) { return; }
-    const parts = sayText(text).match(/[^.;:?]+[.;:?]*/g) || [];
+    const parts = chunks(sayText(text));
     const v = pickVoice();
-    parts.map(x => x.trim()).filter(Boolean).forEach((x, i) => { const u = new SpeechSynthesisUtterance(x); if (onSay) u.onstart = () => onSay(i); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = rate; speechSynthesis.speak(u); });
+    parts.map(x => x.trim()).filter(Boolean).forEach((x, i) => { const u = new SpeechSynthesisUtterance(x); if (onSay) u.onstart = () => onSay(i); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = rate; u.pitch = 1; u.volume = 1; speechSynthesis.speak(u); });
   }
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { HB._voice = null; }); }
   function pickVoice() { if (HB._voice) return HB._voice; const pv = pickVoice0(); if (pv) HB._voice = pv; return pv; }
-  function pickVoice0() { const v = (window.speechSynthesis && speechSynthesis.getVoices()) || []; return v.find(x => /en-IN/i.test(x.lang)) || v.find(x => /Google UK English Female|Samantha|Daniel|Google US English/.test(x.name)) || v.find(x => /^en/i.test(x.lang)) || null; }
+  function pickVoice0() {
+    const v = ((window.speechSynthesis && speechSynthesis.getVoices()) || []).filter(x => /^en/i.test(x.lang));
+    const score = x => (/natural|neural/i.test(x.name) ? 100 : 0) + (/online/i.test(x.name) ? 30 : 0) + (/^Google/.test(x.name) ? 45 : 0) + (/Samantha|Daniel|Karen|Moira|Serena/.test(x.name) ? 35 : 0) + (/en-IN/i.test(x.lang) ? 20 : /en-GB/i.test(x.lang) ? 12 : 8) + (/female|neerja|aria|jenny|sonia|libby/i.test(x.name) ? 5 : 0) - (/espeak|compact|eloquence|zira|david|mark|heera|ravi/i.test(x.name) ? 40 : 0);
+    return v.sort((a, b) => score(b) - score(a))[0] || null;
+  }
   function mountVideo(host, c, steps) {
     if (liveVideo && liveVideo.host !== host) liveVideo.stop();
     steps = steps || videoSteps(c); const durs = steps.map(secsFor); const total = durs.reduce((a, b) => a + b, 0);
@@ -468,8 +493,9 @@
       if (litCells.length) requestAnimationFrame(() => { const box = $h('.sv-ex'); const cr = litCells[0].getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollTo({ top: box.scrollTop + cr.top - br.top - box.clientHeight / 3, behavior: 'smooth' }); const tw = litCells[0].closest('.tw'); if (tw) { const tr = tw.getBoundingClientRect(); tw.scrollLeft += cr.left - tr.left - tw.clientWidth / 2; } });
       $h('.sv-cap').innerHTML = s.cap;
       $$('.sv-chaps button', host).forEach(b => b.classList.toggle('on', +b.dataset.i <= k && !chapters.some(ch => ch.i > +b.dataset.i && ch.i <= k)));
-      st.sent = sentencesOf(s.cap); st.spoke = false; setSub(0);
-      if (st.voice && st.playing && window.speechSynthesis) { st.spoke = true; speak(s.cap, Math.min(3.1, 1.02 * st.speed), i => setSub(i)); }
+      const spoken = s.say != null ? s.say : (lighten(s.cap) || 'Take a moment to read the board.');
+      st.sent = chunks(plain(spoken)); st.spoke = false; setSub(0);
+      if (st.voice && st.playing && window.speechSynthesis) { st.spoke = true; speak(spoken, Math.min(3.1, st.speed), i => setSub(i)); }
     }
     function stepAt(t) { let k = 0; for (let i = 0; i < starts.length; i++) if (t >= starts[i]) k = i; return k; }
     function ui() { $h('input[type=range]').value = Math.round(st.t / total * 1000); $h('.sv-time').textContent = fmtT(st.t) + ' / ' + fmtT(total); host.style.setProperty('--p', (st.t / total * 100) + '%'); }
