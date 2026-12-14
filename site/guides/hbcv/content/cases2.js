@@ -474,7 +474,7 @@ B2B Services    1,260        21.0%   2.0×    1,260 − 600  = <b>660</b>     17
 Digital         1,200        30.0%   2.0×    1,200 − 400  = <b>800</b>     11.4%     24.5%
 Infrastructure    270         1.7%   0.75×     270 − 1,600 = <b>−1,330</b>  45.7%      5.5%
 *of divisional EBIT ₹6,520 Cr; group EBIT is ₹6,000 Cr (₹520 Cr corporate cost)`,
-        full: ['Divisional EP with tax at 25%', 'Share of capital vs share of EBIT', 'Notes the corporate-cost gap'], trap: ['Uses pre-tax ROIC'] },
+        full: ['The answer works out each division’s economic profit after 25% tax.', 'The answer compares each division’s share of capital with its share of EBIT.', 'The answer notes that the divisions’ EBIT adds up to ₹6,520 Cr, which is ₹520 Cr more than the group EBIT, because of corporate costs.'], trap: ['Some students work out ROIC from EBIT before tax instead of NOPAT.'] },
       { q: `${tag('Session 15, Discussion question 2.')}Where is NexaGroup actually creating value, and where is capital trapped?`, mk: 'Session 15 deck, slide 4',
         thesis: 'Value is created in Consumer (₹1,260 Cr), Digital (₹800 Cr) and B2B (₹660 Cr). Capital is trapped in Infrastructure: ₹16,000 Cr earning 1.7% with weak cost position, low pricing power and 4% market growth.' },
       { q: `${tag('Session 15, Discussion question 3.')}If you had ₹5,000 Cr of incremental capital, where would you put it?`, mk: 'Session 15 deck, slide 5',
@@ -488,7 +488,7 @@ Consumer premium          20%    225      45.0%   <b>175</b>
 B2B cross-sell            22%    247.5    82.5%   <b>217.5</b>
 Digital AI suite          30%    675      67.5%   <b>575</b>
 Digital geo-expansion     20%    600      40.0%   <b>450</b>
-Infra capacity             8%    210       7.0%   <b>−90</b>  ✗`, full: ['Uses incremental EP to rank'], trap: ['Ranks by revenue impact'] },
+Infra capacity             8%    210       7.0%   <b>−90</b>  ✗`, full: ['The answer ranks the initiatives by the economic profit they add.'], trap: ['Some students rank the initiatives by how much revenue they add.'] },
       { q: `${tag('Session 15, Discussion question 4.')}Which growth would you not pursue, even though it increases revenue and EBIT?`, mk: 'Session 15 deck, slide 7', neg: true,
         thesis: 'Infrastructure capacity expansion: +₹3,500 Cr revenue and +₹280 Cr EBIT, but 7% ROIC on ₹3,000 Cr against a 10% WACC, so EP falls by ₹90 Cr a year.' },
       { q: `${tag('Session 15, Discussion question 5.')}Which initiatives are genuine value creation versus simply short-term cost cutting?`, mk: 'Session 15 deck, slide 8',
@@ -507,8 +507,8 @@ Receivables            500        0        <b>+50</b>
 Surplus property       400       −20       40 − 15 = <b>+25</b>
 Cut Infra capex        1,000     −100      100 − 75 = <b>+25</b>
 Divest Infrastructure  16,000    −360      1,600 − 270 = <b>+1,330</b>`,
-        interp: `<p>The ₹12,000 Cr proceeds are below the ₹16,000 Cr book capital, but the book loss is sunk; what matters is EP going forward and whether ₹12,000 Cr beats the unit's value in NexaGroup's hands (₹270 Cr NOPAT capitalised at 10% ≈ ₹2,700 Cr).</p>`,
-        full: ['Correct EP logic for capital release', 'Explains why a below-book sale can create value'], trap: ['Rejects divestment because of the ₹4,000 Cr book loss'] },
+        interp: `<p>The ₹12,000 Cr sale price is below the ₹16,000 Cr of capital in the books. That ₹4,000 Cr gap is already spent and cannot be recovered whatever NexaGroup does. What matters is the economic profit from now on, and whether ₹12,000 Cr is more than the business is worth to NexaGroup. Infrastructure earns ₹270 Cr of NOPAT a year, and ₹270 Cr ÷ 10% is about ₹2,700 Cr, so selling for ₹12,000 Cr is better.</p>`,
+        full: ['The answer works out the economic profit gained from each capital lever correctly.', 'The answer explains why selling below book value can still create value.'], trap: ['Some students reject the sale because of the ₹4,000 Cr book loss.'] },
       { q: `${tag('Session 15, Discussion question 6.')}Teams must choose no more than five initiatives. For each: What will you do? Why? How much capital is required or released? What financial outcome do you expect? What will you explicitly stop doing?`, mk: 'Session 15 deck, slide 10',
         thesis: 'Plan: Digital AI suite (₹1,000 Cr, +₹900 Cr EBIT), Digital geographic expansion (₹1,500 Cr, +₹800 Cr), B2B cross-sell (₹300 Cr, +₹330 Cr), procurement consolidation (₹150 Cr one-off, +₹400 Cr), divest Infrastructure (₹12,000 Cr proceeds, −₹360 Cr EBIT, ₹16,000 Cr capital released). Stop: Infrastructure capacity spending, and owning a business that cannot earn its cost of capital.' },
       { q: `${tag('Session 16, Exercise 1 – Board constraints.')}Does your combined plan improve both profitability and capital efficiency?`, mk: 'Session 16 deck, slide 5',
@@ -529,7 +529,7 @@ ROIC               12.9%    22.2%     25.0%     <b>27.8%</b>
 Economic Profit     1,000    2,657.5   3,265     <b>3,872.5</b>
 FY29 = FY26 + 3,000 + 4,000 + 1,500 − 12,000 (revenue); + 900 + 800 + 330 + 400 − 360 (EBIT);
        IC 35,000 + 1,000 + 1,500 + 300 − 16,000`,
-        full: ['A full FY26 → FY29 table with every line', 'States phasing assumptions'], trap: ['No capital line'] },
+        full: ['The answer gives a full FY26 to FY29 table with every line filled in.', 'The answer states how the benefits build up each year.'], trap: ['Some students leave out the invested capital line, so ROIC and economic profit cannot be worked out.'] },
       { q: `${tag('Session 16, Exercise 3 – Enterprise value.')}Step 1: Calculate FY29 Enterprise Value: FY29 EV = FY29 EBIT × Exit Multiple. Step 2: Calculate Enterprise Value Uplift: EV Uplift = FY29 EV − FY26 EV. Step 3: Sensitivity analysis at 10.0x, 12.0x and 14.0x.`, mk: 'Session 16 deck, slide 8',
         thesis: 'FY26 EV = ₹72,000 Cr (6,000 × 12×). FY29 EV is ₹80,700 / ₹96,840 / ₹1,12,980 Cr at 10× / 12× / 14×, an uplift of ₹8,700 / ₹24,840 / ₹40,980 Cr (plus ₹12,000 Cr of sale proceeds).',
         work: `Exit Multiple   FY29 EBIT   FY29 EV       EV Uplift
@@ -538,11 +538,11 @@ FY29 = FY26 + 3,000 + 4,000 + 1,500 − 12,000 (revenue); + 900 + 800 + 330 + 40
 14.0x           8,070       1,12,980      40,980` },
       { q: `${tag('Session 16.')}How much of your value creation comes from improving the business versus investors paying a higher valuation multiple?`, mk: 'Session 16 deck, slide 9',
         thesis: 'At today\'s 12× the whole ₹24,840 Cr uplift is a better business: (8,070 − 6,000) × 12. Any re-rating is extra: to 14× adds 8,070 × 2 = ₹16,140 Cr; to the 15× peer median adds ₹24,210 Cr.',
-        interp: `<p>Half or more of a headline EV gain can depend on investors re-rating the stock; management controls only the operating part. Lead with the part you control.</p>` },
+        interp: `<p>Half or more of a headline gain in enterprise value can depend on investors paying a higher multiple. Management controls only the part that comes from higher EBIT, so the plan should be presented on that part first.</p>` },
       { q: `${tag('Session 16, Final board presentation.')}"Why should investors believe your plan, and what evidence would you show them after 12 months to demonstrate that it is working?"`, mk: 'Session 16 deck, slide 10',
         thesis: 'Because it is exactly what investors asked for: a smaller, higher-return NexaGroup that funds Digital and exits Infrastructure. Evidence after 12 months: a signed Infrastructure sale, procurement savings banked, Digital revenue growth and margin on plan, and group ROIC and EP trending up.',
-        interp: `<ul><li><b>Sequencing:</b> Year 1 procurement and B2B cross-sell (quick, low capital), start the Infrastructure sale, launch the AI suite; Years 2–3 geographic expansion as Digital capability scales.</li><li><b>Risks:</b> divestment price and timing; Digital execution at scale (#4 market position); integration of AI products; dis-synergies from separating Infrastructure.</li></ul>`,
-        full: ['Names what to stop', 'Sequencing, owners, KPIs, investor proof points'], trap: ['Picks the five biggest revenue initiatives'] }
+        interp: `<p><b>Order of work.</b> In Year 1, NexaGroup should start procurement consolidation and B2B cross-selling, because both are quick and need little capital. In the same year it should begin the sale of Infrastructure and launch the AI product suite. In Years 2 and 3 it should expand Digital into new regions, once the Digital team has the capacity to do so.</p><p><b>Risks.</b> The Infrastructure sale may fetch a lower price or take longer than planned. Digital is only the number 4 player in its market, so growing it quickly may be hard. The AI products may be difficult to integrate. Separating Infrastructure may also raise some shared costs for the rest of the group.</p>`,
+        full: ['The answer says what NexaGroup will stop doing.', 'The answer gives the order of work, who owns each initiative, the measures to track and the evidence investors will see.'], trap: ['Some students pick the five initiatives that add the most revenue.'] }
     ],
     theatre: [
       { cap: 'The group first: revenue and EBIT up, but capital up faster.', lit: [[0, 0, 1], [0, 0, 3], [0, 3, 1], [0, 3, 3], [0, 7, 1], [0, 7, 3]], l: [['Group trend', 'h'], ['Capital +20.7%, NOPAT +4.9%, EP 1,390 → 1,000', 'x']] },

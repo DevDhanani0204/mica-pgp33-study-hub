@@ -274,39 +274,39 @@ CAC = ₹60 Cr ÷ 50,000 = 60,00,00,000 ÷ 50,000 = <b>₹12,000</b>
 LTV = 1,200 × 24 = <b>₹28,800</b>
 LTV ÷ CAC = 28,800 ÷ 12,000 = <b>2.4×</b>
 Payback = 12,000 ÷ 1,200 = <b>10 months</b>`,
-        full: ['All five metrics with ₹ units', 'Converts ₹ Cr correctly (1 Cr = 10 million)'], trap: ['Uses revenue (₹1,500) instead of contribution in LTV', 'Gets CAC wrong by a factor of 10'] },
+        full: ['The answer gives all five measures, each with its ₹ or month units.', 'The answer converts ₹60 Cr into rupees correctly, using 1 crore = 1,00,00,000.'], trap: ['Some students use the ₹1,500 fee in LTV, when LTV must use the ₹1,200 contribution.', 'Some students slip a zero when converting crore, which makes CAC ten times too big or too small.'] },
       { q: DQ(1, 'Do these appear to be attractive unit economics? Is LearnFast creating value with every new customer? Which metric matters most?'),
         thesis: 'Yes, modestly: each customer repays its ₹12,000 cost in 10 months of a 24-month life and returns ₹16,800 more. But 2.4× is below the ~3× benchmark. LTV/CAC (with payback as a check) matters most.',
-        interp: `<p>Above 1× the customer repays acquisition; around 3× leaves room for fixed costs (content, platform, salaries) and the time value of money. Growth creates value here, but without a wide margin of safety.</p>`,
-        full: ['Compares with 1× and ~3×', 'Picks a metric and says why'], trap: ['"Yes, LTV is bigger than CAC" with no benchmark'] },
+        interp: `<p>When LTV ÷ CAC is above 1×, a customer repays the cost of winning them. A ratio of about 3× is the usual target, because the contribution must also pay for fixed costs such as content, the platform and salaries, and money received later is worth less than money today. LearnFast’s 2.4× means each new customer creates some value, but the safety margin is small.</p>`,
+        full: ['The answer compares 2.4× with both 1× and the 3× target.', 'The answer names one measure and explains why it matters most.'], trap: ['Some students only say that LTV is bigger than CAC and never compare the ratio with a target.'] },
       { q: AE(2, 'Recalculate: <b>CAC</b>; <b>LTV/CAC</b>; <b>Payback Period</b>.'),
         thesis: 'Under the proposal: CAC ₹15,000, LTV/CAC 1.92×, payback 12.5 months. The extra spend buys customers at a marginal CAC of ₹20,000 (1.44×).',
         work: `Average CAC = ₹120 Cr ÷ 80,000 = <b>₹15,000</b> → LTV/CAC = 28,800 ÷ 15,000 = <b>1.92×</b>; payback <b>12.5 months</b>
 Marginal CAC = (120 − 60) Cr ÷ (80,000 − 50,000) = 60 Cr ÷ 30,000 = <b>₹20,000</b>
 Marginal LTV/CAC = 28,800 ÷ 20,000 = <b>1.44×</b>;  payback 16.7 months`,
-        full: ['Computes marginal CAC, not just average'], trap: ['Only reports average CAC'] },
+        full: ['The answer works out the CAC of the extra customers (₹20,000) as well as the new average CAC.'], trap: ['Some students report only the average CAC of ₹15,000 and miss that the extra customers cost ₹20,000 each.'] },
       { q: DQ(2, 'Should LearnFast approve the proposal? Is growth becoming more or less attractive? At what point does customer acquisition stop creating value?'), neg: true,
         thesis: 'No. Growth is becoming less attractive: the marginal customer costs ₹20,000 and barely pays back (1.44×). Acquisition stops creating value when marginal CAC reaches LTV (₹28,800); on a 3× standard it already stopped at ₹9,600.',
-        interp: `<p>Doubling spend hits diminishing returns: the cheapest customers are already won. Judge the extra spend on the extra customers, not on the average.</p>`,
-        full: ['States the stopping point in ₹'], trap: ['Approves because LTV/CAC is still above 1'] },
+        interp: `<p>When marketing spend doubles, each extra rupee wins fewer customers, because the easiest customers have already been won. For this reason the extra spend should be judged on the extra customers it brings in, and the average CAC hides this.</p>`,
+        full: ['The answer states the CAC at which acquisition stops creating value, in rupees.'], trap: ['Some students approve the plan only because LTV ÷ CAC is still above 1.'] },
       { q: AE(3, 'For each segment calculate: <b>Contribution Margin</b>; <b>LTV</b>; <b>LTV/CAC</b>; <b>Payback Period</b>.'),
         thesis: 'Students: contribution ₹600, LTV ₹10,800, 2.16×, payback 8.3 months. Professionals: ₹2,000, ₹72,000, 2.88×, 12.5 months.',
         work: `                 Contribution       LTV                  LTV/CAC   Payback
 A Students       800 − 200 = 600    600 × 18 = 10,800    <b>2.16×</b>    5,000 ÷ 600 = 8.3 mo
 B Professionals  2,500 − 500 = 2,000 2,000 × 36 = 72,000  <b>2.88×</b>   25,000 ÷ 2,000 = 12.5 mo`,
-        full: ['Table across both segments'], trap: ['Uses the fee instead of contribution'] },
+        full: ['The answer sets out all four measures for both segments in one table.'], trap: ['Some students use the monthly fee in LTV when they should use the contribution.'] },
       { q: DQ(3, 'Which segment would you prioritize? Which segment creates more value? Which segment carries greater risk?'),
         thesis: 'Prioritise working professionals: LTV/CAC 2.88× vs 2.16× and ₹47,000 of value per customer vs ₹5,800. They also carry more risk: ₹25,000 at stake per customer, a 12.5-month payback, and dependence on 36-month retention.',
-        interp: `<p>If professionals churned after 24 months, LTV would fall to ₹48,000 and LTV/CAC to 1.92×. Students are lower risk but thinner.</p>`,
-        full: ['Answers all three prompts', 'Names the assumption that carries the risk'], trap: ['Picks students only for faster payback'] },
+        interp: `<p>If working professionals stayed only 24 months, their LTV would fall to ₹48,000 and LTV ÷ CAC would fall to 1.92×. Students carry less risk, because only ₹5,000 is spent on each one, but each student also brings in much less value.</p>`,
+        full: ['The answer replies to all three parts of the question.', 'The answer names the 36-month lifetime as the assumption that carries the risk.'], trap: ['Some students choose the student segment only because its payback is faster.'] },
       { q: AE(4, 'Calculate for each option: <b>Contribution Margin</b>; <b>LTV</b>; <b>LTV/CAC</b> (using current CAC).'),
         thesis: 'Option A: contribution ₹1,200, LTV ₹28,800, 2.4×. Option B: ₹1,500, ₹30,000, 2.5×.',
         work: `Option A: 1,500 − 300 = 1,200; LTV 1,200 × 24 = <b>₹28,800</b>; ÷ 12,000 = <b>2.4×</b>
 Option B: 1,800 − 300 = 1,500; LTV 1,500 × 20 = <b>₹30,000</b>; ÷ 12,000 = <b>2.5×</b>; payback 8 months`,
-        full: ['Uses the shorter lifetime for Option B'], trap: ['Keeps 24 months for Option B'] },
+        full: ['The answer uses the 20-month lifetime for Option B.'], trap: ['Some students keep the 24-month lifetime for Option B, which overstates its LTV.'] },
       { q: DQ(4, 'Is the price increase attractive? Is pricing more powerful than acquiring additional customers? What does this teach us about pricing power?'),
         thesis: 'Yes: LTV rises to ₹30,000 even with 4 months less lifetime, and payback falls to 8 months. A price rise improves every customer at no extra CAC, which is more powerful than buying customers at a marginal ₹20,000. Being able to raise price with only modest churn is evidence of pricing power.',
-        full: ['Compares with the marginal economics of acquisition'], trap: ['Rejects the price rise because lifetime falls'] },
+        full: ['The answer compares the price rise with the cost of the extra customers from the growth plan.'], trap: ['Some students reject the price rise only because the lifetime falls from 24 to 20 months.'] },
       { q: AE(5, 'Estimate the impact of each option on: <b>LTV</b>; <b>LTV/CAC</b>; <b>Payback</b>; <b>Value creation potential</b>.'),
         thesis: 'Growth: LTV ₹28,800, marginal LTV/CAC 1.44×, payback 16.7 months on the extra customers. Retention: LTV ₹43,200, 3.6×, payback 10 months, about +₹72 Cr per cohort for ₹20 Cr a year. Pricing: LTV ₹30,000, 2.5×, payback 8 months, about +₹6 Cr per cohort.',
         work: `Growth:     marginal LTV/CAC 1.44× (above)
@@ -314,11 +314,11 @@ Retention:  LTV = 1,200 × 36 = <b>₹43,200</b>; LTV/CAC = <b>3.6×</b>; paybac
             Gain per cohort = (43,200 − 28,800) × 50,000 = <b>₹72 Cr</b> vs ₹20 Cr/yr cost
 Pricing:    LTV <b>₹30,000</b>; LTV/CAC 2.5×; payback 8 months
             Gain per cohort = (30,000 − 28,800) × 50,000 = <b>₹6 Cr</b>`,
-        full: ['All three options on the same basis', 'Sets the retention cost against its gain'], trap: ['Treats the ₹20 Cr as a one-off'] },
+        full: ['The answer measures all three options in the same way.', 'The answer sets the ₹20 Cr yearly cost of retention against the value it adds.'], trap: ['Some students treat the ₹20 Cr as a one-time cost, when it is spent every year.'] },
       { q: '<b>Final Discussion.</b> Which strategy should management pursue? What creates more value: acquisition, retention, or pricing? What would you recommend to the board? If you could track only one metric, would it be: CAC; LTV; LTV/CAC; Payback?',
         thesis: 'Retention creates the most value, then pricing, then acquisition. Recommend: fund retention now, test the price rise on new customers, and cap acquisition spend where marginal LTV/CAC falls below about 3×. Track LTV/CAC on the marginal customer.',
-        interp: `<p>Retention works on every customer, including those already acquired, and costs far less per rupee of LTV gained. Growth only creates value when customer economics are attractive.</p>`,
-        full: ['Sequenced recommendation', 'One metric with a reason'], trap: ['Recommends growth because revenue rises fastest'] }
+        interp: `<p>Retention improves every customer, including the ones LearnFast already has, and it costs much less for each rupee of LTV it adds. Spending more on growth creates value only when each new customer is worth clearly more than the cost of winning them.</p>`,
+        full: ['The answer gives the recommendations in order: what to do first, second and third.', 'The answer names one measure to track and gives a reason.'], trap: ['Some students recommend growth because it makes revenue rise fastest.'] }
     ],
     theatre: [
       { cap: 'First, what each customer adds a month: fee minus variable cost.', lit: [[0, 0, 1], [0, 1, 1]], l: [['Contribution = 1,500 − 300 = ₹1,200 a month']] },

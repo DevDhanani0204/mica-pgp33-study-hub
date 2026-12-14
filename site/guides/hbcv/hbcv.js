@@ -27,6 +27,7 @@
       HB.topics.filter(t => t.mod === m.id).forEach(t => { h += ri('#/t/' + t.id, String(t.n).padStart(2, '0'), t.title, t.id); });
     });
     h += `<h4>Tools</h4>`;
+    h += ri('cheatsheet.html', '≡', 'Formula sheet: one printable page');
     h += ri('#/lab', 'ƒ', 'Formula Lab and calculators');
     h += ri('#/glossary', 'A', 'Glossary A to Z');
     h += ri('#/cards', '▣', 'Flashcards');
@@ -73,7 +74,7 @@
     let h = '<aside class="margin" aria-label="Margin notes">';
     if (t.side.f) h += `<div class="note f key"><h5>Key formulas</h5>${t.side.f.map(x => `<code>${x}</code>`).join('')}</div>`;
     if (t.side.k) h += `<div class="note"><h5>Remember</h5><ul>${t.side.k.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
-    if (t.side.t) h += `<div class="note trap"><h5>Exam traps</h5><ul>${t.side.t.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+    if (t.side.t) h += `<div class="note trap"><h5>Common mistakes</h5><ul>${t.side.t.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
     return h + '</aside>';
   }
   function renderTopic(t, sub) {
@@ -134,8 +135,8 @@
     (c.qs || []).forEach((q, i) => {
       const sid = `sol-${c.id}-${i}`;
       h += `<div class="q"><p class="qt">${q.q}${q.mk ? `<span class="mk">${q.mk}</span>` : ''}</p><button class="reveal" aria-expanded="false" aria-controls="${sid}">Show solution</button>
-      <div class="sol" id="${sid}" hidden><div class="thesis${q.neg ? ' r' : ''}">${q.thesis}</div>${(HB.wb && HB.wb[c.id] && HB.wb[c.id][i] && window.Workbook) ? `<h5>Step-by-step solution</h5>${window.Workbook.solution(HB.wb[c.id][i], { withFind: true, withGiven: true })}` : (q.work ? `<h5>Working</h5><div class="work">${q.work}</div>` : '')}${q.interp ? `<h5>What it means</h5><div class="interp">${q.interp}</div>` : ''}
-      ${q.full ? `<h5>Examiner's eye</h5><div class="rubric"><div><b>What earns full credit</b><ul>${q.full.map(x => `<li>${x}</li>`).join('')}</ul></div><div><b>Weak answer trap</b><ul>${q.trap.map(x => `<li>${x}</li>`).join('')}</ul></div></div>` : ''}</div></div>`;
+      <div class="sol" id="${sid}" hidden>${(HB.wb && HB.wb[c.id] && HB.wb[c.id][i] && window.Workbook) ? `<h5>Step-by-step solution</h5>${window.Workbook.solution(HB.wb[c.id][i], { withFind: true, withGiven: true })}` : `<h5>Short answer</h5><div class="thesis${q.neg ? ' r' : ''}">${q.thesis}</div>` + (q.work ? `<h5>Working</h5><div class="work">${q.work}</div>` : '')}${q.interp ? `<h5>What it means</h5><div class="interp">${q.interp}</div>` : ''}
+      ${q.full ? `<h5>Marking guide</h5><div class="rubric"><div><b>What earns full marks</b><ul>${q.full.map(x => `<li>${x}</li>`).join('')}</ul></div><div><b>Common mistakes</b><ul>${q.trap.map(x => `<li>${x}</li>`).join('')}</ul></div></div>` : ''}</div></div>`;
     });
     return h + '</div></section>';
   }
