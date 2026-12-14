@@ -43,16 +43,16 @@
     let m = ''; try { m = localStorage.getItem('oscm-mode') || ''; } catch (_) { }
     if (set !== undefined) { m = set; try { localStorage.setItem('oscm-mode', m); } catch (_) { } }
     document.body.classList.toggle('bp-print', m === 'print');
-    const b = $('#bp-mode'); if (b) { b.textContent = m === 'print' ? 'Blueprint' : 'Print'; b.setAttribute('aria-label', m === 'print' ? 'Switch to blueprint (dark)' : 'Switch to print (light)'); }
+    document.querySelectorAll('#bp-mode button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.m === 'print') === (m === 'print'))));
   }
   function apply(on) {
     document.body.classList.toggle('subj-oscm', !!on);
     if (on && !$('#bp-tools')) {
       const acts = $('.topbar-actions'); if (!acts) return;
       const d = document.createElement('div'); d.id = 'bp-tools'; d.className = 'bp-tools';
-      d.innerHTML = `<button type="button" class="bp-btn" id="bp-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h11V7H3z M14 11h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg><span>Switch subject</span></button><button type="button" class="bp-btn" id="bp-mode">Print</button><a class="bp-all" href="#hub">All subjects</a>`;
+      d.innerHTML = `<button type="button" class="bp-btn" id="bp-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h11V7H3z M14 11h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg><span>Switch subject</span></button><div class="bp-seg" id="bp-mode" role="group" aria-label="Theme"><span class="bp-seg-l">Theme</span><button type="button" data-m="" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 9h18 M9 3v18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Blueprint</button><button type="button" data-m="print" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Print</button></div><a class="bp-all" href="#hub">All subjects</a>`;
       acts.appendChild(d);
-      $('#bp-route').onclick = route; $('#bp-mode').onclick = () => mode(document.body.classList.contains('bp-print') ? '' : 'print');
+      $('#bp-route').onclick = route; document.querySelectorAll('#bp-mode button').forEach(x => x.onclick = () => mode(x.dataset.m));
     }
     if (on) mode();
   }

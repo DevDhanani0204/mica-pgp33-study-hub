@@ -1,37 +1,30 @@
-/* HBCV · Banknote theme: the landing hero becomes a banknote whose denomination is the economic
-   profit set on the Value Engine, and the subject switcher becomes "Allocate the capital". */
+/* HBCV · Annual report theme: a full-screen report cover with the Value Engine as a fold-out exhibit,
+   and the "Allocate the capital" subject switcher. */
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const rosette = (cx, cy, r, n, col, op) => { let s = ''; for (let i = 0; i < n; i++) s += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .36}" transform="rotate(${i * 180 / n} ${cx} ${cy})"/>`; return `<g fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width=".7">${s}</g>`; };
-  const waves = (y0, n, col) => { let s = ''; for (let k = 0; k < n; k++) { let d = `M0 ${y0 + k * 5}`; for (let x = 0; x <= 600; x += 10) d += ` L${x} ${(y0 + k * 5 + Math.sin(x / 18 + k * .7) * 3).toFixed(1)}`; s += `<path d="${d}"/>`; } return `<g fill="none" stroke="${col}" stroke-opacity=".28" stroke-width=".6">${s}</g>`; };
-  const NOTE = `<div class="note" id="note" aria-live="polite">
-    <svg class="note-bg" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">${waves(20, 6, 'var(--nt-line)')}${waves(250, 6, 'var(--nt-line)')}${rosette(96, 150, 70, 24, 'var(--nt-line)', .5)}${rosette(96, 150, 46, 18, 'var(--nt-acc)', .45)}${rosette(510, 150, 58, 22, 'var(--nt-acc)', .35)}</svg>
-    <div class="nt-top"><span>The Value Desk · PGP33 Term II</span><span class="nt-serial">VD 2026 ★ 000016</span></div>
-    <div class="nt-mid"><div class="nt-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><text x="12" y="44" font-size="34" font-weight="700" fill="currentColor">₹</text><path d="M36 40 L50 24 M42 24 h8 v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
-      <h1><span class="strike">Profit</span> is not value.</h1>
-      <div class="nt-den"><small>Economic profit</small><b id="noteEP">0</b><span id="noteVerdict">value preserved</span></div></div>
-    <div class="nt-foot"><span>I promise to pay the bearer only what ROIC earns above WACC</span><span class="nt-sig">spread <b id="noteSpread">+0.0</b> pts</span></div>
-    <div class="nt-micro" aria-hidden="true">${'ECONOMIC PROFIT = (ROIC − WACC) × INVESTED CAPITAL · '.repeat(6)}</div></div>`;
-  if (window.HB && HB.start && HB.start.html) {
-    HB.start.html = HB.start.html.replace(/<section class="hero">\s*<div>\s*<h1>[\s\S]*?<\/h1>/, `<section class="hero bn-hero">\n  <div>\n    ${NOTE}`);
-  }
+  /* Annual report cover: full first screen. Foil title and contents on the left; the Value Engine as a fold-out spread on the right. */
+  const T = (HB.topics || []).slice().sort((x, y) => x.n - y.n);
+  const COVER = `<section class="ar-cover" aria-label="Annual report cover">
+    <div class="ar-band"><span>PGP33 · Term II · How Businesses Create Value</span><span>Annual Report 2026</span></div>
+    <div class="ar-grid">
+      <div class="ar-left">
+        <p class="ar-k">Letter to the shareholders</p>
+        <h1 class="ar-foil"><span class="strike">Profit</span> is not value.</h1>
+        <p class="ar-sub">A business creates value only when it earns more on its capital than that capital costs. Every HBCV session applies this test to a different decision, and the end-term cases do the same.</p>
+        <div class="cta"><a class="btn" href="#/t/value">Read chapter 1</a><a class="btn ghost" href="#/cases">Open the Case Lab</a></div>
+        <nav class="ar-toc" aria-label="Contents"><h2>Contents</h2><ol>${T.map(t => `<li><a href="#/t/${t.id}"><span class="n">${String(t.n).padStart(2, '0')}</span><span class="t">${esc(t.title)}</span><span class="d" aria-hidden="true"></span></a></li>`).join('')}</ol></nav>
+      </div>
+      <div class="ar-right"><div class="ar-fold"><div class="ar-fold-h"><span>Exhibit 1</span><b>Where the value comes from</b><span class="ar-ep">EP <b id="arEP">0.0</b></span></div><div class="engine" id="engine"></div></div></div>
+    </div>
+  </section>`;
+  if (window.HB && HB.start && HB.start.html) HB.start.html = HB.start.html.replace(/<section class="hero">[\s\S]*?<\/section>/, COVER);
   const fmt = (x, d) => (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
   const mount0 = HB.mountStart;
   HB.mountStart = root => {
     mount0 && mount0(root);
-    const el = root.querySelector('#engine'), note = root.querySelector('#note'); if (!el || !note) return;
+    const el = root.querySelector('#engine'), ep = root.querySelector('#arEP'); if (!el || !ep) return;
     const v = k => parseFloat((el.querySelector(`[data-e="${k}"]`) || {}).value);
-    let last = null;
-    const upd = () => {
-      const m = v('m') / 100, t = v('t'), w = v('w') / 100, r = v('r'); const roic = m * t, ic = r / t, ep = (roic - w) * ic, sp = (roic - w) * 100;
-      const b = note.querySelector('#noteEP'), state = ep > 0.05 ? 'up' : ep < -0.05 ? 'down' : 'flat';
-      b.textContent = (ep < 0 ? '−' : '') + fmt(Math.abs(ep), 1);
-      note.querySelector('#noteVerdict').textContent = state === 'up' ? 'value created' : state === 'down' ? 'value destroyed' : 'value preserved';
-      note.querySelector('#noteSpread').textContent = (sp >= 0 ? '+' : '−') + fmt(Math.abs(sp), 1);
-      note.dataset.state = state;
-      if (last !== null && last !== state && !matchMedia('(prefers-reduced-motion: reduce)').matches) { note.classList.remove('flip'); void note.offsetWidth; note.classList.add('flip'); }
-      last = state;
-    };
+    const upd = () => { const m = v('m') / 100, t = v('t'), w = v('w') / 100, r = v('r'); const e = (m * t - w) * r / t; ep.textContent = (e < 0 ? '−' : '+') + fmt(Math.abs(e), 1); ep.parentNode.dataset.state = e > .05 ? 'up' : e < -.05 ? 'down' : 'flat'; };
     el.addEventListener('input', upd); el.addEventListener('click', () => setTimeout(upd, 0)); upd();
   };
 
@@ -76,6 +69,12 @@
     const b = document.createElement('button'); b.type = 'button'; b.id = 'alBtn'; b.className = 'al-btn';
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9h6M9 12h6M12 12c2 0 3-1 3-3M10 12l4 5"/></svg><span>Switch subject</span>';
     b.onclick = allocate; nav.appendChild(b);
+    const th = document.getElementById('themeBtn');
+    if (th && !th.classList.contains('labelled')) {
+      th.classList.add('labelled'); const sp = document.createElement('span'); sp.className = 'tl'; th.appendChild(sp);
+      const lab = () => { sp.textContent = document.documentElement.dataset.theme === 'dark' ? 'Theme: Boardroom' : 'Theme: Annual report'; };
+      lab(); th.addEventListener('click', () => setTimeout(lab, 0));
+    }
   });
   HB.allocate = allocate;
 })();
