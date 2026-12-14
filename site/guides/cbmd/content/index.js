@@ -69,7 +69,7 @@ window.CBMD_CHAPTERS = [
   "title": "Groups and family",
   "blurb": "Reference groups, conformity, types of influence, opinion leaders, family roles.",
   "color": "#9b2c4a",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c09",
