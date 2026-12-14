@@ -480,3 +480,10 @@ details.tree .leaf a{font-weight:600}
 .sv-cap{max-height:9.5em;overflow:auto}
 .sv:fullscreen .sv-stage{height:auto;flex:1}
 @media (max-width:760px){.sv-stage{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto}.sv-ex{max-height:200px}.sv-work{max-height:46vh}}
+/* Subtitles */
+.sv-stage{position:relative}
+.sv-sub{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;max-width:min(86%,820px);padding:8px 14px;border-radius:8px;background:rgba(10,14,12,.86);color:#fff;font:600 17px/1.45 var(--f-ui);text-align:center;pointer-events:none;box-shadow:0 6px 20px -8px rgba(0,0,0,.5)}
+.sv-sub[hidden]{display:none}
+.sv:fullscreen .sv-sub{font-size:24px;bottom:28px}
+.sv-cc{font:800 12.5px/1 var(--f-ui)!important;letter-spacing:.04em;padding:0 9px}
+.sv-cc[aria-pressed="true"]{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
