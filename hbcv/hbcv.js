@@ -403,11 +403,12 @@
   function qSteps(c, i) {
     const wb = HB.wb[c.id][i]; const q = c.qs[i]; const n = i + 1; const S = [];
     S.push({ ch: 'Q' + n, clear: true, cap: 'Question ' + n + '. ' + plain(q.q), l: [['Question ' + n, 'h'], [q.q, 'p']] });
+    ((HB.vidIdea && HB.vidIdea[c.id] && HB.vidIdea[c.id][i]) || []).forEach((x, xi) => S.push({ ch: xi ? null : 'The idea', ...x }));
     if (wb.find) S.push({ ch: 'Find', cap: wb.find, l: [['What we need to find', 'h'], [wb.find, 'p']] });
     (wb.given || []).forEach((g, gi) => S.push({ ch: gi ? null : 'What we know', cap: (gi ? '' : 'First, the facts we use. ') + `${g[0]}: ${g[1]}. ${g[2] || ''}`, lit: autoLit(c, g[1]), l: [[(gi ? '' : '<b>What we know</b>\n') + `${g[0]} = ${g[1]}`]] }));
     (wb.steps || []).forEach((st, k) => {
       S.push({ ch: 'Step ' + (k + 1), cap: `Step ${k + 1}. ${st.t}. ` + (st.s || []).join(' '), lit: st.calc ? autoLit(c, st.calc) : null, l: [[`Step ${k + 1}: ${st.t}`, 'h']].concat((st.s || []).map(x => [x, 'p'])) });
-      if (st.calc) { const L = st.calc.split('\n'); S.push({ cap: 'Here is the working. ' + L.join('. ') + '.', lit: autoLit(c, st.calc), l: L.map(x => [x]) }); }
+      if (st.calc) { const L = st.calc.split('\n'); const fr = (st.from || []).map(f => `${f[0]} ${f[1]}`).join('. '); S.push({ cap: 'Here is the working. ' + L.join('. ') + '.' + (fr ? ' Where do these numbers come from? ' + fr + '.' : ''), lit: autoLit(c, st.calc), l: L.map(x => [x]) }); }
       if (st.so) S.push({ cap: st.so, l: [[st.so, 'v p']] });
     });
     S.push({ ch: 'Answer', cap: 'So the answer is: ' + plain(wb.answer), l: [['Answer', 'h'], [wb.answer, 'v p']] });
