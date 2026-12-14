@@ -506,12 +506,8 @@
     document.body.classList.toggle('on-hub', state.currentView === 'hub');
     if (state.currentView === 'hub') {
       $('#topic-rail').innerHTML = '';
-      if (root.dataset.prerender === 'hub') {
-        root.removeAttribute('data-prerender');
-        wireHubEvents(root);
-      } else {
-        renderHub(root);
-      }
+      root.removeAttribute('data-prerender');
+      renderHub(root);
       // The hub has no subject selected, so no topic rail is shown; warm the cache only
       setTimeout(() => { ensureSubject(state.currentSubject).then(sub => { if (state.currentView === 'hub') updateSeoMeta(sub); }); }, 3200);
       return;
@@ -561,63 +557,14 @@
   }
 
   function renderHub(root) {
-    const meta = state.coursesMeta;
-    root.innerHTML = `
-      <div class="content-container">
-        <section class="hub-hero">
-          <div>
-            <span class="hero-kicker">MICA PGP33 · Term II Phase 1</span>
-            <h1>First-Principles Exam Field Guides</h1>
-            <p>${esc(meta.tagline)}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <button type="button" class="pill-btn pill-btn-primary" id="hub-open-oscm">Open OSCM Guide →</button>
-              <button type="button" class="pill-btn pill-btn-accent" id="hub-open-sessions">📌 Sessions 9–16 &amp; Top 10 Topics →</button>
-              <button type="button" class="pill-btn pill-btn-secondary" id="hub-open-search">Search All Subjects (/)</button>
-            </div>
-          </div>
-          <div class="hero-media">
-            ${renderPicture('/assets/hero.png', 'Geometric knowledge graph and supply chain hub illustration', '', true, 600, 338)}
-          </div>
-        </section>
-
-        <section aria-label="Courses">
-          <div class="course-grid">
-            ${meta.courses.map(c => `
-              <article class="course-card">
-                <div>
-                  <div class="course-card-head">
-                    ${renderPicture(c.icon, `${c.code} subject emblem`, 'course-card-icon', false, 52, 52)}
-                    <div>
-                      <span class="badge ${c.status === 'ready' ? 'badge-ready' : 'badge-preview'}">${esc(c.statusLabel)}</span>
-                      <h2 style="margin:6px 0 0;font-size:1.1rem">${esc(c.code)} — ${esc(c.title)}</h2>
-                    </div>
-                  </div>
-                  <p style="color:var(--ink-secondary);font-size:0.9rem">${esc(c.summary)}</p>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle)">
-                  <span class="mono" style="font-size:0.75rem;color:var(--ink-muted)">${c.stats.topics} Topics · ${c.stats.cases} Cases</span>
-                  <button type="button" class="pill-btn pill-btn-primary" data-enter-course="${c.id}">Enter →</button>
-                </div>
-              </article>
-            `).join('')}
-          </div>
-        </section>
-      </div>`;
-
-    wireHubEvents(root);
-  }
-
-  function wireHubEvents(root) {
-    const btnOscm = $('#hub-open-oscm', root);
-    if (btnOscm) btnOscm.onclick = () => navigate({ subject: 'oscm', view: 'start-here' });
-    const btnSess = $('#hub-open-sessions', root);
-    if (btnSess) btnSess.onclick = () => navigate({ subject: 'oscm', view: 'sessions-9-16' });
-    const btnSearch = $('#hub-open-search', root);
-    if (btnSearch) btnSearch.onclick = openSearchModal;
-    $$('[data-enter-course]', root).forEach(b => {
-      b.onclick = () => navigate({ subject: b.dataset.enterCourse, view: 'start-here' });
+    window.__hubNavigate = () => { parseRoute(); render(); };
+    window.HubRooms.render(root, state.coursesMeta, {
+      enter: id => navigate({ subject: id, view: 'start-here', topicId: null }),
+      search: openSearchModal
     });
   }
+
+  function wireHubEvents(root) { renderHub(root); }
 
   function renderStartHere(root, sub) {
     const sh = sub.startHere;
