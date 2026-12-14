@@ -130,7 +130,7 @@
   }
   function renderCase(c) {
     placeExhibitNotes(c);
-    let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div><div class="plays">${vidBtn(c.id + ':read', 'How to read this case')}${vidBtn(c.id + ':proj', 'How the projection works')}${vidBtn(c.id, HB.wb && HB.wb[c.id] ? 'Watch the whole case' : 'Watch the solution')}</div></div>${['read', 'proj'].map(k => HB.vids && HB.vids[c.id] && HB.vids[c.id][k] ? `<div class="sv" id="sv-${c.id}-${k}" hidden></div>` : '').join('')}<div class="sv" id="sv-${c.id}" hidden></div><div class="case-b">${c.brief || ''}`;
+    let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div><div class="plays">${vidBtn(c.id + ':read', 'How to read this case')}${vidBtn(c.id + ':proj', (HB.vids && HB.vids[c.id] && HB.vids[c.id].projLabel) || 'How the projection works')}${vidBtn(c.id, HB.wb && HB.wb[c.id] ? 'Watch the whole case' : 'Watch the solution')}</div></div>${['read', 'proj'].map(k => HB.vids && HB.vids[c.id] && HB.vids[c.id][k] ? `<div class="sv" id="sv-${c.id}-${k}" hidden></div>` : '').join('')}<div class="sv" id="sv-${c.id}" hidden></div><div class="case-b">${c.brief || ''}`;
     (c.ex || []).forEach((ex, i) => { h += exhibitTable(ex, i); });
     (c.qs || []).forEach((q, i) => {
       const sid = `sol-${c.id}-${i}`;
