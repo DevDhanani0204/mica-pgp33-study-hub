@@ -546,9 +546,9 @@
   });
   palIn.addEventListener('input', drawPal);
   $('#searchBtn').onclick = openPal;
-  const THEMES = { light: 'Paper', dark: 'Night', slate: 'Slate' };
-  const labelTheme = () => { const t = document.documentElement.dataset.theme || 'light'; $('#themeBtn').setAttribute('aria-label', `Theme: ${THEMES[t]}. Switch theme`); $('#themeBtn').title = `Theme: ${THEMES[t]} (click for ${THEMES[{ light: 'dark', dark: 'slate', slate: 'light' }[t]]})`; };
-  $('#themeBtn').onclick = () => { const d = document.documentElement; const nt = { light: 'dark', dark: 'slate', slate: 'light' }[d.dataset.theme || 'light']; d.dataset.theme = nt; try { localStorage.setItem('hbcv-theme', nt); } catch (e) { } labelTheme(); HB.toast('Theme: ' + THEMES[nt]); window.dispatchEvent(new Event('hbcv-theme')); };
+  const THEMES = { light: 'Banknote', dark: 'Vault', slate: 'Banknote' };
+  const labelTheme = () => { const t = document.documentElement.dataset.theme || 'light'; $('#themeBtn').setAttribute('aria-label', `Theme: ${THEMES[t]}. Switch theme`); $('#themeBtn').title = `Theme: ${THEMES[t]} (click for ${THEMES[{ light: 'dark', dark: 'light', slate: 'dark' }[t]]})`; };
+  $('#themeBtn').onclick = () => { const d = document.documentElement; const nt = { light: 'dark', dark: 'light', slate: 'dark' }[d.dataset.theme || 'light']; d.dataset.theme = nt; try { localStorage.setItem('hbcv-theme', nt); } catch (e) { } labelTheme(); HB.toast('Theme: ' + THEMES[nt]); window.dispatchEvent(new Event('hbcv-theme')); };
   labelTheme();
   $('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
   $('#scrim').onclick = () => document.body.classList.remove('nav-open');

@@ -504,6 +504,7 @@
     renderTopSwitcher();
     const root = $('#app-root');
     document.body.classList.toggle('on-hub', state.currentView === 'hub');
+    if (window.OSCMBlueprint) window.OSCMBlueprint.apply(state.currentView !== 'hub' && state.currentSubject === 'oscm');
     if (state.currentView === 'hub') {
       $('#topic-rail').innerHTML = '';
       root.removeAttribute('data-prerender');
@@ -571,6 +572,7 @@
     const topics = sub.topics || [];
     root.innerHTML = `
       <div class="content-container">
+        ${sub.id === 'oscm' && window.OSCMBlueprint ? window.OSCMBlueprint.hero(sub) : ''}
         <div class="topic-header">
           <div class="topic-meta-row">
             <span class="badge ${sub.status === 'ready' ? 'badge-ready' : 'badge-preview'}">${esc(sub.code)} · Start Here</span>
@@ -705,6 +707,7 @@
           </section>` : ''}
       </div>`;
 
+    if (sub.id === 'oscm' && window.OSCMBlueprint) window.OSCMBlueprint.wireHero(root, id => navigate({ view: 'topic', topicId: id, subtab: 'concept' }));
     $('#jump-first-topic', root).onclick = () => {
       if (topics[0]) navigate({ view: 'topic', topicId: topics[0].id, subtab: 'concept' });
     };

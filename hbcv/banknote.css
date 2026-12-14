@@ -1,0 +1,80 @@
+/* HBCV · Banknote (light) and Vault (dark). Loaded after hbcv.css so these tokens win. */
+:root, :root[data-theme="slate"] {
+  --paper: #EEF1E8; --sheet: #F8F9F3; --sheet2: #E6EBDF; --ink: #17271F; --ink2: #34493E; --ink3: #5F7268;
+  --rule: #C9D3C1; --rule2: #DDE3D5; --grid: rgba(31, 77, 58, .06);
+  --green: #1F6B4D; --green-soft: #DCEADF; --green-ink: #174E38;
+  --red: #9A2E38; --red-soft: #F4E2E2; --red-ink: #7A1F29;
+  --brass: #5B4B8A; --brass-soft: #E8E3F3; --brass-ink: #43366D;
+  --blue: #2F5D8A; --blue-soft: #E1E9F2;
+  --rail: #1F4D3A; --rail-ink: #E9EFE4; --rail-mute: #A8BCAA; --rail-hi: #2A5E48;
+  --nt-bg: #E4EBDA; --nt-line: #1F4D3A; --nt-acc: #5B4B8A; --nt-ink: #173B2C;
+  --f-note: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+}
+:root[data-theme="dark"] {
+  --paper: #0D1411; --sheet: #121C17; --sheet2: #18241E; --ink: #E5ECE2; --ink2: #B6C5B6; --ink3: #879A89;
+  --rule: #27362E; --rule2: #1F2C25; --grid: rgba(229, 236, 226, .045);
+  --green: #6FC79B; --green-soft: #143024; --green-ink: #9BE0BC;
+  --red: #E58A8F; --red-soft: #3A1C20; --red-ink: #FFB6BA;
+  --brass: #B3A6E6; --brass-soft: #26203D; --brass-ink: #D3CAF6;
+  --blue: #8DB2DD; --blue-soft: #172636;
+  --rail: #08100C; --rail-ink: #E2EADF; --rail-mute: #7F9483; --rail-hi: #15231C;
+  --nt-bg: #15221B; --nt-line: #C8B46A; --nt-acc: #9D8FD8; --nt-ink: #EDE3BF;
+}
+/* guilloché texture on the rail */
+.rail { background-color: var(--rail); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cpath d='M0 30 Q30 0 60 30 T120 30 M0 40 Q30 10 60 40 T120 40 M0 20 Q30 -10 60 20 T120 20' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E"); }
+.hero h1, .start h2 { font-family: var(--f-note); letter-spacing: -.01em; }
+.start h2 { font-weight: 700; }
+
+/* the banknote */
+.bn-hero { align-items: start; }
+.note { position: relative; overflow: hidden; border-radius: 14px; background: var(--nt-bg); color: var(--nt-ink); padding: 18px 22px 30px; border: 2px solid var(--nt-line); box-shadow: inset 0 0 0 6px var(--nt-bg), inset 0 0 0 7px color-mix(in srgb, var(--nt-acc) 60%, transparent), 0 18px 40px -22px rgba(23, 39, 31, .55); transition: border-color .4s; }
+.note-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nt-top, .nt-mid, .nt-foot { position: relative; }
+.nt-top { display: flex; justify-content: space-between; gap: 12px; font: 700 11.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--nt-line); }
+.nt-serial { color: var(--red); letter-spacing: .12em; }
+.nt-mid { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 18px; row-gap: 10px; align-items: center; margin: 18px 0 14px; }
+.nt-seal { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--nt-acc); color: var(--nt-acc); background: color-mix(in srgb, var(--nt-bg) 70%, transparent); }
+.nt-seal svg { width: 46px; height: 46px; }
+.note h1 { font: 700 clamp(34px, 4vw, 56px)/.95 var(--f-note) !important; letter-spacing: -.01em; margin: 0; color: var(--nt-ink); }
+.nt-den { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: flex-end; gap: 14px; border-top: 1px dashed color-mix(in srgb, var(--nt-line) 45%, transparent); padding-top: 8px; }
+.nt-den small { margin-right: auto; font: 700 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--nt-line); }
+.nt-den b { font: 700 clamp(44px, 4.6vw, 64px)/1 var(--f-note); color: var(--nt-acc); font-variant-numeric: lining-nums tabular-nums; }
+.nt-den span { font: 700 13px var(--f-ui); color: var(--nt-acc); }
+.note[data-state="up"] .nt-den b, .note[data-state="up"] .nt-den span { color: var(--green); }
+.note[data-state="down"] .nt-den b, .note[data-state="down"] .nt-den span { color: var(--red); }
+.note[data-state="up"] { border-color: var(--green); }
+.note[data-state="down"] { border-color: var(--red); }
+.nt-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: italic 400 15px var(--f-note); color: var(--nt-ink); }
+.nt-sig { font: 600 13px var(--f-mono); font-style: normal; }
+.nt-micro { position: absolute; left: 0; right: 0; bottom: 6px; white-space: nowrap; overflow: hidden; font: 600 6.5px var(--f-mono); letter-spacing: .1em; color: var(--nt-line); opacity: .55; text-align: center; }
+.note.flip { animation: ntflip .6s var(--ease); }
+@keyframes ntflip { 0% { transform: rotateX(0); } 45% { transform: rotateX(80deg); } 100% { transform: rotateX(0); } }
+.bn-hero .sub { margin-top: 20px; }
+@media (max-width: 640px) { .nt-mid { grid-template-columns: 1fr; } .nt-seal { display: none; } }
+@media (prefers-reduced-motion: reduce) { .note.flip { animation: none; } }
+
+/* Allocate the capital */
+.subjects .subj-pills, .subjects .subj-menu { display: none !important; }
+.al-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; margin-left: 8px; border-radius: 999px; border: 1.5px solid var(--brass); background: var(--brass-soft); color: var(--brass-ink); font: 700 13.5px var(--f-ui); cursor: pointer; }
+.al-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.al-btn:hover { background: var(--brass); color: #fff; }
+.al-wrap { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; background: rgba(12, 22, 17, .7); backdrop-filter: blur(4px); }
+.al-card { position: relative; width: min(980px, 100%); max-height: 92vh; overflow: auto; padding: 26px 26px 20px; border-radius: 16px; background: var(--sheet); color: var(--ink); border: 2px solid var(--nt-line); box-shadow: inset 0 0 0 5px var(--sheet), inset 0 0 0 6px color-mix(in srgb, var(--nt-acc) 50%, transparent); font-family: var(--f-ui); outline: none; }
+.al-card h2 { margin: 0; font: 700 40px/1 var(--f-note); }
+.al-card > p { margin: 6px 0 16px; color: var(--ink2); max-width: 64ch; }
+.al-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule); background: none; color: var(--ink); font-size: 18px; cursor: pointer; }
+.al-coin { position: absolute; top: 26px; right: 66px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #F2DC8A, #C9A227 60%, #8F6F12); color: #3B2C05; font: 800 14px var(--f-mono); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5), inset 0 0 0 3px rgba(255, 255, 255, .25); transition: transform .55s cubic-bezier(.3, .9, .3, 1); z-index: 2; }
+.al-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.al-p { position: relative; display: flex; flex-direction: column; padding: 16px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); overflow: hidden; }
+.al-p svg { width: 42px; height: 42px; color: var(--brass); }
+.al-p small { margin-top: 8px; font: 700 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.al-p h3 { margin: 4px 0 8px; font: 600 21px/1.15 var(--f-note); }
+.al-p p { margin: 0 0 14px; font-size: 14px; color: var(--ink2); flex: 1; }
+.al-go { align-self: flex-start; height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font: 700 14px var(--f-ui); cursor: pointer; }
+:root[data-theme="dark"] .al-go { color: #0D1411; }
+.al-go:hover { filter: brightness(1.08); }
+.al-stamp { position: absolute; right: 10px; top: 44px; padding: 4px 12px; border: 3px solid var(--red); color: var(--red); font: 800 20px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-14deg) scale(1.8); opacity: 0; transition: .25s; }
+.al-p.funded .al-stamp { opacity: 1; transform: rotate(-14deg) scale(1); }
+.al-p.funded { border-color: var(--green); }
+.al-stay { margin-top: 14px; background: none; border: 0; color: var(--ink3); font: 600 14px var(--f-ui); text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) { .al-coin { display: none; } .al-btn span { display: none; } }
