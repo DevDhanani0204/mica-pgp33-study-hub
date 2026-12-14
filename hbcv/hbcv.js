@@ -130,11 +130,11 @@
   }
   function renderCase(c) {
     placeExhibitNotes(c);
-    let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div><button class="play" data-video="${c.id}" aria-label="Watch the solution to ${esc(c.title.replace(/<[^>]+>/g, ''))}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the solution <small>${fmtT(HB.videoLength(c))}</small></button></div><div class="sv" id="sv-${c.id}" hidden></div><div class="case-b">${c.brief || ''}`;
+    let h = `<section class="case" id="case-${c.id}"><div class="case-h"><div><h3>${c.title}</h3><div class="meta">${esc(c.src)}</div></div><div class="plays">${vidBtn(c.id + ':read', 'How to read this case')}${vidBtn(c.id + ':proj', 'How the projection works')}${vidBtn(c.id, HB.wb && HB.wb[c.id] ? 'Watch the whole case' : 'Watch the solution')}</div></div>${['read', 'proj'].map(k => HB.vids && HB.vids[c.id] && HB.vids[c.id][k] ? `<div class="sv" id="sv-${c.id}-${k}" hidden></div>` : '').join('')}<div class="sv" id="sv-${c.id}" hidden></div><div class="case-b">${c.brief || ''}`;
     (c.ex || []).forEach((ex, i) => { h += exhibitTable(ex, i); });
     (c.qs || []).forEach((q, i) => {
       const sid = `sol-${c.id}-${i}`;
-      h += `<div class="q"><p class="qt">${q.q}${q.mk ? `<span class="mk">${q.mk}</span>` : ''}</p><button class="reveal" aria-expanded="false" aria-controls="${sid}">Show solution</button>
+      h += `<div class="q"><p class="qt">${q.q}${q.mk ? `<span class="mk">${q.mk}</span>` : ''}</p><div class="q-acts"><button class="reveal" aria-expanded="false" aria-controls="${sid}">Show solution</button>${HB.wb && HB.wb[c.id] && HB.wb[c.id][i] ? vidBtn(c.id + ':' + i, 'Watch this question', 'sm') : ''}</div>${HB.wb && HB.wb[c.id] && HB.wb[c.id][i] ? `<div class="sv" id="sv-${c.id}-${i}" hidden></div>` : ''}
       <div class="sol" id="${sid}" hidden>${(HB.wb && HB.wb[c.id] && HB.wb[c.id][i] && window.Workbook) ? `<h5>Step-by-step solution</h5>${window.Workbook.solution(HB.wb[c.id][i], { withFind: true, withGiven: true })}` : `<h5>Short answer</h5><div class="thesis${q.neg ? ' r' : ''}">${q.thesis}</div>` + (q.work ? `<h5>Working</h5><div class="work">${q.work}</div>` : '')}${q.interp ? `<h5>What it means</h5><div class="interp">${q.interp}</div>` : ''}
       ${q.full ? `<h5>Marking guide</h5><div class="rubric"><div><b>What earns full marks</b><ul>${q.full.map(x => `<li>${x}</li>`).join('')}</ul></div><div><b>Common mistakes</b><ul>${q.trap.map(x => `<li>${x}</li>`).join('')}</ul></div></div>` : ''}</div></div>`;
     });
@@ -376,10 +376,59 @@
   const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   HB.videoLength = c => videoSteps(c).reduce((a, s) => a + secsFor(s), 0);
   let liveVideo = null;
-  function pickVoice() { const v = (window.speechSynthesis && speechSynthesis.getVoices()) || []; return v.find(x => /en-IN/i.test(x.lang)) || v.find(x => /Google UK English Female|Samantha|Daniel|Google US English/.test(x.name)) || v.find(x => /^en/i.test(x.lang)) || null; }
-  function mountVideo(host, c) {
+  /* Video keys: "s15" whole case, "s15:3" one question, "s15:read" reading the case, "s15:proj" projection */
+  function stepsFor(key) {
+    const [id, part] = key.split(':'); const c = HB.cases[id]; const V = (HB.vids && HB.vids[id]) || {};
+    if (part === 'read' || part === 'proj') return V[part] ? V[part]() : null;
+    if (part !== undefined) return qSteps(c, +part);
+    if (!(HB.wb && HB.wb[id])) return videoSteps(c);
+    let all = V.read ? V.read() : [];
+    c.qs.forEach((q, i) => { if (HB.wb[id][i]) all = all.concat(qSteps(c, i)); });
+    return all.map(x => x.ch && !/^(Q\d|Reading)/.test(x.ch) ? { ...x, ch: null } : x);
+  }
+  function vidBtn(key, label, cls) {
+    const st = stepsFor(key); if (!st || !st.length) return '';
+    const t = st.reduce((a, s) => a + secsFor(s), 0);
+    return `<button class="play${cls ? ' ' + cls : ''}" data-video="${key}" aria-label="${esc(label)} (narrated video)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${label} <small>${fmtT(t)}</small></button>`;
+  }
+  HB.vidBtn = vidBtn;
+  // find exhibit cells whose value matches numbers used in a line of working
+  const normN = x => String(x).replace(/<[^>]+>/g, '').replace(/[₹£$,%×x\s]|Cr|months?|\+/gi, '').replace(/^−/, '-');
+  function autoLit(c, text) {
+    const nums = (plain(text).match(/[−-]?\d[\d,]*(?:\.\d+)?/g) || []).map(normN).filter(n => n.replace('-', '').length >= 2);
+    if (!nums.length) return null; const out = [];
+    (c.ex || []).forEach((ex, e) => ex.rows.forEach((r, ri) => r.forEach((cell, ci) => { if (ci && nums.includes(normN(cell)) && out.length < 8) out.push([e, ri, ci]); })));
+    return out.length ? out : null;
+  }
+  function qSteps(c, i) {
+    const wb = HB.wb[c.id][i]; const q = c.qs[i]; const n = i + 1; const S = [];
+    S.push({ ch: 'Q' + n, clear: true, cap: 'Question ' + n + '. ' + plain(q.q), l: [['Question ' + n, 'h'], [q.q, 'p']] });
+    if (wb.find) S.push({ ch: 'Find', cap: wb.find, l: [['What we need to find', 'h'], [wb.find, 'p']] });
+    (wb.given || []).forEach((g, gi) => S.push({ ch: gi ? null : 'What we know', cap: (gi ? '' : 'First, the facts we use. ') + `${g[0]}: ${g[1]}. ${g[2] || ''}`, lit: autoLit(c, g[1]), l: [[(gi ? '' : '<b>What we know</b>\n') + `${g[0]} = ${g[1]}`]] }));
+    (wb.steps || []).forEach((st, k) => {
+      S.push({ ch: 'Step ' + (k + 1), cap: `Step ${k + 1}. ${st.t}. ` + (st.s || []).join(' '), lit: st.calc ? autoLit(c, st.calc) : null, l: [[`Step ${k + 1}: ${st.t}`, 'h']].concat((st.s || []).map(x => [x, 'p'])) });
+      if (st.calc) { const L = st.calc.split('\n'); S.push({ cap: 'Here is the working. ' + L.join('. ') + '.', lit: autoLit(c, st.calc), l: L.map(x => [x]) }); }
+      if (st.so) S.push({ cap: st.so, l: [[st.so, 'v p']] });
+    });
+    S.push({ ch: 'Answer', cap: 'So the answer is: ' + plain(wb.answer), l: [['Answer', 'h'], [wb.answer, 'v p']] });
+    if (wb.check) S.push({ cap: wb.check, l: [[wb.check, 'p']] });
+    return S;
+  }
+  // words the speech engine reads badly
+  const SAY = [[/₹\s?/g, 'rupees '], [/£\s?/g, 'pounds '], [/\bCr\b/g, 'crore'], [/(\d)×/g, '$1 times'], [/×/g, ' times '], [/÷/g, ' divided by '], [/−/g, ' minus '], [/=/g, ' equals '], [/→/g, ' to '], [/(\d)%/g, '$1 percent'], [/\bFY(\d\d)/g, 'F Y $1'], [/\bEP\b/g, 'E P'], [/\bEV\b/g, 'E V'], [/\bIC\b/g, 'I C'], [/\bNOPAT\b/g, 'no-pat'], [/\bWACC\b/g, 'wack'], [/\bEBITDA\b/g, 'E bit D A'], [/\bEBIT\b/g, 'E bit'], [/\bCAC\b/g, 'C A C'], [/\bLTV\b/g, 'L T V'], [/\bROIC\b/g, 'R O I C'], [/\bB2B\b/g, 'B to B'], [/(\d),(?=\d)/g, '$1'], [/\s\/\s/g, ', ']];
+  const sayText = t => SAY.reduce((a, [r, b]) => a.replace(r, b), plain(t));
+  function speak(text, rate) {
+    try { speechSynthesis.cancel(); } catch (e) { return; }
+    const parts = sayText(text).match(/[^.;:?]+[.;:?]*/g) || [];
+    const v = pickVoice();
+    parts.map(x => x.trim()).filter(Boolean).forEach(x => { const u = new SpeechSynthesisUtterance(x); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = rate; speechSynthesis.speak(u); });
+  }
+  if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { HB._voice = null; }); }
+  function pickVoice() { if (HB._voice) return HB._voice; const pv = pickVoice0(); if (pv) HB._voice = pv; return pv; }
+  function pickVoice0() { const v = (window.speechSynthesis && speechSynthesis.getVoices()) || []; return v.find(x => /en-IN/i.test(x.lang)) || v.find(x => /Google UK English Female|Samantha|Daniel|Google US English/.test(x.name)) || v.find(x => /^en/i.test(x.lang)) || null; }
+  function mountVideo(host, c, steps) {
     if (liveVideo && liveVideo.host !== host) liveVideo.stop();
-    const steps = videoSteps(c); const durs = steps.map(secsFor); const total = durs.reduce((a, b) => a + b, 0);
+    steps = steps || videoSteps(c); const durs = steps.map(secsFor); const total = durs.reduce((a, b) => a + b, 0);
     const starts = durs.map((d, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
     const chapters = steps.map((s, i) => s.ch ? { i, label: s.ch } : null).filter(Boolean);
     host.hidden = false;
@@ -391,31 +440,35 @@
       <button class="sv-snd" aria-pressed="true" aria-label="Narration on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
       <select class="sv-speed" aria-label="Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
       <button class="sv-fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-      ${chapters.length ? `<div class="sv-chaps">${chapters.map(ch => `<button data-i="${ch.i}">${esc(ch.label)}</button>`).join('')}</div>` : ''}`;
+      ${chapters.length > 1 ? `<div class="sv-chaps">${chapters.map(ch => `<button data-i="${ch.i}">${esc(ch.label)}</button>`).join('')}</div>` : ''}`;
     const $h = s => host.querySelector(s);
     const st = { t: 0, k: -1, playing: false, speed: 1, voice: store.get('voice', true), raf: 0, last: 0 };
     $h('.sv-snd').setAttribute('aria-pressed', st.voice); host.classList.toggle('mute', !st.voice);
     const exTables = (c.ex || []).map((ex, i) => exhibitTable(ex, i));
     function showStep(k, fromSeek) {
-      st.k = k; const s = steps[k];
+      st.k = k; st.hold = 0; const s = steps[k];
       const lines = $h('.sv-lines'); lines.innerHTML = '';
-      steps.slice(0, k + 1).forEach((ss, j) => (ss.l || []).forEach(L => { const d = document.createElement('div'); d.className = 'sv-line ' + (L[1] || ''); d.innerHTML = L[0]; if (j < k || fromSeek) d.classList.add('in'); lines.appendChild(d); }));
+      let from = 0; for (let j = k; j >= 0; j--) if (steps[j].clear || steps[j].board) { from = j; break; }
+      if (s.board) { lines.innerHTML = `<div class="sv-board">${s.board}</div>`; }
+      else steps.slice(from, k + 1).forEach((ss, j) => (ss.l || []).forEach(L => { const d = document.createElement('div'); d.className = 'sv-line ' + (L[1] || ''); d.innerHTML = L[0]; if (from + j < k || fromSeek) d.classList.add('in'); lines.appendChild(d); }));
       const fresh = $$('.sv-line:not(.in)', lines); fresh.forEach((d, i) => setTimeout(() => d.classList.add('in'), 180 + i * 420 / st.speed));
-      lines.scrollTop = lines.scrollHeight;
+      const work = $h('.sv-work'); const first = fresh[0];
+      requestAnimationFrame(() => { const top = first ? first.offsetTop - 10 : work.scrollHeight; work.scrollTo({ top: Math.max(0, top), behavior: fromSeek ? 'auto' : 'smooth' }); });
       // exhibit: show only the tables this step uses (or the first one)
       const used = s.lit ? [...new Set(s.lit.map(x => x[0]))] : null;
       const body = $h('.sv-exbody'); const want = (used || (exTables.length ? [Math.min(exTables.length - 1, used ? used[0] : 0)] : [])).join(',');
       if (!exTables.length) { body.innerHTML = `<div class="sv-q">${esc(plain(c.title))}</div>`; }
-      else if (body.dataset.show !== want || !used) { body.dataset.show = want; body.innerHTML = want.split(',').filter(Boolean).map(i => exTables[+i]).join(''); }
-      $$('td.lit', body).forEach(x => x.classList.remove('lit'));
-      (s.lit || []).forEach(([e, r, cc]) => { const cell = body.querySelector(`table[data-ex="${e}"] td[data-rc="${r}-${cc}"]`); if (cell) { cell.classList.add('lit'); cell.scrollIntoView({ block: 'nearest' }); } });
+      else if (used ? body.dataset.show !== want : !body.dataset.show) { body.dataset.show = want; body.innerHTML = want.split(',').filter(Boolean).map(i => exTables[+i]).join(''); }
+      $$('td.lit', body).forEach(x => x.classList.remove('lit')); const litCells = [];
+      (s.lit || []).forEach(([e, r, cc]) => { const cell = body.querySelector(`table[data-ex="${e}"] td[data-rc="${r}-${cc}"]`); if (cell) { cell.classList.add('lit'); litCells.push(cell); } });
+      if (litCells.length) requestAnimationFrame(() => { const box = $h('.sv-ex'); const cr = litCells[0].getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollTo({ top: box.scrollTop + cr.top - br.top - box.clientHeight / 3, behavior: 'smooth' }); const tw = litCells[0].closest('.tw'); if (tw) { const tr = tw.getBoundingClientRect(); tw.scrollLeft += cr.left - tr.left - tw.clientWidth / 2; } });
       $h('.sv-cap').innerHTML = s.cap;
       $$('.sv-chaps button', host).forEach(b => b.classList.toggle('on', +b.dataset.i <= k && !chapters.some(ch => ch.i > +b.dataset.i && ch.i <= k)));
-      if (st.voice && st.playing && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(plain(s.cap).replace(/₹/g, 'rupees ').replace(/£/g, 'pounds ').replace(/ Cr\b/g, ' crore')); const v = pickVoice(); if (v) u.voice = v; u.rate = Math.min(1.6, .98 * st.speed); speechSynthesis.speak(u); }
+      if (st.voice && st.playing && window.speechSynthesis) speak(s.cap, Math.min(1.7, 1.02 * st.speed));
     }
     function stepAt(t) { let k = 0; for (let i = 0; i < starts.length; i++) if (t >= starts[i]) k = i; return k; }
     function ui() { $h('input[type=range]').value = Math.round(st.t / total * 1000); $h('.sv-time').textContent = fmtT(st.t) + ' / ' + fmtT(total); host.style.setProperty('--p', (st.t / total * 100) + '%'); }
-    function tick(now) { if (!st.playing) return; const dt = (now - st.last) / 1000 * st.speed; st.last = now; st.t = Math.min(total, st.t + dt); const k = stepAt(st.t); if (k !== st.k) showStep(k); ui(); if (st.t >= total) { pause(); host.classList.add('ended'); return; } st.raf = requestAnimationFrame(tick); }
+    function tick(now) { if (!st.playing) return; const dt = (now - st.last) / 1000 * st.speed; st.last = now; st.t = Math.min(total, st.t + dt); if (st.voice && window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending) && st.k + 1 < starts.length && st.t >= starts[st.k + 1] && (st.hold = (st.hold || 0) + dt) < 25) st.t = starts[st.k + 1] - .02; const k = stepAt(st.t); if (k !== st.k) showStep(k); ui(); if (st.t >= total) { pause(); host.classList.add('ended'); return; } st.raf = requestAnimationFrame(tick); }
     function play() { if (st.t >= total) { st.t = 0; st.k = -1; } host.classList.remove('ended'); st.playing = true; st.last = performance.now(); $h('.sv-pp').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3"/></svg>'; $h('.sv-pp').setAttribute('aria-label', 'Pause'); const k = stepAt(st.t); if (k !== st.k) showStep(k); else if (st.voice) showStep(k, true); st.raf = requestAnimationFrame(tick); }
     function pause() { st.playing = false; cancelAnimationFrame(st.raf); try { speechSynthesis.cancel(); } catch (e) { } $h('.sv-pp').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" style="fill:currentColor;stroke:none"/></svg>'; $h('.sv-pp').setAttribute('aria-label', 'Play'); }
     function seek(t) { st.t = Math.max(0, Math.min(total - .01, t)); const k = stepAt(st.t); showStep(k, true); ui(); if (st.playing) { st.last = performance.now(); } }
@@ -427,7 +480,7 @@
     host.querySelectorAll('.sv-chaps button').forEach(b => b.onclick = () => { seek(starts[+b.dataset.i]); if (!st.playing) play(); });
     host.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); st.playing ? pause() : play(); } if (e.key === 'ArrowRight') seek(st.t + 5); if (e.key === 'ArrowLeft') seek(st.t - 5); };
     host.tabIndex = -1;
-    liveVideo = { host, stop() { pause(); } };
+    liveVideo = { host, stop() { st.playing = false; cancelAnimationFrame(st.raf); try { speechSynthesis.cancel(); } catch (e) { } if ($h('.sv-pp')) pause(); } };
     showStep(0, true); ui(); play(); host.focus({ preventScroll: true });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause();
   }
@@ -440,7 +493,7 @@
     const rv = e.target.closest('.reveal'); if (rv) { const s = document.getElementById(rv.getAttribute('aria-controls')); const open = rv.getAttribute('aria-expanded') !== 'true'; rv.setAttribute('aria-expanded', open); rv.textContent = open ? 'Hide solution' : 'Show solution'; s.hidden = !open; if (open) linkTerms(s.parentNode); return; }
     const term = e.target.closest('.term'); if (term) { e.preventDefault(); if (popFor === term) closePop(); else openPop(term); return; }
     if (!e.target.closest('.pop')) closePop();
-    const pl = e.target.closest('[data-video]'); if (pl) { const id = pl.dataset.video; const host = document.getElementById('sv-' + id); if (!host.hidden && liveVideo && liveVideo.host === host) { liveVideo.stop(); host.hidden = true; host.innerHTML = ''; pl.firstChild.nextSibling.nodeValue = 'Watch the solution '; return; } mountVideo(host, HB.cases[id]); pl.firstChild.nextSibling.nodeValue = 'Close the video '; host.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const pl = e.target.closest('[data-video]'); if (pl) { const key = pl.dataset.video; const host = document.getElementById('sv-' + key.replace(':', '-')); if (!host) return; const lbl = pl.firstChild.nextSibling; if (!pl.dataset.lbl) pl.dataset.lbl = lbl.nodeValue; if (!host.hidden && liveVideo && liveVideo.host === host) { liveVideo.stop(); host.hidden = true; host.innerHTML = ''; lbl.nodeValue = pl.dataset.lbl; return; } $$('[data-video]').forEach(b => { if (b !== pl && b.dataset.lbl) { b.firstChild.nextSibling.nodeValue = b.dataset.lbl; const h2 = document.getElementById('sv-' + b.dataset.video.replace(':', '-')); if (h2) { h2.hidden = true; h2.innerHTML = ''; } } }); mountVideo(host, HB.cases[key.split(':')[0]], stepsFor(key)); lbl.nodeValue = 'Close the video '; host.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const res = e.target.closest('.ask-log [data-res]'); if (res) { e.preventDefault(); const r = res.closest('.a')._res[+res.dataset.res]; if (r.anchor) sessionStorage.setItem('hbcv-anchor', r.anchor); HB.go(r.href); return; }
     const chip = e.target.closest('.ask-chips button'); if (chip) { answer(chip.dataset.q); return; }
     const li = e.target.closest('.pal-results li[data-i]'); if (li) { openResult(palList[+li.dataset.i]); return; }
@@ -471,6 +524,8 @@
   $('#askChips').innerHTML = ['Why can growth destroy value?', 'ep 40 400 10%', 'What is capital turns?', 'Build vs buy', 'marginal ROIC'].map(q => `<button data-q="${esc(q)}">${esc(q)}</button>`).join('');
   $('#askForm').onsubmit = e => { e.preventDefault(); const v = $('#askInput').value.trim(); if (v) { answer(v); $('#askInput').value = ''; } };
   window.addEventListener('hashchange', () => { if (liveVideo) liveVideo.stop(); route(); });
+  window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch (e) { } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && liveVideo) liveVideo.stop(); });
   window.addEventListener('resize', () => closePop());
   window.addEventListener('scroll', () => { if (!pop.hidden && popFor) { const r = popFor.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) closePop(); } }, { passive: true });
 
