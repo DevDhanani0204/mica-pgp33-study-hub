@@ -1,0 +1,38 @@
+{
+"id":"c05","title":"Memory",
+"lede":"Class has just ended and you are bored. Without thinking, you open one app on your phone. Why that one? Because it was the first thing your memory handed you. This lesson explains how brands get into memory, how they stay there, and how they come back at the moment of need.",
+"map":{"t":"How brands live in memory","c":[
+ {"t":"Three jobs","go":"what-memory-is","c":["encode","store","retrieve"]},
+ {"t":"Three types","go":"three-types-of-memory","c":["sensory: a flicker","working: a small stage","long-term: the library"]},
+ {"t":"A web of associations","go":"memory-as-a-network-of-associations","c":["brand lives in the network","brand association map"]},
+ {"t":"Retrieval cues","go":"retrieval-cues","c":["external vs internal","moment of need","four memory enablers"]},
+ {"t":"Measuring memory","go":"measuring-memory","c":["recognition vs recall","top-of-mind","memory across the journey"]}
+]},
+"blocks":[
+{"h":"What memory is","id":"what-memory-is"},
+{"p":"**Memory** is the process by which we **encode**, **store** and **retrieve** information. Encoding means getting information in, storing means keeping it, and retrieving means getting it out again when needed. Prof. Dugar stresses that it is a mistake to treat these as one job, because each needs different work from the marketer."},
+{"p":"He also makes a sharp claim: most campaigns over-invest in getting attention and under-invest in retrieval. A clever ad may get noticed and even enjoyed, but if the brand does not come to mind when the person is actually standing in the shop or opening the app, the money is wasted. Remember: one brand has three memory jobs running at the same time."},
+{"h":"Three types of memory","id":"three-types-of-memory"},
+{"fig":{"type":"flow","title":"From the senses to long-term memory","steps":[["Sensory memory","a flicker, before words"],["Working memory","a small stage with few seats"],["Long-term memory","unlimited, organised, lasting"]]}},
+{"p":"**Sensory memory** holds what the senses pick up for a split second, before language even reaches it. Prof. Dugar puts it memorably: the brand enters through the door of the body, not the door of the argument. A colour, a sound or a smell registers before any claim does. That is why brands invest in **sensory assets**, such as a signature sound, colour or scent. Ask yourself: what is, or could be, your brand's sensory asset?"},
+{"p":"**Working memory**, also called short-term memory, is a small stage with a limited number of seats. We can hold only a handful of items in mind at once. This has a direct lesson for ads: one ad should carry one or two messages, not eight. Anything more simply falls off the stage."},
+{"p":"**Long-term memory** is where associations live, or quietly die. It has almost unlimited space and is organised like a library. Information gets there through **elaborative rehearsal**, which means thinking about it and connecting it to what we already know."},
+{"p":"Long-term memory comes in two kinds. **Explicit** memory is what we can consciously recall and put into words, such as 'Volvo stands for safety'. **Implicit** memory shapes us without our awareness, such as a vague warm feeling towards a brand we have seen many times. A further split: **declarative** memory holds facts and events, while **procedural** memory holds how to do things, like the ritual of making tea, and it is very hard to forget."},
+{"p":"We forget for two main reasons. Information in sensory and working memory simply **decays** if we do not pay attention to it. In long-term memory, forgetting usually comes from **interference**: old information blocks new information, or new information blocks old. The more similar brands there are in a category, the more interference there is."},
+{"h":"Memory as a network of associations","id":"memory-as-a-network-of-associations"},
+{"p":"Prof. Dugar asks: where does a brand live, on the shelf or in the network? The answer is the network. In memory, a brand is a **node** connected to many other ideas: places, people, feelings, occasions, colours. The more links, and the stronger they are, the easier the brand is to recall."},
+{"eg":"Think of the links around Amul: butter, the Amul girl, witty topical billboards, 'the taste of India', cooperative farmers, breakfast toast. Each link is a route back to the brand. A **brand association map** draws these links so a marketer can see which are strong, which are weak and which are missing."},
+{"h":"Retrieval cues","id":"retrieval-cues"},
+{"p":"A **retrieval cue** is anything that brings a brand back to mind. **External cues** come from the world around us, such as a pack colour, a jingle or a store display. **Internal cues** come from inside us, such as hunger, tiredness, boredom or a mood. This connects back to motivation: emotions and moods are strong internal triggers."},
+{"p":"The key question Prof. Dugar asks is whether your brand is **designed for the moment of need**. If people think of chai at four in the afternoon when they feel sleepy, a tea brand should link itself to that exact moment."},
+{"p":"The textbook gives four ways to make a brand memorable."},
+{"ol":["**Organise the message.** L'Oréal's Total Repair 5 ad showed Aishwarya's open hand, a big number five, five types of hair damage, and only two colours. Everything pointed to one idea.","**Link it to categories already in the mind,** so the new brand has a place to sit.","**Give rich context,** because more context means more cues for later.","**Own a usage procedure,** such as a ritual or a way of using the product, because procedural memory resists interference."]},
+{"note":"A brand is judged by its best moment and its final moment: this is the peak-end rule. Put the brand early in an ad and at the emotional peak, so that people remember who made the ad they enjoyed."},
+{"h":"Measuring memory","id":"measuring-memory"},
+{"p":"Why measure memory and not just likes and views? Because engagement shows people watched, but memory shows whether the brand will come back when it matters. The main measures are these."},
+{"ul":["**Recognition:** the person is shown the brand and asked if they know it. It is easier to build.","**Unaided recall:** the person is asked to name brands in a category without help. It is harder to build and harder to fake.","**Top-of-mind awareness:** the first brand the person names. In low-involvement categories this is often the brand they buy.","**Association tests:** what ideas come up when the brand is mentioned."]},
+{"p":"Recognition matches goals at the shelf, where the brand only needs to be spotted. Recall matches goals where the person must think of the brand before they see it, such as deciding which app to open or which restaurant to order from."},
+{"h":"Memory across the buyer journey"},
+{"p":"Memory plays a different role at each stage. In **awareness**, it is about being noticed and encoded. In **consideration**, it is about being recalled when the need arises. At **purchase**, it is about being recognised quickly. In **loyalty**, it is about a strong, positive network of associations. In **advocacy**, it is about memorable stories worth telling others. Prof. Dugar's challenge is to find the stage where your brand is weakest and fix that first."},
+{"exam":"Row 13 of your sheet, 'brand not remembered, ad liked but brand forgotten', leads with the memory model: sensory store, working memory and long-term memory, plus forgetting by interference. Recommend putting the brand early and at the emotional peak, consistent distinctive assets, a link to a usage occasion, owning a ritual, and measuring unaided recall."}
+]}

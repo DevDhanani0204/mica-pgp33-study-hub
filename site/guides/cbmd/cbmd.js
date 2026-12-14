@@ -26,16 +26,16 @@
     if (f.type === 'bars') { const mx = f.max || 100; return `<div class="fig">${t}<div class="bars">${f.items.map((b, i) => `<div class="br" style="${c(i)}"><span>${md(b[0])}</span><span class="bt2"><i style="width:${b[1] / mx * 100}%"></i></span><span>${b[1]}${f.unit || ''}</span></div>`).join('')}</div>${f.note ? `<div class="ft" style="margin:12px 0 0;font-weight:500">${md(f.note)}</div>` : ''}</div>`; }
     if (f.type === 'cols') return `<div class="fig">${t}<div class="cols">${f.items.map((x, i) => `<div class="cl" style="${c(i)}"><b>${md(x[0])}</b>${md(x[1])}</div>`).join('')}</div></div>`;
     if (f.type === 'wheel') {
-      const n = f.items.length, R = 150, r0 = 48, cx = 190, cy = 190;
+      const n = f.items.length, R = 190, r0 = 52, cx = 230, cy = 230;
       let g = '';
       f.items.forEach((it, i) => {
         const a0 = (i / n) * 2 * Math.PI - Math.PI / 2 - Math.PI / n, a1 = a0 + 2 * Math.PI / n, am = (a0 + a1) / 2, col = (f.colors || COL)[i % 7];
         const p = (a, r) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
         g += `<path d="M${p(a0, r0)} L${p(a0, R)} A${R},${R} 0 0 1 ${p(a1, R)} L${p(a1, r0)} A${r0},${r0} 0 0 0 ${p(a0, r0)}Z" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="1.6" filter="url(#gl)"/>`;
-        const [x, y] = p(am, (R + r0) / 2 + 6).split(',');
+        const [x, y] = p(am, (R + r0) / 2 + 14).split(',');
         g += `<text x="${x}" y="${y}" text-anchor="middle">${esc(it[0])}</text><text x="${x}" y="${+y + 14}" text-anchor="middle" style="font-size:10px;fill:#b8c1dc">${esc(it[1] || '')}</text>`;
       });
-      return `<div class="fig">${t}<svg class="wheel" viewBox="0 0 380 380" width="100%" style="max-width:420px;display:block;margin:auto"><defs><filter id="gl"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${g}<circle cx="${cx}" cy="${cy}" r="44" fill="#0b1430" stroke="#5ce1e6" stroke-width="1.5"/><text x="${cx}" y="${cy + 4}" text-anchor="middle">${esc(f.center || '')}</text></svg>${f.note ? `<div class="ft" style="margin:10px 0 0;font-weight:500">${md(f.note)}</div>` : ''}</div>`;
+      return `<div class="fig">${t}<svg class="wheel" viewBox="0 0 460 460" width="100%" style="max-width:520px;display:block;margin:auto"><defs><filter id="gl"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${g}<circle cx="${cx}" cy="${cy}" r="44" fill="#0b1430" stroke="#5ce1e6" stroke-width="1.5"/><text x="${cx}" y="${cy + 4}" text-anchor="middle">${esc(f.center || '')}</text></svg>${f.note ? `<div class="ft" style="margin:10px 0 0;font-weight:500">${md(f.note)}</div>` : ''}</div>`;
     }
     return '';
   }
