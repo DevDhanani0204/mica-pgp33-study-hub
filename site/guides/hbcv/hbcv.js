@@ -418,11 +418,11 @@
   // words the speech engine reads badly
   const SAY = [[/₹\s?/g, 'rupees '], [/£\s?/g, 'pounds '], [/\bCr\b/g, 'crore'], [/(\d)×/g, '$1 times'], [/×/g, ' times '], [/÷/g, ' divided by '], [/−/g, ' minus '], [/=/g, ' equals '], [/→/g, ' to '], [/(\d)%/g, '$1 percent'], [/\bFY(\d\d)/g, 'F Y $1'], [/\bEP\b/g, 'E P'], [/\bEV\b/g, 'E V'], [/\bIC\b/g, 'I C'], [/\bNOPAT\b/g, 'no-pat'], [/\bWACC\b/g, 'wack'], [/\bEBITDA\b/g, 'E bit D A'], [/\bEBIT\b/g, 'E bit'], [/\bCAC\b/g, 'C A C'], [/\bLTV\b/g, 'L T V'], [/\bROIC\b/g, 'R O I C'], [/\bB2B\b/g, 'B to B'], [/(\d),(?=\d)/g, '$1'], [/\s\/\s/g, ', ']];
   const sayText = t => SAY.reduce((a, [r, b]) => a.replace(r, b), plain(t));
-  function speak(text, rate) {
+  function speak(text, rate, onSay) {
     try { speechSynthesis.cancel(); } catch (e) { return; }
     const parts = sayText(text).match(/[^.;:?]+[.;:?]*/g) || [];
     const v = pickVoice();
-    parts.map(x => x.trim()).filter(Boolean).forEach(x => { const u = new SpeechSynthesisUtterance(x); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = rate; speechSynthesis.speak(u); });
+    parts.map(x => x.trim()).filter(Boolean).forEach((x, i) => { const u = new SpeechSynthesisUtterance(x); if (onSay) u.onstart = () => onSay(i); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = rate; speechSynthesis.speak(u); });
   }
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { HB._voice = null; }); }
   function pickVoice() { if (HB._voice) return HB._voice; const pv = pickVoice0(); if (pv) HB._voice = pv; return pv; }
@@ -433,17 +433,20 @@
     const starts = durs.map((d, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
     const chapters = steps.map((s, i) => s.ch ? { i, label: s.ch } : null).filter(Boolean);
     host.hidden = false;
-    host.innerHTML = `<div class="sv-stage"><div class="sv-ex"><div class="sv-label">Exhibit in use</div><div class="sv-exbody"></div></div><div class="sv-work"><div class="sv-label">Working, as you would write it</div><div class="sv-lines"></div></div></div>
+    host.innerHTML = `<div class="sv-stage"><div class="sv-sub" aria-hidden="true" hidden></div><div class="sv-ex"><div class="sv-label">Exhibit in use</div><div class="sv-exbody"></div></div><div class="sv-work"><div class="sv-label">Working, as you would write it</div><div class="sv-lines"></div></div></div>
       <p class="sv-cap" aria-live="polite"></p>
       <div class="sv-bar"><button class="sv-pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3"/></svg></button>
       <div class="sv-track"><input type="range" min="0" max="1000" value="0" aria-label="Video timeline"><div class="sv-ticks">${chapters.map(ch => `<i style="left:${starts[ch.i] / total * 100}%"></i>`).join('')}</div></div>
       <span class="sv-time">0:00 / ${fmtT(total)}</span>
       <button class="sv-snd" aria-pressed="true" aria-label="Narration on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
-      <select class="sv-speed" aria-label="Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+      <select class="sv-speed" aria-label="Speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="2.5">2.5×</option><option value="3">3×</option></select>
+      <button class="sv-cc" aria-pressed="false" aria-label="Subtitles off" title="Subtitles (C)">CC</button>
       <button class="sv-fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
       ${chapters.length > 1 ? `<div class="sv-chaps">${chapters.map(ch => `<button data-i="${ch.i}">${esc(ch.label)}</button>`).join('')}</div>` : ''}`;
     const $h = s => host.querySelector(s);
-    const st = { t: 0, k: -1, playing: false, speed: 1, voice: store.get('voice', true), raf: 0, last: 0 };
+    const st = { t: 0, k: -1, playing: false, speed: 1, voice: store.get('voice', true), subs: store.get('subs', false), raf: 0, last: 0, sent: [], si: -1, spoke: false };
+    const sentencesOf = cap => (plain(cap).match(/[^.;:?]+[.;:?]*/g) || []).map(x => x.trim()).filter(Boolean);
+    function setSub(i) { st.si = i; const el = $h('.sv-sub'); el.hidden = !st.subs || !st.sent[i]; el.textContent = st.sent[i] || ''; }
     $h('.sv-snd').setAttribute('aria-pressed', st.voice); host.classList.toggle('mute', !st.voice);
     const exTables = (c.ex || []).map((ex, i) => exhibitTable(ex, i));
     function showStep(k, fromSeek) {
@@ -465,11 +468,12 @@
       if (litCells.length) requestAnimationFrame(() => { const box = $h('.sv-ex'); const cr = litCells[0].getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollTo({ top: box.scrollTop + cr.top - br.top - box.clientHeight / 3, behavior: 'smooth' }); const tw = litCells[0].closest('.tw'); if (tw) { const tr = tw.getBoundingClientRect(); tw.scrollLeft += cr.left - tr.left - tw.clientWidth / 2; } });
       $h('.sv-cap').innerHTML = s.cap;
       $$('.sv-chaps button', host).forEach(b => b.classList.toggle('on', +b.dataset.i <= k && !chapters.some(ch => ch.i > +b.dataset.i && ch.i <= k)));
-      if (st.voice && st.playing && window.speechSynthesis) speak(s.cap, Math.min(1.7, 1.02 * st.speed));
+      st.sent = sentencesOf(s.cap); st.spoke = false; setSub(0);
+      if (st.voice && st.playing && window.speechSynthesis) { st.spoke = true; speak(s.cap, Math.min(3.1, 1.02 * st.speed), i => setSub(i)); }
     }
     function stepAt(t) { let k = 0; for (let i = 0; i < starts.length; i++) if (t >= starts[i]) k = i; return k; }
     function ui() { $h('input[type=range]').value = Math.round(st.t / total * 1000); $h('.sv-time').textContent = fmtT(st.t) + ' / ' + fmtT(total); host.style.setProperty('--p', (st.t / total * 100) + '%'); }
-    function tick(now) { if (!st.playing) return; const dt = (now - st.last) / 1000 * st.speed; st.last = now; st.t = Math.min(total, st.t + dt); if (st.voice && window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending) && st.k + 1 < starts.length && st.t >= starts[st.k + 1] && (st.hold = (st.hold || 0) + dt) < 25) st.t = starts[st.k + 1] - .02; const k = stepAt(st.t); if (k !== st.k) showStep(k); ui(); if (st.t >= total) { pause(); host.classList.add('ended'); return; } st.raf = requestAnimationFrame(tick); }
+    function tick(now) { if (!st.playing) return; const dt = (now - st.last) / 1000 * st.speed; st.last = now; st.t = Math.min(total, st.t + dt); if (st.voice && window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending) && st.k + 1 < starts.length && st.t >= starts[st.k + 1] && (st.hold = (st.hold || 0) + dt) < 25) st.t = starts[st.k + 1] - .02; const k = stepAt(st.t); if (k !== st.k) showStep(k); else if (!st.spoke && st.sent.length > 1) { const d = durs[k], f = Math.min(.999, (st.t - starts[k]) / d); const L = st.sent.map(x => x.length), T = L.reduce((a, b) => a + b, 0); let acc = 0, idx = 0; for (let j = 0; j < L.length; j++) { acc += L[j]; if (f * T < acc) { idx = j; break; } } if (idx !== st.si) setSub(idx); } ui(); if (st.t >= total) { pause(); host.classList.add('ended'); return; } st.raf = requestAnimationFrame(tick); }
     function play() { if (st.t >= total) { st.t = 0; st.k = -1; } host.classList.remove('ended'); st.playing = true; st.last = performance.now(); $h('.sv-pp').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3"/></svg>'; $h('.sv-pp').setAttribute('aria-label', 'Pause'); const k = stepAt(st.t); if (k !== st.k) showStep(k); else if (st.voice) showStep(k, true); st.raf = requestAnimationFrame(tick); }
     function pause() { st.playing = false; cancelAnimationFrame(st.raf); try { speechSynthesis.cancel(); } catch (e) { } $h('.sv-pp').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" style="fill:currentColor;stroke:none"/></svg>'; $h('.sv-pp').setAttribute('aria-label', 'Play'); }
     function seek(t) { st.t = Math.max(0, Math.min(total - .01, t)); const k = stepAt(st.t); showStep(k, true); ui(); if (st.playing) { st.last = performance.now(); } }
@@ -477,9 +481,11 @@
     $h('input[type=range]').oninput = e => { seek(e.target.value / 1000 * total); };
     $h('.sv-speed').onchange = e => { st.speed = +e.target.value; };
     $h('.sv-snd').onclick = () => { st.voice = !st.voice; store.set('voice', st.voice); $h('.sv-snd').setAttribute('aria-pressed', st.voice); $h('.sv-snd').setAttribute('aria-label', st.voice ? 'Narration on' : 'Narration off'); host.classList.toggle('mute', !st.voice); if (!st.voice) try { speechSynthesis.cancel(); } catch (e) { } };
+    const ccUi = () => { $h('.sv-cc').setAttribute('aria-pressed', st.subs); $h('.sv-cc').setAttribute('aria-label', st.subs ? 'Subtitles on' : 'Subtitles off'); setSub(Math.max(0, st.si)); };
+    $h('.sv-cc').onclick = () => { st.subs = !st.subs; store.set('subs', st.subs); ccUi(); }; ccUi();
     $h('.sv-fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else host.requestFullscreen && host.requestFullscreen(); };
     host.querySelectorAll('.sv-chaps button').forEach(b => b.onclick = () => { seek(starts[+b.dataset.i]); if (!st.playing) play(); });
-    host.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); st.playing ? pause() : play(); } if (e.key === 'ArrowRight') seek(st.t + 5); if (e.key === 'ArrowLeft') seek(st.t - 5); };
+    host.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); st.playing ? pause() : play(); } if (e.key === 'c' || e.key === 'C') $h('.sv-cc').click(); if (e.key === 'ArrowRight') seek(st.t + 5); if (e.key === 'ArrowLeft') seek(st.t - 5); };
     host.tabIndex = -1;
     liveVideo = { host, stop() { st.playing = false; cancelAnimationFrame(st.raf); try { speechSynthesis.cancel(); } catch (e) { } if ($h('.sv-pp')) pause(); } };
     showStep(0, true); ui(); play(); host.focus({ preventScroll: true });
