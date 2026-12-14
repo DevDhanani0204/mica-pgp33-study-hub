@@ -1,0 +1,22 @@
+{"id":"s05","title":"Reading images: Barthes, anchorage and punctum",
+"lede":"Ads and photographs look like they simply show things. Barthes showed that every image carries several messages at once, that words steer how we read pictures, and that a photograph can pierce one viewer in a way nobody planned. This exhibit is the toolkit for any image question.",
+"map":{"t":"Rhetoric of the image","c":[
+ {"t":"Three messages","go":"barthes-three-messages","c":["linguistic","coded iconic","non-coded iconic"]},
+ {"t":"Polysemy","go":"images-are-polysemous","c":["floating chain of meanings"]},
+ {"t":"Anchorage and relay","go":"anchorage-and-relay","c":["text fixes meaning","text and image complement"]},
+ {"t":"Studium and punctum","go":"studium-and-punctum","c":["shared cultural interest","a detail that pierces"]}]},
+"blocks":[
+{"h":"Barthes' three messages","id":"barthes-three-messages"},
+{"p":"In his essay 'Rhetoric of the Image', Barthes analysed an ad for Panzani pasta: a string bag spilling out packets of pasta, a tin of sauce, tomatoes, peppers and a mushroom, in red, yellow and green. He showed that this single image carries three different messages."},
+{"fig":{"type":"cols","title":"The three messages in any image","items":[["Linguistic message","The words: brand names, captions, labels, slogans. The name Panzani identifies the brand and adds a sense of 'Italian-ness'."],["Coded iconic message","The connoted visual signs that need cultural knowledge to read. The fresh vegetables and the red, yellow and green suggest freshness, Italy and home cooking."],["Non-coded iconic message","The literal, denoted picture: what anyone can recognise. A bag, packets of pasta, tomatoes and peppers."]]}},
+{"note":"An easy order to analyse in: start with the non-coded message (what is literally there), then the coded message (what it connotes), then the linguistic message (how the words steer you)."},
+{"h":"Images are polysemous","id":"images-are-polysemous"},
+{"p":"Barthes argued that images are **polysemous**, meaning they can carry many meanings at once, a 'floating chain' of possible readings. A photo of a woman looking out of a window could mean longing, boredom, hope or grief. Advertisers cannot afford that uncertainty, which is why they use words."},
+{"h":"Anchorage and relay","id":"anchorage-and-relay"},
+{"p":"Text works with images in two ways. **Anchorage** is when the text narrows or fixes the image's meaning, telling you which of its possible readings to take. A caption under the window photo saying 'Waiting for the monsoon' anchors it to hope. Your class notes compare anchorage to subtitles: they pin down what is being said."},
+{"p":"**Relay** is when text and image each add something the other lacks, and the meaning comes from their combination. Comic strips and film dialogue work this way. Your notes compare relay to captions in a video: they carry the story forward alongside the picture."},
+{"eg":"Apple's billboard 'Shot on iPhone, Drawn on iPad' works by relay. The photo shows what the iPhone can capture and the cartoon shows what the iPad can add; neither half carries the full message alone. The line underneath also anchors the image: without it, you might think the whole thing was painted."},
+{"h":"Studium and punctum","id":"studium-and-punctum"},
+{"p":"In a later book, Barthes described two ways a photograph can affect us. The **studium** is the general, culturally readable interest of a photograph: what any viewer with the right cultural knowledge can understand about it. The **punctum** is a small detail that 'pierces' or personally moves one particular viewer, and it is often not what the photographer meant you to look at."},
+{"table":{"head":["","Studium","Punctum"],"rows":[["What it is","The shared, readable meaning","A detail that personally pierces"],["Who feels it","Most viewers who share the culture","One viewer, unpredictably"],["Example","A photo of a protest communicates public anger and collective identity","A worn shoe on one protester reminds you of your grandfather"]]}},
+{"exam":"For any photo or image question, describe the studium first, then suggest one possible punctum and explain why it might pierce a particular viewer, without claiming everyone will feel it. MCQ pairs: the three messages, anchorage versus relay, polysemy, and studium versus punctum."}]}
