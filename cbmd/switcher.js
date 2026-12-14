@@ -37,7 +37,7 @@
     const s = S[Math.floor(Math.random() * S.length)], keys = Object.keys(s.o).sort(() => Math.random() - .5);
     let m = document.getElementById('switcher');
     if (!m) { m = document.createElement('div'); m.id = 'switcher'; m.className = 'sw-wrap'; document.body.appendChild(m); }
-    m.innerHTML = `<div class="sw" role="dialog" aria-modal="true" aria-labelledby="swq"><button class="sw-x" aria-label="Close">×</button><div class="sw-k">Switch subject</div><h3 id="swq">${s.q}</h3><p class="sw-h">Pick the thought that sounds most like you right now. It opens that subject.</p><div class="sw-o">${keys.map((k, i) => `<a href="${C[k].url}" style="--c:${C[k].c}" data-k="${k}"><span class="sw-l">${'ABCDE'[i]}</span><span class="sw-t">${s.o[k]}<small>${C[k].name}</small></span></a>`).join('')}</div><button class="sw-more">Show me another situation</button></div>`;
+    m.innerHTML = `<div class="sw" role="dialog" aria-modal="true" aria-labelledby="swq"><button class="sw-x" aria-label="Close">×</button><div class="sw-k">Switch subject</div><h3 id="swq">${s.q}</h3><p class="sw-h">Pick the thought that sounds most like you right now. Each one leads to a different subject.</p><div class="sw-o">${keys.map((k, i) => `<a href="${C[k].url}" data-k="${k}"><span class="sw-l">${'ABCDE'[i]}</span><span class="sw-t">${s.o[k]}</span></a>`).join('')}</div><button class="sw-more">Show me another situation</button></div>`;
     m.hidden = false;
     m.querySelector('.sw-x').onclick = close; m.onclick = e => { if (e.target === m) close(); };
     m.querySelector('.sw-more').onclick = open;
