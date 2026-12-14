@@ -45,7 +45,7 @@ window.CBMD_CHAPTERS = [
   "title": "Memory",
   "blurb": "Sensory, working and long-term memory, associations, retrieval cues, recall vs recognition.",
   "color": "#2eb5b0",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c06",
@@ -53,7 +53,7 @@ window.CBMD_CHAPTERS = [
   "title": "Attitude and persuasion",
   "blurb": "ABC model, multi-attribute model, TRA, TPB, dissonance, ELM, persuasion.",
   "color": "#8e7cf0",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c07",
@@ -61,7 +61,7 @@ window.CBMD_CHAPTERS = [
   "title": "Personality, self and hidden motives",
   "blurb": "Traits, brand personality, self-concept, Freud, Jung and archetypes, research.",
   "color": "#8e7cf0",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c08",
@@ -77,7 +77,7 @@ window.CBMD_CHAPTERS = [
   "title": "Social class",
   "blurb": "Marx vs Weber, class structures, SEC, NCCS, ISEC, mobility, class and the journey.",
   "color": "#9b2c4a",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c10",
@@ -85,7 +85,7 @@ window.CBMD_CHAPTERS = [
   "title": "Culture",
   "blurb": "Culture and its parts, values, Hofstede, Indian values, subculture, counter-culture.",
   "color": "#f4b32e",
-  "audio": false
+  "audio": true
  },
  {
   "id": "c11",
