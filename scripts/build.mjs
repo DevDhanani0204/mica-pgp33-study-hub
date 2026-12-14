@@ -573,6 +573,7 @@ if (fs.existsSync(GUIDES_DIR)) {
     if (fs.existsSync(guideHtml)) {
       let gh = fs.readFileSync(guideHtml, 'utf-8');
       gh = gh.replace(/(href|src)="(\.\.\/sci-calc\.css|\.\.\/sci-calc\.js|\.\.\/workbook\.css|\.\.\/workbook\.js)"/g, `$1="$2?v=${BUILD_V}"`);
+      gh = gh.replace(/(href|src)="((?!https?:|\.\.\/|#)[^"?]+\.(?:js|css))"/g, `$1="$2?v=${BUILD_V}"`);
       fs.writeFileSync(guideHtml, gh, 'utf-8');
     }
   }
