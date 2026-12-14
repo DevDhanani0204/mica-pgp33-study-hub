@@ -75,7 +75,7 @@
 .al-coin { position: absolute; top: 26px; right: 66px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #F2DC8A, #C9A227 60%, #8F6F12); color: #3B2C05; font: 800 14px var(--f-mono); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5), inset 0 0 0 3px rgba(255, 255, 255, .25); transition: transform .55s cubic-bezier(.3, .9, .3, 1); z-index: 2; }
 .al-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .al-p { position: relative; display: flex; flex-direction: column; padding: 16px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); overflow: hidden; }
-.al-p svg { width: 42px; height: 42px; color: var(--brass); }
+.al-fig { font: 700 52px/1 var(--f-rep); color: var(--brass); border-bottom: 2px solid var(--brass); align-self: flex-start; padding-right: 10px; }
 .al-p small { margin-top: 8px; font: 700 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
 .al-p h3 { margin: 4px 0 8px; font: 600 21px/1.15 var(--f-rep); }
 .al-p p { margin: 0 0 14px; font-size: 14px; color: var(--ink2); flex: 1; }
