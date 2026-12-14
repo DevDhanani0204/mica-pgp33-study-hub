@@ -1,0 +1,102 @@
+/* OSCM · Factory blueprint. Cyanotype blue with white linework and safety yellow; Print mode is a white blueprint print. */
+body.subj-oscm {
+  --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-math: 'IBM Plex Sans', 'Cambria Math', Georgia, serif;
+  --bg-canvas: #0F2C4C; --bg-surface: #12355B; --bg-surface-high: #184270; --bg-surface-elevated: #143A63; --bg-glass: rgba(15, 44, 76, .9); --bg-inverse: #EAF2FF;
+  --ink-primary: #EAF2FF; --ink-secondary: #C3D6F0; --ink-muted: #93AED2; --ink-inverse: #0F2C4C;
+  --border-hairline: rgba(234, 242, 255, .2); --border-subtle: rgba(234, 242, 255, .1); --border-strong: rgba(234, 242, 255, .42);
+  --accent-primary: #FFD23F; --accent-bright: #FFD23F; --accent-soft: rgba(255, 210, 63, .13); --accent-border: rgba(255, 210, 63, .45); --accent-glow: rgba(255, 210, 63, .4); --focus-ring: #FFD23F;
+  --dot-color: rgba(234, 242, 255, .07); --glow-primary: transparent; --glow-alt: transparent;
+  --feedback-neutral-bg: #17406b; --feedback-neutral-border: rgba(234, 242, 255, .25);
+  --feedback-success-bg: #123f3a; --feedback-success-border: rgba(110, 231, 183, .4); --feedback-success-ink: #8ef0c6;
+  --feedback-error-bg: #4a1f2b; --feedback-error-border: rgba(252, 165, 165, .4); --feedback-error-ink: #ffb4b4;
+  --feedback-retry-bg: #3f3a16; --feedback-retry-ink: #FFD23F;
+  --chart-grid: rgba(234, 242, 255, .12);
+  --shadow-card: none; --shadow-popover: 0 18px 44px -8px rgba(0, 0, 0, .5);
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 10px;
+  background: var(--bg-canvas);
+}
+body.subj-oscm.bp-print {
+  --bg-canvas: #F6F9FE; --bg-surface: #EEF3FB; --bg-surface-high: #E2EAF6; --bg-surface-elevated: #FFFFFF; --bg-glass: rgba(246, 249, 254, .92); --bg-inverse: #12355B;
+  --ink-primary: #0E2A4A; --ink-secondary: #2E4E78; --ink-muted: #56729A; --ink-inverse: #FFFFFF;
+  --border-hairline: rgba(18, 53, 91, .2); --border-subtle: rgba(18, 53, 91, .1); --border-strong: rgba(18, 53, 91, .45);
+  --accent-primary: #12355B; --accent-bright: #1D5A9B; --accent-soft: rgba(255, 210, 63, .28); --accent-border: rgba(18, 53, 91, .35); --accent-glow: rgba(29, 90, 155, .3); --focus-ring: #C98A00;
+  --dot-color: rgba(18, 53, 91, .07);
+  --feedback-neutral-bg: #EAF1FB; --feedback-neutral-border: rgba(18, 53, 91, .25);
+  --feedback-success-bg: #E9F7EF; --feedback-success-border: rgba(20, 131, 70, .34); --feedback-success-ink: #0f6837;
+  --feedback-error-bg: #FDEEF0; --feedback-error-border: rgba(205, 42, 42, .34); --feedback-error-ink: #a81c1c;
+  --feedback-retry-bg: #FFF6D6; --feedback-retry-ink: #7A5600;
+  --chart-grid: rgba(18, 53, 91, .1);
+}
+body.subj-oscm .main-canvas { background-image: linear-gradient(var(--dot-color) 1px, transparent 1px), linear-gradient(90deg, var(--dot-color) 1px, transparent 1px); background-size: 24px 24px; }
+body.subj-oscm .ambient-backdrop { display: none; }
+body.subj-oscm .topbar { background: var(--bg-glass); border-bottom: 1px solid var(--border-hairline); }
+body.subj-oscm .subject-switcher, body.subj-oscm .theme-switcher { display: none !important; }
+body.subj-oscm h1, body.subj-oscm h2, body.subj-oscm h3 { font-family: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; letter-spacing: 0; }
+body.subj-oscm .badge, body.subj-oscm .rail-section-label { font-family: var(--font-mono); }
+body.subj-oscm .rail-item.active { border-left: 3px solid var(--accent-primary); }
+body.subj-oscm.bp-print .rail-item.active { border-left-color: #C98A00; }
+.bp-tools { display: none; align-items: center; gap: 8px; }
+body.subj-oscm .bp-tools { display: flex; }
+.bp-btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--border-strong); background: transparent; color: var(--ink-primary); font: 600 13px var(--font-mono); cursor: pointer; }
+.bp-btn svg { width: 18px; height: 18px; }
+.bp-btn:hover { border-color: var(--accent-primary); }
+#bp-route { border-color: #FFD23F; }
+body.bp-print #bp-route { border-color: #C98A00; }
+.bp-all { font: 600 13px var(--font-mono); color: var(--ink-muted); text-decoration: none; white-space: nowrap; }
+@media (max-width: 1100px) { .bp-btn span, .bp-all { display: none; } }
+
+/* landing hero: the plant drawing */
+.bp-hero { margin: 0 0 32px; }
+.bp-k { margin: 0 0 6px; font: 600 12.5px var(--font-mono); color: var(--accent-primary); }
+body.bp-print .bp-k { color: #8A6100; }
+.bp-hero h1 { margin: 0; font: 600 clamp(30px, 3.6vw, 46px)/1.05 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; }
+.bp-in { margin: 10px 0 18px; max-width: 68ch; color: var(--ink-secondary); }
+.bp-sheet { border: 2px solid var(--border-strong); outline: 1px solid var(--border-hairline); outline-offset: 5px; background: var(--bg-surface); padding: 10px; overflow-x: auto; }
+.bp-sheet svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-mono); }
+.bp-ln path { fill: none; stroke: var(--ink-primary); stroke-width: 2; }
+.bp-ln .dsh { stroke-dasharray: 5 5; stroke-width: 1.4; opacity: .7; }
+.bp-ln .ret { stroke-dasharray: 8 5; stroke: var(--ink-muted); }
+.bp-sheet .ah { fill: var(--ink-primary); }
+.bp-dim path { stroke: var(--ink-muted); fill: none; }
+.bp-dim text, .bp-tx text, .bp-tb text { fill: var(--ink-muted); font-size: 11px; letter-spacing: .04em; }
+.bp-tx text { fill: var(--ink-primary); font-weight: 600; }
+.bp-tx text.s { font-weight: 400; fill: var(--ink-muted); }
+.bp-tb rect, .bp-tb path { fill: none; stroke: var(--border-strong); }
+.bp-tb text.b { fill: var(--ink-primary); font-weight: 700; font-size: 13px; }
+.bp-st { cursor: pointer; outline: none; }
+.bp-st rect { fill: var(--bg-surface); stroke: var(--ink-primary); stroke-width: 1.6; transition: fill .2s; }
+.bp-st .c { fill: var(--ink-muted); font-size: 11px; }
+.bp-st .l { fill: var(--ink-primary); font-size: 14px; font-weight: 600; }
+.bp-st:hover rect, .bp-st:focus-visible rect { fill: rgba(255, 210, 63, .18); stroke: #FFD23F; }
+.bp-st.bn rect { stroke: #FFD23F; stroke-width: 2.4; animation: bpbn 1.8s ease-in-out infinite; }
+.bp-st .w { fill: #FFD23F; font-size: 14px; }
+body.bp-print .bp-st.bn rect, body.bp-print .bp-st:hover rect { stroke: #C98A00; }
+body.bp-print .bp-st .w { fill: #C98A00; }
+@keyframes bpbn { 50% { fill: rgba(255, 210, 63, .2); } }
+.bp-sheet .dot { fill: #FFD23F; }
+body.bp-print .bp-sheet .dot { fill: #C98A00; }
+@media (prefers-reduced-motion: reduce) { .bp-st.bn rect { animation: none; } .bp-sheet .dot { display: none; } }
+
+/* Route the shipment */
+.rt-wrap { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: rgba(6, 18, 33, .78); backdrop-filter: blur(4px); }
+.rt-card { position: relative; width: min(900px, 94vw); padding: 22px 22px 14px; background: #12355B; color: #EAF2FF; border: 2px solid rgba(234, 242, 255, .45); outline: 1px solid rgba(234, 242, 255, .2); outline-offset: 5px; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.rt-card h2 { margin: 0; font: 600 30px 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; color: #EAF2FF; }
+.rt-card p { margin: 4px 0 12px; color: #C3D6F0; font-size: 14px; }
+.rt-card small { display: block; margin-top: 8px; color: #93AED2; font-size: 12px; }
+.rt-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 1px solid rgba(234, 242, 255, .4); background: none; color: #EAF2FF; font-size: 18px; cursor: pointer; }
+.rt-map { display: block; width: 100%; height: auto; }
+.rt-map .gl { stroke: rgba(234, 242, 255, .08); }
+.rt-map .rd { fill: none; stroke: rgba(234, 242, 255, .35); stroke-width: 2; stroke-dasharray: 6 6; transition: stroke .2s; }
+.rt-map .rd.on { stroke: #FFD23F; stroke-width: 3; stroke-dasharray: none; }
+.rt-map .dp { cursor: pointer; outline: none; }
+.rt-map .dp rect { fill: #0F2C4C; stroke: #EAF2FF; stroke-width: 1.6; transition: fill .2s; }
+.rt-map .dp .sg { fill: none; stroke: #EAF2FF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; color: #EAF2FF; }
+.rt-map .dp:hover rect, .rt-map .dp:focus-visible rect { fill: #FFD23F; stroke: #FFD23F; }
+.rt-map .dp:hover .sg, .rt-map .dp:focus-visible .sg { stroke: #0F2C4C; color: #0F2C4C; }
+.rt-map .dp.here { cursor: default; }
+.rt-map .dp.here rect { stroke: #FFD23F; stroke-dasharray: 4 3; }
+.rt-map .dp text { fill: #93AED2; font-size: 12px; }
+.rt-map .truck rect, .rt-map .truck path { fill: #FFD23F; }
+.rt-map .truck circle { fill: #0F2C4C; stroke: #FFD23F; stroke-width: 2; }
