@@ -73,11 +73,11 @@
       "title": "Fundamentals of Product Consumer Behavior: Consumer Behavior & Marketing Decisions",
       "shortTitle": "CBMD",
       "faculty": "MICA PGP33 Faculty",
-      "status": "preview",
-      "statusLabel": "Syllabus Shell · Ready for Slides",
+      "status": "ready",
+      "statusLabel": "Narrated lessons · going live",
       "icon": "assets/subject-cbmd.png",
-      "accent": "#d97706",
-      "summary": "Perception, motivation, attitude formation, heuristics, decision journeys, and translating behavioral insights into marketing decisions.",
+      "accent": "#9b2c4a",
+      "summary": "Every concept from the 8-page reference sheet and Prof. Dugar's class pointers, explained from zero: narrated read-along lessons, glowing mind maps, framework diagrams, and both source PDFs with every concept clickable.",
       "plannedModules": [
         "Perception, Attention & Memory",
         "Motivation, Involvement & Attitudes",
@@ -90,7 +90,8 @@
         "cases": 1,
         "quizzes": 2,
         "videos": 0
-      }
+      },
+      "guideUrl": "/cbmd/"
     },
     {
       "id": "scsd",

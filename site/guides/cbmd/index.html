@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBMD · Consumer Behaviour & Marketing Decisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cbmd.css">
+<script>try{if(localStorage.getItem("cbmd-theme")==="\"dark\"")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Open the chapter list" aria-expanded="false">☰</button>
+  <a class="brand" href="#/"><span class="dot"></span>CBMD <small>Consumer Behaviour &amp; Marketing Decisions</small></a>
+  <nav class="tabs" aria-label="Views">
+    <a href="#/" data-tab="learn">Lessons</a>
+    <a href="#/sheet" data-tab="sheet">Cheat sheet</a>
+    <a href="#/pointers" data-tab="pointers">Class pointers</a>
+  </nav>
+  <button class="swb" type="button" onclick="CBMD_SWITCH()" title="Switch to another subject">⇄ Switch subject</button>
+  <button class="thm" type="button" aria-label="Switch to dark mode" title="Light or dark">☾</button>
+  <a class="hub" href="../#hub">All subjects</a>
+</header>
+<aside class="rail" aria-label="Chapters"><nav id="railNav"></nav></aside>
+<main id="main" tabindex="-1"></main>
+<div class="player" id="player" hidden>
+  <button class="pp" aria-label="Play">▶</button>
+  <button class="back" aria-label="Back 10 seconds">↺10</button>
+  <button class="fwd" aria-label="Forward 10 seconds">10↻</button>
+  <div class="track"><input type="range" min="0" max="1000" value="0" aria-label="Position"><span class="time">0:00</span></div>
+  <label class="spd">Speed <select aria-label="Reading speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label>
+  <label class="fol"><input type="checkbox" checked> Follow</label>
+</div>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="false"></div>
+<script src="content/index.js"></script>
+<script src="content/terms.js"></script>
+<script src="doodles.js"></script>
+<script src="switcher.js"></script>
+<script src="cbmd.js"></script>
+</body>
+</html>
