@@ -234,6 +234,7 @@
     { go: '../#oscm', lab: 'An arrow that loops back to its start', ic: '<path d="M18 -6 A18 18 0 1 0 18 8"/><path d="M10 -10 l9 4 l-3 9"/>' },
     { go: null, lab: 'Quotation marks: you are here', ic: '<text x="0" y="26" text-anchor="middle" font-size="64" font-family="Instrument Serif,serif" fill="currentColor" stroke="none">“”</text>' },
     { go: '../#scsd', lab: 'Bars of different heights', ic: '<path d="M-20 20 h40"/><path d="M-13 20 v-14 M0 20 v-28 M13 20 v-20"/>' },
+    { go: '../sps/', lab: 'Pins joined by a red thread', ic: '<circle cx="-16" cy="-12" r="4" fill="currentColor"/><circle cx="16" cy="-6" r="4" fill="currentColor"/><circle cx="-2" cy="16" r="4" fill="currentColor"/><path d="M-16 -12 Q0 4 16 -6 Q8 14 -2 16"/>' },
     { go: '../cbmd/', lab: 'A bag with a curved handle', ic: '<path d="M-17 -6 h34 l-4 28 h-26z"/><path d="M-8 -6 q0 -16 8 -16 q8 0 8 16"/>' }
   ];
   window.SEM_SWITCH = function () {

@@ -62,14 +62,15 @@
     { id: 'J1', go: '/cbmd/', t: 'Audit why shoppers picked one brand over another', h: 3 },
     { id: 'J2', go: '/semiotics/', t: 'Decode the meanings on a billboard and a label', h: 2 },
     { id: 'J3', go: '/hbcv/', t: 'Value a business: do its returns beat the cost of capital?', h: 4 },
-    { id: 'J4', go: '#scsd', t: 'Turn a findings deck into a story the board acts on', h: 1.5 }
+    { id: 'J4', go: '#scsd', t: 'Turn a findings deck into a story the board acts on', h: 1.5 },
+    { id: 'J5', go: '/sps/', t: 'Find why a launch really failed, then pitch the fix answer-first', h: 2.5 }
   ];
   function route() {
     if ($('.rt-wrap')) return;
     const w = document.createElement('div'); w.className = 'rt-wrap';
     const max = Math.max(...JOBS.map(j => j.h));
     w.innerHTML = `<div class="rt-card jb" role="dialog" aria-modal="true" aria-label="Switch subject: schedule the next job" tabindex="-1"><button class="rt-x" type="button" aria-label="Close">×</button>
-      <h2>Schedule the next job</h2><p>The line is idle. Four jobs are waiting in the queue. Drag one into the machine, or press Run, and the plant switches to it.</p>
+      <h2>Schedule the next job</h2><p>The line is idle. Five jobs are waiting in the queue. Drag one into the machine, or press Run, and the plant switches to it.</p>
       <div class="jb-now" aria-live="polite"><span class="jb-l">Machine M1</span><div class="jb-slot">Idle · drop a job here</div></div>
       <ol class="jb-q">${JOBS.map((j, i) => `<li class="jb-row" draggable="true" data-i="${i}"><span class="jb-id">${j.id}</span><span class="jb-t">${esc(j.t)}</span><span class="jb-bar"><i style="width:${j.h / max * 100}%"></i></span><span class="jb-h">${j.h} h</span><button type="button" class="jb-run">Run</button></li>`).join('')}</ol>
       <small>Hint from topic 4.2: shortest processing time first keeps the queue moving. Here, any order is fine.</small></div>`;
