@@ -1,4 +1,4 @@
-/* SPS & HDT guide: the Case Room. An evidence wall of every framework joined by red string in session order,
+/* SPS & HDT guide: the Case Room. The opening is one issue tree (key question → 4 modules → 17 frameworks),
    a case file per framework, the exam method, and the "Rank the rival rooms" subject switcher. */
 (function () {
   const D = window.SPS, FW = D.frameworks, byId = Object.fromEntries(FW.map(f => [f.id, f]));
@@ -15,23 +15,16 @@
   }
   function wall() {
     let i = 0;
-    const cols = D.modules.map(m => {
+    const branches = D.modules.map(m => {
       const fs = FW.filter(f => f.m === m.id);
-      const body = fs.length ? fs.map(f => card(f, i++)).join('')
-        : `<a class="ic ic-last" href="#/method" data-id="m4" style="--r:${tilt(i++)}deg"><i class="pin" aria-hidden="true"></i><span class="ic-s">S15–16</span><b>The unseen case</b><span class="ic-q">A fresh case, groups of six. Run the whole pipeline, then pitch it answer first.</span></a>`;
-      return `<section class="col" aria-label="${esc(m.n)}: ${esc(m.t)}"><header class="tab"><span>${esc(m.n)} · ${esc(m.s)}</span><b>${esc(m.t)}</b><em>${esc(m.q)}</em></header><div class="cards">${body}</div></section>`;
+      const leaves = fs.length ? fs.map(f => `<li><a class="ic" href="#/f/${f.id}" data-id="${f.id}" style="--i:${i++}"><span class="ic-s">S${f.s}</span><b>${esc(f.short)}</b></a></li>`).join('')
+        : `<li><a class="ic ic-last" href="#/method" data-id="m4" style="--i:${i++}"><span class="ic-s">S15–16</span><b>The unseen case</b></a></li>`;
+      return `<section class="br" aria-label="${esc(m.n)}: ${esc(m.t)}"><div class="br-n"><span>${esc(m.n)}</span><b>${esc(m.t)}</b><em>${esc(m.q)}</em></div><ul class="lv">${leaves}</ul></section>`;
     }).join('');
-    main.innerHTML = `
-      <section class="hero">
-        <div class="hero-l"><p class="kick">${esc(D.course.credits)} · ${esc(D.course.faculty)}</p>
-          <h1>Every problem is a case.</h1>
-          <p class="lede">${esc(D.course.line)} Follow the red string: it runs through all 17 frameworks in the order the course teaches them.</p>
-          <div class="loop" aria-label="The abduction loop">${['Notice', 'Explain', 'Predict', 'Test', 'Rank'].map((s, k) => `<span style="--d:${k}">${s}</span>`).join('<i aria-hidden="true">→</i>')}</div></div>
-        <aside class="receipt" aria-label="How the course is graded"><h2>Evidence on file</h2>${D.course.grading.map(g => `<div class="rc"><b>${g[1]}%</b><span><strong>${esc(g[0])}</strong>${esc(g[2])}</span></div>`).join('')}<p class="note">The end-term is a case: frameworks, root cause, risks and alternatives, then an answer-first recommendation.</p></aside>
-      </section>
-      <section class="board" aria-label="The evidence wall"><svg class="string" aria-hidden="true"><path/></svg>${cols}</section>`;
-    const first = !wallSeen; wallSeen = true;
-    requestAnimationFrame(() => drawString(first));
+    main.innerHTML = `<section class="tree" aria-label="The course as one issue tree">
+        <div class="root"><span>SPS &amp; HDT · the key question</span><h1>What should we do, and why?</h1></div>
+        <div class="brs">${branches}</div></section>`;
+    wallSeen = true;
   }
   let animUntil = 0, wallSeen = false;
   function drawString(animate) {
