@@ -130,3 +130,8 @@
 .lesson .f-sheet, .case .f-sheet { background: var(--card); }
 .lesson .exhibit, .case .exhibit { background: #fff; }
 :root:not([data-theme="day"]) .lesson .f-sheet, :root:not([data-theme="day"]) .case .f-sheet { background: #F3EAD6; }
+/* six tabs plus Find: keep the top bar on one line */
+.tabs a { white-space: nowrap; padding: 7px 10px; }
+.brand, .swb, .hub { white-space: nowrap; }
+@media (max-width: 1380px) { .brand small { display: none; } .tabs { margin-left: 2px; } }
+@media (max-width: 1220px) { .swb span { display: none; } .swb { padding: 0 10px; } }
