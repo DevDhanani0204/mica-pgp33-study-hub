@@ -1,0 +1,54 @@
+[
+ [
+  -1,
+  "Topic 4. Problem Statement Canvas. Before you solve anything, write down whose problem it is, when it bites, what it really is, what it costs them, and why their current workarounds are not enough."
+ ],
+ [
+  0,
+  "Most bad solutions come from a badly defined problem. Take the sentence “there is no way to get enough protein on the MICA campus.” It sounds clear, but who is saying it? When does it become hard? What does “no way” mean? What would count as enough? What are students already doing about it, and why is that not working? The Problem Statement Canvas forces you to answer those questions before you jump to a fix."
+ ],
+ [
+  1,
+  "The seven boxes."
+ ],
+ [
+  2,
+  "Customer type. Question it answers: Who experiences the problem?. A good entry: People defined by traits that matter to the problem, kept consistent across the canvas. A weak entry: “Everyone,” or groups cut without a reason. Context. Question it answers: When, where and under what conditions?. A good entry: The activity and circumstances, clear enough to investigate, plus what makes it worse. A weak entry: General background that does not say when it happens. Root problem. Question it answers: What underlying difficulty do they face?. A good entry: One specific difficulty, from their point of view, kept separate from its causes and consequences. A weak entry: A vague complaint, an assumed cause, or your solution disguised as a need. Emotional impact. Question it answers: How do they feel?. A good entry: Feelings people actually report, tied to a part of the experience. A weak entry: Invented feelings or generic “unhappiness.” Quantifiable impact. Question it answers: What measurable burden does it create?. A good entry: A measure, a unit, a population and a period. Or say what still needs measuring. A weak entry: “A lot,” made-up numbers, or a target posing as an impact. Alternatives. Question it answers: What do they already do about it?. A good entry: Real workarounds, including partial ones and just putting up with it. A weak entry: A list of your new ideas. Disadvantages of alternatives. Question it answers: Why do those workarounds fall short?. A good entry: Each limitation linked to an alternative you listed. A weak entry: “They don’t work.”"
+ ],
+ [
+  3,
+  "Turning the canvas into one statement."
+ ],
+ [
+  4,
+  "When (context) occurs, (customer type) has (root problem). Because of this, they feel (emotion) and experience (quantifiable impact). Currently, they use (alternatives) despite (disadvantages)."
+ ],
+ [
+  5,
+  "During the December 2025 disruption, passengers whose IndiGo flights were cancelled or significantly delayed could no longer rely on their confirmed bookings to reach their destinations as planned. They reported frustration and uncertainty, and faced extra travel time, extra cost and missed commitments (2,507 cancellations and 1,852 delays between 3 and 5 December show the scale). They waited for rebooking, tried other airlines, took trains, joined events remotely or took refunds, but each option left delay, expense or an unfinished journey. Still to establish: the typical passenger loss and any lasting effect on trust."
+ ],
+ [
+  6,
+  "Why “not enough pilots” is the wrong problem statement."
+ ],
+ [
+  7,
+  "“Not enough pilots” is the airline’s operational cause. The passenger’s problem is that a confirmed booking stopped being a promise they could rely on. Framing it from the passenger’s side changes what IndiGo should say and do: honest early notice, clear next steps and real rebooking help, not just a staffing fix. It also tells you what to measure, such as whether trust has come back, which continued bookings alone cannot prove."
+ ],
+ [
+  8,
+  "Picking whose canvas to draw."
+ ],
+ [
+  9,
+  "In Byju’s, the session asked you to draw the canvas from the employees’ side of the Messi decision. The root problem became “employees are paying for growth bets they did not make, while brand spend continues”: up to 2,500 jobs cut while the founders wanted a global star at an undisclosed fee, against a 4,588 crore rupees FY21 loss. The same facts give a different canvas for parents, investors or the board. In the exam, say whose canvas you are drawing and why they are hit hardest."
+ ],
+ [
+  10,
+  "Draw the seven boxes in the canvas layout (Context, Root problem, Alternatives on top; Customer, Emotional impact, Disadvantages below; Quantifiable impact at the bottom). Two or three bullets per box, each with a case fact. Mark anything you inferred as “(inference)” and anything missing as “to be measured.” Write the one-paragraph problem statement from the template. End with one line: the decision this problem statement raises for leadership."
+ ],
+ [
+  11,
+  "Putting a cause or a solution in the root problem box. Numbers without units or a time period. Listing new solutions under “Alternatives.” That box is for what people already do. Switching the customer halfway through the canvas."
+ ]
+]

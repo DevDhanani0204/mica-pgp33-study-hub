@@ -1,0 +1,74 @@
+[
+ [
+  -1,
+  "Topic 3. Assumptions and biases. Every plan rests on beliefs. Find the ones that matter most and that you are least sure about, test them first, and watch for the biases that make you see what you want to see."
+ ],
+ [
+  0,
+  "This topic joins two sessions. Session 3 is about the mental shortcuts that make smart people misread evidence. Session 4 is about the beliefs every decision quietly depends on, and how to decide which ones to check before you commit money or reputation. Put together, they answer one question: why might we be wrong, and how do we find out before it is expensive?"
+ ],
+ [
+  1,
+  "Part A, Five biases that distort business judgement."
+ ],
+ [
+  2,
+  "Confirmation. What it is, in plain words: Looking for, reading and remembering the evidence that agrees with what you already believe. Everyday example: A fan of a stock reads the upbeat reports and skims the warnings. In the Peloton case: Announced a 400 million dollars Ohio factory “to support our continued growth for years and years to come” in May 2021, while gyms reopened and workouts fell from 24.7 to 19.9 a month. Overconfidence. What it is, in plain words: Trusting your own judgement more than your track record deserves. Everyday example: A team is sure it will finish on time though most past projects ran late. In the Peloton case: Called the CPSC Tread+ warning “inaccurate and misleading” with 70+ incident reports; said it needed no capital, then sold 1 billion dollars+ of shares. False patterning. What it is, in plain words: Seeing a meaningful trend in what is really noise or a one-off. Everyday example: A losing streak at cards must mean the game is rigged. In the Peloton case: Read the lockdown surge as a lasting trend: 5.4 billion dollars FY2022 guidance, supply up sixfold, then growth fell to 6% and inventory hit 1.54 billion dollars. Prestige. What it is, in plain words: Copying a choice because high-status people made it. Everyday example: Buying a stock because a famous investor bought it. In the Peloton case: Investors piled in at a record 49.3 billion dollars valuation in January 2021. Hindsight. What it is, in plain words: Once you know the ending, believing it was always obvious. Everyday example: After a crash, everyone says “I knew it.”. In the Peloton case: The trap for the analyst: Peloton’s fall looks obvious now, but it did not then."
+ ],
+ [
+  3,
+  "Triangulation: the cure for a single misleading number."
+ ],
+ [
+  4,
+  "Triangulation means you confirm a finding from independent sources before acting on it. There are four kinds: data (same question, different data, such as sales, search trends and reviews), method (surveys, interviews, observed behaviour), investigator (different people analyse the same evidence separately) and theory (look through different lenses to reconcile contradictions)."
+ ],
+ [
+  5,
+  "Reading the result is simple. If all three sources agree, act. If two agree, investigate the odd one out before acting. If they conflict, do not trust any single number yet. A good cross-check addresses the same claim, has different weaknesses from your first test, and leads to a proportionate conclusion: agreement raises confidence, it does not prove anything."
+ ],
+ [
+  6,
+  "Customer sentiment (reviews, cancellation reasons, resale listings: buyers trading down, used bikes at half price), competitor activity (gyms recovering, Apple Fitness+ at 9.99 dollars, Planet Fitness past its pre-pandemic peak), and financial performance (revenue growth down to 6%, inventory from 937 million dollars to 1.54 billion dollars while prices were cut). When all three point the same way, the moment is fading."
+ ],
+ [
+  7,
+  "Part B, Assumption mapping."
+ ],
+ [
+  8,
+  "An assumption is something the plan takes for granted. The journey runs frame to prioritise to test and learn: start from the decision, list the assumptions, map them, pick the critical ones, turn each into a hypothesis, run a test, and learn from the evidence."
+ ],
+ [
+  9,
+  "A good assumption states one claim, supports the decision, is clear enough to challenge, and can be examined. Weak entries are vague labels, a restated recommendation, several beliefs bundled together, or an opinion treated as fact. Remember: a well-written assumption can still be wrong. That is the point of writing it down."
+ ],
+ [
+  10,
+  "High impact. Low uncertainty: Important but well supported. Monitor. High uncertainty: Critical: test first. Low impact. Low uncertainty: Ignore for now. High uncertainty: Interesting, but not worth delaying the decision."
+ ],
+ [
+  11,
+  "Score the two axes separately. Impact asks what happens if the assumption turns out false. Uncertainty asks how much evidence you actually have. Justify every placement, and move assumptions when new evidence arrives. The map tells you what to investigate, not what is true."
+ ],
+ [
+  12,
+  "From assumption to testable hypothesis."
+ ],
+ [
+  13,
+  "Take one critical assumption at a time. Write a specific prediction (who, what outcome, under what conditions), set the measure, threshold and timeframe before testing, choose a test that measures the claimed outcome with a comparison group if needed, and decide in advance which results would support it, challenge it or leave it unresolved."
+ ],
+ [
+  14,
+  "Four assumptions: people will adopt the X name quickly, users will stay whatever the app is called, advertisers will follow reach not the name, and X can become an everything app. Mapped as critical (high impact, high uncertainty): advertisers will stay (about 90% of 5.1 billion dollars revenue was ads) and X can become an everything app. One test: “At least 10% of US monthly users will try payments within six months of launch”, run as a six-month pilot with representative users before renaming."
+ ],
+ [
+  15,
+  "List four to six assumptions, each one claim, starting “We assume that…”. Draw the 2 by 2 (impact by uncertainty) and place each one with a reason from the case. Pick the two or three critical ones and write each as a hypothesis with a measure, threshold and timeframe. Add one triangulation check per hypothesis: what could the first test get wrong, and what independent source would catch it. If asked about biases, name the bias, quote the decision from the case, and say what it overlooked."
+ ],
+ [
+  16,
+  "Confusing importance with uncertainty, or treating agreement in the room as evidence. Naming a bias without tying it to a specific decision and date in the case. Hindsight: judging a 2021 decision with 2025 knowledge. Always use what was known at the time. A hypothesis with no threshold (“sales will go up”)."
+ ]
+]

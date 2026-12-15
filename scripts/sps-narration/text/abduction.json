@@ -1,0 +1,54 @@
+[
+ [
+  -1,
+  "Topic 1. Abductive reasoning. When something surprising happens, pick the explanation that best fits the facts you have, commit to it, and say what would change your mind."
+ ],
+ [
+  0,
+  "Most business problems start with a surprise. Sales drop when nobody expected them to. A rival does something that makes no sense. A plan that worked last year suddenly does not. You never have all the data, and you still have to decide what is going on. Abductive reasoning is the discipline for exactly that moment."
+ ],
+ [
+  1,
+  "Deduction says “if the rule is true, this must follow.” Induction says “I have seen this many times, so it is probably a pattern.” Abduction is different: it asks what is the best available explanation for what I am seeing right now? The word that matters is available. You are not proving anything. You are choosing the explanation that fits the facts best today, and staying honest that tomorrow’s facts might overturn it."
+ ],
+ [
+  2,
+  "The Abduction Loop: five moves."
+ ],
+ [
+  3,
+  "1, Notice. What you do: State the surprise in one sentence. What good looks like: Specific, observed and compared. Not “sales are down” but “Pure Premium unit sales fell 20% in under two months after the new carton, while rivals gained.” 2, Explain. What you do: Write three rival explanations. What good looks like: Three genuinely different stories, not one idea reworded three ways. 3, Predict. What you do: For each one, ask: if this were true, what else would we see?. What good looks like: A prediction that the other explanations do not share, so it can tell them apart. 4, Test. What you do: Check the predictions, cheapest test first. What good looks like: Write the kill criterion before you look at the evidence, so you cannot bend it later. 5, Rank. What you do: Score the survivors and pick one. What good looks like: Best available, a named runner-up, and how sure you are."
+ ],
+ [
+  4,
+  "How to rank the survivors."
+ ],
+ [
+  5,
+  "When more than one explanation survives the test, score each on four questions. Does it explain the most facts? Count them. Does it need the fewest assumptions? Every extra “and also” lowers its odds. Does it fit what we already know about the industry and the people involved? Background knowledge counts as evidence. And can it be tested cheaply? An explanation that can never be checked can never win."
+ ],
+ [
+  6,
+  "The surprise: Tropicana Pure Premium unit sales fell 20% within two months of the new carton, while rival brands gained. Three rivals: (A) shoppers could not recognise the new carton, (B) a weak economy cut juice spending, (C) a normal seasonal dip. Predictions: if B, every juice brand should fall; if C, rivals should dip too; if A, rivals should gain while Tropicana falls. Cheapest test: rival sales for the same weeks, no new study needed. Kill rule written first: if rivals also fell, drop A. Result: rivals gained double digits on some varieties, so B and C die and A survives."
+ ],
+ [
+  7,
+  "Surprise: labs racing each other are publicly asking for a shared brake. Rivals: (A) genuine safety, (B) strategic hedge, (C) coordination trap. The public record (a costly paused training run and a cancelled model, a lawsuit saying leaders would not slow down alone, a request for antitrust cover) ranks C as best available, A as runner-up because it explains the costly pause and may be the motive behind C, and B still live because it explains the pushback and the missing pace limits."
+ ],
+ [
+  8,
+  "Why examiners like this framework."
+ ],
+ [
+  9,
+  "It shows judgement. Anyone can guess a reason. Writing three rivals, killing two with evidence you planned in advance, and then saying “this is my best bet, here is the runner-up, and here is what would change my mind” shows you can think under uncertainty without pretending to be certain."
+ ],
+ [
+  10,
+  "Line 1: The surprise in one sharp sentence, with a number and a comparison from the case. A small table: Explanation A / B / C to If true, we would also see… to Kill criterion to What the case shows to Survives? Rank the survivors on the four questions (facts, assumptions, fit, testability). Close: “Best available: A. Runner-up: B. Confidence: medium. This changes if…”"
+ ],
+ [
+  11,
+  "A headline instead of a surprise (“AI labs want to slow down”). Three explanations that are really one idea in different words. Looking at the evidence before writing the kill criterion. Declaring a winner with no runner-up and no confidence level. Abduction is not proof, so do not write as if it were."
+ ]
+]
