@@ -319,3 +319,33 @@ td b{color:var(--ink)}
 [data-theme=light] .print .im{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .lens-scroll{border-radius:6px}
 @media (max-width:760px){.lens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}.lens{min-width:720px;touch-action:pan-x pan-y;cursor:default}}
+
+/* ---------- extra practice ---------- */
+.pr-sub { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font: 600 13px var(--f-ui); }
+.pr-sub a { padding: 6px 12px; border-radius: 4px; border: 1px solid var(--line); text-decoration: none; color: var(--ink2); background: var(--panel); }
+.pr-sub a.on, .pr-sub a:hover { border-color: var(--gold); color: var(--ink); }
+.pr-fig { margin: 0 0 18px; max-width: 520px; background: var(--panel); border: 1px solid var(--line); padding: 10px; }
+.pr-fig img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain; background: #000; }
+.pr-fig figcaption { font: 400 13px/1.45 var(--f-ui); color: var(--ink3); margin-top: 8px; }
+.pr-fig figcaption a, .pr-lede a { color: var(--gold); }
+.pr-noimg { display: none; font: 500 14px var(--f-ui); color: var(--ink2); }
+.pr-fig.noimg img { display: none; } .pr-fig.noimg .pr-noimg { display: block; }
+.pr-count, .pr-watch { font: 600 13.5px var(--f-ui); color: var(--gold); margin: 0 0 10px; }
+.pr-ans { max-width: 780px; }
+.pr-ans p { margin: 0 0 14px; }
+.pr-h { font: 400 30px/1.15 var(--f-d); margin: 34px 0 10px; }
+.pr-h span { color: var(--red2); }
+[data-theme=light] .pr-h span { color: var(--red); }
+.pr-h .tl { font: inherit; }
+.pr-pts, .pr-ol { padding-left: 30px; margin: 0 0 18px; }
+.pr-pts li, .pr-ol li { margin: 0 0 9px; }
+.pr-pts li::marker { color: var(--red2); font: 700 15px var(--f-ui); }
+.pr-lede { font: 400 16px/1.55 var(--f-ui); color: var(--ink2); max-width: 720px; }
+.pr-trend { max-width: 900px; margin-bottom: 26px; }
+.pr-spot { font: 400 14.5px/1.5 var(--f-ui); color: var(--ink2); }
+.pr-spot b { color: var(--gold); }
+.pr-brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.pr-brands article { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 3px; }
+.pr-brands h3 { margin: 0 0 6px; font: 600 16px/1.3 var(--f-ui); }
+.pr-brands p { margin: 0; font-size: 16px; line-height: 1.55; }
+.practice .tbl td { vertical-align: top; }
