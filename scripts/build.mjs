@@ -6,7 +6,7 @@ const SITE_DIR = path.join(ROOT, 'site');
 const DESIGN_DIR = path.join(ROOT, 'design');
 const DIST_DIR = path.join(ROOT, 'dist');
 const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '');
-const BASE_URL = (process.env.SITE_URL || 'https://mica-pgp33-study-hub.pages.dev').replace(/\/$/, '');
+const BASE_URL = (process.env.SITE_URL || 'https://mica-pgp33-study-hub.devdhanani0204.workers.dev').replace(/\/$/, '');
 const BUILD_V = Date.now().toString(36);
 
 function esc(str) {

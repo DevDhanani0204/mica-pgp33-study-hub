@@ -30,3 +30,8 @@
 - **Flagged for user awareness before sharing publicly:**
   - The 5 YouTube lecture URLs in `oscm.json` (`BuhbcrwR6qU`, `WjF4AhVtRso`, `To4C9AT3NzE`, `664em32M-ws`, `hUfjDwI63vw`) are **unlisted** class recordings provided by the user. Including their URLs/embeds on a public site makes those unlisted links discoverable; if you prefer keeping the video links private/class-only, remove or toggle off `youtubeSessions` in `site/content/oscm.json`.
   - Numerical scenarios derived from Studio/Seminar/RMG slides use standard textbook parameters (e.g., Fisher's Campbell Soup / Sport Obermeyer contrast, Lee et al.'s Bullwhip taxonomy) summarized cleanly rather than reproduced verbatim.
+
+## Cloudflare Workers hosting (parallel to GitHub Pages)
+- `wrangler.jsonc` + `worker/index.js`: the site also deploys to `https://mica-pgp33-study-hub.devdhanani0204.workers.dev` with `npx wrangler deploy` (runs `npm run build`, uploads `dist/`). New versions are live as soon as the deploy finishes; Workers assets revalidate HTML/JS by ETag instead of GitHub's fixed 10-minute cache.
+- Only `/*/audio/*` runs through the Worker, which answers `Range` requests with 206 so audio seeking works in Safari/iOS. Everything else is served directly from the edge (free, no request cap).
+- GitHub Pages is untouched; build it as before with `BASE_PATH=/mica-pgp33-study-hub`.

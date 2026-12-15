@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers hosting for the Study Hub (runs alongside GitHub Pages).
+  // Deploy: npx wrangler deploy  (runs `npm run build` first, then uploads dist/)
+  "name": "mica-pgp33-study-hub",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only narrated audio goes through the Worker (to answer Range requests, which
+    // Safari/iOS needs for seeking). Everything else is served straight from the edge.
+    "run_worker_first": ["/*/audio/*"]
+  },
+  "observability": { "enabled": true }
+}
