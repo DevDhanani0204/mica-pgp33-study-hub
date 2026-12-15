@@ -30,9 +30,10 @@
         <aside class="receipt" aria-label="How the course is graded"><h2>Evidence on file</h2>${D.course.grading.map(g => `<div class="rc"><b>${g[1]}%</b><span><strong>${esc(g[0])}</strong>${esc(g[2])}</span></div>`).join('')}<p class="note">The end-term is a case: frameworks, root cause, risks and alternatives, then an answer-first recommendation.</p></aside>
       </section>
       <section class="board" aria-label="The evidence wall"><svg class="string" aria-hidden="true"><path/></svg>${cols}</section>`;
-    requestAnimationFrame(() => drawString(true));
+    const first = !wallSeen; wallSeen = true;
+    requestAnimationFrame(() => drawString(first));
   }
-  let animUntil = 0;
+  let animUntil = 0, wallSeen = false;
   function drawString(animate) {
     const board = $('.board'); if (!board) return;
     const svg = $('.string', board), path = $('path', svg), b = board.getBoundingClientRect();
@@ -101,7 +102,7 @@
     document.title = (a === 'f' && byId[b] ? byId[b].n + ' · ' : '') + 'SPS & HDT · The Case Room';
     scrollTo(0, 0); main.focus({ preventScroll: true });
   }
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', e => (window.SPSNav ? window.SPSNav.go(route, e) : route()));
 
   /* ---------- Rank the rival rooms: subject switcher ---------- */
   const ROOMS = [
