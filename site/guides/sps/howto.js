@@ -28,7 +28,7 @@
     const adur = i => AU && AU[i] ? AU[i] : 0;
     const dur = i => AU && AU[i] ? AU[i] + 0.8 : Math.max(5, words(SC[i].say) * 0.36) + 1.2;
     const pages = [...new Set(SC.map(s => s.p))];
-    el.innerHTML = `<div class="hv-stage"><div class="hv-cam">${pages.map(p => `<img class="hv-pg" data-p="${p}" src="howto/p${p}.webp" alt="Cheat sheet page ${p}" draggable="false">`).join('')}<div class="hv-hl"></div></div>
+    el.innerHTML = `<div class="hv-stage"><div class="hv-cam">${pages.map(p => `<img class="hv-pg" data-p="${p}" src="howto/p${p}.webp" alt="Exam notes page ${p}" draggable="false">`).join('')}<div class="hv-hl"></div></div>
       <div class="hv-chip"><small></small><b></b></div><div class="hv-cap" aria-live="polite"></div><button class="hv-big" type="button" aria-label="Play the film"><span>▶</span></button></div>
       <div class="hv-bar"><button class="vpp" type="button" aria-label="Play">▶</button><button class="vb" type="button" aria-label="Previous step">◀◀</button><button class="vf" type="button" aria-label="Next step">▶▶</button>
       <div class="hv-segs" role="group" aria-label="Steps">${SC.map((s, i) => `<i data-i="${i}" title="Step ${i + 1}: ${esc(s.move)}"><b></b></i>`).join('')}</div><span class="tm"></span>
