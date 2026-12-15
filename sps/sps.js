@@ -30,9 +30,10 @@
         <aside class="receipt" aria-label="How the course is graded"><h2>Evidence on file</h2>${D.course.grading.map(g => `<div class="rc"><b>${g[1]}%</b><span><strong>${esc(g[0])}</strong>${esc(g[2])}</span></div>`).join('')}<p class="note">The end-term is a case: frameworks, root cause, risks and alternatives, then an answer-first recommendation.</p></aside>
       </section>
       <section class="board" aria-label="The evidence wall"><svg class="string" aria-hidden="true"><path/></svg>${cols}</section>`;
-    requestAnimationFrame(() => drawString(true));
+    const first = !wallSeen; wallSeen = true;
+    requestAnimationFrame(() => drawString(first));
   }
-  let animUntil = 0;
+  let animUntil = 0, wallSeen = false;
   function drawString(animate) {
     const board = $('.board'); if (!board) return;
     const svg = $('.string', board), path = $('path', svg), b = board.getBoundingClientRect();
@@ -95,13 +96,19 @@
   /* ---------- router ---------- */
   function route() {
     const h = location.hash.replace(/^#\/?/, ''), [a, b] = h.split('/');
-    const tab = a === 'files' || a === 'f' ? 'files' : a === 'method' ? 'method' : 'wall';
+    const S = window.SPS_STUDY;
+    const tab = a === 'files' || a === 'f' ? 'files' : a === 'method' ? 'method' : a === 'topics' || a === 't' ? 'topics' : a === 'cases' || a === 'c' ? 'cases' : a === 'sheet' ? 'sheet' : 'wall';
     $$('.tabs a').forEach(x => x.toggleAttribute('aria-current', x.dataset.tab === tab));
-    if (a === 'f') file(b); else if (a === 'files') files(); else if (a === 'method') method(); else wall();
-    document.title = (a === 'f' && byId[b] ? byId[b].n + ' · ' : '') + 'SPS & HDT · The Case Room';
+    if (S) S.stop();
+    if (a === 'f') { file(b); S && S.decorateFile(b); } else if (a === 'files') files(); else if (a === 'method') { method(); S && S.examBrief(); }
+    else if (S && a === 'topics') S.topics(); else if (S && a === 't') S.topic(b);
+    else if (S && a === 'cases') S.cases(); else if (S && a === 'c') S.kase(b);
+    else if (S && a === 'sheet') S.sheet(); else wall();
+    const T = { t: window.SPS_TOPICS, c: window.SPS_CASES }[a], hit = T && T.find(x => x.id === b);
+    document.title = (a === 'f' && byId[b] ? byId[b].n + ' · ' : hit ? hit.title + ' · ' : '') + 'SPS & HDT · The Case Room';
     scrollTo(0, 0); main.focus({ preventScroll: true });
   }
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', e => (window.SPSNav ? window.SPSNav.go(route, e) : route()));
 
   /* ---------- Rank the rival rooms: subject switcher ---------- */
   const ROOMS = [
