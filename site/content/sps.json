@@ -1,0 +1,17 @@
+{
+  "id": "sps",
+  "code": "SPS & HDT",
+  "title": "Structured Problem Solving & Hypothesis Driven Thinking",
+  "subtitle": "The Case Room: every framework from abduction to the answer-first pitch",
+  "status": "ready",
+  "previewNotice": "This subject lives in its own guide at /sps/.",
+  "sourcesSummary": ["Course outline and session decks, Term II 2026"],
+  "startHere": { "decisionTree": [], "masterFormulas": [], "lastHourSheet": [] },
+  "modules": [],
+  "topics": [],
+  "glossary": [],
+  "calculators": [],
+  "flashcards": [],
+  "practiceCases": [],
+  "quizzes": []
+}

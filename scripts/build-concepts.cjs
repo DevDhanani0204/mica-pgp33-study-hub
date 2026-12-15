@@ -19,6 +19,17 @@ for (const [sub, file, v] of [['cbmd', 'site/guides/cbmd/content/terms.js', 'CBM
   vm.runInThisContext(fs.readFileSync(R + file, 'utf8'));
   for (const [k, t] of Object.entries(global[v])) add(sub, t.name || k, `${sub}/#/c/${t.ch}${t.at ? '@' + t.at : ''}`, t.def);
 }
+// SPS & HDT case files
+vm.runInThisContext(fs.readFileSync(R + 'site/guides/sps/content.js', 'utf8'));
+for (const f of global.SPS.frameworks) {
+  add('sps', f.n, `sps/#/f/${f.id}`, f.q);
+  if (f.short && f.short.toLowerCase() !== f.n.toLowerCase()) add('sps', f.short, `sps/#/f/${f.id}`, f.q);
+  if (f.id === 'biases' || f.id === 'abduction' || f.id === 'scqa' || f.id === 'ooda') f.steps.forEach(s => add('sps', `${s[0]} (${f.short})`, `sps/#/f/${f.id}`, s[1]));
+}
+add('sps', 'Expected value', 'sps/#/f/decision', 'Probability × payoff, summed per option, to compare paths in a decision tree.');
+add('sps', 'Kill criterion', 'sps/#/f/abduction', 'Write what would drop an explanation before you look at the evidence.');
+add('sps', 'Governing hypothesis', 'sps/#/f/hyptree', 'Your main answer to the key question, stated as a claim that can be proved or disproved.');
+add('sps', 'Answer skeleton for a case question', 'sps/#/method', 'The whole HDT and SPS pipeline for the unseen case and the end-term.');
 // dedupe by subject + name
 const seen = new Set(), res = out.filter(x => { const k = x.s + '|' + x.n.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 fs.writeFileSync(R + 'site/content/concepts.json', JSON.stringify(res));

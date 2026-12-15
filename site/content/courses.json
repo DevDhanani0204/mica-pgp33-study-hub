@@ -118,6 +118,32 @@
         "quizzes": 2,
         "videos": 0
       }
+    },
+    {
+      "id": "sps",
+      "code": "SPS & HDT",
+      "title": "Structured Problem Solving & Hypothesis Driven Thinking",
+      "shortTitle": "SPS & HDT",
+      "faculty": "Ronak Batra, Sam Evans & Prof. Adwait",
+      "status": "ready",
+      "statusLabel": "Case Room · 17 case files",
+      "icon": "assets/subject-sps.png",
+      "accent": "#D8402F",
+      "summary": "The Case Room: all 17 frameworks from the four modules (abduction to the AI-stress-tested pitch) pinned on one evidence wall in session order, each with its steps, quality bars, the worked class example, the exam move and the trap, plus the end-to-end exam method.",
+      "plannedModules": [
+        "Hypothesis-Driven Thinking",
+        "Problem Definition & Structuring",
+        "Execution & Persuasion",
+        "The Group Pitch"
+      ],
+      "stats": {
+        "topics": 17,
+        "formulas": 0,
+        "cases": 0,
+        "quizzes": 0,
+        "videos": 0
+      },
+      "guideUrl": "/sps/"
     }
   ]
 }
