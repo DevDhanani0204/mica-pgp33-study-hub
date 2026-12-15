@@ -14,6 +14,8 @@
     $('#railNav').innerHTML = `<h4>Exhibits</h4>` + CH.map(c => `<a href="#/c/${c.id}" style="--c:${c.color}" class="${c.id === cur ? 'on' : ''}"><b>${c.n}</b><span>${esc(c.title)}</span>${c.audio ? '<span class="aud">Narrated</span>' : ''}</a>`).join('')
       + `<h4>Exam room</h4>` + (window.SEM_EXAM || []).map(q => `<a href="#/exam/${q.id}" style="--c:var(--red)" class="${cur === 'exam-' + q.id ? 'on' : ''}"><b>Q${q.n}</b><span>${esc(q.title)}</span></a>`).join('')
       + `<a href="#/exam/mcq" style="--c:var(--gold)" class="${cur === 'exam-mcq' ? 'on' : ''}"><b>§1</b><span>Theory MCQs for practice</span></a>`
+      + `<h4>Extra practice</h4><a href="#/practice/guide" style="--c:var(--gold)" class="${cur === 'practice-guide' ? 'on' : ''}"><b>★</b><span>How to score 20</span></a>`
+      + (window.SEM_PRACTICE ? SEM_PRACTICE.images.map(x => `<a href="#/practice/img/${x.id}" style="--c:var(--gold)" class="${cur === 'practice-img-' + x.id ? 'on' : ''}"><b>Q1</b><span>${esc(x.title)}</span></a>`).join('') + `<a href="#/practice/trends" style="--c:var(--gold)" class="${cur === 'practice-trends' ? 'on' : ''}"><b>Q2</b><span>Lawes’ five macrotrends, 20 brands</span></a>` + SEM_PRACTICE.ads.map(x => `<a href="#/practice/ad/${x.id}" style="--c:var(--gold)" class="${cur === 'practice-ad-' + x.id ? 'on' : ''}"><b>Q3</b><span>${esc(x.title)}</span></a>`).join('') : '')
       + `<h4>Source documents</h4><a href="#/guide" class="${cur === 'guide' ? 'on' : ''}"><b>◧</b><span>The study guide, all 18 pages</span></a><a href="#/paper" class="${cur === 'paper' ? 'on' : ''}"><b>◧</b><span>The sample paper</span></a>`;
   }
 
@@ -358,15 +360,63 @@
     window.scrollTo(0, 0);
   }
 
+
+  /* ---------- extra practice ---------- */
+  function pBlocks(blocks) {
+    let n = 0, h = '';
+    blocks.forEach(b => {
+      if (b.h) h += `<h2 class="pr-h">${esc(b.h)}</h2>`;
+      else if (b.p) h += `<p>${mdT(b.p)}</p>`;
+      else if (b.pts) h += `<ol class="pr-pts" start="${n + 1}">${b.pts.map(x => { n++; return `<li>${mdT(x)}</li>`; }).join('')}</ol>`;
+      else if (b.ol) h += `<ol class="pr-ol">${b.ol.map(x => `<li>${mdT(x)}</li>`).join('')}</ol>`;
+      else if (b.box) h += `<div class="box ${b.box}"><span class="bt">${esc(b.t || ({ exam: 'In the exam', eg: 'Example', note: 'Note' })[b.box])}</span><p>${mdT(b.p)}</p></div>`;
+      else if (b.table) h += `<div class="tbl"><table>${b.table.head.some(x => x) ? `<thead><tr>${b.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${mdT(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    });
+    return { h, n };
+  }
+  function practice(parts) {
+    document.body.classList.remove('lesson'); document.body.style.removeProperty('--acc');
+    const P = window.SEM_PRACTICE; setupPlayer(null); if (!P) return home();
+    const [kind, id] = parts; let cur = 'practice-guide', body = '';
+    const tabs = `<nav class="qtabs" aria-label="Practice sections"><a href="#/practice/guide" class="${kind === 'guide' || !kind ? 'on' : ''}">How to score 20</a><a href="#/practice/img/${P.images[0].id}" class="${kind === 'img' ? 'on' : ''}">Q1 · Decode an image</a><a href="#/practice/trends" class="${kind === 'trends' ? 'on' : ''}">Q2 · Macrotrends and brands</a><a href="#/practice/ad/${P.ads[0].id}" class="${kind === 'ad' ? 'on' : ''}">Q3 · Analyse an ad</a></nav>`;
+    const sub = (list, k, sel) => `<nav class="pr-sub">${list.map(x => `<a href="#/practice/${k}/${x.id}" class="${x.id === sel ? 'on' : ''}">${esc(x.title)}</a>`).join('')}</nav>`;
+    if (kind === 'img') {
+      const x = P.images.find(i => i.id === id) || P.images[0]; cur = 'practice-img-' + x.id; const r = pBlocks(x.blocks);
+      body = sub(P.images, 'img', x.id) + `<div class="qcard"><div class="qn">Practice question · 20 marks</div><p>${esc(x.q)}</p></div>
+        <figure class="pr-fig"><a href="${x.img}" target="_blank" rel="noopener"><img src="${x.img}" alt="${esc(x.title)}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"></a><figcaption>${esc(x.credit)} <a href="${x.link}" target="_blank" rel="noopener">See the original</a></figcaption><p class="pr-noimg">The image could not load here. Open it with the link above.</p></figure>
+        <p class="pr-count">${r.n} numbered pointers across the three messages, then the myths.</p><div class="ans pr-ans">${r.h}</div>`;
+    } else if (kind === 'trends') {
+      cur = 'practice-trends';
+      body = `<div class="qcard"><div class="qn">Practice question · 20 marks</div><p>Identify two brands that are leveraging one of Rachel Lawes’ macrotrends in their products, marketing or communication. Identify other twigs or signs on this branch, decode them, and explain what the future shape of the branch could be.</p></div>
+        <p class="pr-lede">Your class notes list five macrotrends. For each, here is what it means, what to look for, and four brands decoded the way you would write them. Pick any two for the exam, ideally from different categories.</p>
+        <nav class="pr-sub">${P.trends.map(t => `<a href="#/practice/trends@tr-${t.id}">${esc(t.name)}</a>`).join('')}</nav>
+        ${P.trends.map((t, i) => `<section class="pr-trend" id="tr-${t.id}"><h2 class="pr-h"><span>${i + 1}</span> <button type="button" class="tl" data-term="${t.key}">${esc(t.name)}</button></h2><p>${mdT(t.what)}</p><p class="pr-spot"><b>Signs to spot:</b> ${t.spot.map(esc).join(' · ')}</p>
+          <div class="pr-brands">${t.brands.map(b => `<article><h3>${esc(b.name)}</h3><p>${mdT(b.decode)}</p></article>`).join('')}</div></section>`).join('')}
+        <section class="pr-trend">${pBlocks(P.trendTemplate).h}</section>
+        <p class="pr-lede">For a complete written answer on Death of the Author with LEGO Ideas and Spotify Wrapped, see <a href="#/exam/q2">Exam room, Question 2</a>.</p>`;
+    } else if (kind === 'ad') {
+      const x = P.ads.find(i => i.id === id) || P.ads[0]; cur = 'practice-ad-' + x.id; const r = pBlocks(x.blocks);
+      body = sub(P.ads, 'ad', x.id) + `<div class="qcard"><div class="qn">Practice question · 20 marks</div><p>Use the semiotics checklist (visual signs, linguistic signs, aural signs, implied communication situation, textual structure, information structure, visual emphasis, genre, binary oppositions and contrast pairs, communication codes) to analyse ${esc(x.title)}.</p></div>
+        <div class="box note"><span class="bt">What the ad is</span><p>${esc(x.facts)}</p></div><p class="pr-watch">${esc(x.watch)}</p><div class="ans pr-ans">${r.h}</div>`;
+    } else {
+      body = `<div class="ans pr-ans">${pBlocks(P.guide.blocks).h}</div>`;
+    }
+    rail(cur);
+    $('#main').innerHTML = `<div class="exam practice"><h1>Extra practice</h1><p class="sub">The three question types from the sample paper, each worth 20 marks, with worked answers you can adapt in the hall. Underlined words open their concept.</p>${tabs}${body}</div>`;
+    $$('.tl').forEach(b => b.onclick = e => { e.stopPropagation(); showTerm(b.dataset.term, b); });
+    const at = location.hash.split('@')[1]; if (at && document.getElementById(at)) document.getElementById(at).scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
   /* ---------- router ---------- */
   function route() {
     document.body.classList.remove('nav'); delete document.body.dataset.ch; if (lensStop) lensStop(); if (VP) { VP.stop(); VP = null; }
     const hs = location.hash.replace(/^#\/?/, '');
-    const tab = hs.startsWith('exam') ? 'exam' : hs.startsWith('guide') ? 'guide' : hs.startsWith('paper') ? 'paper' : 'learn';
+    const tab = hs.startsWith('exam') ? 'exam' : hs.startsWith('practice') ? 'practice' : hs.startsWith('guide') ? 'guide' : hs.startsWith('paper') ? 'paper' : 'learn';
     $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
     $('#pop').hidden = true;
     if (hs.startsWith('c/')) return chapter(hs.slice(2).split('@')[0]);
     if (hs.startsWith('exam')) return exam(hs.split('/')[1] || 'q1');
+    if (hs.startsWith('practice')) return practice(hs.split('@')[0].split('/').slice(1));
     if (hs.startsWith('guide')) return doc('guide');
     if (hs.startsWith('paper')) return doc('paper');
     home();
