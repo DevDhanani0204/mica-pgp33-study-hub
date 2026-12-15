@@ -4,14 +4,16 @@
 export default {
   async fetch(request, env) {
     const range = request.headers.get('Range');
-    const res = await env.ASSETS.fetch(request);
+    const isHead = request.method === 'HEAD';
+    // Always fetch the asset as GET so a HEAD request still knows the file size.
+    const res = await env.ASSETS.fetch(isHead ? new Request(request, { method: 'GET' }) : request);
     if (res.status !== 200) return res;
 
     const headers = new Headers(res.headers);
     headers.set('Accept-Ranges', 'bytes');
     const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
     if (!m || (m[1] === '' && m[2] === '')) {
-      return new Response(res.body, { status: 200, headers });
+      return new Response(isHead ? null : res.body, { status: 200, headers });
     }
 
     const buf = await res.arrayBuffer();
@@ -32,6 +34,6 @@ export default {
 
     headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
     headers.set('Content-Length', String(end - start + 1));
-    return new Response(request.method === 'HEAD' ? null : buf.slice(start, end + 1), { status: 206, headers });
+    return new Response(isHead ? null : buf.slice(start, end + 1), { status: 206, headers });
   }
 };
