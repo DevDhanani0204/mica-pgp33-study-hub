@@ -8,7 +8,8 @@
     hbcv: { bg: '#0F3D2E', ink: '#EEE8D6', acc: '#C9A227', k: 'Annual report', t: 'Fix the ledger' },
     semiotics: { bg: '#140E0D', ink: '#EDE6DF', acc: '#C8322A', k: 'Darkroom', t: 'Sort the signs' },
     cbmd: { bg: '#0f2e33', ink: '#eaf2ef', acc: '#f2a541', k: 'Deep teal studio', t: 'Order the journey' },
-    scsd: { bg: '#2B2B2E', ink: '#E7E5E1', acc: '#9AA0A6', k: 'Storytelling with data', t: 'Clean the chart' }
+    scsd: { bg: '#2B2B2E', ink: '#E7E5E1', acc: '#9AA0A6', k: 'Storytelling with data', t: 'Clean the chart' },
+    sps: { bg: '#2A1D14', ink: '#F1E7D3', acc: '#E0563F', k: 'The Case Room', t: 'Kill the wrong explanations' }
   };
 
   function frame(id) {
@@ -122,10 +123,39 @@
   }
   function scsdAnim(go) { const o = overlay('scsd'); o.innerHTML = `<div class="sc-junk">${'<i></i>'.repeat(10)}</div><div class="sc-bars">${[42, 68, 55, 81].map((h, i) => `<i style="--h:${h}%;animation-delay:${.35 + i * .1}s"></i>`).join('')}</div>`; play(o, 1700, go); }
 
+  /* ---------- SPS & HDT: kill the wrong explanations ---------- */
+  function sps(F, done) {
+    const EX = [
+      { k: 'A', n: 'Recognition', t: 'Shoppers could not recognise the new carton on the shelf.', p: 'Rivals gain while Tropicana falls.', live: true },
+      { k: 'B', n: 'Economy', t: 'A weak economy cut spending on juice.', p: 'Every juice brand falls.' },
+      { k: 'C', n: 'Season', t: 'A routine seasonal dip.', p: 'Rivals dip too.' }
+    ];
+    F.body.innerHTML = `<div class="kx-sur"><span>The surprise</span>Tropicana Pure Premium unit sales fell 20% in under two months, right after the new carton.</div>
+      <div class="kx-ev"><span>Cheapest test first · rivals’ sales, same weeks</span>Rivals gained double digits on some varieties.</div>
+      <p class="dr-q">Three rival explanations. Strike out every one the evidence kills, and leave the survivor standing.</p>
+      <div class="kx">${EX.map((e, i) => `<div class="kx-c" data-i="${i}"><i class="kx-pin" aria-hidden="true"></i><small>${e.k} · ${e.n}</small><b>${e.t}</b><em>If true, then: ${e.p}</em><button type="button">Kill it</button></div>`).join('')}</div>`;
+    let killed = 0, ok = false;
+    $$('.kx-c', F.body).forEach(c => $('button', c).onclick = () => {
+      if (ok) return; const e = EX[+c.dataset.i];
+      if (e.live) { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); F.wrong('Check its prediction against the test: if shoppers lost the carton, rivals should gain. Did they?'); return; }
+      c.classList.add('dead'); $('button', c).disabled = true; killed++;
+      if (killed === 2) { ok = true; const a = $('.kx-c[data-i="0"]', F.body); a.classList.add('best'); $('button', a).disabled = true; F.right('Rivals grew, so a market-wide cause can’t be it. Recognition survives: best available, not proven. Session 1, the Abduction Loop.'); setTimeout(done, 1500); }
+      else F.say('One down. Which other prediction does the rivals’ growth contradict?');
+    });
+  }
+  function spsAnim(go) {
+    const P = [[12, 30, 'NOTICE'], [31, 62, 'EXPLAIN'], [50, 26, 'PREDICT'], [69, 62, 'TEST'], [88, 30, 'RANK']];
+    let d = `M${P[0][0] * 16} ${P[0][1] * 9}`;
+    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; d += ` Q${(a[0] + b[0]) * 8} ${Math.max(a[1], b[1]) * 9 + 120} ${b[0] * 16} ${b[1] * 9}`; }
+    const o = overlay('sps');
+    o.innerHTML = `<div class="ks-board">${P.map((p, i) => `<div class="ks-card${i === 4 ? ' last' : ''}" style="left:${p[0]}%;top:${p[1]}%;--i:${i}"><b>${p[2]}</b>${i === 4 ? '<span>Best available</span>' : ''}</div><i class="ks-pin" style="left:${p[0]}%;top:${p[1]}%;--i:${i}"></i>`).join('')}<svg viewBox="0 0 1600 900" preserveAspectRatio="none"><path d="${d}" vector-effect="non-scaling-stroke"/></svg></div>`;
+    play(o, 1950, go);
+  }
+
   /* ---------- plumbing ---------- */
   function overlay(id) { const P = PAL[id], o = document.createElement('div'); o.className = `dr-tr tr-${id}`; o.style.cssText = `--rb:${P.bg};--ri:${P.ink};--ra:${P.acc}`; document.body.appendChild(o); return o; }
   function play(o, ms, go) { requestAnimationFrame(() => o.classList.add('run')); setTimeout(() => go(o), ms); }
-  const TASK = { oscm, hbcv, semiotics, cbmd, scsd }, ANIM = { oscm: oscmAnim, hbcv: hbcvAnim, semiotics: semAnim, cbmd: cbmdAnim, scsd: scsdAnim };
+  const TASK = { oscm, hbcv, semiotics, cbmd, scsd, sps }, ANIM = { oscm: oscmAnim, hbcv: hbcvAnim, semiotics: semAnim, cbmd: cbmdAnim, scsd: scsdAnim, sps: spsAnim };
   function open(id, href, enterSpa) {
     if (!TASK[id] || $('.dr-modal')) return;
     const F = frame(id);

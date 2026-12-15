@@ -1,4 +1,4 @@
-/* Study Hub landing: five rooms. Neutral charcoal frame; each room wears its own subject's palette. */
+/* Study Hub landing: six rooms. Neutral charcoal frame; each room wears its own subject's palette. */
 body.on-hub .topbar, body.on-hub .site-footer, body.on-hub .ambient-backdrop { display: none !important; }
 body.on-hub .main-canvas { padding: 0 !important; max-width: none !important; }
 body.on-hub { background: #161616; }
@@ -8,7 +8,7 @@ body.on-hub.hub-light { background: #E7E4DF; }
 .hr.light { --f: #E7E4DF; --fi: #1B1A18; --fm: #6B675F; --fl: #CBC6BE; --fp: #F3F1EE; }
 .hr-top { display: flex; align-items: center; gap: 10px; height: 66px; }
 .hr-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; text-decoration: none; color: inherit; }
-.hr-brand span { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#12355B 0 20%, #1F4D3A 0 40%, #C8322A 0 60%, #0f2e33 0 80%, #9AA0A6 0); }
+.hr-brand span { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#12355B 0 16.7%, #1F4D3A 0 33.3%, #C8322A 0 50%, #0f2e33 0 66.7%, #2A1D14 0 83.3%, #9AA0A6 0); }
 .hr-sp { flex: 1; }
 .hr-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--fl); background: var(--fp); color: var(--fi); font: 600 14px 'Instrument Sans', Inter, sans-serif; cursor: pointer; }
 .hr-btn svg { width: 16px; height: 16px; }
@@ -60,10 +60,13 @@ body.on-hub.hub-light { background: #E7E4DF; }
 .rm-go { align-self: flex-start; padding: 10px 18px; border-radius: 999px; background: var(--ra); color: var(--rb); font-weight: 700; font-size: 14.5px; }
 .room[data-room="hbcv"] .rm-go { color: #1B1606; }
 .room[data-room="semiotics"] .rm-go { color: #fff; }
+.room[data-room="sps"] .rm-go { color: #fff; }
+.room .mo .rs { stroke-dasharray: 320; animation: rsd 3.2s ease-in-out infinite; }
+@keyframes rsd { 0% { stroke-dashoffset: 320; } 45%, 100% { stroke-dashoffset: 0; } }
 .room .mo .bn { animation: bnp 1.6s ease-in-out infinite; }
 @keyframes bnp { 50% { stroke-opacity: .3; } }
 .hr-foot { margin-top: 18px; color: var(--fm); font-size: 13px; }
-@media (prefers-reduced-motion: reduce) { .room, .rm-body { transition: none; } .room .mo .bn { animation: none; } .room .mo .dot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .room, .rm-body { transition: none; } .room .mo .bn, .room .mo .rs { animation: none; } .room .mo .dot { display: none; } }
 @media (max-width: 900px) { .hr-intro { grid-template-columns: 1fr; } .hr-intro p, .hr-intro .cf { grid-column: 1; grid-row: auto; } .hr-btn[data-hr-search] { display: none; } }
 @media (max-width: 760px) {
   .hr { padding: 0 14px 20px; }
