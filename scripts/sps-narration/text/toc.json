@@ -1,0 +1,62 @@
+[
+ [
+  -1,
+  "Topic 9. Theory of Change. Spell out how your actions are supposed to lead to the result you want, one “if, then, because” link at a time, so you can see and test the weakest link."
+ ],
+ [
+  0,
+  "Every plan carries a story about how it will work: we spend this money, we do these things, people react this way, and the business gets better. A Theory of Change writes that story down step by step, so the assumptions hiding inside it become visible and testable. It explains how and why an intervention is expected to lead to a long-term impact."
+ ],
+ [
+  1,
+  "The building blocks."
+ ],
+ [
+  2,
+  "Problem. Meaning: The issue you are addressing, and for whom. Example: Low employability of graduates. Inputs. Meaning: Resources you put in. Example: Faculty, funding, training materials. Activities. Meaning: What you do. Example: Run AI and data analytics workshops. Outputs. Meaning: What you directly deliver. Example: 500 students trained. Outcomes. Meaning: What people then do differently (short to medium term). Example: Better technical skills and confidence. Impact. Meaning: The long-term change. Example: Higher graduate employment. Assumptions. Meaning: What must hold for the chain to work. Example: Industry demand for AI skills stays strong."
+ ],
+ [
+  3,
+  "Outputs are not outcomes."
+ ],
+ [
+  4,
+  "This is the most tested distinction. An output is what your team makes or delivers. An outcome is what other people then do differently. “We posted 40 videos” is an output; “more viewers start using the app” is an outcome. Quick test: if your team controls it and can count it the day the work ends, it is an output. If it depends on what other people choose to do, it is an outcome."
+ ],
+ [
+  5,
+  "Write every link as if, then, because."
+ ],
+ [
+  6,
+  "Read the chain from the top: problem, impact, then outcomes, outputs, activities and inputs, with a link sentence between each level. A vague link is “if we advertise more, sales will rise.” A testable link is “If we show the ad to lapsed customers, then more of them reorder within 30 days, because it reaches them when they run low.” The if is a specific action for a specific audience, the then is an observable change with a time frame, and the because is the assumption you need to test."
+ ],
+ [
+  7,
+  "Problem: by early 2026 the “80% unhinged” posts struggled to break through and daily-user growth slowed to 21%. Inputs: budget moved off TikTok ads, the owl and its costume, new Reddit and WhatsApp teams. Activities: rebalance posts toward wholesome content, fund a creator army, take the costumed owl to live events. Outputs: more wholesome content across creator videos, live events, Reddit and WhatsApp. Outcomes: daily users up 29% to 64.9 million, and learners recommending the app to friends. Impact: Duolingo becomes the default app for anyone learning a second language. Weakest and most important link: outputs to outcomes. The C M O’s line, “Oh, I haven’t done my Duolingo today,” shows it runs on a reminder, not on fame."
+ ],
+ [
+  8,
+  "Which link is doing the work, and how to tell."
+ ],
+ [
+  9,
+  "Entertainment brings new users slowly, over weeks, and shows up as downloads. A reminder brings existing and lapsed users back the same day, and shows up as returning users and kept streaks. To tell them apart: split any jump in daily users into new sign-ups versus returning users; use the 2025 posting pause as a natural experiment (growth slowed from 49% to 40% to 36%); or run a test, funding more creator posts in some countries and fewer in others."
+ ],
+ [
+  10,
+  "Measure every step, not just views."
+ ],
+ [
+  11,
+  "Impact. What to measure: Paying subscribers, revenue per daily user, share of new learners who pick Duolingo. Duolingo’s number: 13.1M subscribers (+14%); revenue growth slowed to 14% (Q3 2026). Outcome: daily users. What to measure: Daily users, daily/monthly ratio, new users referred by a friend. Duolingo’s number: 64.9M daily users, +29%. Outcome: reminders work. What to measure: Lapsed users who return; lessons done within a day of seeing a post. Duolingo’s number: As many returned after a month away as joined new (early 2023). Output: reach. What to measure: Views and shares on creator videos, events, Reddit, WhatsApp. Duolingo’s number: 1.7M WhatsApp followers in Brazil; 16.8M on TikTok. Needed, not proof."
+ ],
+ [
+  12,
+  "Draw the ladder top to bottom: Problem, Impact, Outcomes, Outputs, Activities, Inputs, with case facts on each rung. Write the four links as if, then, because sentences. List two or three assumptions and circle the weakest link. Add a measurement table: one metric per step, and say which one proves the chain is working (outcomes, not outputs)."
+ ],
+ [
+  13,
+  "Calling an output an outcome (“views” are not behaviour change). Links with no because, so there is nothing to test. Measuring only reach and calling it success. Forgetting the assumptions box."
+ ]
+]

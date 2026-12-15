@@ -1,0 +1,62 @@
+[
+ [
+  -1,
+  "Topic 8. Root cause analysis (5 Whys). Keep asking “why did this happen?” until you reach a cause you can act on, checking each answer against evidence so the chain does not turn into a story."
+ ],
+ [
+  0,
+  "Root cause analysis exists for one reason: so the same problem does not keep coming back. If you only treat the symptom, it returns. The 5 Whys is the simplest version. Start with the problem, ask why it happened, and let each answer become the next question until you reach something you can fix."
+ ],
+ [
+  1,
+  "It is most useful when two things are true: you can describe a specific failure that keeps happening, and evidence about the process is available or can be gathered. It shows up everywhere: a doctor asking what brings a symptom back, a therapist asking what triggers a behaviour, an operations team asking where dispatch delays begin."
+ ],
+ [
+  2,
+  "Four moves."
+ ],
+ [
+  3,
+  "Describe what happened, specifically. Ask why: what caused it? Check: what evidence supports this explanation? If none, you are guessing. Test: what change would prevent a repeat? Predict how much it will help, then monitor the results against your prediction."
+ ],
+ [
+  4,
+  "“Five” is not a rule. Stop when you reach a cause you can act on, whether that takes three whys or seven."
+ ],
+ [
+  5,
+  "Sales fell over two quarters. Why? Fewer customers are buying. Why? Repeat customers dropped. Why? Satisfaction fell. Why? Quality problems increased. Why? A new supplier was chosen mainly on cost, so component quality varied. Root cause: supplier selection criteria put cost ahead of quality. That is something a manager can change."
+ ],
+ [
+  6,
+  "“My strength has plateaued for three months, so I’ll buy a bigger bag.” There is no causal chain connecting the two. The whys would go through training, recovery, diet and sleep long before they reach equipment. Use this to spot a weak answer: if you cannot trace each link, the fix is a guess."
+ ],
+ [
+  7,
+  "Mark how honest each link is."
+ ],
+ [
+  8,
+  "This is the move that earns top marks. Label every why as stated in the case, interpretation or guess. A simple test: can you point to a line in the case that supports this why? If not, you are guessing, so say so."
+ ],
+ [
+  9,
+  "1. Patanjali kept publishing ads it had promised the court to stop: The company says the promise never reached its ad team; the affidavit said media staff “were not cognizant.” The court did not accept this. Status: Case fact. 2. Patanjali kept publishing ads it had promised the court to stop: The founders never treated the promise as binding, so nobody pushed it down the line. A day later Ramdev told the press he had made no misleading statements. Status: Case fact. 3. Patanjali kept publishing ads it had promised the court to stop: They believed the cure claims were true and the law was wrong; Balkrishna’s affidavit called the 1954 Act “archaic.”. Status: Case fact. 4. Patanjali kept publishing ads it had promised the court to stop: The cure claims are the brand: ads attacked allopathy and the lawyer said “we claim that we have an alternative system of medicine.”. Status: Interpretation. 5. Patanjali kept publishing ads it had promised the court to stop: No one inside or outside could make the founders back down: one founder reportedly owns about 94%, the firm is unlisted, and the court called the licensing official “a post office.”. Status: Guess."
+ ],
+ [
+  10,
+  "Proposed root cause: the founders’ beliefs set the brand’s claims, and nothing inside the company could override them. Notice the turning point at Why 3: up to there it is a legal compliance story (did they keep their promise to the court, fixed by stopping the ads and apologising); from there it becomes a brand trust story (can people believe what Patanjali says, fixed only when what it says matches what it believes and does)."
+ ],
+ [
+  11,
+  "Why did the database go down? An engineer cleared the live database while rebuilding the standby, because replication had stopped under heavy load, because spam surged at the same moment a process was deleting a falsely reported employee’s account. Why did recovery take 18 hours? They restored from a slow staging copy, because disk snapshots were off and backups were failing silently, because the backup tool was older than the database and the failure emails were rejected by the mail server, and because nobody owned testing backup recovery. Fixes: backup monitoring, automated restore tests and a named owner for data durability. Lesson: one problem can need two chains."
+ ],
+ [
+  12,
+  "Write the problem as a specific, recurring failure with a date or number. Run the chain Why 1 to Why 5 (or until actionable), one line each, each with a case fact in brackets. Mark each link Fact / Interpretation / Guess. State the root cause in one sentence, then the fix, the owner, and how you will monitor it. If asked, name the turning point where the problem changes nature, and who inside the firm is best placed to catch it."
+ ],
+ [
+  13,
+  "Jumping from symptom to a favourite cause with no links in between. Stopping at a person (“the media head forgot”) rather than the process that let it happen. Not separating evidence from guesswork. Proposing a fix with no owner and no way to check it worked."
+ ]
+]

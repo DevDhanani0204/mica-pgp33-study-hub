@@ -1,0 +1,62 @@
+[
+ [
+  -1,
+  "Topic 2. Hypothesis tree. Start with your best answer to the key question, split it into supporting claims, and attach the analysis that would prove or kill each one."
+ ],
+ [
+  0,
+  "A hypothesis tree is what you build once abduction has given you a best guess. Instead of researching everything, you write your answer up front as a claim that could be wrong, then break it into the smaller claims that would all have to be true for it to hold. Each smaller claim gets the specific analysis that would confirm or reject it. You end up doing far less work, and every piece of work has a purpose."
+ ],
+ [
+  1,
+  "Step 1: sharpen the key question."
+ ],
+ [
+  2,
+  "A broad question gives you a broad, useless tree. “Why is Netflix struggling?” is too wide to answer. “Why did Netflix lose 200,000 subscribers in Q1 2022, its first loss in a decade, when it had forecast adding 2.5 million?” is specific, measurable and time-bound. The same move works for Tata: not “Why are Tata Sons and Tata Trusts fighting?” but “Why did the Trusts, which backed a further term for Chandrasekaran in July 2025, oppose his reappointment in September 2026 and call the vote a legal nullity?”"
+ ],
+ [
+  3,
+  "Step 2: build the tree."
+ ],
+ [
+  4,
+  "Governing hypothesis: password sharing likely caps Netflix’s subscriber growth. S H 1, Non-paying households are large enough to explain the shortfall. Analysis: households using someone else’s password, by region. S H 2, One-off factors (Russia exit, price rise) do not explain it on their own. Analysis: Q1 numbers with Russia and price-rise losses taken out. S H 3, Charging for sharing would put sharers off paying for their own accounts. Analysis: subscriber growth after paid sharing started."
+ ],
+ [
+  5,
+  "The governing hypothesis sits on the left: your main answer, written as a claim that can be proved or disproved. The supporting hypotheses in the middle are the reasons it would be true. On the right, the analyses are the specific data or tests you would run. In the exam, finish with a fourth column: evidence and verdict, marked Confirmed, Partially confirmed or Rejected."
+ ],
+ [
+  6,
+  "S H 1 Non-paying viewers. Evidence from the case: Netflix estimates 100 million+ households watch on someone else’s password, 30 million+ in the US and Canada. Verdict: Confirmed. S H 2 One-off factors. Evidence from the case: Without Russia, Netflix would still have added only 500,000 against a 2.5 million forecast. Verdict: Confirmed. S H 3 Willingness to pay. Evidence from the case: After charging for sharing in 2023, Netflix added 5.9 million (Q2) and 8.8 million (Q3). Verdict: Rejected: sharers did start paying."
+ ],
+ [
+  7,
+  "Step 3: check it against three tests."
+ ],
+ [
+  8,
+  "mee-see: the supporting hypotheses do not overlap and leave no gaps. Necessary and sufficient: if every branch holds, the governing hypothesis has to hold. Falsifiable: every branch has an analysis that could prove it wrong. If nothing could kill a branch, it is an opinion, not a hypothesis."
+ ],
+ [
+  9,
+  "In the Tata Sons standoff the governing hypothesis was that the Trusts oppose a listing to protect their control of Tata Sons. The three supporting branches answer three different questions: why (a listing would put the Trusts’ Article 121 veto to public shareholders), why now (the September 2026 RBI ruling turned listing from a risk into a requirement), and why this vote (the Trusts see the chairman as the person who would carry out the listing, and the same meeting voted on both). Verdicts: confirmed, partially confirmed, confirmed. Always mention the alternatives you parked, here a values split and lost confidence in management."
+ ],
+ [
+  10,
+  "Hypothesis tree or issue tree?"
+ ],
+ [
+  11,
+  "People mix these up. An issue tree starts with a question and breaks it into sub-questions, because you do not know the answer yet. A hypothesis tree starts with an answer and breaks it into claims to test. Use an issue tree when the case is wide open; use a hypothesis tree when the case gives you enough to commit to a best guess. Byju’s used both: an issue tree for “why did trust weaken” and a hypothesis tree for “how did a 22 billion dollars company reach insolvency” (environment, costs, compliance)."
+ ],
+ [
+  12,
+  "Write the precise key question first (who, what, how much, by when). Draw the tree: governing hypothesis to three supporting hypotheses to one or two analyses each. Use “likely” in each claim. Add the evidence-and-verdict column from the case facts. One line on the alternative hypotheses you set aside and why. One line on the three tests: mee-see, necessary and sufficient, falsifiable."
+ ],
+ [
+  13,
+  "A governing hypothesis that is really a topic (“Netflix’s problems”) rather than a claim. Supporting branches that overlap, such as “pricing” and “cost of the plan.” Analyses that are vague (“do research”) instead of a named dataset or comparison. Forgetting the verdict column: the tree is only useful once the evidence is in."
+ ]
+]

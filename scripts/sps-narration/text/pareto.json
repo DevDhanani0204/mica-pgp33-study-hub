@@ -1,0 +1,54 @@
+[
+ [
+  -1,
+  "Topic 5. Pareto analysis (80 20). A few causes usually drive most of the effect. Count, sort and add up the shares to find those few, then fix them first."
+ ],
+ [
+  0,
+  "Pareto analysis is about where to spend your limited effort. Vilfredo Pareto noticed in 1896 that a small share of people held most of the land, and Joseph Juran later turned the idea into a quality tool: a few causes usually create most of the defects. The famous split is 80 20, but treat that as a heuristic, not a law. It might be 60 40 or 90 10. What holds is the imbalance."
+ ],
+ [
+  1,
+  "The six steps."
+ ],
+ [
+  2,
+  "First, choose one outcome and one measure. Then: list the categories, measure each one (count, cost or time), sort largest first, add up shares as a running total, select the categories that reach about 80%, and prioritise those."
+ ],
+ [
+  3,
+  "A café gets 20 complaints in a week. Group them: slow service 12, wrong order 4, cold food 3, dirty tables 1. Sort and add shares: slow service 60% (running 60%), wrong order 20% (80%), cold food 15% (95%), dirty tables 5% (100%). Two of four categories make up 80% of complaints, so the manager should look into slow service and wrong orders first. Notice what the count does not tell you: why service is slow. Pareto shows where to investigate, not the cause."
+ ],
+ [
+  4,
+  "Slow service. Count: 12. Share: 60%. Cumulative: 60%. Wrong order. Count: 4. Share: 20%. Cumulative: 80%. Cold food. Count: 3. Share: 15%. Cumulative: 95%. Dirty tables. Count: 1. Share: 5%. Cumulative: 100%."
+ ],
+ [
+  5,
+  "“More important for what?” Define the outcome first."
+ ],
+ [
+  6,
+  "The Amazon case shows why step zero matters. Ask “which part of Amazon matters more, shopping or AWS?” and the answer depends on the outcome you pick. On revenue (200.6 billion dollars, Q2 2026), e-commerce is 79% and AWS 21%. On operating income (27.5 billion dollars), AWS is 60% and e-commerce 40%. Same company, opposite answers. In the exam, always name the outcome and the measure before you count."
+ ],
+ [
+  7,
+  "Five controversies in the case: warehouse labour (Senate injury report, Teamsters walkout, counted as two), the FTC Prime sign-up and cancellation settlement (2.5 billion dollars), the FTC and 17-state seller antitrust case, and the October 2025 AWS outage. Four of five sit in e-commerce. So the business that earns about 40% of operating income produces 80% of the documented controversies."
+ ],
+ [
+  8,
+  "From Pareto to a hypothesis."
+ ],
+ [
+  9,
+  "Good analysts do not stop at the chart. A count of controversies does not measure damage. So turn it into a claim you can test: “Learning about Amazon’s retail controversies reduces technology buyers’ willingness to consider AWS.” Test it fairly: pick people who choose cloud services, split them by chance into two groups, give one a neutral retail summary and the other a same-length version with the controversies, ask both the same 0 to 10 question, then compare. A clear gap supports the hypothesis. Similar scores mean little evidence in this test, not proof it never matters. Different results by buyer type mean dig deeper before acting."
+ ],
+ [
+  10,
+  "State the outcome and measure in one line (“Outcome: reputation risk. Measure: number of documented controversies.”). Table: Category, Source, Count, Share, Cumulative %, sorted largest first. Draw the about 80% line and name the vital few. Say what you would fix first and why, then add one caveat (counts are not severity) and one follow-up test or hypothesis."
+ ],
+ [
+  11,
+  "Forgetting to sort, or adding shares in the wrong order. Insisting on exactly 80 20. Treating Pareto as a root cause. It tells you where to look, not why. Mixing measures (counting some items, costing others) in one chart."
+ ]
+]
