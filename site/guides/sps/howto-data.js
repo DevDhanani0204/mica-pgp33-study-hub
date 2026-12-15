@@ -1,4 +1,4 @@
-/* How to use the cheat sheet: film scenes. r = [x, y, w, h] of the highlight as fractions of the page. */
+/* How to use the exam notes: film scenes. r = [x, y, w, h] of the highlight as fractions of the page. */
 window.SPS_HOWTO = [
 {
 "p": 1,
@@ -17,7 +17,7 @@ window.SPS_HOWTO = [
 "say": "Your name, class and roll number are printed in bold at the top of every page, because the exam rules ask for them on each sheet. Check them before you walk in.",
 "r": [
 0.5095,
-0.022,
+0.0211,
 0.4095,
 0.0303
 ]
@@ -82,9 +82,9 @@ window.SPS_HOWTO = [
 "move": "Page 7: run the method",
 "say": "On page seven, the five whys box gives you the method in four moves. Describe the problem precisely. Ask why. Check the evidence for each link. Then test a fix and predict how much it will help.",
 "r": [
-0.516,
-0.139,
-0.447,
+0.0374,
+0.9094,
+0.4461,
 0.0532
 ]
 },
@@ -93,9 +93,9 @@ window.SPS_HOWTO = [
 "move": "Tag every why with its evidence",
 "say": "This is where marks are won. Tag each why as stated in the case, an interpretation, or a guess. Examiners reward you for knowing where the facts end.",
 "r": [
-0.516,
-0.3376,
-0.447,
+0.5165,
+0.2552,
+0.4461,
 0.0393
 ]
 },
@@ -104,10 +104,10 @@ window.SPS_HOWTO = [
 "move": "Copy the answer format",
 "say": "The exam move box is your answer layout. Problem, numbered whys, a one line root cause, then the fix with an owner, a metric and the predicted effect. Write it in that order.",
 "r": [
-0.516,
-0.7012,
-0.447,
-0.0825
+0.5165,
+0.6209,
+0.4461,
+0.0838
 ]
 },
 {
@@ -115,9 +115,9 @@ window.SPS_HOWTO = [
 "move": "ADD: a second tool for big questions",
 "say": "Row four also suggested tool twelve, theory of change, for the fix. For a ten or fourteen mark question, chain it in. Show how your fix moves from activities to outcomes, with one measure at each step.",
 "r": [
-0.037,
-0.2783,
-0.447,
+0.0374,
+0.3175,
+0.4461,
 0.0344
 ]
 },
@@ -127,9 +127,9 @@ window.SPS_HOWTO = [
 "say": "Page two holds the skeleton every answer follows. Answer line first. Name the tool and why it fits. Build it with case numbers. Then the so-what, the recommendation, and one honest line on what you would check next.",
 "r": [
 0.0286,
-0.3034,
+0.3043,
 0.4638,
-0.1645
+0.1642
 ]
 },
 {
@@ -138,9 +138,9 @@ window.SPS_HOWTO = [
 "say": "Then match your depth to the marks. A four marker needs one compact framework and two insights. A ten to fourteen marker needs two tools chained, alternatives weighed, and a clear recommendation. Budget about three minutes a mark.",
 "r": [
 0.0286,
-0.4732,
+0.4742,
 0.4638,
-0.1185
+0.1183
 ]
 },
 {
@@ -149,9 +149,9 @@ window.SPS_HOWTO = [
 "say": "Finish big answers with S C Q A. Situation, complication, question, answer. It turns your analysis into the answer first recommendation the course asks for.",
 "r": [
 0.5076,
-0.1003,
+0.1515,
 0.4638,
-0.1482
+0.1778
 ]
 },
 {
@@ -170,10 +170,10 @@ window.SPS_HOWTO = [
 "move": "Use the exam move on the tool page",
 "say": "On page five, the exam move reminds you to always add a test first or defer branch, and to end with the assumption that would flip your choice.",
 "r": [
-0.516,
-0.5719,
-0.447,
-0.0369
+0.5165,
+0.6239,
+0.4461,
+0.0382
 ]
 },
 {
