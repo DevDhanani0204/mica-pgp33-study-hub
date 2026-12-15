@@ -33,13 +33,14 @@
     { id: 'oscm', go: '../#oscm', t: 'Fund a plant that moves goods from supplier to shelf without waste', r: 'Leaner stock, a shorter cash cycle, fewer stock-outs' },
     { id: 'semiotics', go: '../semiotics/', t: 'Back a lab that decodes the hidden meanings in ads, labels and billboards', r: 'Briefs that land the way they were meant to' },
     { id: 'cbmd', go: '../cbmd/', t: 'Finance a study of why shoppers really choose what they choose', r: 'Higher conversion and loyalty you can explain' },
-    { id: 'scsd', go: '../#scsd', t: 'Seed a desk that turns findings into stories executives act on', r: 'Decisions made on the first read of the deck' }
+    { id: 'scsd', go: '../#scsd', t: 'Seed a desk that turns findings into stories executives act on', r: 'Decisions made on the first read of the deck' },
+    { id: 'sps', go: '../sps/', t: 'Back a case team that finds the real problem before anyone spends on a fix', r: 'Fewer costly bets on the wrong explanation' }
   ];
   function allocate() {
     if (document.querySelector('.al-wrap')) return;
     const w = document.createElement('div'); w.className = 'al-wrap';
     w.innerHTML = `<div class="al-card" role="dialog" aria-modal="true" aria-label="Switch subject: allocate the capital" tabindex="-1"><button class="al-x" type="button" aria-label="Close">×</button>
-      <h2>Allocate the capital</h2><p>You have ₹100 to invest. Four proposals are on the table. Back one and you move to it, or keep the money where it is.</p>
+      <h2>Allocate the capital</h2><p>You have ₹100 to invest. Five proposals are on the table. Back one and you move to it, or keep the money where it is.</p>
       <div class="al-coin" aria-hidden="true">₹100</div>
       <div class="al-grid">${PROPS.map((p, i) => `<article class="al-p" data-i="${i}"><span class="al-fig" aria-hidden="true">${String.fromCharCode(65 + i)}</span><small>Proposal ${String.fromCharCode(65 + i)}</small><h3>${esc(p.t)}</h3><p><b>Expected return:</b> ${esc(p.r)}</p><button type="button" class="al-go">Invest ₹100</button><span class="al-stamp" aria-hidden="true">Funded</span></article>`).join('')}</div>
       <button type="button" class="al-stay">Keep my capital here</button></div>`;

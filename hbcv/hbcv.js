@@ -564,7 +564,7 @@
 
   /* subject switcher: reads the hub's course list so it stays in sync */
   (function subjects() {
-    const fallback = [{ id: 'oscm', code: 'OSCM' }, { id: 'hbcv', code: 'HBCV', guideUrl: '/hbcv/' }, { id: 'semiotics', code: 'Semiotics' }, { id: 'cbmd', code: 'CBMD' }, { id: 'scsd', code: 'SCSD' }];
+    const fallback = [{ id: 'oscm', code: 'OSCM' }, { id: 'hbcv', code: 'HBCV', guideUrl: '/hbcv/' }, { id: 'semiotics', code: 'Semiotics' }, { id: 'cbmd', code: 'CBMD' }, { id: 'sps', code: 'SPS & HDT', guideUrl: '/sps/' }, { id: 'scsd', code: 'SCSD' }];
     const draw = list => {
       const html = list.map(c => { const here = c.id === 'hbcv'; const href = here ? '#/start' : (c.guideUrl ? '..' + c.guideUrl : '../#' + c.id); return `<a href="${href}"${here ? ' aria-current="page"' : ''}>${esc(c.shortTitle || c.code)}</a>`; }).join('');
       $('#subjPills').innerHTML = html; $('#subjMenu').innerHTML = `<a href="../#hub">All subjects (hub home)</a>` + html;
