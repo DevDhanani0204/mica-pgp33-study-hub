@@ -96,10 +96,16 @@
   /* ---------- router ---------- */
   function route() {
     const h = location.hash.replace(/^#\/?/, ''), [a, b] = h.split('/');
-    const tab = a === 'files' || a === 'f' ? 'files' : a === 'method' ? 'method' : 'wall';
+    const S = window.SPS_STUDY;
+    const tab = a === 'files' || a === 'f' ? 'files' : a === 'method' ? 'method' : a === 'topics' || a === 't' ? 'topics' : a === 'cases' || a === 'c' ? 'cases' : a === 'sheet' ? 'sheet' : 'wall';
     $$('.tabs a').forEach(x => x.toggleAttribute('aria-current', x.dataset.tab === tab));
-    if (a === 'f') file(b); else if (a === 'files') files(); else if (a === 'method') method(); else wall();
-    document.title = (a === 'f' && byId[b] ? byId[b].n + ' · ' : '') + 'SPS & HDT · The Case Room';
+    if (S) S.stop();
+    if (a === 'f') { file(b); S && S.decorateFile(b); } else if (a === 'files') files(); else if (a === 'method') { method(); S && S.examBrief(); }
+    else if (S && a === 'topics') S.topics(); else if (S && a === 't') S.topic(b);
+    else if (S && a === 'cases') S.cases(); else if (S && a === 'c') S.kase(b);
+    else if (S && a === 'sheet') S.sheet(); else wall();
+    const T = { t: window.SPS_TOPICS, c: window.SPS_CASES }[a], hit = T && T.find(x => x.id === b);
+    document.title = (a === 'f' && byId[b] ? byId[b].n + ' · ' : hit ? hit.title + ' · ' : '') + 'SPS & HDT · The Case Room';
     scrollTo(0, 0); main.focus({ preventScroll: true });
   }
   addEventListener('hashchange', e => (window.SPSNav ? window.SPSNav.go(route, e) : route()));
