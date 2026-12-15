@@ -83,7 +83,7 @@ window.SPS_HOWTO = [
 "say": "On page seven, the five whys box gives you the method in four moves. Describe the problem precisely. Ask why. Check the evidence for each link. Then test a fix and predict how much it will help.",
 "r": [
 0.0374,
-0.9094,
+0.8951,
 0.4461,
 0.0532
 ]
@@ -94,7 +94,7 @@ window.SPS_HOWTO = [
 "say": "This is where marks are won. Tag each why as stated in the case, an interpretation, or a guess. Examiners reward you for knowing where the facts end.",
 "r": [
 0.5165,
-0.2552,
+0.3055,
 0.4461,
 0.0393
 ]
@@ -105,9 +105,9 @@ window.SPS_HOWTO = [
 "say": "The exam move box is your answer layout. Problem, numbered whys, a one line root cause, then the fix with an owner, a metric and the predicted effect. Write it in that order.",
 "r": [
 0.5165,
-0.6209,
+0.6711,
 0.4461,
-0.0838
+0.0496
 ]
 },
 {
@@ -116,7 +116,7 @@ window.SPS_HOWTO = [
 "say": "Row four also suggested tool twelve, theory of change, for the fix. For a ten or fourteen mark question, chain it in. Show how your fix moves from activities to outcomes, with one measure at each step.",
 "r": [
 0.0374,
-0.3175,
+0.3032,
 0.4461,
 0.0344
 ]
@@ -171,7 +171,7 @@ window.SPS_HOWTO = [
 "say": "On page five, the exam move reminds you to always add a test first or defer branch, and to end with the assumption that would flip your choice.",
 "r": [
 0.5165,
-0.6239,
+0.6454,
 0.4461,
 0.0382
 ]
