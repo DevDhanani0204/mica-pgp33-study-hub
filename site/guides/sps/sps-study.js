@@ -176,7 +176,7 @@
   function sheet() {
     main().innerHTML = `<section class="page sheetpage"><p class="kick">Your four permitted sheets · both sides</p><h1>The cheat sheet, ready to print.</h1>
       <p class="lede">Page 1 tells you which tool to use for each kind of question; tools are numbered 1–16 and every number points to its notes page. Press <b>Print / download PDF</b>, fill in your full name, class and roll number, and you get a PDF with them printed in bold on every page. Print it at actual size, double-sided on A4.</p>
-      <p class="noprint"><a class="pbtn" href="cheatsheet/" target="_blank" rel="noopener">Open full screen</a> <a class="pbtn" style="background:#555" href="cheatsheet/SPS-HDT_Cheat-Sheet_blank.pdf" download>Blank PDF (write your details by hand)</a></p>
+      <p class="noprint"><a class="pbtn" href="cheatsheet/" target="_blank" rel="noopener">Open full screen</a> <a class="pbtn" style="background:#555" href="cheatsheet/SPS-HDT_Notes_blank.pdf" download>Blank PDF (write your details by hand)</a></p>
       <iframe class="cs-frame" src="cheatsheet/" title="SPS and HDT cheat sheet" loading="lazy"></iframe></section>`;
   }
 
