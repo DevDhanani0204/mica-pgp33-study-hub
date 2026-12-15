@@ -1,0 +1,46 @@
+[
+ [
+  -1,
+  "Topic 10. Pre-mortem. Imagine the plan has already failed, list every reason why, rank them, and fix the big ones before you launch."
+ ],
+ [
+  0,
+  "A post-mortem explains why something died after the fact. A pre-mortem does the same thinking before launch. You tell the team: it is a year from now, and this project has failed completely. Why? Because failure is treated as a fact, people feel safe saying the doubts they would otherwise keep quiet. And research cited by Gary Klein (Mitchell, Russo and Pennington, 1989) found that people who imagine a failure has already happened identify its reasons about 30% more accurately than people who only ask what might go wrong."
+ ],
+ [
+  1,
+  "Reliance Power, February 2008: India’s largest IPO sold out in a minute and was subscribed 73 times, then closed 17% below its issue price on listing day. Pre-mortem question: “It is listing day and we are below the issue price. Why?” Zomato, March 2024: a “Pure Veg Fleet” in green uniforms was rolled back within a day. Pre-mortem question: “It is day two and our launch is a national controversy. Why?”"
+ ],
+ [
+  2,
+  "Five steps."
+ ],
+ [
+  3,
+  "Define the initiative clearly. Assume failure: everyone imagines it has failed completely, and describes what that failure looks like. Generate failure reasons: as many as possible, without debating them yet. Categorise and prioritise: group similar risks and rate each for likelihood, impact and ease of mitigation. Develop preventive actions: for each high-priority risk, agree a mitigation, a contingency plan, an owner and what you will monitor."
+ ],
+ [
+  4,
+  "The initiative: Coca-Cola, losing ground to Pepsi, replaces its 99-year-old formula after taste tests with nearly 200,000 people favoured a sweeter recipe. Assume failure: it is summer 1985 and the company has had to bring back the old formula. Reasons: stakeholder resistance (loyal drinkers felt something they owned had been taken), poor data quality (taste tests missed brand attachment), weak implementation (pulling the original on day one left no way back), competitor response (Pepsi framed the switch as proof it had won). Top three ranked risks with actions: customer backlash (high/high, launch alongside the original or in a few cities first, monitor hotline calls), no way back (keep the original recipe and lines ready, restore within weeks if complaints spike), Pepsi exploiting it (prepare a clear public reason, monitor Pepsi’s ads). What actually happened: hotline calls rose from about 400 to 1,500 a day, and Coca-Cola Classic returned 79 days after launch."
+ ],
+ [
+  5,
+  "The template."
+ ],
+ [
+  6,
+  "Another fatal crash. Likelihood: M. Impact: H. Ease of mitigation: M. Priority: 1. Mitigation action: Pre-agreed crisis plan; speak within 24 hours. Owner: CEO. Airbus markets a new jet as the “safer” choice. Likelihood: H. Impact: H. Ease of mitigation: L. Priority: 2. Mitigation action: Launch the next jet with a third-party safety review. Owner: CEO + board. Factory quality lapse like the 2024 door plug. Likelihood: M. Impact: H. Ease of mitigation: M. Priority: 3. Mitigation action: Publish independent quality audits quarterly. Owner: COO. AI171 final report revives quality doubts. Likelihood: M. Impact: H. Ease of mitigation: H. Priority: 4. Mitigation action: Brief airlines and media before the report lands. Owner: PR head. COMAC C919 wins orders on the trust gap. Likelihood: M. Impact: M. Ease of mitigation: L. Priority: 5. Mitigation action: Win Asian airlines with safety data and training. Owner: Sales head. Viral posts tie every incident to Boeing. Likelihood: H. Impact: M. Ease of mitigation: H. Priority: 6. Mitigation action: Fact desk that rebuts false claims within hours. Owner: PR head."
+ ],
+ [
+  7,
+  "That is the illustrative Boeing answer for “restore public trust by 2031,” where failure looks like travellers avoiding Boeing jets and airlines moving orders to rivals. Notice how priority is set: a risk that is both likely and high impact, but hard to mitigate, still ranks high, because you need a plan for it most."
+ ],
+ [
+  8,
+  "One line: the initiative and the time horizon. One line: what failure looks like (“It is 2031 and…”). Six to eight reasons, grouped into three or four categories (stakeholders, data, execution, competitors, environment). The table: risk, likelihood, impact, ease of mitigation, priority, mitigation, owner. Add contingency and a monitoring signal for the top three. Close with the one risk you would act on first and why."
+ ],
+ [
+  9,
+  "Writing “risks” that are just vague worries (“market conditions”). No owner, or “the company” as owner. Only mitigation, with no contingency if the risk happens anyway. Confusing a pre-mortem (before, imagined failure) with a post-mortem (after, real failure)."
+ ]
+]

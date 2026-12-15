@@ -1,0 +1,54 @@
+[
+ [
+  -1,
+  "Topic 7. Issue tree and decision tree. An issue tree breaks a big question into smaller questions you can investigate. A decision tree lays out your options, what might happen after each, and where each path ends."
+ ],
+ [
+  0,
+  "These two trees look alike on paper but do different jobs. An issue tree is for understanding: it takes a broad question and splits it until each branch is something a team can go and check. A decision tree is for choosing: it lays out the options, the uncertain events that follow each option, and the outcomes, so you can compare paths before committing."
+ ],
+ [
+  1,
+  "Part A, Issue trees."
+ ],
+ [
+  2,
+  "Put the question you need to answer at the top. Choose one way to divide it and check the branches for overlap and gaps (this is mee-see at work). Pick a branch and ask a narrower question. Keep going until you can name the evidence you would look for. You know a branch is deep enough when you can finish the sentence: “If we found ___, our team could ___.” Different branches can stop at different depths."
+ ],
+ [
+  3,
+  "Why did trust in Byju’s weaken despite record marketing spend? Sales practices: what did families understand before buying? At purchase: what terms did the adviser explain? Compare the recorded call with the written offer. At cancellation: when was the refund asked for? Check eligibility against the terms given. After approval: how long did payment take? Trace approval to payment record. Product and teaching: did learners get the support they expected? Endorsements: how did the timing of campaigns affect credibility? Governance: who reviewed complaints and could intervene?"
+ ],
+ [
+  4,
+  "Three splits took us from “loss of trust” to sales practices, to refund difficulties, to what an adviser told a family before payment. At that point there is a record to check, an owner and a possible change: review a sample of disputed sales, and if advisers gave inconsistent refund terms, have the sales lead send every family the price, trial period and cancellation steps before payment. Track refund-term disputes per 100 new enrolments. If the calls show families did understand the terms, move to the cancellation and payment branches instead."
+ ],
+ [
+  5,
+  "Part B, Decision trees."
+ ],
+ [
+  6,
+  "Root node. Shape: Square. What it is: The main decision you face. Branches. Shape: Lines. What it is: The options, responses or outcomes. Internal nodes. Shape: Square = decision, Circle = chance. What it is: Further choices you make, or uncertain events you do not control. Leaf nodes. Shape: End points. What it is: The final outcome of each path."
+ ],
+ [
+  7,
+  "Build it in four moves: start with the decision (one branch per option), add the uncertainties after each option (keep chance events separate from choices), carry each path to an outcome (sales, cost, brand), and compare the paths (which do you recommend, and which assumption could flip it?). Always include the bad outcomes, and mark unknowns instead of inventing facts. Where the case gives probabilities and payoffs, roll the tree back: expected value at a chance node is the sum of probability times payoff, and you choose the option with the best expected value, then sanity-check it against the worst case."
+ ],
+ [
+  8,
+  "Rebrand now: if the everything app arrives, one brand with new revenue lines; if not, a new name with no new business and the old recognition put at risk, then a further choice on advertisers (fight them, with legal costs, or win them back slowly). Keep Twitter: if the vision arrives, an everything app under a known name, as Meta kept Facebook; if not, the brand is still there. Test first, then decide: rename only once tests support the vision; if they do not, keep Twitter and little is lost. Recommendation at the time: test first, because the critical assumptions (advertisers stay, the everything app is deliverable) were cheap to test and the rebrand was hard to reverse. Three years on, 69 to 70% of users and 89% of businesses still called it Twitter."
+ ],
+ [
+  9,
+  "Root: sign Messi now, defer, or don’t sign. Chance nodes: financial health (holds or breaks), employee perception (accept or backlash) and brand perception (positive or negative). The path Byju’s took, sign now and defend it as “social impact” while finances broke, ended with an 8,245 crore rupees FY22 loss, about 25,000 jobs cut from the 2022 peak, and insolvency in July 2024. Deferring until profitable would have signed the star from strength with staff on side."
+ ],
+ [
+  10,
+  "Issue tree: the question at the top, a mee-see first split of three or four branches written as questions, go two levels deep on the most promising branch, and write the evidence you would check beside each end point. Close with the “If we found ___, we could ___” line. Decision tree: a square root with the decision and date, two or three options, a circle for the key uncertainty on each, outcomes at the leaves with case numbers, then a recommendation and the one assumption that would change it. Use a legend (square, circle, leaf) and keep to what was known at the time of the decision."
+ ],
+ [
+  11,
+  "Branches that are topics (“Marketing”) instead of questions (“Did the campaign timing hurt credibility?”). Drawing chance events as decisions, or the other way round. Only showing the happy path. Using hindsight in a tree that is meant to be drawn before the decision."
+ ]
+]
