@@ -2,7 +2,7 @@
    framework ↔ case links, the exam brief and the four-sheet cheat sheet. Views are called from route() in sps.js. */
 (function () {
   const D = window.SPS, FW = D.frameworks, byF = Object.fromEntries(FW.map(f => [f.id, f]));
-  const TP = window.SPS_TOPICS || [], CS = window.SPS_CASES || [], SH = window.SPS_SHEET || null;
+  const TP = window.SPS_TOPICS || [], CS = window.SPS_CASES || [];
   const byT = Object.fromEntries(TP.map(t => [t.id, t])), byC = Object.fromEntries(CS.map(c => [c.id, c]));
   const AUD = window.SPS_AUDIO || {};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -174,11 +174,10 @@
 
   /* ---------- the four-sheet cheat sheet ---------- */
   function sheet() {
-    if (!SH) return topics();
     main().innerHTML = `<section class="page sheetpage"><p class="kick">Your four permitted sheets · both sides</p><h1>The cheat sheet, ready to print.</h1>
-      <p class="lede">Eight sides, one per pair of frameworks, plus the exam method. Print double-sided on A4, write your name and roll number on each sheet, and staple. Copy it by hand if you prefer: writing it out is revision in itself.</p>
-      <p class="noprint"><button class="pbtn" type="button" onclick="print()">Print the four sheets</button></p>
-      <div class="sheets">${SH.map((sd, k) => `<section class="side"><header><span>Sheet ${Math.floor(k / 2) + 1} · ${k % 2 ? 'back' : 'front'}</span><span class="nm">Name ____________ Roll no. ______</span></header><h2>${esc(sd.t)}</h2><div class="scols">${sd.c.map(col => `<div class="scol">${col.map(b => b.h ? `<h3>${inl(b.h)}</h3>` : b.p ? `<p>${inl(b.p)}</p>` : b.ul ? `<ul>${b.ul.map(x => `<li>${inl(x)}</li>`).join('')}</ul>` : b.table ? `<table><thead><tr>${b.table.head.map(h => `<th>${inl(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r => `<tr>${r.map(x => `<td>${inl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '').join('')}</div>`).join('')}</div></section>`).join('')}</div></section>`;
+      <p class="lede">Page 1 tells you which tool to use for each kind of question; tools are numbered 1–16 and every number points to its notes page. Press <b>Print / download PDF</b>, fill in your full name, class and roll number, and you get a PDF with them printed in bold on every page. Print it at actual size, double-sided on A4.</p>
+      <p class="noprint"><a class="pbtn" href="cheatsheet/" target="_blank" rel="noopener">Open full screen</a> <a class="pbtn" style="background:#555" href="cheatsheet/SPS-HDT_Cheat-Sheet_blank.pdf" download>Blank PDF (write your details by hand)</a></p>
+      <iframe class="cs-frame" src="cheatsheet/" title="SPS and HDT cheat sheet" loading="lazy"></iframe></section>`;
   }
 
   window.SPS_STUDY = { topics, topic, cases, kase, sheet, decorateFile, examBrief, stop };

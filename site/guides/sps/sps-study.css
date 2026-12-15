@@ -135,3 +135,5 @@
 .brand, .swb, .hub { white-space: nowrap; }
 @media (max-width: 1380px) { .brand small { display: none; } .tabs { margin-left: 2px; } }
 @media (max-width: 1220px) { .swb span { display: none; } .swb { padding: 0 10px; } }
+.sheetpage .pbtn { display: inline-block; text-decoration: none; margin: 0 8px 8px 0; }
+.cs-frame { display: block; width: 100%; height: 85vh; min-height: 640px; border: 0; border-radius: 6px; margin-top: 14px; background: #e9e9ec; box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
