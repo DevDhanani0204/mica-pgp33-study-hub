@@ -9,7 +9,7 @@
     semiotics: { bg: '#140E0D', ink: '#EDE6DF', acc: '#C8322A', k: 'Darkroom', t: 'Sort the signs' },
     cbmd: { bg: '#0f2e33', ink: '#eaf2ef', acc: '#f2a541', k: 'Deep teal studio', t: 'Order the journey' },
     scsd: { bg: '#2B2B2E', ink: '#E7E5E1', acc: '#9AA0A6', k: 'Storytelling with data', t: 'Clean the chart' },
-    sps: { bg: '#2A1D14', ink: '#F1E7D3', acc: '#E0563F', k: 'The Case Room', t: 'Kill the wrong explanations' }
+    sps: { bg: '#2A1D14', ink: '#F1E7D3', acc: '#E0563F', k: 'The Case Room', t: 'Find the root cause' }
   };
 
   function frame(id) {
@@ -125,30 +125,20 @@
 
   /* ---------- SPS & HDT: kill the wrong explanations ---------- */
   function sps(F, done) {
-    const EX = [
-      { k: 'A', n: 'Recognition', t: 'Shoppers could not recognise the new carton on the shelf.', p: 'Rivals gain while Tropicana falls.', live: true },
-      { k: 'B', n: 'Economy', t: 'A weak economy cut spending on juice.', p: 'Every juice brand falls.' },
-      { k: 'C', n: 'Season', t: 'A routine seasonal dip.', p: 'Rivals dip too.' }
-    ];
-    F.body.innerHTML = `<div class="kx-sur"><span>The surprise</span>Tropicana Pure Premium unit sales fell 20% in under two months, right after the new carton.</div>
-      <div class="kx-ev"><span>Cheapest test first · rivals’ sales, same weeks</span>Rivals gained double digits on some varieties.</div>
-      <p class="dr-q">Three rival explanations. Strike out every one the evidence kills, and leave the survivor standing.</p>
-      <div class="kx">${EX.map((e, i) => `<div class="kx-c" data-i="${i}"><i class="kx-pin" aria-hidden="true"></i><small>${e.k} · ${e.n}</small><b>${e.t}</b><em>If true, then: ${e.p}</em><button type="button">Kill it</button></div>`).join('')}</div>`;
-    let killed = 0, ok = false;
-    $$('.kx-c', F.body).forEach(c => $('button', c).onclick = () => {
-      if (ok) return; const e = EX[+c.dataset.i];
-      if (e.live) { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); F.wrong('Check its prediction against the test: if shoppers lost the carton, rivals should gain. Did they?'); return; }
-      c.classList.add('dead'); $('button', c).disabled = true; killed++;
-      if (killed === 2) { ok = true; const a = $('.kx-c[data-i="0"]', F.body); a.classList.add('best'); $('button', a).disabled = true; F.right('Rivals grew, so a market-wide cause can’t be it. Recognition survives: best available, not proven. Session 1, the Abduction Loop.'); setTimeout(done, 1500); }
-      else F.say('One down. Which other prediction does the rivals’ growth contradict?');
+    const C = [['Sales fell', 'a symptom'], ['Repeat buyers left', 'still a symptom'], ['Supplier picked on cost', 'root']];
+    F.body.innerHTML = `<p class="dr-q">Tap the root cause.</p><div class="kx">${C.map((c, i) => `${i ? '<span class="kx-why" aria-hidden="true">why?</span>' : ''}<button type="button" class="kx-c" data-i="${i}"><i class="kx-pin" aria-hidden="true"></i>${c[0]}</button>`).join('')}</div>`;
+    let ok = false;
+    $$('.kx-c', F.body).forEach(c => c.onclick = () => {
+      if (ok) return; const i = +c.dataset.i;
+      if (i === 2) { ok = true; c.classList.add('best'); F.right('Fix the supplier choice and the rest stops. Session 9, the 5 Whys.'); setTimeout(done, 1300); }
+      else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); F.wrong(`That’s ${C[i][1]}. Ask why once more.`); }
     });
   }
   function spsAnim(go) {
-    const P = [[12, 30, 'NOTICE'], [31, 62, 'EXPLAIN'], [50, 26, 'PREDICT'], [69, 62, 'TEST'], [88, 30, 'RANK']];
-    let d = `M${P[0][0] * 16} ${P[0][1] * 9}`;
-    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; d += ` Q${(a[0] + b[0]) * 8} ${Math.max(a[1], b[1]) * 9 + 120} ${b[0] * 16} ${b[1] * 9}`; }
+    const M = [[14, 'HYPOTHESIS'], [38, 'FRAME'], [62, 'EXECUTE'], [86, 'PITCH']];
+    const lines = `<path d="M800 210 V300 M224 300 H1376 ${M.map(m => `M${m[0] * 16} 300 V380`).join(' ')}"/>` + M.map(m => `<path d="M${m[0] * 16} 470 V720 ${[540, 610, 680].map(y => `M${m[0] * 16} ${y} H${m[0] * 16 + 60}`).join(' ')}"/>`).join('');
     const o = overlay('sps');
-    o.innerHTML = `<div class="ks-board">${P.map((p, i) => `<div class="ks-card${i === 4 ? ' last' : ''}" style="left:${p[0]}%;top:${p[1]}%;--i:${i}"><b>${p[2]}</b>${i === 4 ? '<span>Best available</span>' : ''}</div><i class="ks-pin" style="left:${p[0]}%;top:${p[1]}%;--i:${i}"></i>`).join('')}<svg viewBox="0 0 1600 900" preserveAspectRatio="none"><path d="${d}" vector-effect="non-scaling-stroke"/></svg></div>`;
+    o.innerHTML = `<div class="ks-board"><svg viewBox="0 0 1600 900" preserveAspectRatio="none">${lines}</svg><div class="ks-card root" style="left:50%;top:12%;--i:0"><b>WHAT SHOULD WE DO?</b></div>${M.map((m, i) => `<div class="ks-card" style="left:${m[0]}%;top:43%;--i:${i + 2}"><b>${m[1]}</b></div>`).join('')}</div>`;
     play(o, 1950, go);
   }
 
